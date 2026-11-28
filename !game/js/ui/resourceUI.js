@@ -21,7 +21,7 @@ function setRateDisplay(element, rate, text)
     }
 }
 
-function updateResources()
+function updateResources(options = {})
 {
     const resources = GameState.resources;
     const flows = Economy.computeFlows();
@@ -110,7 +110,7 @@ function updateResources()
     }
 
     /* 4. Karten werden separat und seltener aktualisiert; der Rest bleibt flüssig. */
-    updateCardUI(flows);
+    if (!options.skipCardUpdate) updateCardUI(flows);
     updateBroodExpertProgressUI();
     updateTrainingProgressUI();
     updateConstructionProgressUI();
