@@ -109,15 +109,29 @@ function updateResources()
         }
     }
 
-    /* 4. Karten (Einheiten, Gebäude, Forschung) */
-    CardBuilder.updateAll();
+    /* 4. Karten werden separat und seltener aktualisiert; der Rest bleibt flüssig. */
+    updateCardUI(flows);
     updateBroodExpertProgressUI();
     updateTrainingProgressUI();
     updateConstructionProgressUI();
 
-    /* 6. Expeditionsbutton (Zustand wird jeden Tick aus dem Spielzustand abgeleitet) */
+    /* 6. Expeditionsbutton (Zustand wird aus dem Spielzustand abgeleitet) */
     updateExpeditionButtonState();
+}
 
-    /* 7. Erfolge */
+function updateCardUI(flows = null)
+{
+    const cardFlows = flows || Economy.computeFlows();
+    Economy._uiFlowsCache = cardFlows;
+    try
+    {
+        CardBuilder.updateAll();
+    }
+    finally
+    {
+        Economy._uiFlowsCache = null;
+    }
+
+    // Achievement-Rewards können die Wirtschaft verändern; erst nach Cache-Freigabe prüfen.
     checkAchievements();
 }
