@@ -10,7 +10,7 @@ function recruitUnit(id)
 
     if (!result.ok)
     {
-        updateStatus(result.reason.key || "status.elite.cannotAfford", "warning", false, result.reason.params || null);
+        updateStatus(result.reason?.key || "status.elite.cannotAfford", "warning", false, result.reason?.params || null);
         return false;
     }
 
