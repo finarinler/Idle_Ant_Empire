@@ -133,5 +133,6 @@ function updateCardUI(flows = null)
     }
 
     // Achievement-Rewards können die Wirtschaft verändern; erst nach Cache-Freigabe prüfen.
+    if (typeof tryGrantSmallCollectorReward === "function") tryGrantSmallCollectorReward();
     checkAchievements();
 }
