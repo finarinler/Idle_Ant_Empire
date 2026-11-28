@@ -97,12 +97,6 @@
             GameState.stats.totalPlayTimeSeconds = (Number(GameState.stats.totalPlayTimeSeconds) || 0) + deltaSeconds;
             updateStatistics();
         }, 1000);
-        window.addEventListener("pagehide", () => {
-            if (typeof saveGame === "function") saveGame();
-        });
-        window.addEventListener("beforeunload", () => {
-            if (typeof saveGame === "function") saveGame();
-        });
         if (typeof I18N !== "undefined" && typeof I18N.onChange === "function") {
             I18N.onChange(updateStatistics);
         }
