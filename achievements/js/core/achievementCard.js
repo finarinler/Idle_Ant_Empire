@@ -99,6 +99,9 @@ function refreshAchievementCategoryCounts(){
  if(!DOM.achievementList)return;
  DOM.achievementList.querySelectorAll(".achievement-category").forEach(group=>{
   const categoryId=group.dataset.achievementCategory;
+  const title=group.querySelector(":scope > .achievement-category-toggle .achievement-category-name");
+  const translatedTitle=I18N.tPlain("achievements.cat."+categoryId);
+  if(title&&title.textContent!==translatedTitle)title.textContent=translatedTitle;
   const definitions=ACHIEVEMENTS.filter(item=>(item.category||"other")===categoryId);
   const unlocked=definitions.filter(item=>GameState.achievements[item.id]).length;
   const earnedEP=definitions.reduce((sum,item)=>sum+(GameState.achievements[item.id]?Math.max(0,Number(item.epReward)||0):0),0);
@@ -110,6 +113,9 @@ function refreshAchievementCategoryCounts(){
  });
  ACHIEVEMENT_SERIES.forEach(series=>{
   const group=DOM.achievementList.querySelector('[data-achievement-series="'+series.id+'"]');if(!group)return;
+  const title=group.querySelector(":scope > .achievement-category-toggle .achievement-category-name");
+  const translatedTitle=I18N.tPlain(series.titleKey);
+  if(title&&title.textContent!==translatedTitle)title.textContent=translatedTitle;
   const definitions=series.ids.map(getAchievementDefinition).filter(Boolean);
   const unlocked=definitions.filter(item=>GameState.achievements[item.id]).length;
   const earnedEP=definitions.reduce((sum,item)=>sum+(GameState.achievements[item.id]?Math.max(0,Number(item.epReward)||0):0),0);
