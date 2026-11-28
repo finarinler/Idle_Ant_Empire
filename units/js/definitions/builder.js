@@ -27,7 +27,7 @@ UnitRegistry.register({
             // Ab Nr. 2 bleiben Grundkosten und Multiplikatoren exakt unverändert.
             if (count === 0)
             {
-                return { ants: 25, food: 750, larvae: 100, queens: 1 };
+                return { ...BALANCE.builder.initialCost };
             }
 
             return getScaledCost(
