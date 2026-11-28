@@ -14,6 +14,7 @@ const LOG_STYLES = {
 
 // Neueste Einträge zuerst
 const logEntries = [];
+const HUNGER_LOG_MERGE_WINDOW_MS = 60 * 1000;
 
 function buildLogEntryElement(entry)
 {
@@ -69,11 +70,13 @@ function addLogEntry(key, type = "status", params = null)
         return;
     }
 
-    // Hungertode werden über die gesamte Hungerphase in einem Eintrag gesammelt.
-    // So wächst das Log nicht sekündlich um weitere Todesmeldungen.
+    // Direkt aufeinanderfolgende Hungertod-Meldungen werden kurz zusammengefasst.
+    // Nach einer längeren Pause oder einem anderen Ereignis beginnt ein neuer Eintrag.
     if (key === "status.units.starved")
     {
-        const existing = logEntries[0]?.key === key ? logEntries[0] : null;
+        const latest = logEntries[0];
+        const latestAt = latest && latest.timestamp instanceof Date ? latest.timestamp.getTime() : 0;
+        const existing = latest?.key === key && Date.now() - latestAt <= HUNGER_LOG_MERGE_WINDOW_MS ? latest : null;
         if (existing)
         {
             existing.timestamp = new Date();
