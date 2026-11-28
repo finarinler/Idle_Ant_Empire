@@ -543,7 +543,7 @@ I18N.register("tr", {
     "achievement.purchasedAnts1000.title": "Bin eğitilmiş karınca",
     "achievement.purchasedAnts1000.locked": "Toplam {goal} normal karınca eğitildi",
     "achievement.purchasedAnts1000.unlocked": "Toplam {goal} normal karınca eğitildi",
-    "achievement.purchasedAnts1000.reward": "Ödül: Şu anda mevcut olan her satın alınmış karınca +0,1 F/s üretir"
+    "achievement.purchasedAnts1000.reward": "Ödül: Şu anda mevcut olan her manuel olarak eğitilmiş karınca +0,1 F/s üretir"
 });
 
 
