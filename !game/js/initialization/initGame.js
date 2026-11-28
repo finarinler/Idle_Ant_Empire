@@ -94,6 +94,7 @@ function initGame()
     if (typeof initStatistics === "function") initStatistics();
     updateResources();
 
+    window.__IDLE_ANT_GAME_READY__ = true;
     saveGame();
     startGameLoop();
 }
