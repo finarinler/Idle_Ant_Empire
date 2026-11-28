@@ -10,7 +10,7 @@ function recruitUnit(id)
 
     if (!result.ok)
     {
-        updateStatus(result.reason.key || "status.elite.cannotAfford", "warning", false, result.reason.params || null);
+        updateStatus(result.reason?.key || "status.elite.cannotAfford", "warning", false, result.reason?.params || null);
         return false;
     }
 
@@ -25,7 +25,7 @@ function recruitUnitBatch(id, amount)
 {
     const options = Economy.getTrainingBatchOptions(id);
     const quantity = amount === "max" ? options.max : amount;
-    const factor = quantity >= 26 ? 0.80 : quantity >= 25 ? 0.85 : quantity >= 10 ? 0.90 : 1;
+    const factor = BALANCE.getBatchFactor(quantity);
     const result = Economy.recruitBatch(id, quantity, factor);
     if (!result.ok)
     {
@@ -54,7 +54,7 @@ function toggleBroodExpert()
     if (Economy.getUnitNumber("brood-expert") <= 0) { return false; }
 
     // Erst bis zum Klickzeitpunkt mit dem bisherigen Zustand abrechnen.
-    Economy.update();
+    updateEconomyWithEvents();
     GameState.economy.broodExpertEnabled = !isBroodExpertOn();
 
     updateStatus(isBroodExpertOn() ? "status.broodExpert.on" : "status.broodExpert.off", "status");

@@ -170,7 +170,7 @@ const CardBuilder = (function ()
         const otherLines = [];
         const timeLines = [];
         const unit = preview.quantity === 1 ? "" : ` · ${preview.quantity}×`;
-        const resourceNames = { food: "F", larvae: "L", ants: "A", queens: "K" };
+        const resourceNames = { food: "F", larvae: "L", ants: "A", queens: "Q" };
 
         RESOURCE_IDS.forEach(resource =>
         {

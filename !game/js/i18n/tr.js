@@ -148,7 +148,6 @@ I18N.register("tr", {
 
     /* ---------- Birimler ---------- */
     "unit.ant.name": "Karınca ([[A]])",
-    "unit.ant.desc": "Kolonin için yiyecek toplar.",
     "unit.ant.buy": "Karınca satın al",
     "unit.queen.name": "Kraliçe ([[Q]])",
     "unit.queen.desc": "Yeni karıncaların çıkacağı larvaları bırakır.",
@@ -160,7 +159,6 @@ I18N.register("tr", {
     "unit.grandNurse.name": "Baş Dadı",
     "unit.grandNurse.desc": "Larva deposunu ikiye katlar.",
     "unit.broodExpert.name": "Kuluçka Uzmanı",
-    "unit.broodExpert.desc": "Larvalardan yeni karıncalar yetiştirir.",
     "unit.broodExpert.on": "Açık",
     "unit.broodExpert.off": "Kapalı",
     "unit.broodExpert.switchOn": "Kuluçka Uzmanlarını aç",
@@ -174,7 +172,6 @@ I18N.register("tr", {
     "structure.storage.name": "Erzak Odası",
     "structure.storage.desc": "Depolamayı mükemmelleştirir\nYiyecek sınırını artırır",
     "structure.nursery.name": "Kuluçka Odası",
-    "structure.nursery.desc": "Depolamayı mükemmelleştirir\nLarva sınırını artırır",
     "structure.royalChamber.name": "Kraliçe Odası",
     "structure.royalChamber.desc": "Gücün merkezi.\nKraliçe üretir",
 
@@ -606,7 +603,6 @@ I18N.register("tr", {
 
 I18N.register("tr", {
     "status.unit.trainingQueued": "{count}× {unit} eğitim kuyruğuna eklendi.",
-    "changelog.entry.batchTraining": "Tüm birim türleri için toplu eğitim kuyrukları eklendi."
 });
 
 
@@ -631,17 +627,12 @@ I18N.register("tr", {
     "tooltip.preview.effect": "Ek etki",
     "tooltip.preview.cost": "Toplam maliyet",
     "tooltip.preview.capacity": "kapasite",
-    "changelog.entry.actionPreview": "Dinamik ipuçları tekli işlemler ve 10×, 25×, MAX grupları için etkileri, toplam maliyetleri ve süreleri gösterir.",
     "changelog.entry.housingCostScaling": "Barınma Odası maliyetleri ayarlandı.",
     "changelog.entry.strayAntHousing": "Kaybolmuş karıncalar yalnızca yeterli barınma alanı varsa koloniye katılır.",
     "changelog.entry.builderUpkeepDisplay": "Yiyecek tüketimi artık İnşaatçı kartında gösteriliyor.",
     "changelog.entry.collapsibleNavigation": "Gezinme menüsü artık mandibula düğmesiyle açılıp kapatılabilir.",
     "changelog.entry.maxBuildSlot": "Gerekli inşaat yuvası doluyken MAX düğmesi devre dışı bırakılır.",
     "changelog.entry.goldResourceAbbreviations": "Kaynak ve birim kısaltmaları artık göstergelerde ve adlarda altın rengiyle vurgulanıyor.",
-    "tooltip.preview.production.food": "Yiyecek üretimi",
-    "tooltip.preview.production.larvae": "Larva üretimi",
-    "tooltip.preview.consumption.food": "Yiyecek tüketimi",
-    "tooltip.preview.consumption.larvae": "Larva tüketimi",
     "tooltip.preview.ants": "karıncalar",
     "tooltip.preview.queens": "kraliçeler",
     "tooltip.preview.production.food": "Yiyecek üretimi",
@@ -821,5 +812,90 @@ I18N.register("tr", {
 
 
 I18N.register("tr", {
-    "changelog.entry.unitBalanceUpdated": "Birim dengesi ayarlandı."
+    "changelog.entry.unitBalanceUpdated": "Birim dengesi ayarlandı.",
+
+    /* ---------- Forschungszentrum: Wissenschaftskette ---------- */
+    "research.science.type.building": "Bina · Kademe {tier}",
+    "research.science.type.unit": "Birim · Kademe {tier}",
+    "research.science.capacity": "Kapasite",
+    "research.science.cost.build": "İnşa maliyeti",
+    "research.science.cost.training": "Eğitim maliyeti",
+    "research.science.unavailable": "Henüz kullanılamıyor",
+    "research.science.building.status": "İnşa özelliği yakında...",
+    "research.science.production.fp": "AP üretimi",
+    "research.science.production.building": "Bina üretimi",
+    "research.science.freePlaces": "Boş yerler",
+    "research.science.school.name": "Okul",
+    "research.science.school.desc": "Yeni öğrenciler yetiştirir ve eğitim alanı sağlar.",
+    "research.science.school.capacity": "Öğrenci yerleri",
+    "research.science.school.production": "0 AP/sn",
+    "research.science.school.action": "Okul inşa et",
+    "research.science.university.name": "Üniversite",
+    "research.science.university.desc": "Araştırma puanı üretir ve öğrenciler yetiştirir.",
+    "research.science.university.capacity": "Üniversite öğrenci yerleri",
+    "research.science.university.production": "+0,1 AP/sn",
+    "research.science.university.action": "Üniversite inşa et",
+    "research.science.lab.name": "Laboratuvar",
+    "research.science.lab.desc": "En yüksek eğitim seviyesi için uzmanlaşmış bina.",
+    "research.science.lab.capacity": "Profesör yerleri",
+    "research.science.lab.production": "+0,3 AP/sn",
+    "research.science.lab.action": "Laboratuvar inşa et",
+    "research.science.pupil.name": "Öğrenci",
+    "research.science.pupil.desc": "Araştırma puanlarının ilk doğrudan kaynağı.",
+    "research.science.pupil.productionLabel": "Öğrenci başına üretim",
+    "research.science.pupil.production": "+0,1 AP/sn",
+    "research.science.pupil.cost": "Karıncalar · Yiyecek",
+    "research.science.pupil.action": "Öğrenci eğit",
+    "research.science.pupil.hint": "Okulda boş bir yer gerekir.",
+    "research.science.student.name": "Üniversite öğrencileri",
+    "research.science.student.desc": "Bilgiyi derinleştirir ve araştırma puanı üretimini artırır.",
+    "research.science.student.productionLabel": "Öğrenci başına üretim",
+    "research.science.student.production": "+0,2 AP/sn",
+    "research.science.student.cost": "AP · Yiyecek · Öğrenciler",
+    "research.science.student.action": "Öğrencileri eğit",
+    "research.science.student.hint": "Üniversitede boş yer gerekir.",
+    "research.science.professor.name": "Profesörler",
+    "research.science.professor.desc": "Karınca imparatorluğunun en deneyimli zihinleri.",
+    "research.science.professor.productionLabel": "Profesör başına üretim",
+    "research.science.professor.production": "+0,5 AP/sn",
+    "research.science.professor.cost": "AP · Yiyecek · Üniversite öğrencileri",
+    "research.science.professor.action": "Profesörleri eğit",
+    "research.science.professor.hint": "Laboratuvarda boş yer gerekir.",
+});
+
+
+/* ---------- Research page: complete localization ---------- */
+I18N.register("tr", {
+    "research.page.colony": "KOLONİ",
+    "research.page.resources": "Kaynaklar",
+    "research.page.sharedStock": "Koloninin ortak stoğu",
+    "research.page.fp": "Araştırma puanları",
+    "research.page.fpRate": "+0,00 AP/sn",
+    "research.page.food": "Yiyecek",
+    "research.page.larvae": "Larvalar",
+    "research.page.ants": "Karıncalar",
+    "research.page.colonyStock": "Koloni stoğu",
+    "research.page.availableWorkers": "Mevcut işçiler",
+    "research.page.overview": "Bilimsel genel bakış",
+    "research.page.buildings": "Bilimsel binalar",
+    "research.page.buildingsDetail": "Okullar, üniversiteler ve laboratuvarlar",
+    "research.page.staff": "Bilimsel personel",
+    "research.page.staffDetail": "Öğrenciler ve profesörler",
+    "research.page.training": "Devam eden eğitimler",
+    "research.page.trainingDetail": "Tamamlanan eğitim üretimin kilidini açar",
+    "research.page.sections": "Araştırma alanları",
+    "research.page.science": "Bilim",
+    "research.page.tree": "Araştırma ağacı",
+    "research.page.later": "Daha sonra",
+    "research.page.scienceEyebrow": "İNŞA VE EĞİTİM",
+    "research.page.scienceNote": "Bilimsel üretim zincirini genişlet.",
+    "research.page.chain": "Bilimsel üretim zincirinin sırası",
+    "research.page.progress": "İLERLEME",
+    "research.page.processes": "0 işlem",
+    "research.page.emptyTitle": "Devam eden eğitim yok",
+    "research.page.emptyDesc": "Devam eden eğitim süreçlerin, ilerlemeleri ve kalan süreleriyle burada görünecek.",
+    "research.page.preparing": "HAZIRLANIYOR",
+    "research.page.outlook": "Araştırma ağacı",
+    "research.page.outlookDesc": "Yeni keşifler, uzmanlıklar ve geliştirmeler sonraki bir güncellemede eklenecek.",
+    "research.page.unavailable": "Henüz kullanılamıyor"
 });

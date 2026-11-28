@@ -199,14 +199,27 @@ function sanitizeLoadedState()
     const state = GameState;
     const structures = state.structures;
 
+    const integerOr = (value, fallback = 0) => {
+        const number = Number(value);
+        return Number.isFinite(number) ? Math.floor(number) : fallback;
+    };
+
     ["storageCount", "nurseryCount", "housingCount", "mushroomFarmCount", "housingLevel", "constructionLevel"]
-        .forEach(key => { structures[key] = Math.floor(structures[key]); });
+        .forEach(key => { structures[key] = integerOr(structures[key], key === "housingCount" || key === "housingLevel" ? 1 : 0); });
 
     structures.hasStorage = structures.storageCount > 0;
     structures.hasNursery = structures.nurseryCount > 0;
     structures.housingCount = Math.max(1, structures.housingCount);
     structures.housingLevel = Math.max(1, Math.min(BALANCE.housing.maxLevel, structures.housingLevel));
-    structures.constructionLevel = Math.min(BALANCE.builder.maxBuilders, structures.constructionLevel);
+    structures.storageRoomLevel = Math.max(1, Math.min(STORAGE_ROOM_UPGRADE_MAX_LEVEL, integerOr(structures.storageRoomLevel, 1)));
+    structures.broodChamberLevel = Math.max(1, Math.min(BROOD_CHAMBER_UPGRADE_MAX_LEVEL, integerOr(structures.broodChamberLevel, 1)));
+    structures.constructionLevel = Math.max(0, Math.min(BALANCE.builder.maxBuilders, structures.constructionLevel));
+
+    if (!state.research || typeof state.research !== "object") state.research = {};
+    const research = state.research;
+    research.storageRoomUpgradeLevel = Math.max(1, Math.min(STORAGE_ROOM_UPGRADE_MAX_LEVEL, integerOr(research.storageRoomUpgradeLevel, 1)));
+    research.broodChamberUpgradeLevel = Math.max(1, Math.min(BROOD_CHAMBER_UPGRADE_MAX_LEVEL, integerOr(research.broodChamberUpgradeLevel, 1)));
+    research.constructionChamberLevel = Math.max(1, Math.min(BALANCE.builder.maxBuilders, integerOr(research.constructionChamberLevel, 1)));
 
     Object.keys(state.eliteUnits).forEach(key => { state.eliteUnits[key] = Math.floor(state.eliteUnits[key]); });
     state.eliteUnits.scoutCount = Math.min(state.eliteUnits.scoutCount, BALANCE.carriedOver.scout.maxCount);

@@ -82,24 +82,33 @@
             const pending = new Map();
             activePending = pending;
             activeResolve = resolve;
-            activeReject = error => {
+            let timeout = null;
+            const cleanup = () => {
+                if (timeout !== null) {
+                    window.clearTimeout(timeout);
+                    timeout = null;
+                }
                 window.removeEventListener("message", onMessage);
                 frames.forEach(frame => frame.remove());
                 frames.clear();
+                activePending = activeResolve = activeReject = null;
+            };
+
+            activeReject = error => {
+                cleanup();
                 reject(error);
+            };
+            activeResolve = value => {
+                cleanup();
+                resolve(value);
             };
             window.addEventListener("message", onMessage);
 
-            const timeout = window.setTimeout(() => {
-                activeReject(new Error("Zeitüberschreitung beim Laden der Spielbereiche."));
+            // Alle Bereiche laden parallel. Ein fehlendes/fehlerhaftes Dokument
+            // kann bei iframes ohne error-Event erkannt werden, sobald das Timeout greift.
+            timeout = window.setTimeout(() => {
+                activeReject(new Error("Zeitüberschreitung beim Laden der Spielbereiche (20 s)."));
             }, 20000);
-
-            const finish = resolve;
-            activeResolve = value => {
-                window.clearTimeout(timeout);
-                activePending = activeResolve = activeReject = null;
-                finish(value);
-            };
 
             SECTION_FILES.forEach(item => {
                 const frame = document.createElement("iframe");
@@ -107,9 +116,16 @@
                 frame.setAttribute("aria-hidden", "true");
                 frame.tabIndex = -1;
                 frame.style.cssText = "position:absolute;width:1px;height:1px;left:-10000px;top:-10000px;border:0;visibility:hidden";
-                frame.src = item.path;
+                const cacheVersion = encodeURIComponent(window.GAME_CACHE_VERSION || "dev");
+                frame.src = item.path + "?v=" + cacheVersion;
                 frames.set(item.name, frame);
-                frame.addEventListener("error", () => activeReject(new Error(`Datei konnte nicht geladen werden: ${item.path}`)), { once: true });
+                frame.addEventListener("error", () =>
+                {
+                    if (typeof activeReject === "function")
+                    {
+                        activeReject(new Error(`Datei konnte nicht geladen werden: ${item.path}`));
+                    }
+                }, { once: true });
                 document.body.appendChild(frame);
             });
         });

@@ -8,14 +8,26 @@
   <title data-i18n="maintenance.pageTitle">Wartungsarbeiten | Idle Ant Empire</title>
   <link rel="icon" type="image/png" href="../!game/assets/images/header.png">
 
-  <script src="../!game/js/i18n/i18n.js"></script>
-  <script src="../!game/js/i18n/de.js"></script>
-  <script src="../!game/js/i18n/en.js"></script>
-  <script src="../!game/js/i18n/es.js"></script>
-  <script src="../!game/js/i18n/fr.js"></script>
-  <script src="../!game/js/i18n/it.js"></script>
-  <script src="../!game/js/i18n/tr.js"></script>
-  <script src="maintenance.js?v=20261126c"></script>
+  <!-- Die Cache-Version wird frisch geladen; danach erhalten alle Assets denselben Versionswert. -->
+  <script>
+    document.write('<script src="../!game/js/cacheVersion.js?v=' + Date.now() + '"><\/script>');
+  </script>
+  <script>
+    (() => {
+      const version = encodeURIComponent(window.GAME_CACHE_VERSION);
+      const script = path => `<script src="${path}?v=${version}"><\/script>`;
+      document.write(
+        script("../!game/js/i18n/i18n.js") +
+        script("../!game/js/i18n/de.js") +
+        script("../!game/js/i18n/en.js") +
+        script("../!game/js/i18n/es.js") +
+        script("../!game/js/i18n/fr.js") +
+        script("../!game/js/i18n/it.js") +
+        script("../!game/js/i18n/tr.js") +
+        script("maintenance.js")
+      );
+    })();
+  </script>
 
   <style>
     :root {

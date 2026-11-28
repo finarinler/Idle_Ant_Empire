@@ -10,7 +10,7 @@ function startStructureProject(structureId, kind, targetLevel)
 
     if (!result.ok)
     {
-        updateStatus(result.reason.key || "status.elite.cannotAfford", "warning", false, result.reason.params || null);
+        updateStatus(result.reason?.key || "status.elite.cannotAfford", "warning", false, result.reason?.params || null);
         return false;
     }
 
@@ -27,7 +27,7 @@ function startStructureProjectBatch(id, amount)
 {
     const options = Economy.getProjectBatchOptions(id), quantity = amount === "max" ? options.max : amount;
     const result = Economy.queueProjectBatch(id, quantity);
-    if (!result.ok) { updateStatus(result.reason.key || "status.elite.cannotAfford", "warning"); return false; }
+    if (!result.ok) { updateStatus(result.reason?.key || "status.elite.cannotAfford", "warning"); return false; }
     updateStatus("status.build.queued", "status", false, { count: quantity, structure: { key: StructureRegistry.get(id).nameKey } });
     updateResources();
     if (typeof CardBuilder !== "undefined") CardBuilder.updateAll();

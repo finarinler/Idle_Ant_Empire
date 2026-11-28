@@ -14,7 +14,8 @@
 {
     "use strict";
 
-    const MAX_ITERATIONS = 2000000;
+    const MAX_ITERATIONS = 100000;
+    let lastIterationWarningAt = 0;
 
     /* ---------- Hilfen ---------- */
 
@@ -117,7 +118,13 @@
             {
                 if (++iterations > MAX_ITERATIONS)
                 {
-                    console.warn("[Economy] Iterationslimit erreicht, Rest der Zeit wird verworfen.");
+                    const now = Date.now();
+                    if (now - lastIterationWarningAt >= 10000)
+                    {
+                        lastIterationWarningAt = now;
+                        console.warn("[Economy] Catch-up in Portionen fortgesetzt; noch offene Simulationszeit bleibt erhalten.", remaining);
+                    }
+                    result.limitReached = true;
                     break;
                 }
 
@@ -377,18 +384,50 @@
             return { elapsed: 0, completed: [], deaths: [] };
         }
 
-        let deltaMs = now - eco.lastUpdateMs;
+        let pendingTarget = Number(eco.pendingCatchUpUntilMs) || 0;
+        const hasPendingCatchUp = pendingTarget > eco.lastUpdateMs;
 
-        if (deltaMs <= 0)
+        if (!hasPendingCatchUp)
         {
-            // Rückwärts springende Systemuhr: neu synchronisieren, keine Ressourcen erzeugen
-            if (deltaMs < 0) { eco.lastUpdateMs = now; }
-            return { elapsed: 0, completed: [], deaths: [] };
+            let deltaMs = now - eco.lastUpdateMs;
+
+            if (deltaMs <= 0)
+            {
+                // Rückwärts springende Systemuhr: neu synchronisieren, keine Ressourcen erzeugen
+                if (deltaMs < 0) { eco.lastUpdateMs = now; }
+                return { elapsed: 0, completed: [], deaths: [] };
+            }
+
+            // Bei einem neuen Catch-up höchstens die konfigurierte Offline-Spanne
+            // berücksichtigen. Der Startpunkt wird einmalig gesetzt, nicht bei jedem Tick.
+            if (deltaMs > CORE_CONFIG.MAX_OFFLINE_TIME_MS)
+            {
+                eco.lastUpdateMs = now - CORE_CONFIG.MAX_OFFLINE_TIME_MS;
+            }
+            pendingTarget = now;
+            eco.pendingCatchUpUntilMs = pendingTarget;
+        }
+        else if (pendingTarget > now)
+        {
+            pendingTarget = now;
+            eco.pendingCatchUpUntilMs = now;
         }
 
-        eco.lastUpdateMs = now;
-        deltaMs = Math.min(deltaMs, CORE_CONFIG.MAX_OFFLINE_TIME_MS);
+        const deltaMs = Math.max(0, pendingTarget - eco.lastUpdateMs);
+        const result = Economy.advance(deltaMs / 1000);
+        const processedMs = Math.min(deltaMs, Math.max(0, result.elapsed * 1000));
+        eco.lastUpdateMs += processedMs;
 
-        return Economy.advance(deltaMs / 1000);
+        if (eco.lastUpdateMs >= pendingTarget - 0.5)
+        {
+            eco.lastUpdateMs = pendingTarget;
+            eco.pendingCatchUpUntilMs = 0;
+        }
+        else
+        {
+            eco.pendingCatchUpUntilMs = pendingTarget;
+        }
+
+        return result;
     };
 })();

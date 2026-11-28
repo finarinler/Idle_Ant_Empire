@@ -1,6 +1,6 @@
 /* Idle Ant Empire – gemeinsamer Wartungsstatus + Countdown-Log
 
-   Ablauf (statisch, ohne Server): mode.js wird jede Sekunde mit no-store neu geladen und als
+   Ablauf (statisch, ohne Server): mode.js wird alle fünf Sekunden mit no-store neu geladen (bei Rückkehr in den Tab sofort) und als
    Text ausgewertet (kein eval). Jede Seite (Startseite, Spiel, Wartungsseite) entscheidet
    daraus selbst. Der lokale Takt (TICK_MS) zählt den Countdown herunter, ohne dass dafür
    jede Sekunde ein erfolgreicher Netzabruf nötig ist.
@@ -22,10 +22,10 @@
     window.__IDLE_ANT_MAINTENANCE_STARTED__ = true;
     // Muss mit ?v=... in den <script>-Tags (index.html, game.html, maintenance.html) übereinstimmen,
     // damit Browser/GitHub-Pages-Cache (ca. 10 Min.) nach einem Update kein altes Skript ausliefern.
-    const SCRIPT_VERSION = "20261126c";
+    const SCRIPT_VERSION = window.GAME_CACHE_VERSION || "dev";
     window.IDLE_ANT_MAINTENANCE_VERSION = SCRIPT_VERSION;
 
-    const POLL_MS = 1000, TICK_MS = 250, FETCH_TIMEOUT_MS = 8000;
+    const POLL_MS = 5000, TICK_MS = 250, FETCH_TIMEOUT_MS = 8000;
     const MILESTONES = [300,240,180,120,60,30,10,9,8,7,6,5,4,3,2,1,0]; // absteigend
     const MINUTE_KEYS = {300:"maintenance.countdown5",240:"maintenance.countdown4",180:"maintenance.countdown3",120:"maintenance.countdown2",60:"maintenance.countdown1",30:"maintenance.countdown30",10:"maintenance.countdown10",0:"maintenance.countdownNow",1:"maintenance.countdownOneSecond"};
     const activeGameSessionKey = "idleAntEmpireActiveGameSession";
@@ -47,8 +47,9 @@
     const pageName = isMaintenancePage ? "maintenance" : isGamePage ? "game" : "landing";
     const lastRedirectKey = "idleAntEmpireLastMaintenanceRedirect";
     const maintenanceDir = resolveMaintenanceDir();
-    const maintenanceUrl = () => new URL("maintenance.html", maintenanceDir).href;
-    const indexUrl = () => new URL("../index.html", maintenanceDir).href;
+    const cacheQuery = "?v=" + encodeURIComponent(SCRIPT_VERSION);
+    const maintenanceUrl = () => new URL("maintenance.html" + cacheQuery, maintenanceDir).href;
+    const indexUrl = () => new URL("../index.html" + cacheQuery, maintenanceDir).href;
 
     /* ---------- Tab-Marker: lief dieses Spiel schon vor dem Countdown? ---------- */
     function hasExistingGameSession() {
@@ -322,4 +323,8 @@
     } catch (_) {}
     checkMaintenanceStatus();
     pollTimer = window.setInterval(checkMaintenanceStatus, POLL_MS);
+    document.addEventListener("visibilitychange", () =>
+    {
+        if (!document.hidden) checkMaintenanceStatus();
+    });
 })();

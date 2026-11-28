@@ -148,7 +148,6 @@ I18N.register("en", {
 
     /* ---------- Units ---------- */
     "unit.ant.name": "Ant ([[A]])",
-    "unit.ant.desc": "Gathers food for your colony.",
     "unit.ant.buy": "Buy ant",
     "unit.queen.name": "Queen ([[Q]])",
     "unit.queen.desc": "Lays the larvae from which new ants emerge.",
@@ -160,7 +159,6 @@ I18N.register("en", {
     "unit.grandNurse.name": "Grand Nurse",
     "unit.grandNurse.desc": "Doubles the larvae storage.",
     "unit.broodExpert.name": "Brood Expert",
-    "unit.broodExpert.desc": "Breeds new ants from larvae.",
     "unit.broodExpert.on": "On",
     "unit.broodExpert.off": "Off",
     "unit.broodExpert.switchOn": "Turn Brood Experts on",
@@ -174,7 +172,6 @@ I18N.register("en", {
     "structure.storage.name": "Storage Chamber",
     "structure.storage.desc": "Perfects storage\nRaises the food limit",
     "structure.nursery.name": "Nursery",
-    "structure.nursery.desc": "Perfects storage\nRaises the larvae limit",
     "structure.royalChamber.name": "Royal Chamber",
     "structure.royalChamber.desc": "Center of power.\nProduces queens",
 
@@ -459,14 +456,6 @@ I18N.register("en", {
 
 /* ---------- Changelog: alpha-v0.00.007a ---------- */
 I18N.register("en", {
-    "changelog.eyebrow": "CHANGELOG",
-    "changelog.title": "Changes",
-    "changelog.intro": "Here you can find the most important additions and adjustments in this game version.",
-    "changelog.release": "Current version",
-    "changelog.group.balance": "Game balance & economy",
-    "changelog.entry.foodUpkeep": "Collector food consumption adjusted.",
-    "changelog.entry.foodProduction": "Core food production settings revised.",
-    "changelog.entry.economy": "Colony costs and economic settings rebalanced.",
 });
 
 
@@ -617,7 +606,6 @@ I18N.register("en", {
 
 I18N.register("en", {
     "status.unit.trainingQueued": "{count}× {unit} added to the training queue.",
-    "changelog.entry.batchTraining": "Added batch training queues for all unit types."
 });
 
 
@@ -642,17 +630,12 @@ I18N.register("en", {
     "tooltip.preview.effect": "Additional effect",
     "tooltip.preview.cost": "Total costs",
     "tooltip.preview.capacity": "capacity",
-    "changelog.entry.actionPreview": "Dynamic tooltips show effects, total costs and durations for single actions and 10×, 25× and MAX batches.",
     "changelog.entry.housingCostScaling": "Housing Chamber costs adjusted.",
     "changelog.entry.strayAntHousing": "Stray ants only join when enough housing space is available.",
     "changelog.entry.builderUpkeepDisplay": "Food consumption is now displayed on the Builder card.",
     "changelog.entry.collapsibleNavigation": "The navigation can now be expanded and collapsed using the mandible control.",
     "changelog.entry.maxBuildSlot": "The MAX button is disabled when the required construction slot is occupied.",
     "changelog.entry.goldResourceAbbreviations": "Resource and unit abbreviations are now highlighted in gold in displays and labels.",
-    "tooltip.preview.production.food": "Food production",
-    "tooltip.preview.production.larvae": "Larvae production",
-    "tooltip.preview.consumption.food": "Food consumption",
-    "tooltip.preview.consumption.larvae": "Larvae consumption",
     "tooltip.preview.ants": "ants",
     "tooltip.preview.queens": "queens",
     "tooltip.preview.production.food": "Food production",
@@ -832,5 +815,90 @@ I18N.register("en", {
 
 
 I18N.register("en", {
-    "changelog.entry.unitBalanceUpdated": "Unit balance adjusted."
+    "changelog.entry.unitBalanceUpdated": "Unit balance adjusted.",
+
+    /* ---------- Forschungszentrum: Wissenschaftskette ---------- */
+    "research.science.type.building": "Building · Tier {tier}",
+    "research.science.type.unit": "Unit · Tier {tier}",
+    "research.science.capacity": "Capacity",
+    "research.science.cost.build": "Build cost",
+    "research.science.cost.training": "Training cost",
+    "research.science.unavailable": "Not available yet",
+    "research.science.building.status": "Building function coming soon...",
+    "research.science.production.fp": "FP production",
+    "research.science.production.building": "Building production",
+    "research.science.freePlaces": "Free slots",
+    "research.science.school.name": "School",
+    "research.science.school.desc": "Trains new pupils and provides training slots.",
+    "research.science.school.capacity": "Pupil slots",
+    "research.science.school.production": "0 FP/s",
+    "research.science.school.action": "Build school",
+    "research.science.university.name": "University",
+    "research.science.university.desc": "Produces research points and trains students.",
+    "research.science.university.capacity": "Student slots",
+    "research.science.university.production": "+0.1 FP/s",
+    "research.science.university.action": "Build university",
+    "research.science.lab.name": "Laboratory",
+    "research.science.lab.desc": "A specialized building for the highest training tier.",
+    "research.science.lab.capacity": "Professor slots",
+    "research.science.lab.production": "+0.3 FP/s",
+    "research.science.lab.action": "Build laboratory",
+    "research.science.pupil.name": "Pupil",
+    "research.science.pupil.desc": "Your first direct source of research points.",
+    "research.science.pupil.productionLabel": "Production per pupil",
+    "research.science.pupil.production": "+0.1 FP/s",
+    "research.science.pupil.cost": "Ants · Food",
+    "research.science.pupil.action": "Train pupil",
+    "research.science.pupil.hint": "Requires a free slot in a school.",
+    "research.science.student.name": "Students",
+    "research.science.student.desc": "Deepen knowledge and increase research point production.",
+    "research.science.student.productionLabel": "Production per student",
+    "research.science.student.production": "+0.2 FP/s",
+    "research.science.student.cost": "FP · Food · Pupils",
+    "research.science.student.action": "Train students",
+    "research.science.student.hint": "Requires free slots at a university.",
+    "research.science.professor.name": "Professors",
+    "research.science.professor.desc": "The most experienced minds in your ant empire.",
+    "research.science.professor.productionLabel": "Production per professor",
+    "research.science.professor.production": "+0.5 FP/s",
+    "research.science.professor.cost": "FP · Food · Students",
+    "research.science.professor.action": "Train professors",
+    "research.science.professor.hint": "Requires free slots in a laboratory.",
+});
+
+
+/* ---------- Research page: complete localization ---------- */
+I18N.register("en", {
+    "research.page.colony": "THE COLONY",
+    "research.page.resources": "Resources",
+    "research.page.sharedStock": "Your colony's shared stock",
+    "research.page.fp": "Research points",
+    "research.page.fpRate": "+0.00 FP/s",
+    "research.page.food": "Food",
+    "research.page.larvae": "Larvae",
+    "research.page.ants": "Ants",
+    "research.page.colonyStock": "Colony stock",
+    "research.page.availableWorkers": "Available workers",
+    "research.page.overview": "Scientific overview",
+    "research.page.buildings": "Scientific buildings",
+    "research.page.buildingsDetail": "Schools, universities and laboratories",
+    "research.page.staff": "Scientific staff",
+    "research.page.staffDetail": "Pupils, students and professors",
+    "research.page.training": "Ongoing training",
+    "research.page.trainingDetail": "Completed training unlocks production",
+    "research.page.sections": "Research areas",
+    "research.page.science": "Science",
+    "research.page.tree": "Research tree",
+    "research.page.later": "Later",
+    "research.page.scienceEyebrow": "BUILDING & TRAINING",
+    "research.page.scienceNote": "Expand your scientific production chain.",
+    "research.page.chain": "Scientific production chain order",
+    "research.page.progress": "PROGRESS",
+    "research.page.processes": "0 processes",
+    "research.page.emptyTitle": "No training in progress",
+    "research.page.emptyDesc": "Your ongoing training processes, including progress and remaining time, will appear here.",
+    "research.page.preparing": "IN PREPARATION",
+    "research.page.outlook": "The research tree",
+    "research.page.outlookDesc": "New discoveries, specializations and improvements will be added in a later update.",
+    "research.page.unavailable": "Not available yet"
 });

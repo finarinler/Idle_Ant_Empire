@@ -148,7 +148,6 @@ I18N.register("es", {
 
     /* ---------- Unidades ---------- */
     "unit.ant.name": "Hormiga ([[A]])",
-    "unit.ant.desc": "Recolecta comida para tu colonia.",
     "unit.ant.buy": "Comprar hormiga",
     "unit.queen.name": "Reina ([[Q]])",
     "unit.queen.desc": "Pone las larvas de las que nacen nuevas hormigas.",
@@ -160,7 +159,6 @@ I18N.register("es", {
     "unit.grandNurse.name": "Gran nodriza",
     "unit.grandNurse.desc": "Duplica el almacén de larvas.",
     "unit.broodExpert.name": "Experta en cría",
-    "unit.broodExpert.desc": "Cría hormigas nuevas a partir de larvas.",
     "unit.broodExpert.on": "Activa",
     "unit.broodExpert.off": "Inactiva",
     "unit.broodExpert.switchOn": "Activar expertas en cría",
@@ -174,7 +172,6 @@ I18N.register("es", {
     "structure.storage.name": "Despensa",
     "structure.storage.desc": "Perfecciona el almacenamiento\nAumenta el límite de comida",
     "structure.nursery.name": "Sala de cría",
-    "structure.nursery.desc": "Perfecciona el almacenamiento\nAumenta el límite de larvas",
     "structure.royalChamber.name": "Cámara real",
     "structure.royalChamber.desc": "Centro del poder.\nProduce reinas",
 
@@ -606,7 +603,6 @@ I18N.register("es", {
 
 I18N.register("es", {
     "status.unit.trainingQueued": "{count}× {unit} añadido(s) a la cola de entrenamiento.",
-    "changelog.entry.batchTraining": "Se añadieron colas de entrenamiento por lotes para todos los tipos de unidad."
 });
 
 
@@ -631,17 +627,12 @@ I18N.register("es", {
     "tooltip.preview.effect": "Efecto adicional",
     "tooltip.preview.cost": "Coste total",
     "tooltip.preview.capacity": "de capacidad",
-    "changelog.entry.actionPreview": "Los tooltips dinámicos muestran efectos, costes totales y duración para acciones individuales y lotes de 10×, 25× y MAX.",
     "changelog.entry.housingCostScaling": "Costes de la Cámara de Vivienda ajustados.",
     "changelog.entry.strayAntHousing": "Las hormigas extraviadas solo se unen si hay suficiente espacio disponible.",
     "changelog.entry.builderUpkeepDisplay": "Ahora se muestra el consumo de comida en la tarjeta del constructor.",
     "changelog.entry.collapsibleNavigation": "Ahora se puede desplegar y contraer la navegación mediante el control de mandíbulas.",
     "changelog.entry.maxBuildSlot": "El botón MAX se desactiva cuando el espacio de construcción necesario está ocupado.",
     "changelog.entry.goldResourceAbbreviations": "Las abreviaturas de recursos y unidades ahora se resaltan en dorado en los indicadores y nombres.",
-    "tooltip.preview.production.food": "Producción de alimento",
-    "tooltip.preview.production.larvae": "Producción de larvas",
-    "tooltip.preview.consumption.food": "Consumo de alimento",
-    "tooltip.preview.consumption.larvae": "Consumo de larvas",
     "tooltip.preview.ants": "hormigas",
     "tooltip.preview.queens": "reinas",
     "tooltip.preview.production.food": "Producción de alimento",
@@ -821,5 +812,90 @@ I18N.register("es", {
 
 
 I18N.register("es", {
-    "changelog.entry.unitBalanceUpdated": "Balance de unidades ajustado."
+    "changelog.entry.unitBalanceUpdated": "Balance de unidades ajustado.",
+
+    /* ---------- Forschungszentrum: Wissenschaftskette ---------- */
+    "research.science.type.building": "Edificio · Nivel {tier}",
+    "research.science.type.unit": "Unidad · Nivel {tier}",
+    "research.science.capacity": "Capacidad",
+    "research.science.cost.build": "Coste de construcción",
+    "research.science.cost.training": "Coste de entrenamiento",
+    "research.science.unavailable": "Todavía no disponible",
+    "research.science.building.status": "La función de construcción llegará pronto...",
+    "research.science.production.fp": "Producción de PI",
+    "research.science.production.building": "Producción del edificio",
+    "research.science.freePlaces": "Plazas libres",
+    "research.science.school.name": "Escuela",
+    "research.science.school.desc": "Forma nuevos alumnos y crea plazas de formación.",
+    "research.science.school.capacity": "Plazas para alumnos",
+    "research.science.school.production": "0 PI/s",
+    "research.science.school.action": "Construir escuela",
+    "research.science.university.name": "Universidad",
+    "research.science.university.desc": "Produce puntos de investigación y forma estudiantes.",
+    "research.science.university.capacity": "Plazas para estudiantes",
+    "research.science.university.production": "+0,1 PI/s",
+    "research.science.university.action": "Construir universidad",
+    "research.science.lab.name": "Laboratorio",
+    "research.science.lab.desc": "Un edificio especializado para el nivel de formación más alto.",
+    "research.science.lab.capacity": "Plazas para profesores",
+    "research.science.lab.production": "+0,3 PI/s",
+    "research.science.lab.action": "Construir laboratorio",
+    "research.science.pupil.name": "Alumno",
+    "research.science.pupil.desc": "Tu primera fuente directa de puntos de investigación.",
+    "research.science.pupil.productionLabel": "Producción por alumno",
+    "research.science.pupil.production": "+0,1 PI/s",
+    "research.science.pupil.cost": "Hormigas · Comida",
+    "research.science.pupil.action": "Formar alumno",
+    "research.science.pupil.hint": "Necesita una plaza libre en una escuela.",
+    "research.science.student.name": "Estudiantes",
+    "research.science.student.desc": "Profundizan el conocimiento y aumentan la producción de PI.",
+    "research.science.student.productionLabel": "Producción por estudiante",
+    "research.science.student.production": "+0,2 PI/s",
+    "research.science.student.cost": "PI · Comida · Alumnos",
+    "research.science.student.action": "Formar estudiantes",
+    "research.science.student.hint": "Necesita plazas libres en una universidad.",
+    "research.science.professor.name": "Profesores",
+    "research.science.professor.desc": "Las mentes más experimentadas de tu imperio de hormigas.",
+    "research.science.professor.productionLabel": "Producción por profesor",
+    "research.science.professor.production": "+0,5 PI/s",
+    "research.science.professor.cost": "PI · Comida · Estudiantes",
+    "research.science.professor.action": "Formar profesores",
+    "research.science.professor.hint": "Necesita plazas libres en un laboratorio.",
+});
+
+
+/* ---------- Research page: complete localization ---------- */
+I18N.register("es", {
+    "research.page.colony": "LA COLONIA",
+    "research.page.resources": "Recursos",
+    "research.page.sharedStock": "Reservas compartidas de tu colonia",
+    "research.page.fp": "Puntos de investigación",
+    "research.page.fpRate": "+0,00 PI/s",
+    "research.page.food": "Comida",
+    "research.page.larvae": "Larvas",
+    "research.page.ants": "Hormigas",
+    "research.page.colonyStock": "Reservas de la colonia",
+    "research.page.availableWorkers": "Trabajadores disponibles",
+    "research.page.overview": "Resumen científico",
+    "research.page.buildings": "Edificios científicos",
+    "research.page.buildingsDetail": "Escuelas, universidades y laboratorios",
+    "research.page.staff": "Personal científico",
+    "research.page.staffDetail": "Alumnos, estudiantes y profesores",
+    "research.page.training": "Entrenamientos en curso",
+    "research.page.trainingDetail": "El entrenamiento completado desbloquea la producción",
+    "research.page.sections": "Áreas de investigación",
+    "research.page.science": "Ciencia",
+    "research.page.tree": "Árbol de investigación",
+    "research.page.later": "Más adelante",
+    "research.page.scienceEyebrow": "CONSTRUCCIÓN Y FORMACIÓN",
+    "research.page.scienceNote": "Amplía tu cadena de producción científica.",
+    "research.page.chain": "Orden de la cadena de producción científica",
+    "research.page.progress": "PROGRESO",
+    "research.page.processes": "0 procesos",
+    "research.page.emptyTitle": "No hay entrenamientos en curso",
+    "research.page.emptyDesc": "Aquí aparecerán tus procesos de entrenamiento, con su progreso y el tiempo restante.",
+    "research.page.preparing": "EN PREPARACIÓN",
+    "research.page.outlook": "El árbol de investigación",
+    "research.page.outlookDesc": "Se añadirán nuevos descubrimientos, especializaciones y mejoras en una futura actualización.",
+    "research.page.unavailable": "Todavía no disponible"
 });

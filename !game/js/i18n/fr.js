@@ -148,7 +148,6 @@ I18N.register("fr", {
 
     /* ---------- Unités ---------- */
     "unit.ant.name": "Fourmi ([[A]])",
-    "unit.ant.desc": "Récolte de la nourriture pour ta colonie.",
     "unit.ant.buy": "Acheter une fourmi",
     "unit.queen.name": "Reine ([[Q]])",
     "unit.queen.desc": "Pond les larves dont naissent de nouvelles fourmis.",
@@ -160,7 +159,6 @@ I18N.register("fr", {
     "unit.grandNurse.name": "Grande nourrice",
     "unit.grandNurse.desc": "Double le stock de larves.",
     "unit.broodExpert.name": "Experte du couvain",
-    "unit.broodExpert.desc": "Élève de nouvelles fourmis à partir des larves.",
     "unit.broodExpert.on": "Activées",
     "unit.broodExpert.off": "Désactivées",
     "unit.broodExpert.switchOn": "Activer les expertes en couvain",
@@ -174,7 +172,6 @@ I18N.register("fr", {
     "structure.storage.name": "Garde-manger",
     "structure.storage.desc": "Perfectionne le stockage\nAugmente la limite de nourriture",
     "structure.nursery.name": "Nurserie",
-    "structure.nursery.desc": "Perfectionne le stockage\nAugmente la limite de larves",
     "structure.royalChamber.name": "Chambre royale",
     "structure.royalChamber.desc": "Centre du pouvoir.\nProduit des reines",
 
@@ -606,7 +603,6 @@ I18N.register("fr", {
 
 I18N.register("fr", {
     "status.unit.trainingQueued": "{count}× {unit} ajouté(s) à la file de formation.",
-    "changelog.entry.batchTraining": "Ajout de files de formation par lots pour tous les types d’unités."
 });
 
 
@@ -631,17 +627,12 @@ I18N.register("fr", {
     "tooltip.preview.effect": "Effet supplémentaire",
     "tooltip.preview.cost": "Coût total",
     "tooltip.preview.capacity": "de capacité",
-    "changelog.entry.actionPreview": "Les info-bulles dynamiques affichent les effets, les coûts totaux et la durée des actions simples et des lots 10×, 25× et MAX.",
     "changelog.entry.housingCostScaling": "Coût des chambres d’habitation ajusté.",
     "changelog.entry.strayAntHousing": "Les fourmis égarées ne rejoignent la colonie que si l’espace disponible est suffisant.",
     "changelog.entry.builderUpkeepDisplay": "La consommation de nourriture est désormais affichée sur la carte du bâtisseur.",
     "changelog.entry.collapsibleNavigation": "La navigation peut désormais être dépliée et repliée à l’aide du bouton en forme de mandibules.",
     "changelog.entry.maxBuildSlot": "Le bouton MAX est désactivé lorsque l’emplacement de construction requis est occupé.",
     "changelog.entry.goldResourceAbbreviations": "Les abréviations des ressources et des unités sont désormais mises en évidence en doré dans les affichages et les noms.",
-    "tooltip.preview.production.food": "Production de nourriture",
-    "tooltip.preview.production.larvae": "Production de larves",
-    "tooltip.preview.consumption.food": "Consommation de nourriture",
-    "tooltip.preview.consumption.larvae": "Consommation de larves",
     "tooltip.preview.ants": "fourmis",
     "tooltip.preview.queens": "reines",
     "tooltip.preview.production.food": "Production de nourriture",
@@ -821,5 +812,90 @@ I18N.register("fr", {
 
 
 I18N.register("fr", {
-    "changelog.entry.unitBalanceUpdated": "Équilibrage des unités ajusté."
+    "changelog.entry.unitBalanceUpdated": "Équilibrage des unités ajusté.",
+
+    /* ---------- Forschungszentrum: Wissenschaftskette ---------- */
+    "research.science.type.building": "Bâtiment · Niveau {tier}",
+    "research.science.type.unit": "Unité · Niveau {tier}",
+    "research.science.capacity": "Capacité",
+    "research.science.cost.build": "Coût de construction",
+    "research.science.cost.training": "Coût de formation",
+    "research.science.unavailable": "Pas encore disponible",
+    "research.science.building.status": "Fonction de construction bientôt disponible...",
+    "research.science.production.fp": "Production de PR",
+    "research.science.production.building": "Production du bâtiment",
+    "research.science.freePlaces": "Places libres",
+    "research.science.school.name": "École",
+    "research.science.school.desc": "Forme de nouveaux élèves et crée des places de formation.",
+    "research.science.school.capacity": "Places d’élèves",
+    "research.science.school.production": "0 PR/s",
+    "research.science.school.action": "Construire une école",
+    "research.science.university.name": "Université",
+    "research.science.university.desc": "Produit des points de recherche et forme des étudiants.",
+    "research.science.university.capacity": "Places d’étudiants",
+    "research.science.university.production": "+0,1 PR/s",
+    "research.science.university.action": "Construire une université",
+    "research.science.lab.name": "Laboratoire",
+    "research.science.lab.desc": "Un bâtiment spécialisé pour le niveau de formation le plus élevé.",
+    "research.science.lab.capacity": "Places de professeurs",
+    "research.science.lab.production": "+0,3 PR/s",
+    "research.science.lab.action": "Construire un laboratoire",
+    "research.science.pupil.name": "Élève",
+    "research.science.pupil.desc": "Ta première source directe de points de recherche.",
+    "research.science.pupil.productionLabel": "Production par élève",
+    "research.science.pupil.production": "+0,1 PR/s",
+    "research.science.pupil.cost": "Fourmis · Nourriture",
+    "research.science.pupil.action": "Former un élève",
+    "research.science.pupil.hint": "Nécessite une place libre dans une école.",
+    "research.science.student.name": "Étudiants",
+    "research.science.student.desc": "Approfondissent les connaissances et augmentent la production de PR.",
+    "research.science.student.productionLabel": "Production par étudiant",
+    "research.science.student.production": "+0,2 PR/s",
+    "research.science.student.cost": "PR · Nourriture · Élèves",
+    "research.science.student.action": "Former des étudiants",
+    "research.science.student.hint": "Nécessite des places libres dans une université.",
+    "research.science.professor.name": "Professeurs",
+    "research.science.professor.desc": "Les esprits les plus expérimentés de ton empire de fourmis.",
+    "research.science.professor.productionLabel": "Production par professeur",
+    "research.science.professor.production": "+0,5 PR/s",
+    "research.science.professor.cost": "PR · Nourriture · Étudiants",
+    "research.science.professor.action": "Former des professeurs",
+    "research.science.professor.hint": "Nécessite des places libres dans un laboratoire.",
+});
+
+
+/* ---------- Research page: complete localization ---------- */
+I18N.register("fr", {
+    "research.page.colony": "LA COLONIE",
+    "research.page.resources": "Ressources",
+    "research.page.sharedStock": "Réserves communes de votre colonie",
+    "research.page.fp": "Points de recherche",
+    "research.page.fpRate": "+0,00 PR/s",
+    "research.page.food": "Nourriture",
+    "research.page.larvae": "Larves",
+    "research.page.ants": "Fourmis",
+    "research.page.colonyStock": "Réserves de la colonie",
+    "research.page.availableWorkers": "Main-d’œuvre disponible",
+    "research.page.overview": "Aperçu scientifique",
+    "research.page.buildings": "Bâtiments scientifiques",
+    "research.page.buildingsDetail": "Écoles, universités et laboratoires",
+    "research.page.staff": "Personnel scientifique",
+    "research.page.staffDetail": "Élèves, étudiants et professeurs",
+    "research.page.training": "Formations en cours",
+    "research.page.trainingDetail": "Une formation terminée débloque la production",
+    "research.page.sections": "Domaines de recherche",
+    "research.page.science": "Sciences",
+    "research.page.tree": "Arbre de recherche",
+    "research.page.later": "Plus tard",
+    "research.page.scienceEyebrow": "CONSTRUCTION ET FORMATION",
+    "research.page.scienceNote": "Développez votre chaîne de production scientifique.",
+    "research.page.chain": "Ordre de la chaîne de production scientifique",
+    "research.page.progress": "PROGRESSION",
+    "research.page.processes": "0 processus",
+    "research.page.emptyTitle": "Aucune formation en cours",
+    "research.page.emptyDesc": "Vos formations en cours, leur progression et leur temps restant apparaîtront ici.",
+    "research.page.preparing": "EN PRÉPARATION",
+    "research.page.outlook": "L’arbre de recherche",
+    "research.page.outlookDesc": "De nouvelles découvertes, spécialisations et améliorations seront ajoutées dans une prochaine mise à jour.",
+    "research.page.unavailable": "Pas encore disponible"
 });

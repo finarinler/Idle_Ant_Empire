@@ -59,6 +59,9 @@
 
     Economy.computeFlows = function ()
     {
+        // Während eines synchronen Karten-Refreshs dieselbe Flussberechnung wiederverwenden.
+        if (Economy._uiFlowsCache) return Economy._uiFlowsCache;
+
         const units = UnitRegistry.all();
         const structures = StructureRegistry.all();
         const stock = {};

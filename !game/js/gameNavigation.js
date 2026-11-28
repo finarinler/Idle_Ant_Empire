@@ -120,8 +120,8 @@
 
         function refreshVisibility()
         {
-            const achievements = typeof GameState !== "undefined" && GameState.achievements ? GameState.achievements : {};
             const state = typeof GameState !== "undefined" ? GameState : {};
+            const achievements = state.achievements || {};
             const gates = {
                 research: {
                     // Forschungsbereich bleibt bis zur vollständigen Implementierung dauerhaft gesperrt.
@@ -129,7 +129,11 @@
                     hint: I18N.t("nav.hint.comingSoon")
                 },
                 military: {
-                    unlocked: Boolean((state.research && state.research.militaryUnlocked) || (state.unlocks && state.unlocks.military) || achievements.militaryUnlocked),
+                    unlocked: Boolean(
+                        (state.research && state.research.militaryUnlocked)
+                        || (state.unlocks && state.unlocks.military)
+                        || achievements.militaryUnlocked
+                    ),
                     hint: I18N.t("nav.hint.comingSoon")
                 },
                 achievements: {
@@ -167,7 +171,8 @@
                     button.dataset.tooltip = gate.hint;
                     button.setAttribute("aria-description", gate.hint);
                     // Nativer Tooltip als zuverlässiger Fallback, falls der eigene Tooltip
-                    // durch scrollende/überlaufende Navigationscontainer abgeschnitten wird.\n                    button.title = gate.hint;
+                    // durch scrollende/überlaufende Navigationscontainer abgeschnitten wird.
+                    button.title = gate.hint;
                 }
 
                 const activeView = views.find(view => view.dataset.gameViewPanel === name);
@@ -200,6 +205,10 @@
         // Von Erfolgen aufgerufen (achievementLogic.js)
         window.updateResearchButtonVisibility = refreshVisibility;
         window.updateGameNavigationVisibility = refreshVisibility;
+        if (typeof I18N !== "undefined" && typeof I18N.onChange === "function")
+        {
+            I18N.onChange(refreshVisibility);
+        }
         refreshVisibility();
         showView("expeditions");
         updateMilitaryOverview();

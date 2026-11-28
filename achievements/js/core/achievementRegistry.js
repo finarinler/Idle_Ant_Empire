@@ -49,7 +49,3 @@ function registerAchievement(definition)
     ACHIEVEMENTS.sort((a, b) => a.order - b.order);
 }
 
-function getAchievementOrder(id)
-{
-    return ACHIEVEMENTS.findIndex(definition => definition.id === id);
-}

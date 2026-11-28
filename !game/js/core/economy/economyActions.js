@@ -68,14 +68,14 @@
     // Gutschrift (z. B. Expeditionsfund) unter Beachtung der Lagergrenzen
     Economy.grant = function (resource, amount)
     {
-        Economy.update();
+        updateEconomyWithEvents();
         return Economy._store(resource, amount);
     };
 
     // Gefundene Ameisen können nur aufgenommen werden, wenn ausreichend Wohnraum frei ist.
     Economy.addFoundAnt = function (amount = 1)
     {
-        Economy.update();
+        updateEconomyWithEvents();
 
         const count = Math.max(0, Math.floor(Number(amount) || 0));
         if (count === 0 || Economy.getHousingFree().lt(count))
@@ -95,13 +95,12 @@
         const costs = { ants: Big(0), food: Big(0), larvae: Big(0), queens: Big(0) };
         const before = Economy.computeFlows();
         let seconds = 0;
-        let factor = amount >= 26 ? 0.80 : amount >= 25 ? 0.85 : amount >= 10 ? 0.90 : 1;
+        let factor = BALANCE.getBatchFactor(amount);
         let completed = 0;
         let after = before;
 
         if (kind === "unit")
         {
-            const def = UnitRegistry.get(id);
             try
             {
                 for (; completed < amount; completed++)
@@ -292,9 +291,9 @@
 
     Economy.recruitBatch = function (id, amount, factorOverride)
     {
-        Economy.update();
+        updateEconomyWithEvents();
         const quantity = Math.floor(Number(amount));
-        const factor = Number.isFinite(factorOverride) ? factorOverride : quantity >= 26 ? 0.80 : quantity >= 25 ? 0.85 : quantity >= 10 ? 0.90 : 1;
+        const factor = Number.isFinite(factorOverride) ? factorOverride : BALANCE.getBatchFactor(quantity);
         if (!Number.isFinite(quantity) || quantity < 1 || quantity > 1000 || factor <= 0 || factor > 1 || (factor <= 0.80 && quantity < 26)) { return { ok: false, reason: { key: "status.elite.cannotAfford" } }; }
         const options = Economy.getTrainingBatchOptions(id);
         if (quantity > options.max) { return { ok: false, reason: { key: "status.elite.cannotAfford" } }; }
@@ -351,7 +350,7 @@
 
     Economy.recruit = function (id)
     {
-        Economy.update();
+        updateEconomyWithEvents();
 
         const state = Economy.getRecruitState(id);
 
@@ -472,7 +471,7 @@
         return {
             cost: info.cost,
             baseSeconds: info.seconds,
-            seconds: info.seconds * Economy.getBuildTimeFactor(requiresBuilder ? requiredBuilders : undefined),
+            seconds: info.seconds * Economy.getBuildTimeFactor(requiresBuilder ? requiredBuilders : 0),
             requiresBuilder,
             requiredBuilders
         };
@@ -609,8 +608,8 @@
 
     Economy.queueProjectBatch = function (id, amount)
     {
-        Economy.update();
-        const quantity = Math.floor(Number(amount)), factor = quantity >= 26 ? 0.80 : quantity >= 25 ? 0.85 : quantity >= 10 ? 0.90 : 1;
+        updateEconomyWithEvents();
+        const quantity = Math.floor(Number(amount)), factor = BALANCE.getBatchFactor(quantity);
         if (!Number.isFinite(quantity) || quantity < 1 || quantity > 1000 || (factor === 0.80 && quantity < 26)) return { ok: false, reason: { key: "status.elite.cannotAfford" } };
         const options = Economy.getProjectBatchOptions(id);
         if (quantity > options.max) return { ok: false, reason: { key: "status.elite.cannotAfford" } };
@@ -656,7 +655,7 @@
 
     Economy.startProject = function (structureId, kind, targetLevel)
     {
-        Economy.update();
+        updateEconomyWithEvents();
 
         const state = Economy.getProjectState(structureId, kind, targetLevel);
 
@@ -693,7 +692,10 @@
 
         if (project.kind === "upgrade")
         {
-            GameState.structures[def.upgrade.levelKey] = project.targetLevel;
+            const currentLevel = Math.max(1, Number(GameState.structures[def.upgrade.levelKey]) || 1);
+            const requestedLevel = Number(project.targetLevel);
+            const nextLevel = Math.max(currentLevel + 1, Number.isFinite(requestedLevel) ? Math.floor(requestedLevel) : 0);
+            GameState.structures[def.upgrade.levelKey] = Math.min(def.upgrade.maxLevel || nextLevel, nextLevel);
             return;
         }
 

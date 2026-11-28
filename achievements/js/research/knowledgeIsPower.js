@@ -3,7 +3,7 @@
 registerAchievement({
     category: "basic",
     id: "knowledgeIsPower",
-    order: 500,
+    order: 517,
     getProgress: () =>
     {
         const guardians = Math.min(GameState.eliteUnits.storageGuardianCount, 1);

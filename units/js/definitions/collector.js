@@ -10,7 +10,9 @@
     ist die Grundlage der nächsten Berechnung.
 ========================= */
 
-const collectorCostCache = { number: 1, cost: null };
+const COLLECTOR_COST_CACHE_LIMIT = 128;
+const collectorCostCache = new Map();
+let highestCollectorCost = null;
 
 function getCollectorStepPercent(number)
 {
@@ -18,58 +20,96 @@ function getCollectorStepPercent(number)
     return step ? step.percent : 0;
 }
 
-// Kosten des Sammlers mit der laufenden Nummer `number` (1-basiert). Ergebnis wird zwischengespeichert.
+function getCollectorBaseCost()
+{
+    return {
+        ants: Big(BALANCE.collector.baseCost.ants),
+        food: Big(BALANCE.collector.baseCost.food),
+        larvae: Big(BALANCE.collector.baseCost.larvae)
+    };
+}
+
+function getNextCollectorCost(previous, number)
+{
+    const factor = Big(1).add(Big(getCollectorStepPercent(number)).div(100));
+    const next = resource => previous[resource].mul(factor).roundTo(9).ceil();
+
+    return {
+        ants: next("ants"),
+        food: next("food"),
+        larvae: next("larvae")
+    };
+}
+
+function rememberCollectorCost(number, cost)
+{
+    collectorCostCache.delete(number);
+    collectorCostCache.set(number, cost);
+
+    if (collectorCostCache.size > COLLECTOR_COST_CACHE_LIMIT)
+    {
+        const oldest = collectorCostCache.keys().next().value;
+        collectorCostCache.delete(oldest);
+    }
+}
+
+// Kosten des Sammlers mit der laufenden Nummer (1-basiert).
+// Der höchste berechnete Stand bleibt erhalten; Rückwärts-Vorschauen verwenden
+// einen begrenzten Cache und können den Fortschritt nicht zurücksetzen.
 function getCollectorCostForNumber(numberValue)
 {
     const number = Math.max(1, Math.floor(Big(numberValue).toNumber()));
 
-    if (collectorCostCache.cost === null || collectorCostCache.number > number)
+    if (!Number.isFinite(number))
     {
-        collectorCostCache.number = 1;
-        collectorCostCache.cost = {
-            ants: Big(BALANCE.collector.baseCost.ants),
-            food: Big(BALANCE.collector.baseCost.food),
-            larvae: Big(BALANCE.collector.baseCost.larvae)
-        };
+        return { ants: Big(Infinity), food: Big(Infinity), larvae: Big(Infinity) };
     }
 
-    while (collectorCostCache.number < number)
+    let cached = collectorCostCache.get(number);
+
+    if (!cached)
     {
-        collectorCostCache.number++;
+        if (!highestCollectorCost)
+        {
+            highestCollectorCost = { number: 1, cost: getCollectorBaseCost() };
+        }
 
-        const factor = Big(1).add(Big(getCollectorStepPercent(collectorCostCache.number)).div(100));
-        const previous = collectorCostCache.cost;
-        const next = resource => previous[resource].mul(factor).roundTo(9).ceil();
+        let cost;
+        if (number >= highestCollectorCost.number)
+        {
+            cost = highestCollectorCost.cost;
+            for (let nextNumber = highestCollectorCost.number + 1; nextNumber <= number; nextNumber++)
+            {
+                cost = getNextCollectorCost(cost, nextNumber);
+            }
+            highestCollectorCost = { number, cost };
+        }
+        else
+        {
+            cost = getCollectorBaseCost();
+            for (let nextNumber = 2; nextNumber <= number; nextNumber++)
+            {
+                cost = getNextCollectorCost(cost, nextNumber);
+            }
+        }
 
-        collectorCostCache.cost = { ants: next("ants"), food: next("food"), larvae: next("larvae") };
+        cached = cost;
+        rememberCollectorCost(number, cached);
     }
 
     // Die Ameisenkosten entsprechen immer der Sammlerstufe.
     // Nahrung und Larven behalten ab Sammler 3 ihre bisherige Kostenreihe.
     if (number === 1)
     {
-        return {
-            ...collectorCostCache.cost,
-            ants: Big(1),
-            food: Big(100),
-            larvae: Big(0)
-        };
+        return { ...cached, ants: Big(1), food: Big(100), larvae: Big(0) };
     }
 
     if (number === 2)
     {
-        return {
-            ...collectorCostCache.cost,
-            ants: Big(2),
-            food: Big(100),
-            larvae: Big(5)
-        };
+        return { ...cached, ants: Big(2), food: Big(100), larvae: Big(5) };
     }
 
-    return {
-        ...collectorCostCache.cost,
-        ants: Big(number)
-    };
+    return { ...cached, ants: Big(number) };
 }
 
 UnitRegistry.register({

@@ -148,7 +148,6 @@ I18N.register("de", {
 
     /* ---------- Einheiten ---------- */
     "unit.ant.name": "Ameise ([[A]])",
-    "unit.ant.desc": "Sammelt Nahrung für deine Kolonie.",
     "unit.ant.buy": "Ameise kaufen",
     "unit.queen.name": "Königin ([[Q]])",
     "unit.queen.desc": "Legt die Larven, aus denen neue Ameisen entstehen.",
@@ -160,7 +159,6 @@ I18N.register("de", {
     "unit.grandNurse.name": "Groß-Amme",
     "unit.grandNurse.desc": "Verdoppelt das Larvenlager.",
     "unit.broodExpert.name": "Brut-Expertin",
-    "unit.broodExpert.desc": "Züchtet neue Ameisen aus Larven.",
     "unit.broodExpert.on": "An",
     "unit.broodExpert.off": "Aus",
     "unit.broodExpert.switchOn": "Brut-Expertin einschalten",
@@ -174,7 +172,6 @@ I18N.register("de", {
     "structure.storage.name": "Vorratskammer",
     "structure.storage.desc": "Perfektioniert die Lagerung\nErhöht das Nahrungslimit",
     "structure.nursery.name": "Brutkammer",
-    "structure.nursery.desc": "Perfektioniert die Lagerung\nErhöht das Larvenlimit",
     "structure.royalChamber.name": "Königinnenkammer",
     "structure.royalChamber.desc": "Zentrum der Macht.\nProduziert Königinnen",
 
@@ -459,14 +456,6 @@ I18N.register("de", {
 
 /* ---------- Changelog: alpha-v0.00.007a ---------- */
 I18N.register("de", {
-    "changelog.eyebrow": "ÄNDERUNGSVERLAUF",
-    "changelog.title": "Änderungen",
-    "changelog.intro": "Hier findest du die wichtigsten Neuerungen und Anpassungen dieser Spielversion.",
-    "changelog.release": "Aktuelle Version",
-    "changelog.group.balance": "Spielbalance & Wirtschaft",
-    "changelog.entry.foodUpkeep": "Nahrungsverbrauch der Sammler angepasst.",
-    "changelog.entry.foodProduction": "Grundlagen der Nahrungsproduktion überarbeitet.",
-    "changelog.entry.economy": "Kosten und wirtschaftliche Rahmenbedingungen der Kolonie neu abgestimmt.",
 });
 
 
@@ -617,7 +606,6 @@ I18N.register("de", {
 
 I18N.register("de", {
     "status.unit.trainingQueued": "{count}× {unit} zur Ausbildungswarteschlange hinzugefügt.",
-    "changelog.entry.batchTraining": "Mehrfachausbildung mit Warteschlange für alle Einheitentypen ergänzt."
 });
 
 
@@ -642,17 +630,12 @@ I18N.register("de", {
     "tooltip.preview.effect": "Zusätzlicher Effekt",
     "tooltip.preview.cost": "Gesamtkosten",
     "tooltip.preview.capacity": "Kapazität",
-    "changelog.entry.actionPreview": "Dynamische Tooltips zeigen Effekte, Gesamtkosten und Zeiten für Einzelaktionen sowie 10×-, 25×- und MAX-Aufträge.",
     "changelog.entry.housingCostScaling": "Wohnkammerkosten angepasst.",
     "changelog.entry.strayAntHousing": "Verirrte Ameisen schließen sich nur an, wenn ausreichend Wohnraum frei ist.",
     "changelog.entry.builderUpkeepDisplay": "Der Nahrungsverbrauch wird jetzt auf der Baumeister-Karte angezeigt.",
     "changelog.entry.collapsibleNavigation": "Die Navigation lässt sich jetzt über die Mandibel-Schaltfläche ein- und ausklappen.",
     "changelog.entry.maxBuildSlot": "Die MAX-Schaltfläche ist deaktiviert, wenn der benötigte Bauplatz belegt ist.",
     "changelog.entry.goldResourceAbbreviations": "Ressourcen- und Einheiten-Kürzel werden in Anzeigen und Bezeichnungen jetzt golden hervorgehoben.",
-    "tooltip.preview.production.food": "Nahrungsproduktion",
-    "tooltip.preview.production.larvae": "Larvenproduktion",
-    "tooltip.preview.consumption.food": "Nahrungsverbrauch",
-    "tooltip.preview.consumption.larvae": "Larvenverbrauch",
     "tooltip.preview.ants": "Ameisen",
     "tooltip.preview.queens": "Königinnen",
     "tooltip.preview.production.food": "Nahrungsproduktion",
@@ -832,5 +815,90 @@ I18N.register("de", {
 
 
 I18N.register("de", {
-    "changelog.entry.unitBalanceUpdated": "Einheiten-Balance angepasst."
+    "changelog.entry.unitBalanceUpdated": "Einheiten-Balance angepasst.",
+
+    /* ---------- Forschungszentrum: Wissenschaftskette ---------- */
+    "research.science.type.building": "Gebäude · Stufe {tier}",
+    "research.science.type.unit": "Einheit · Stufe {tier}",
+    "research.science.capacity": "Kapazität",
+    "research.science.cost.build": "Baukosten",
+    "research.science.cost.training": "Ausbildungskosten",
+    "research.science.unavailable": "Noch nicht verfügbar",
+    "research.science.building.status": "Baufunktion folgt...",
+    "research.science.production.fp": "FP-Produktion",
+    "research.science.production.building": "Gebäudeproduktion",
+    "research.science.freePlaces": "Freie Plätze",
+    "research.science.school.name": "Schule",
+    "research.science.school.desc": "Bildet neue Schüler aus und schafft Ausbildungsplätze.",
+    "research.science.school.capacity": "Schülerplätze",
+    "research.science.school.production": "0 FP/s",
+    "research.science.school.action": "Schule bauen",
+    "research.science.university.name": "Universität",
+    "research.science.university.desc": "Produziert Forschungspunkte und bildet Studenten aus.",
+    "research.science.university.capacity": "Studentenplätze",
+    "research.science.university.production": "+0,1 FP/s",
+    "research.science.university.action": "Universität bauen",
+    "research.science.lab.name": "Labor",
+    "research.science.lab.desc": "Ein spezialisiertes Gebäude für die höchste Ausbildungsstufe.",
+    "research.science.lab.capacity": "Professorenplätze",
+    "research.science.lab.production": "+0,3 FP/s",
+    "research.science.lab.action": "Labor bauen",
+    "research.science.pupil.name": "Schüler",
+    "research.science.pupil.desc": "Deine erste direkte Quelle für Forschungspunkte.",
+    "research.science.pupil.productionLabel": "Produktion pro Schüler",
+    "research.science.pupil.production": "+0,1 FP/s",
+    "research.science.pupil.cost": "Ameisen · Nahrung",
+    "research.science.pupil.action": "Schüler ausbilden",
+    "research.science.pupil.hint": "Benötigt einen freien Platz in einer Schule.",
+    "research.science.student.name": "Studenten",
+    "research.science.student.desc": "Vertiefen das Wissen und steigern die FP-Produktion.",
+    "research.science.student.productionLabel": "Produktion pro Student",
+    "research.science.student.production": "+0,2 FP/s",
+    "research.science.student.cost": "FP · Nahrung · Schüler",
+    "research.science.student.action": "Studenten ausbilden",
+    "research.science.student.hint": "Benötigt freie Plätze an einer Universität.",
+    "research.science.professor.name": "Professoren",
+    "research.science.professor.desc": "Die erfahrensten Köpfe deines Ameisenreichs.",
+    "research.science.professor.productionLabel": "Produktion pro Professor",
+    "research.science.professor.production": "+0,5 FP/s",
+    "research.science.professor.cost": "FP · Nahrung · Studenten",
+    "research.science.professor.action": "Professoren ausbilden",
+    "research.science.professor.hint": "Benötigt freie Plätze in einem Labor.",
+});
+
+
+/* ---------- Research page: complete localization ---------- */
+I18N.register("de", {
+    "research.page.colony": "DIE KOLONIE",
+    "research.page.resources": "Ressourcen",
+    "research.page.sharedStock": "Gemeinsamer Bestand deiner Kolonie",
+    "research.page.fp": "Forschungspunkte",
+    "research.page.fpRate": "+0,00 FP/s",
+    "research.page.food": "Nahrung",
+    "research.page.larvae": "Larven",
+    "research.page.ants": "Ameisen",
+    "research.page.colonyStock": "Bestand der Kolonie",
+    "research.page.availableWorkers": "Verfügbare Arbeitskräfte",
+    "research.page.overview": "Wissenschaftlicher Überblick",
+    "research.page.buildings": "Wissenschaftliche Gebäude",
+    "research.page.buildingsDetail": "Schulen, Universitäten und Labore",
+    "research.page.staff": "Wissenschaftliches Personal",
+    "research.page.staffDetail": "Schüler, Studenten und Professoren",
+    "research.page.training": "Laufende Ausbildungen",
+    "research.page.trainingDetail": "Abgeschlossene Ausbildung schaltet Produktion frei",
+    "research.page.sections": "Forschungsbereiche",
+    "research.page.science": "Wissenschaft",
+    "research.page.tree": "Forschungsbaum",
+    "research.page.later": "Später",
+    "research.page.scienceEyebrow": "AUFBAU & AUSBILDUNG",
+    "research.page.scienceNote": "Baue deine wissenschaftliche Produktionskette aus.",
+    "research.page.chain": "Reihenfolge der wissenschaftlichen Produktionskette",
+    "research.page.progress": "FORTSCHRITT",
+    "research.page.processes": "0 Prozesse",
+    "research.page.emptyTitle": "Noch keine Ausbildung im Gange",
+    "research.page.emptyDesc": "Hier erscheinen später deine laufenden Ausbildungsprozesse samt Fortschritt und verbleibender Zeit.",
+    "research.page.preparing": "IN VORBEREITUNG",
+    "research.page.outlook": "Der Forschungsbaum",
+    "research.page.outlookDesc": "Neue Erkenntnisse, Spezialisierungen und Verbesserungen werden in einer späteren Ausbaustufe ergänzt.",
+    "research.page.unavailable": "Noch nicht verfügbar"
 });

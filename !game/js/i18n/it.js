@@ -148,7 +148,6 @@ I18N.register("it", {
 
     /* ---------- Unità ---------- */
     "unit.ant.name": "Formica ([[A]])",
-    "unit.ant.desc": "Raccoglie cibo per la tua colonia.",
     "unit.ant.buy": "Compra formica",
     "unit.queen.name": "Regina ([[Q]])",
     "unit.queen.desc": "Depone le larve da cui nascono nuove formiche.",
@@ -160,7 +159,6 @@ I18N.register("it", {
     "unit.grandNurse.name": "Grande balia",
     "unit.grandNurse.desc": "Raddoppia la scorta di larve.",
     "unit.broodExpert.name": "Esperta della covata",
-    "unit.broodExpert.desc": "Alleva nuove formiche dalle larve.",
     "unit.broodExpert.on": "Attiva",
     "unit.broodExpert.off": "Disattiva",
     "unit.broodExpert.switchOn": "Attiva le Esperte della covata",
@@ -174,7 +172,6 @@ I18N.register("it", {
     "structure.storage.name": "Dispensa",
     "structure.storage.desc": "Perfeziona l’immagazzinamento\nAumenta il limite di cibo",
     "structure.nursery.name": "Camera della covata",
-    "structure.nursery.desc": "Perfeziona l’immagazzinamento\nAumenta il limite di larve",
     "structure.royalChamber.name": "Camera reale",
     "structure.royalChamber.desc": "Centro del potere.\nProduce regine",
 
@@ -606,7 +603,6 @@ I18N.register("it", {
 
 I18N.register("it", {
     "status.unit.trainingQueued": "{count}× {unit} aggiunto/i alla coda di addestramento.",
-    "changelog.entry.batchTraining": "Aggiunte code di addestramento multiplo per tutti i tipi di unità."
 });
 
 
@@ -631,17 +627,12 @@ I18N.register("it", {
     "tooltip.preview.effect": "Effetto aggiuntivo",
     "tooltip.preview.cost": "Costo totale",
     "tooltip.preview.capacity": "di capacità",
-    "changelog.entry.actionPreview": "I tooltip dinamici mostrano effetti, costi totali e durata per azioni singole e gruppi 10×, 25× e MAX.",
     "changelog.entry.housingCostScaling": "Costi della Camera Abitativa modificati.",
     "changelog.entry.strayAntHousing": "Le formiche smarrite si uniscono alla colonia solo se c’è spazio abitativo sufficiente.",
     "changelog.entry.builderUpkeepDisplay": "Il consumo di cibo è ora mostrato nella scheda del costruttore.",
     "changelog.entry.collapsibleNavigation": "La navigazione può ora essere espansa e compressa tramite il comando a mandibola.",
     "changelog.entry.maxBuildSlot": "Il pulsante MAX è disattivato quando lo spazio di costruzione necessario è occupato.",
     "changelog.entry.goldResourceAbbreviations": "Le abbreviazioni di risorse e unità sono ora evidenziate in oro nelle visualizzazioni e nei nomi.",
-    "tooltip.preview.production.food": "Produzione di cibo",
-    "tooltip.preview.production.larvae": "Produzione di larve",
-    "tooltip.preview.consumption.food": "Consumo di cibo",
-    "tooltip.preview.consumption.larvae": "Consumo di larve",
     "tooltip.preview.ants": "formiche",
     "tooltip.preview.queens": "regine",
     "tooltip.preview.production.food": "Produzione di cibo",
@@ -821,5 +812,90 @@ I18N.register("it", {
 
 
 I18N.register("it", {
-    "changelog.entry.unitBalanceUpdated": "Bilanciamento delle unità aggiornato."
+    "changelog.entry.unitBalanceUpdated": "Bilanciamento delle unità aggiornato.",
+
+    /* ---------- Forschungszentrum: Wissenschaftskette ---------- */
+    "research.science.type.building": "Edificio · Livello {tier}",
+    "research.science.type.unit": "Unità · Livello {tier}",
+    "research.science.capacity": "Capacità",
+    "research.science.cost.build": "Costo di costruzione",
+    "research.science.cost.training": "Costo di addestramento",
+    "research.science.unavailable": "Non ancora disponibile",
+    "research.science.building.status": "La funzione di costruzione arriverà presto...",
+    "research.science.production.fp": "Produzione PR",
+    "research.science.production.building": "Produzione edificio",
+    "research.science.freePlaces": "Posti liberi",
+    "research.science.school.name": "Scuola",
+    "research.science.school.desc": "Forma nuovi allievi e crea posti di addestramento.",
+    "research.science.school.capacity": "Posti per allievi",
+    "research.science.school.production": "0 PR/s",
+    "research.science.school.action": "Costruisci scuola",
+    "research.science.university.name": "Università",
+    "research.science.university.desc": "Produce punti ricerca e forma studenti.",
+    "research.science.university.capacity": "Posti per studenti",
+    "research.science.university.production": "+0,1 PR/s",
+    "research.science.university.action": "Costruisci università",
+    "research.science.lab.name": "Laboratorio",
+    "research.science.lab.desc": "Un edificio specializzato per il livello di formazione più alto.",
+    "research.science.lab.capacity": "Posti per professori",
+    "research.science.lab.production": "+0,3 PR/s",
+    "research.science.lab.action": "Costruisci laboratorio",
+    "research.science.pupil.name": "Allievo",
+    "research.science.pupil.desc": "La tua prima fonte diretta di punti ricerca.",
+    "research.science.pupil.productionLabel": "Produzione per allievo",
+    "research.science.pupil.production": "+0,1 PR/s",
+    "research.science.pupil.cost": "Formiche · Cibo",
+    "research.science.pupil.action": "Forma allievo",
+    "research.science.pupil.hint": "Richiede un posto libero in una scuola.",
+    "research.science.student.name": "Studenti",
+    "research.science.student.desc": "Approfondiscono le conoscenze e aumentano la produzione di PR.",
+    "research.science.student.productionLabel": "Produzione per studente",
+    "research.science.student.production": "+0,2 PR/s",
+    "research.science.student.cost": "PR · Cibo · Allievi",
+    "research.science.student.action": "Forma studenti",
+    "research.science.student.hint": "Richiede posti liberi in un'università.",
+    "research.science.professor.name": "Professori",
+    "research.science.professor.desc": "Le menti più esperte del tuo impero di formiche.",
+    "research.science.professor.productionLabel": "Produzione per professore",
+    "research.science.professor.production": "+0,5 PR/s",
+    "research.science.professor.cost": "PR · Cibo · Studenti",
+    "research.science.professor.action": "Forma professori",
+    "research.science.professor.hint": "Richiede posti liberi in un laboratorio.",
+});
+
+
+/* ---------- Research page: complete localization ---------- */
+I18N.register("it", {
+    "research.page.colony": "LA COLONIA",
+    "research.page.resources": "Risorse",
+    "research.page.sharedStock": "Scorte condivise della colonia",
+    "research.page.fp": "Punti ricerca",
+    "research.page.fpRate": "+0,00 PR/s",
+    "research.page.food": "Cibo",
+    "research.page.larvae": "Larve",
+    "research.page.ants": "Formiche",
+    "research.page.colonyStock": "Scorte della colonia",
+    "research.page.availableWorkers": "Lavoratori disponibili",
+    "research.page.overview": "Panoramica scientifica",
+    "research.page.buildings": "Edifici scientifici",
+    "research.page.buildingsDetail": "Scuole, università e laboratori",
+    "research.page.staff": "Personale scientifico",
+    "research.page.staffDetail": "Allievi, studenti e professori",
+    "research.page.training": "Addestramenti in corso",
+    "research.page.trainingDetail": "L'addestramento completato sblocca la produzione",
+    "research.page.sections": "Aree di ricerca",
+    "research.page.science": "Scienza",
+    "research.page.tree": "Albero della ricerca",
+    "research.page.later": "Più avanti",
+    "research.page.scienceEyebrow": "COSTRUZIONE E FORMAZIONE",
+    "research.page.scienceNote": "Espandi la tua catena di produzione scientifica.",
+    "research.page.chain": "Ordine della catena di produzione scientifica",
+    "research.page.progress": "PROGRESSI",
+    "research.page.processes": "0 processi",
+    "research.page.emptyTitle": "Nessun addestramento in corso",
+    "research.page.emptyDesc": "Qui appariranno i processi di addestramento in corso, con progressi e tempo rimanente.",
+    "research.page.preparing": "IN PREPARAZIONE",
+    "research.page.outlook": "L'albero della ricerca",
+    "research.page.outlookDesc": "Nuove scoperte, specializzazioni e miglioramenti saranno aggiunti in un prossimo aggiornamento.",
+    "research.page.unavailable": "Non ancora disponibile"
 });

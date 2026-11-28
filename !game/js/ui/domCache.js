@@ -56,21 +56,6 @@ function getEl(id)
     return element;
 }
 
-/**
- * Führt fn aus, sobald das DOM bereit ist (oder sofort, falls es das schon ist).
- */
-function onDOMReady(fn)
-{
-    if (document.readyState === "loading")
-    {
-        document.addEventListener("DOMContentLoaded", fn);
-    }
-    else
-    {
-        fn();
-    }
-}
-
 function initDOM()
 {
     Object.keys(DOM_IDS).forEach(key =>

@@ -17,6 +17,10 @@ const BALANCE = {
         return (tier || tiers[tiers.length - 1]).seconds;
     },
 
+    getBatchFactor(quantity) {
+        return quantity >= 26 ? 0.80 : quantity >= 25 ? 0.85 : quantity >= 10 ? 0.90 : 1;
+    },
+
     /* ---------- VERBINDLICH ---------- */
 
     // Feste Ausbildungszeiten für alle rekrutierbaren Einheitentypen (Sekunden)
@@ -41,6 +45,7 @@ const BALANCE = {
         housingUpgradeRequirements: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
         capacityUpgradeRequirements: [2, 3, 4, 5, 6, 7, 8, 9, 10],
         // Ausbildungszeit je Baumeister Nr. 1 bis 10 (Sekunden).
+        initialCost: { ants: 25, food: 750, larvae: 100, queens: 1 },
         trainingSecondsByCount: [300, 450, 600, 750, 900, 1050, 1200, 1350, 1500, 1800]
     },
 
@@ -87,6 +92,8 @@ const BALANCE = {
     },
 
     mushroomFarm: { foodPerSecond: 1, researchPerLevel: 0.5, maxResearchLevel: 8 },
+
+    scout: { foodPerSecond: 0.3, inactiveFoodPerSecond: 0.1 },
 
     broodExpert: {
         // Kostenfaktor je Brutexpertin Nr. 1..5 (auf die bisherigen Grundkosten)

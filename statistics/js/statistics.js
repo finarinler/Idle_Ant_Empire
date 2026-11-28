@@ -11,7 +11,7 @@
 
     function valueText(value) {
         if (value === undefined || value === null) return "0";
-        if (typeof value === "object" && typeof value.toString === "function") return value.toString();
+        if (typeof value === "object" && typeof value.toString === "function") return formatGameNumber(value);
         return String(value);
     }
 
@@ -97,12 +97,6 @@
             GameState.stats.totalPlayTimeSeconds = (Number(GameState.stats.totalPlayTimeSeconds) || 0) + deltaSeconds;
             updateStatistics();
         }, 1000);
-        window.addEventListener("pagehide", () => {
-            if (typeof saveGame === "function") saveGame();
-        });
-        window.addEventListener("beforeunload", () => {
-            if (typeof saveGame === "function") saveGame();
-        });
         if (typeof I18N !== "undefined" && typeof I18N.onChange === "function") {
             I18N.onChange(updateStatistics);
         }

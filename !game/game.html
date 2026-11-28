@@ -6,28 +6,36 @@
 <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <script src="!!maintenance/maintenance.js?v=20261126c"></script>
+    <!-- Die Cache-Version wird frisch geladen; danach erhalten alle Assets denselben Versionswert. -->
+    <script>
+        document.write('<script src="!game/js/cacheVersion.js?v=' + Date.now() + '"><\/script>');
+    </script>
+    <script>
+        (() => {
+            const version = encodeURIComponent(window.GAME_CACHE_VERSION);
+            const script = path => `<script src="${path}?v=${version}"><\/script>`;
+            const stylesheet = path => `<link rel="stylesheet" href="${path}?v=${version}">`;
+
+            document.write(
+                stylesheet("!game/css/core/loading-screen.css") +
+                script("!!maintenance/maintenance.js") +
+                script("!game/js/stylesLoader.js") +
+                script("!game/js/i18n/i18n.js") +
+                script("!game/js/i18n/de.js") +
+                script("!game/js/i18n/en.js") +
+                script("!game/js/i18n/es.js") +
+                script("!game/js/i18n/fr.js") +
+                script("!game/js/i18n/it.js") +
+                script("!game/js/i18n/tr.js") +
+                script("!game/js/musicController.js") +
+                script("!game/js/gameSections.js") +
+                script("!game/js/main.js")
+            );
+        })();
+    </script>
     <title>Idle Ant Empire</title>
 
-    <link rel="stylesheet" href="!game/css/core/loading-screen.css">
     <link rel="icon" type="image/png" href="!game/assets/images/header.png">
-
-    <script src="!game/js/stylesLoader.js?v=2026:11:28:03:45:00"></script>
-
-    <!-- Mehrsprachigkeit: klassische Skripte für file:// -->
-    <script src="!game/js/i18n/i18n.js"></script>
-  
-    <script src="!game/js/i18n/de.js?v=2026:11:28:03:45:00"></script>
-    <script src="!game/js/i18n/en.js?v=2026:11:28:03:45:00"></script>
-    <script src="!game/js/i18n/es.js?v=2026:11:28:03:45:00"></script>
-    <script src="!game/js/i18n/fr.js?v=2026:11:28:03:45:00"></script>
-    <script src="!game/js/i18n/it.js?v=2026:11:28:03:45:00"></script>
-    <script src="!game/js/i18n/tr.js?v=2026:11:28:03:45:00"></script>
-
-    <!-- Musik wird vor dem Modul-Loader geladen. -->
-    <script src="!game/js/musicController.js?v=2026:11:28:03:45:00"></script>
-    <script src="!game/js/gameSections.js"></script>
-    <script src="!game/js/main.js?v=2026:11:28:03:45:00"></script>
 </head>
 
 <body data-initial-view="expeditions">

@@ -93,8 +93,8 @@ function initGame()
     attachEventListeners();
     if (typeof initStatistics === "function") initStatistics();
     updateResources();
-    refreshAchievementButtonTitle();
 
+    window.__IDLE_ANT_GAME_READY__ = true;
     saveGame();
     startGameLoop();
 }

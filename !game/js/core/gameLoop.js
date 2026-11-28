@@ -81,6 +81,13 @@ function handleEconomyResult(result)
     }
 }
 
+function updateEconomyWithEvents()
+{
+    const result = Economy.update();
+    handleEconomyResult(result);
+    return result;
+}
+
 function warnAboutShortages()
 {
     const flows = Economy.computeFlows();
@@ -91,24 +98,38 @@ function warnAboutShortages()
     }
 }
 
+function tryGrantSmallCollectorReward()
+{
+    const achievements = GameState.achievements;
+    if (!achievements.smallCollector || achievements.smallCollectorAntRewardClaimed) return false;
+    if (Economy.getHousingFree().lt(1)) return false;
+    if (!Economy.addFoundAnt(1)) return false;
+
+    achievements.smallCollectorAntRewardClaimed = true;
+    GameState.stats.expeditionAntsFound = (Number(GameState.stats.expeditionAntsFound) || 0) + 1;
+    updateStatus("status.ant.foundStray", "success");
+    return true;
+}
+
 function gameTick()
 {
     GameState.time.ticks++;
 
-    handleEconomyResult(Economy.update());
+    updateEconomyWithEvents();
 
     updateExpedition();
     updateScoutAutomation();
 
-    // Die Wirtschaft läuft weiterhin mit 100 ms. Die aufwendige DOM-/Karten-
-    // Aktualisierung reicht alle 300 ms und reduziert unnötige Renderarbeit.
+    // Die Wirtschaft läuft mit 100 ms, Ressourcenanzeigen mit 300 ms und Karten mit 1 s.
     if (GameState.time.ticks % 3 === 0)
     {
-        updateResources();
+        updateResources({ skipCardUpdate: true });
     }
 
+    // Karten und Erfolge seltener aktualisieren als die laufenden Ressourcenwerte.
     if (GameState.time.ticks % 10 === 0)
     {
+        updateCardUI();
         warnAboutShortages();
     }
 }
