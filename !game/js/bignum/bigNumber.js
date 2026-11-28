@@ -405,7 +405,7 @@
         {
             if (this.m === 0) { return "0"; }
             if (this.e === Infinity) { return this.m > 0 ? "Infinity" : "-Infinity"; }
-            return this.m + "e" + this.e;
+            return this.m + "e" + this.e.toLocaleString("en-US", { useGrouping: false, maximumFractionDigits: 0 });
         }
 
         toJSON()
