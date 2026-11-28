@@ -95,10 +95,10 @@
             count: { value: () => formatGameNumber(getTotalAnts()) },
             stats: [
                 { label: { key: "card.stat.foodProductionPerAnt" }, value: () => rate("+", GameState.achievements.purchasedAnts1000 ? 0.1 : 0, 1, "F"), tone: "positive", cardOrder: 0 },
-                totalProductionStat("normal-ant", "food", 1),
+                totalProductionStat("normal-ant", "food", 2),
                 {
                     label: { key: "card.stat.foodConsumption" },
-                    cardOrder: 2,
+                    cardOrder: 1,
                     value: () => GameState.achievements.goldenAge
                         ? rate("−", 0, 0, "F")
                         : rate("−", UnitRegistry.get("normal-ant").consumption[0].rate, 2, "F")
