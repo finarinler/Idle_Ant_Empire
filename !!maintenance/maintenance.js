@@ -1,6 +1,6 @@
 /* Idle Ant Empire – gemeinsamer Wartungsstatus + Countdown-Log
 
-   Ablauf (statisch, ohne Server): mode.js wird jede Sekunde mit no-store neu geladen und als
+   Ablauf (statisch, ohne Server): mode.js wird alle fünf Sekunden mit no-store neu geladen (bei Rückkehr in den Tab sofort) und als
    Text ausgewertet (kein eval). Jede Seite (Startseite, Spiel, Wartungsseite) entscheidet
    daraus selbst. Der lokale Takt (TICK_MS) zählt den Countdown herunter, ohne dass dafür
    jede Sekunde ein erfolgreicher Netzabruf nötig ist.
