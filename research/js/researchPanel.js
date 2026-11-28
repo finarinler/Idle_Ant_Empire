@@ -23,7 +23,7 @@
             count: { value: "0", max },
             stats: [
                 { label: t(productionLabelKey), value: t(`${base}.production`) },
-                { label: t("research.science.capacity"), value: `0 ${t(`${base}.capacity`)}` }
+                { label: t("research.science.capacity"), value: () => `0 ${I18N.t(`${base}.capacity`)}` }
             ],
             costLabel: t("research.science.cost.build"),
             cost: t("research.science.unavailable"),
