@@ -98,11 +98,24 @@ function warnAboutShortages()
     }
 }
 
+function tryGrantSmallCollectorReward()
+{
+    const achievements = GameState.achievements;
+    if (!achievements.smallCollector || achievements.smallCollectorAntRewardClaimed) return false;
+    if (!Economy.addFoundAnt(1)) return false;
+
+    achievements.smallCollectorAntRewardClaimed = true;
+    GameState.stats.expeditionAntsFound++;
+    updateStatus("status.ant.foundStray", "success");
+    return true;
+}
+
 function gameTick()
 {
     GameState.time.ticks++;
 
     updateEconomyWithEvents();
+    tryGrantSmallCollectorReward();
 
     updateExpedition();
     updateScoutAutomation();
