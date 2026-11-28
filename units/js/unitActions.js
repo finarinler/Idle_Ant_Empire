@@ -25,7 +25,7 @@ function recruitUnitBatch(id, amount)
 {
     const options = Economy.getTrainingBatchOptions(id);
     const quantity = amount === "max" ? options.max : amount;
-    const factor = quantity >= 26 ? 0.80 : quantity >= 25 ? 0.85 : quantity >= 10 ? 0.90 : 1;
+    const factor = BALANCE.getBatchFactor(quantity);
     const result = Economy.recruitBatch(id, quantity, factor);
     if (!result.ok)
     {
