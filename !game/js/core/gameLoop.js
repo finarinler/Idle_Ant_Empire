@@ -106,7 +106,7 @@ function tryGrantSmallCollectorReward()
     if (!Economy.addFoundAnt(1)) return false;
 
     achievements.smallCollectorAntRewardClaimed = true;
-    GameState.stats.expeditionAntsFound++;
+    GameState.stats.expeditionAntsFound = (Number(GameState.stats.expeditionAntsFound) || 0) + 1;
     updateStatus("status.ant.foundStray", "success");
     return true;
 }
