@@ -1,7 +1,7 @@
 /* =========================
     Vorratshüterin (Definition)
     Einzige Wirkung: verdoppelt die dann geltende Nahrungslagerkapazität.
-    Verbraucht 5 Nahrung/s (Überlebensressource). Kein Wohnraum. Maximal 5.
+    Verbraucht 5 Nahrung/s (Überlebensressource) und 10 Wohnraum. Maximal 5.
     Die Freischaltung der 2.-5. Vorratshüterin erfolgt später über Forschung
     (bis dahin: BALANCE.provisional.unlockedByResearch).
     Kosten: bisherige Kosten aus dem Code (Kosten-Neuordnung steht aus).
@@ -11,7 +11,7 @@ UnitRegistry.register({
     id: "storage-keeper",
     nameKey: "unit.storageGuardian.name",
     store: { kind: "number", section: "eliteUnits", key: "storageGuardianCount" },
-    housing: 0,
+    housing: 10,
     maxCount: BALANCE.carriedOver.storageKeeper.maxCount,
     unlockedCount: () => BALANCE.provisional.unlockedByResearch.storageKeeper,
 
