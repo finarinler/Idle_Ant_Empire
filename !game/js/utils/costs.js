@@ -72,12 +72,3 @@ function getSegmentedProduct(segments, firstIndex, lastIndex)
     return product;
 }
 
-function getCostAmount(cost, resource)
-{
-    return Big((cost && cost[resource]) || 0);
-}
-
-function canAffordCost(cost)
-{
-    return Economy.canAfford(cost);
-}
