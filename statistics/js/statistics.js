@@ -11,7 +11,7 @@
 
     function valueText(value) {
         if (value === undefined || value === null) return "0";
-        if (typeof value === "object" && typeof value.toString === "function") return value.toString();
+        if (typeof value === "object" && typeof value.toString === "function") return formatGameNumber(value);
         return String(value);
     }
 
