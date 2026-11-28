@@ -148,7 +148,6 @@ I18N.register("fr", {
 
     /* ---------- Unités ---------- */
     "unit.ant.name": "Fourmi ([[A]])",
-    "unit.ant.desc": "Récolte de la nourriture pour ta colonie.",
     "unit.ant.buy": "Acheter une fourmi",
     "unit.queen.name": "Reine ([[Q]])",
     "unit.queen.desc": "Pond les larves dont naissent de nouvelles fourmis.",
@@ -160,7 +159,6 @@ I18N.register("fr", {
     "unit.grandNurse.name": "Grande nourrice",
     "unit.grandNurse.desc": "Double le stock de larves.",
     "unit.broodExpert.name": "Experte du couvain",
-    "unit.broodExpert.desc": "Élève de nouvelles fourmis à partir des larves.",
     "unit.broodExpert.on": "Activées",
     "unit.broodExpert.off": "Désactivées",
     "unit.broodExpert.switchOn": "Activer les expertes en couvain",
@@ -174,7 +172,6 @@ I18N.register("fr", {
     "structure.storage.name": "Garde-manger",
     "structure.storage.desc": "Perfectionne le stockage\nAugmente la limite de nourriture",
     "structure.nursery.name": "Nurserie",
-    "structure.nursery.desc": "Perfectionne le stockage\nAugmente la limite de larves",
     "structure.royalChamber.name": "Chambre royale",
     "structure.royalChamber.desc": "Centre du pouvoir.\nProduit des reines",
 
@@ -606,7 +603,6 @@ I18N.register("fr", {
 
 I18N.register("fr", {
     "status.unit.trainingQueued": "{count}× {unit} ajouté(s) à la file de formation.",
-    "changelog.entry.batchTraining": "Ajout de files de formation par lots pour tous les types d’unités."
 });
 
 
@@ -631,17 +627,12 @@ I18N.register("fr", {
     "tooltip.preview.effect": "Effet supplémentaire",
     "tooltip.preview.cost": "Coût total",
     "tooltip.preview.capacity": "de capacité",
-    "changelog.entry.actionPreview": "Les info-bulles dynamiques affichent les effets, les coûts totaux et la durée des actions simples et des lots 10×, 25× et MAX.",
     "changelog.entry.housingCostScaling": "Coût des chambres d’habitation ajusté.",
     "changelog.entry.strayAntHousing": "Les fourmis égarées ne rejoignent la colonie que si l’espace disponible est suffisant.",
     "changelog.entry.builderUpkeepDisplay": "La consommation de nourriture est désormais affichée sur la carte du bâtisseur.",
     "changelog.entry.collapsibleNavigation": "La navigation peut désormais être dépliée et repliée à l’aide du bouton en forme de mandibules.",
     "changelog.entry.maxBuildSlot": "Le bouton MAX est désactivé lorsque l’emplacement de construction requis est occupé.",
     "changelog.entry.goldResourceAbbreviations": "Les abréviations des ressources et des unités sont désormais mises en évidence en doré dans les affichages et les noms.",
-    "tooltip.preview.production.food": "Production de nourriture",
-    "tooltip.preview.production.larvae": "Production de larves",
-    "tooltip.preview.consumption.food": "Consommation de nourriture",
-    "tooltip.preview.consumption.larvae": "Consommation de larves",
     "tooltip.preview.ants": "fourmis",
     "tooltip.preview.queens": "reines",
     "tooltip.preview.production.food": "Production de nourriture",
