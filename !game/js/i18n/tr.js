@@ -112,6 +112,7 @@ I18N.register("tr", {
     "card.label.cost": "Maliyet",
     "card.stat.bought": "Satın alınan",
     "card.stat.foodProduction": "Üretim",
+    "card.stat.foodProductionPerAnt": "Satın alınan karınca başına üretim",
     "card.stat.totalProduction": "Toplam üretim",
     "card.stat.foodConsumption": "Tüketim",
     "card.stat.larvaeProduction": "Üretim",
