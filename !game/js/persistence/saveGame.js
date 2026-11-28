@@ -63,7 +63,7 @@ window.addEventListener("pageshow", event =>
 
 function saveGame()
 {
-    if (GameState.ui.isResetting || saveInProgress)
+    if (typeof GameState === "undefined" || !GameState.ui || GameState.ui.isResetting || saveInProgress)
     {
         return;
     }
