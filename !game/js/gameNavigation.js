@@ -129,7 +129,8 @@
                     hint: I18N.t("nav.hint.comingSoon")
                 },
                 military: {
-                    unlocked: Boolean((state.research && state.research.militaryUnlocked) || (state.unlocks && state.unlocks.military) || achievements.militaryUnlocked),
+                    // Militär bleibt gesperrt, bis ein echtes Freischaltungs-Flag implementiert ist.
+                    unlocked: false,
                     hint: I18N.t("nav.hint.comingSoon")
                 },
                 achievements: {
