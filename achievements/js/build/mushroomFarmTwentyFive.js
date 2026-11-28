@@ -3,7 +3,7 @@
 registerAchievement({
     category: "build",
     id: "mushroomFarmTwentyFive",
-    order: 403,
+    order: 412,
     getProgress: () => ({
         current: GameState.structures.mushroomFarmCount,
         goal: 25
