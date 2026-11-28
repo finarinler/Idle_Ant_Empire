@@ -812,7 +812,7 @@ I18N.register("fr", {
 
 
 I18N.register("fr", {
-    "changelog.entry.unitBalanceUpdated": "Équilibrage des unités ajusté."
+    "changelog.entry.unitBalanceUpdated": "Équilibrage des unités ajusté.",
 
     /* ---------- Forschungszentrum: Wissenschaftskette ---------- */
     "research.science.type.building": "Bâtiment · Niveau {tier}",
