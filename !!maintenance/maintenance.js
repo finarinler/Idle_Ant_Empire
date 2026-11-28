@@ -25,7 +25,7 @@
     const SCRIPT_VERSION = "20261126c";
     window.IDLE_ANT_MAINTENANCE_VERSION = SCRIPT_VERSION;
 
-    const POLL_MS = 1000, TICK_MS = 250, FETCH_TIMEOUT_MS = 8000;
+    const POLL_MS = 5000, TICK_MS = 250, FETCH_TIMEOUT_MS = 8000;
     const MILESTONES = [300,240,180,120,60,30,10,9,8,7,6,5,4,3,2,1,0]; // absteigend
     const MINUTE_KEYS = {300:"maintenance.countdown5",240:"maintenance.countdown4",180:"maintenance.countdown3",120:"maintenance.countdown2",60:"maintenance.countdown1",30:"maintenance.countdown30",10:"maintenance.countdown10",0:"maintenance.countdownNow",1:"maintenance.countdownOneSecond"};
     const activeGameSessionKey = "idleAntEmpireActiveGameSession";
@@ -322,4 +322,8 @@
     } catch (_) {}
     checkMaintenanceStatus();
     pollTimer = window.setInterval(checkMaintenanceStatus, POLL_MS);
+    document.addEventListener("visibilitychange", () =>
+    {
+        if (!document.hidden) checkMaintenanceStatus();
+    });
 })();
