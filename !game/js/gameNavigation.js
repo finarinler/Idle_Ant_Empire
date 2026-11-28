@@ -166,7 +166,8 @@
                     // Eigener Tooltip im Spiel-Design statt des nativen Browser-Titels.
                     button.dataset.tooltip = gate.hint;
                     button.setAttribute("aria-description", gate.hint);
-                    // Nativer Tooltip als zuverlässiger Fallback, falls der eigene Tooltip\n                    // durch scrollende/überlaufende Navigationscontainer abgeschnitten wird.\n                    button.title = gate.hint;
+                    // Nativer Tooltip als zuverlässiger Fallback, falls der eigene Tooltip
+                    // durch scrollende/überlaufende Navigationscontainer abgeschnitten wird.\n                    button.title = gate.hint;
                 }
 
                 const activeView = views.find(view => view.dataset.gameViewPanel === name);
