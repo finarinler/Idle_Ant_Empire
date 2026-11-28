@@ -471,7 +471,7 @@
         return {
             cost: info.cost,
             baseSeconds: info.seconds,
-            seconds: info.seconds * Economy.getBuildTimeFactor(requiresBuilder ? requiredBuilders : undefined),
+            seconds: info.seconds * Economy.getBuildTimeFactor(requiresBuilder ? requiredBuilders : 0),
             requiresBuilder,
             requiredBuilders
         };
