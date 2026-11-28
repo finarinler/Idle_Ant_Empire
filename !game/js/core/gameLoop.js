@@ -81,6 +81,13 @@ function handleEconomyResult(result)
     }
 }
 
+function updateEconomyWithEvents()
+{
+    const result = Economy.update();
+    handleEconomyResult(result);
+    return result;
+}
+
 function warnAboutShortages()
 {
     const flows = Economy.computeFlows();
@@ -95,7 +102,7 @@ function gameTick()
 {
     GameState.time.ticks++;
 
-    handleEconomyResult(Economy.update());
+    updateEconomyWithEvents();
 
     updateExpedition();
     updateScoutAutomation();
