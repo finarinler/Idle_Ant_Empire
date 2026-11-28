@@ -1,7 +1,7 @@
 /* =========================
     Groß-Amme (Definition)
     Einzige Wirkung: verdoppelt die dann geltende Larvenlagerkapazität.
-    Verbraucht 5 Nahrung/s (Überlebensressource). Kein Wohnraum. Maximal 5.
+    Verbraucht 5 Nahrung/s (Überlebensressource) und 10 Wohnraum. Maximal 5.
     Die Freischaltung der 2.-5. Groß-Amme erfolgt später über Forschung.
 ========================= */
 
@@ -9,7 +9,7 @@ UnitRegistry.register({
     id: "grand-nurse",
     nameKey: "unit.grandNurse.name",
     store: { kind: "number", section: "eliteUnits", key: "grandNurseCount" },
-    housing: 0,
+    housing: 10,
     maxCount: BALANCE.carriedOver.grandNurse.maxCount,
     unlockedCount: () => BALANCE.provisional.unlockedByResearch.grandNurse,
 
