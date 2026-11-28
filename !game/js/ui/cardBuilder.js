@@ -49,7 +49,10 @@ const CardBuilder = (function ()
     function orderedStats(stats)
     {
         return (stats || []).map((stat, index) => ({ stat, index }))
-            .sort((a, b) => statPriority(a.stat) - statPriority(b.stat) || a.index - b.index)
+            .sort((a, b) =>
+                (Number.isFinite(a.stat.cardOrder) ? a.stat.cardOrder : statPriority(a.stat)) -
+                (Number.isFinite(b.stat.cardOrder) ? b.stat.cardOrder : statPriority(b.stat)) ||
+                a.index - b.index)
             .map(item => item.stat);
     }
 
