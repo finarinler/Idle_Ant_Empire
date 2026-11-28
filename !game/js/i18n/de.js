@@ -554,7 +554,7 @@ I18N.register("de", {
     "achievement.purchasedAnts1000.title": "Tausend ausgebildete Ameisen",
     "achievement.purchasedAnts1000.locked": "{goal} normale Ameisen insgesamt ausgebildet",
     "achievement.purchasedAnts1000.unlocked": "{goal} normale Ameisen insgesamt ausgebildet",
-    "achievement.purchasedAnts1000.reward": "Belohnung: Jede aktuell vorhandene gekaufte Ameise produziert +0,1 F/s"
+    "achievement.purchasedAnts1000.reward": "Belohnung: Jede aktuell vorhandene manuell ausgebildete Ameise produziert +0,1 F/s"
 });
 
 
