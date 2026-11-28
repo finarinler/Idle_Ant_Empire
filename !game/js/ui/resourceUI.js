@@ -1,6 +1,6 @@
 /* =========================
     Ressourcen-Anzeige
-    Wird jeden Tick aufgerufen und aktualisiert auch alle Karten.
+    Aktualisiert Ressourcenwerte häufig; Karten werden bei Bedarf separat aktualisiert.
 ========================= */
 
 function setRateDisplay(element, rate, text)
