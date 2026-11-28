@@ -554,7 +554,7 @@ I18N.register("en", {
     "achievement.purchasedAnts1000.title": "A Thousand Trained Ants",
     "achievement.purchasedAnts1000.locked": "{goal} normal ants trained in total",
     "achievement.purchasedAnts1000.unlocked": "{goal} normal ants trained in total",
-    "achievement.purchasedAnts1000.reward": "Reward: Each currently owned purchased ant produces +0.1 F/s"
+    "achievement.purchasedAnts1000.reward": "Reward: Each currently owned manually trained ant produces +0.1 F/s"
 });
 
 
