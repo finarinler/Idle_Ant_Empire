@@ -112,7 +112,7 @@ I18N.register("de", {
     "card.label.cost": "Kosten",
     "card.stat.bought": "Gekauft",
     "card.stat.foodProduction": "Produktion",
-    "card.stat.foodProductionPerAnt": "Produktion je gekaufter Ameise",
+    "card.stat.foodProductionPerAnt": "Produktion je manuell ausgebildeter Ameise",
     "card.stat.totalProduction": "Gesamte Produktion",
     "card.stat.foodConsumption": "Verbrauch",
     "card.stat.larvaeProduction": "Produktion",
