@@ -1,7 +1,8 @@
 /* =========================
     Offline-Fortschritt
     Verwendet exakt dieselbe zentrale Wirtschaft wie der Onlinebetrieb
-    (Economy.advance). Maximal 2 Stunden, Rest wird verworfen.
+    (Economy.advance). Maximal 2 Stunden werden berücksichtigt; ältere Zeit verfällt.
+    Bei vielen Ereignissen wird die berücksichtigte Zeit in mehreren Portionen nachgeholt.
     Expeditionen laufen offline nicht weiter.
 ========================= */
 
