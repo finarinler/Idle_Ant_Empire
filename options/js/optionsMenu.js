@@ -125,17 +125,6 @@ function closeOptionsMenu(restoreFocus = false)
     }
 }
 
-function toggleOptionsMenu()
-{
-    if (isOptionsMenuOpen())
-    {
-        closeOptionsMenu(true);
-    }
-    else
-    {
-        openOptionsMenu();
-    }
-}
 
 /* ---------- Initialisierung (nur einmal) ---------- */
 
