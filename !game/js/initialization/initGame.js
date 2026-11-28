@@ -93,7 +93,6 @@ function initGame()
     attachEventListeners();
     if (typeof initStatistics === "function") initStatistics();
     updateResources();
-    refreshAchievementButtonTitle();
 
     saveGame();
     startGameLoop();
