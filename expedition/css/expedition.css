@@ -92,3 +92,37 @@
     filter: grayscale(0.6);
     opacity: 0.7;
 }
+
+/* Gestalteter Hinweis, wenn die Kundschafterin den manuellen Start übernimmt. */
+.action-bar { position: relative; overflow: visible; }
+.action-bar.scout-tooltip-active::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    z-index: 120;
+    top: calc(100% + 10px);
+    left: 50%;
+    width: max-content;
+    max-width: min(320px, calc(100vw - 48px));
+    padding: 10px 14px;
+    border: 1px solid #80602f;
+    border-radius: 9px;
+    background: linear-gradient(145deg, #211b12, #100f0d);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, .48), inset 0 1px 0 rgba(220, 180, 110, .08);
+    color: #e5c58c;
+    font-size: .82rem;
+    font-weight: 650;
+    line-height: 1.45;
+    white-space: normal;
+    text-align: left;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translate(-50%, -4px);
+    transition: opacity .16s ease, transform .16s ease, visibility .16s ease;
+}
+.action-bar.scout-tooltip-active:hover::after,
+.action-bar.scout-tooltip-active:focus-within::after {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
+}
