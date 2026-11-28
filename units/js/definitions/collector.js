@@ -10,45 +10,86 @@
     ist die Grundlage der nächsten Berechnung.
 ========================= */
 
-const collectorCostCache = [];
+const COLLECTOR_COST_CACHE_LIMIT = 128;
+const collectorCostCache = new Map();
+let highestCollectorCost = null;
 
-function getCollectorStepPercent(number)
+function getCollectorBaseCost()
 {
-    const step = BALANCE.collector.costSteps.find(entry => number >= entry.from && number <= entry.to);
-    return step ? step.percent : 0;
+    return {
+        ants: Big(BALANCE.collector.baseCost.ants),
+        food: Big(BALANCE.collector.baseCost.food),
+        larvae: Big(BALANCE.collector.baseCost.larvae)
+    };
+}
+
+function getNextCollectorCost(previous, number)
+{
+    const factor = Big(1).add(Big(getCollectorStepPercent(number)).div(100));
+    const next = resource => previous[resource].mul(factor).roundTo(9).ceil();
+
+    return {
+        ants: next("ants"),
+        food: next("food"),
+        larvae: next("larvae")
+    };
+}
+
+function rememberCollectorCost(number, cost)
+{
+    collectorCostCache.delete(number);
+    collectorCostCache.set(number, cost);
+
+    if (collectorCostCache.size > COLLECTOR_COST_CACHE_LIMIT)
+    {
+        const oldest = collectorCostCache.keys().next().value;
+        collectorCostCache.delete(oldest);
+    }
 }
 
 // Kosten des Sammlers mit der laufenden Nummer (1-basiert).
-// Jede bereits berechnete Stufe bleibt erhalten: Vorschauen auf kleinere Mengen
-// setzen den Cache nicht mehr zurück und erzwingen keine erneute Berechnung.
+// Der höchste berechnete Stand bleibt erhalten; Rückwärts-Vorschauen verwenden
+// einen begrenzten Cache und können den Fortschritt nicht zurücksetzen.
 function getCollectorCostForNumber(numberValue)
 {
     const number = Math.max(1, Math.floor(Big(numberValue).toNumber()));
 
-    if (collectorCostCache.length === 0)
+    if (!Number.isFinite(number))
     {
-        collectorCostCache.push({
-            ants: Big(BALANCE.collector.baseCost.ants),
-            food: Big(BALANCE.collector.baseCost.food),
-            larvae: Big(BALANCE.collector.baseCost.larvae)
-        });
+        return { ants: Big(Infinity), food: Big(Infinity), larvae: Big(Infinity) };
     }
 
-    while (collectorCostCache.length < number)
+    let cached = collectorCostCache.get(number);
+
+    if (!cached)
     {
-        const nextNumber = collectorCostCache.length + 1;
-        const factor = Big(1).add(Big(getCollectorStepPercent(nextNumber)).div(100));
-        const previous = collectorCostCache[collectorCostCache.length - 1];
-        const next = resource => previous[resource].mul(factor).roundTo(9).ceil();
+        if (!highestCollectorCost)
+        {
+            highestCollectorCost = { number: 1, cost: getCollectorBaseCost() };
+        }
 
-        collectorCostCache.push({
-            ants: next("ants"),
-            food: next("food"),
-            larvae: next("larvae")
-        });
+        let cost;
+        if (number >= highestCollectorCost.number)
+        {
+            cost = highestCollectorCost.cost;
+            for (let nextNumber = highestCollectorCost.number + 1; nextNumber <= number; nextNumber++)
+            {
+                cost = getNextCollectorCost(cost, nextNumber);
+            }
+            highestCollectorCost = { number, cost };
+        }
+        else
+        {
+            cost = getCollectorBaseCost();
+            for (let nextNumber = 2; nextNumber <= number; nextNumber++)
+            {
+                cost = getNextCollectorCost(cost, nextNumber);
+            }
+        }
+
+        cached = cost;
+        rememberCollectorCost(number, cached);
     }
-
-    const cached = collectorCostCache[number - 1];
 
     // Die Ameisenkosten entsprechen immer der Sammlerstufe.
     // Nahrung und Larven behalten ab Sammler 3 ihre bisherige Kostenreihe.
