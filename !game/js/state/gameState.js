@@ -48,6 +48,8 @@ const GameState = {
     // Zentrale Wirtschaft (wird ausschließlich von core/economy verändert)
     economy: {
         lastUpdateMs: 0,
+        // Zielzeit einer noch nicht vollständig abgearbeiteten Catch-up-Simulation.
+        pendingCatchUpUntilMs: 0,
         deathTimers: {},
         hatch: { active: false, remaining: 0, duration: 0 },
         broodExpertEnabled: true,
