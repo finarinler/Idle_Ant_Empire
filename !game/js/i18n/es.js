@@ -148,7 +148,6 @@ I18N.register("es", {
 
     /* ---------- Unidades ---------- */
     "unit.ant.name": "Hormiga ([[A]])",
-    "unit.ant.desc": "Recolecta comida para tu colonia.",
     "unit.ant.buy": "Comprar hormiga",
     "unit.queen.name": "Reina ([[Q]])",
     "unit.queen.desc": "Pone las larvas de las que nacen nuevas hormigas.",
@@ -160,7 +159,6 @@ I18N.register("es", {
     "unit.grandNurse.name": "Gran nodriza",
     "unit.grandNurse.desc": "Duplica el almacén de larvas.",
     "unit.broodExpert.name": "Experta en cría",
-    "unit.broodExpert.desc": "Cría hormigas nuevas a partir de larvas.",
     "unit.broodExpert.on": "Activa",
     "unit.broodExpert.off": "Inactiva",
     "unit.broodExpert.switchOn": "Activar expertas en cría",
@@ -174,7 +172,6 @@ I18N.register("es", {
     "structure.storage.name": "Despensa",
     "structure.storage.desc": "Perfecciona el almacenamiento\nAumenta el límite de comida",
     "structure.nursery.name": "Sala de cría",
-    "structure.nursery.desc": "Perfecciona el almacenamiento\nAumenta el límite de larvas",
     "structure.royalChamber.name": "Cámara real",
     "structure.royalChamber.desc": "Centro del poder.\nProduce reinas",
 
@@ -606,7 +603,6 @@ I18N.register("es", {
 
 I18N.register("es", {
     "status.unit.trainingQueued": "{count}× {unit} añadido(s) a la cola de entrenamiento.",
-    "changelog.entry.batchTraining": "Se añadieron colas de entrenamiento por lotes para todos los tipos de unidad."
 });
 
 
@@ -631,17 +627,12 @@ I18N.register("es", {
     "tooltip.preview.effect": "Efecto adicional",
     "tooltip.preview.cost": "Coste total",
     "tooltip.preview.capacity": "de capacidad",
-    "changelog.entry.actionPreview": "Los tooltips dinámicos muestran efectos, costes totales y duración para acciones individuales y lotes de 10×, 25× y MAX.",
     "changelog.entry.housingCostScaling": "Costes de la Cámara de Vivienda ajustados.",
     "changelog.entry.strayAntHousing": "Las hormigas extraviadas solo se unen si hay suficiente espacio disponible.",
     "changelog.entry.builderUpkeepDisplay": "Ahora se muestra el consumo de comida en la tarjeta del constructor.",
     "changelog.entry.collapsibleNavigation": "Ahora se puede desplegar y contraer la navegación mediante el control de mandíbulas.",
     "changelog.entry.maxBuildSlot": "El botón MAX se desactiva cuando el espacio de construcción necesario está ocupado.",
     "changelog.entry.goldResourceAbbreviations": "Las abreviaturas de recursos y unidades ahora se resaltan en dorado en los indicadores y nombres.",
-    "tooltip.preview.production.food": "Producción de alimento",
-    "tooltip.preview.production.larvae": "Producción de larvas",
-    "tooltip.preview.consumption.food": "Consumo de alimento",
-    "tooltip.preview.consumption.larvae": "Consumo de larvas",
     "tooltip.preview.ants": "hormigas",
     "tooltip.preview.queens": "reinas",
     "tooltip.preview.production.food": "Producción de alimento",
