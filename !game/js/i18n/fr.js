@@ -862,3 +862,40 @@ I18N.register("fr", {
     "research.science.professor.action": "Former des professeurs",
     "research.science.professor.hint": "Nécessite des places libres dans un laboratoire.",
 });
+
+
+/* ---------- Research page: complete localization ---------- */
+I18N.register("fr", {
+    "research.page.colony": "LA COLONIE",
+    "research.page.resources": "Ressources",
+    "research.page.sharedStock": "Réserves communes de votre colonie",
+    "research.page.fp": "Points de recherche",
+    "research.page.fpRate": "+0,00 PR/s",
+    "research.page.food": "Nourriture",
+    "research.page.larvae": "Larves",
+    "research.page.ants": "Fourmis",
+    "research.page.colonyStock": "Réserves de la colonie",
+    "research.page.availableWorkers": "Main-d’œuvre disponible",
+    "research.page.overview": "Aperçu scientifique",
+    "research.page.buildings": "Bâtiments scientifiques",
+    "research.page.buildingsDetail": "Écoles, universités et laboratoires",
+    "research.page.staff": "Personnel scientifique",
+    "research.page.staffDetail": "Élèves, étudiants et professeurs",
+    "research.page.training": "Formations en cours",
+    "research.page.trainingDetail": "Une formation terminée débloque la production",
+    "research.page.sections": "Domaines de recherche",
+    "research.page.science": "Sciences",
+    "research.page.tree": "Arbre de recherche",
+    "research.page.later": "Plus tard",
+    "research.page.scienceEyebrow": "CONSTRUCTION ET FORMATION",
+    "research.page.scienceNote": "Développez votre chaîne de production scientifique.",
+    "research.page.chain": "Ordre de la chaîne de production scientifique",
+    "research.page.progress": "PROGRESSION",
+    "research.page.processes": "0 processus",
+    "research.page.emptyTitle": "Aucune formation en cours",
+    "research.page.emptyDesc": "Vos formations en cours, leur progression et leur temps restant apparaîtront ici.",
+    "research.page.preparing": "EN PRÉPARATION",
+    "research.page.outlook": "L’arbre de recherche",
+    "research.page.outlookDesc": "De nouvelles découvertes, spécialisations et améliorations seront ajoutées dans une prochaine mise à jour.",
+    "research.page.unavailable": "Pas encore disponible"
+});
