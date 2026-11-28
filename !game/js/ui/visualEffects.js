@@ -99,8 +99,13 @@ function triggerTrophy()
     Effekt: Einzelnes Konfetti
 ========================= */
 
+let activeConfettiCount = 0;
+const MAX_ACTIVE_CONFETTI = 60;
+
 function createSingleConfetti()
 {
+    if (activeConfettiCount >= MAX_ACTIVE_CONFETTI) return;
+
     const colors = ["#c6a700", "#ffffff", "#b08d57"];
 
     const confetti = document.createElement("div");
@@ -111,10 +116,12 @@ function createSingleConfetti()
     confetti.style.transform = `rotate(${Math.random() * 360}deg)`;
 
     document.body.appendChild(confetti);
+    activeConfettiCount++;
 
     if (typeof confetti.animate !== "function")
     {
         confetti.remove();
+        activeConfettiCount--;
         return;
     }
 
@@ -135,10 +142,16 @@ function createSingleConfetti()
         }
     );
 
-    animation.onfinish = () =>
+    let released = false;
+    const release = () =>
     {
+        if (released) return;
+        released = true;
         confetti.remove();
+        activeConfettiCount = Math.max(0, activeConfettiCount - 1);
     };
+    animation.onfinish = release;
+    animation.oncancel = release;
 }
 
 
@@ -146,12 +159,24 @@ function createSingleConfetti()
     Effekt: Konfetti-Regen
 ========================= */
 
+let confettiInterval = null;
+let confettiEndAt = 0;
+
 function triggerConfetti(durationMs = 2500)
 {
-    const interval = setInterval(createSingleConfetti, 10);
+    confettiEndAt = Math.max(confettiEndAt, Date.now() + Math.max(0, durationMs));
+    if (confettiInterval !== null) return;
 
-    setTimeout(() =>
+    // Ein gemeinsamer, begrenzter Konfetti-Regen statt eines Intervalls pro Erfolg.
+    confettiInterval = setInterval(() =>
     {
-        clearInterval(interval);
-    }, durationMs);
+        if (Date.now() >= confettiEndAt)
+        {
+            clearInterval(confettiInterval);
+            confettiInterval = null;
+            return;
+        }
+
+        createSingleConfetti();
+    }, 25);
 }
