@@ -106,6 +106,13 @@ const CardBuilder = (function ()
         I18N.renderInto(node, text);
     }
 
+    // Aktionslabels enthalten nur Klartext/Übersetzungen. Direktes textContent
+    // verhindert, dass die Labels durch die allgemeine Rich-Text-Auflösung leer bleiben.
+    function setActionLabel(node, spec)
+    {
+        if (node) { node.textContent = toText(spec); }
+    }
+
     function create(tag, className, parent, attributes)
     {
         const node = document.createElement(tag);
@@ -503,18 +510,18 @@ const CardBuilder = (function ()
             const completed = Math.max(0, Math.min(Number(queueProgress.completed) || 0, Number(queueProgress.total) || 0));
             const total = Math.max(1, Number(queueProgress.total) || 1);
             nodes.buttonProgress.style.width = `${completed / total * 100}%`;
-            setText(nodes.buttonLabel, { key: queueProgress.key, params: { completed, total } });
+            setActionLabel(nodes.buttonLabel, { key: queueProgress.key, params: { completed, total } });
         }
         else if (hasTimedProgress)
         {
             const fraction = Math.max(0, Math.min(1, Number(queueProgress.fraction) || 0));
             nodes.buttonProgress.style.width = `${fraction * 100}%`;
-            setText(nodes.buttonLabel, queueProgress.key ? { key: queueProgress.key } : label);
+            setActionLabel(nodes.buttonLabel, queueProgress.key ? { key: queueProgress.key } : label);
         }
         else
         {
             nodes.buttonProgress.style.width = "0%";
-            setText(nodes.buttonLabel, label);
+            setActionLabel(nodes.buttonLabel, label);
         }
         nodes.button.disabled = state !== "available";
 
@@ -526,7 +533,7 @@ const CardBuilder = (function ()
             nodes.toggleButton.hidden = !toggleVisible;
             if (toggleVisible)
             {
-                setText(nodes.toggleButtonLabel, entry.toggleAction.label);
+                setActionLabel(nodes.toggleButtonLabel, entry.toggleAction.label);
                 nodes.toggleButton.disabled = false;
             }
         }
