@@ -215,7 +215,8 @@ function sanitizeLoadedState()
     structures.broodChamberLevel = Math.max(1, Math.min(BROOD_CHAMBER_UPGRADE_MAX_LEVEL, integerOr(structures.broodChamberLevel, 1)));
     structures.constructionLevel = Math.max(0, Math.min(BALANCE.builder.maxBuilders, structures.constructionLevel));
 
-    const research = state.research || (state.research = {});
+    if (!state.research || typeof state.research !== "object") state.research = {};
+    const research = state.research;
     research.storageRoomUpgradeLevel = Math.max(1, Math.min(STORAGE_ROOM_UPGRADE_MAX_LEVEL, integerOr(research.storageRoomUpgradeLevel, 1)));
     research.broodChamberUpgradeLevel = Math.max(1, Math.min(BROOD_CHAMBER_UPGRADE_MAX_LEVEL, integerOr(research.broodChamberUpgradeLevel, 1)));
     research.constructionChamberLevel = Math.max(1, Math.min(BALANCE.builder.maxBuilders, integerOr(research.constructionChamberLevel, 1)));
