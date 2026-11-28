@@ -6,13 +6,13 @@
 
     <!-- Eine zentrale Version für alle Skripte und Stylesheets. -->
     <script>
-        document.write('<script src="!game/js/cacheVersion.js?v=' + Date.now() + '"><\\/script>');
+        document.write('<script src="!game/js/cacheVersion.js?v=' + Date.now() + '"><\/script>');
     </script>
     <script>
         (() => {
             const version = encodeURIComponent(window.GAME_CACHE_VERSION);
-            const script = path => `<script src="${path}?v=${version}"><\\/script>`;
-            const deferredScript = path => `<script defer src="${path}?v=${version}"><\\/script>`;
+            const script = path => `<script src="${path}?v=${version}"><\/script>`;
+            const deferredScript = path => `<script defer src="${path}?v=${version}"><\/script>`;
             const stylesheet = path => `<link rel="stylesheet" href="${path}?v=${version}">`;
 
             document.write(
