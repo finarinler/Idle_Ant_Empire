@@ -120,8 +120,7 @@ function gameTick()
     updateExpedition();
     updateScoutAutomation();
 
-    // Die Wirtschaft läuft weiterhin mit 100 ms. Die aufwendige DOM-/Karten-
-    // Aktualisierung reicht alle 300 ms und reduziert unnötige Renderarbeit.
+    // Die Wirtschaft läuft mit 100 ms, Ressourcenanzeigen mit 300 ms und Karten mit 1 s.
     if (GameState.time.ticks % 3 === 0)
     {
         updateResources({ skipCardUpdate: true });
