@@ -16,14 +16,22 @@ function updateExpeditionButtonState()
         DOM.expeditionBtn.setAttribute("aria-disabled", String(locked));
         DOM.expeditionBtn.classList.toggle("scout-locked", isScoutAutomationOn());
 
+        const actionBar = DOM.expeditionBtn.closest(".action-bar");
         if (isScoutAutomationOn())
         {
-            DOM.expeditionBtn.title = I18N.tPlain("expedition.scoutLockedTitle");
+            // Gestalteter Tooltip statt des nativen weißen Browser-Titels.
+            if (actionBar)
+            {
+                actionBar.dataset.tooltip = I18N.tPlain("expedition.scoutLockedTitle");
+                actionBar.classList.add("scout-tooltip-active");
+            }
         }
-        else
+        else if (actionBar)
         {
-            DOM.expeditionBtn.removeAttribute("title");
+            delete actionBar.dataset.tooltip;
+            actionBar.classList.remove("scout-tooltip-active");
         }
+        DOM.expeditionBtn.removeAttribute("title");
     }
 
     if (DOM.expeditionText)
