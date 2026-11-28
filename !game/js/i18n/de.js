@@ -815,7 +815,7 @@ I18N.register("de", {
 
 
 I18N.register("de", {
-    "changelog.entry.unitBalanceUpdated": "Einheiten-Balance angepasst."
+    "changelog.entry.unitBalanceUpdated": "Einheiten-Balance angepasst.",
 
     /* ---------- Forschungszentrum: Wissenschaftskette ---------- */
     "research.science.type.building": "Gebäude · Stufe {tier}",
