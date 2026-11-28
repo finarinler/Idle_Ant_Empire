@@ -1,9 +1,7 @@
 /* =========================================================
    Idle Ant Empire — Forschungszentrum
    Karten-Daten der Wissenschaftskette (Schule → Universität → Labor).
-   Die Oberfläche steht in research/research.html, die Karten erzeugt der
-   gemeinsame CardBuilder. Bau- und Ausbildungsfunktionen folgen später;
-   bis dahin zeigen die Karten ehrlich „Noch nicht verfügbar“.
+   Alle sichtbaren Texte werden über I18N aus den sechs Sprachdateien geladen.
 ========================================================= */
 
 (() =>
@@ -11,55 +9,58 @@
     "use strict";
 
     const SOON = "missing"; // Karte normal dargestellt, Button deaktiviert
+    const t = key => I18N.t(key);
 
-    function building(id, icon, tier, name, desc, max, productionLabel, production, capacityLabel, capacityNoun)
+    function building(id, icon, tier, key, max, productionLabelKey)
     {
+        const base = `research.science.${key}`;
         return {
             id: `science-${id}`,
             icon,
-            type: `Gebäude · Stufe ${tier}`,
-            name,
-            desc,
+            type: t("research.science.type.building").replace("{tier}", tier),
+            name: t(`${base}.name`),
+            desc: t(`${base}.desc`),
             count: { value: "0", max },
             stats: [
-                { label: productionLabel, value: production },
-                { label: "Kapazität", value: `0 ${capacityNoun}` }
+                { label: t(productionLabelKey), value: t(`${base}.production`) },
+                { label: t("research.science.capacity"), value: `0 ${t(`${base}.capacity`)}` }
             ],
-            costLabel: "Baukosten",
-            cost: "Noch nicht verfügbar",
-            action: { label: `${name} bauen`, keepLabel: true },
-            status: () => ({ state: SOON, hint: "Baufunktion folgt..." })
+            costLabel: t("research.science.cost.build"),
+            cost: t("research.science.unavailable"),
+            action: { label: t(`${base}.action`), keepLabel: true },
+            status: () => ({ state: SOON, hint: t("research.science.building.status") })
         };
     }
 
-    function scientist(id, icon, tier, name, desc, perUnitLabel, perUnit, cost, action, hint)
+    function scientist(id, icon, tier, key)
     {
+        const base = `research.science.${key}`;
         return {
             id: `science-${id}`,
             icon,
             symbolClass: "is-scientist",
-            type: `Einheit · Stufe ${tier}`,
-            name,
-            desc,
+            type: t("research.science.type.unit").replace("{tier}", tier),
+            name: t(`${base}.name`),
+            desc: t(`${base}.desc`),
             count: { value: "0", max: "0" },
             stats: [
-                { label: perUnitLabel, value: perUnit, tone: "positive" },
-                { label: "Freie Plätze", value: "0", tone: "positive" }
+                { label: t(`${base}.productionLabel`), value: t(`${base}.production`), tone: "positive" },
+                { label: t("research.science.freePlaces"), value: "0", tone: "positive" }
             ],
-            costLabel: "Ausbildungskosten",
-            cost,
-            action: { label: action, keepLabel: true },
-            status: () => ({ state: SOON, hint })
+            costLabel: t("research.science.cost.training"),
+            cost: t(`${base}.cost`),
+            action: { label: t(`${base}.action`), keepLabel: true },
+            status: () => ({ state: SOON, hint: t(`${base}.hint`) })
         };
     }
 
     CardBuilder.register("research-science", [
-        building("school", "⌂", "I", "Schule", "Bildet neue Schüler aus und schafft Ausbildungsplätze.", "20", "FP-Produktion", "0 FP/s", "", "Schülerplätze"),
-        building("university", "⌂", "II", "Universität", "Produziert Forschungspunkte und bildet Studenten aus.", "10", "Gebäudeproduktion", "+0,1 FP/s", "", "Studentenplätze"),
-        building("lab", "⚗", "III", "Labor", "Ein spezialisiertes Gebäude für die höchste Ausbildungsstufe.", "5", "Gebäudeproduktion", "+0,3 FP/s", "", "Professorenplätze"),
-        scientist("pupil", "♙", "I", "Schüler", "Deine erste direkte Quelle für Forschungspunkte.", "Produktion pro Schüler", "+0,1 FP/s", "Ameisen · Nahrung", "Schüler ausbilden", "Benötigt einen freien Platz in einer Schule."),
-        scientist("student", "♟", "II", "Studenten", "Vertiefen das Wissen und steigern die FP-Produktion.", "Produktion pro Student", "+0,2 FP/s", "FP · Nahrung · Schüler", "Studenten ausbilden", "Benötigt freie Plätze an einer Universität."),
-        scientist("professor", "♜", "III", "Professoren", "Die erfahrensten Köpfe deines Ameisenreichs.", "Produktion pro Professor", "+0,5 FP/s", "FP · Nahrung · Studenten", "Professoren ausbilden", "Benötigt freie Plätze in einem Labor.")
+        building("school", "⌂", "I", "school", "20", "research.science.production.fp"),
+        building("university", "⌂", "II", "university", "10", "research.science.production.building"),
+        building("lab", "⚗", "III", "lab", "5", "research.science.production.building"),
+        scientist("pupil", "♙", "I", "pupil"),
+        scientist("student", "♟", "II", "student"),
+        scientist("professor", "♜", "III", "professor")
     ]);
 
     // Die Bereichsnavigation innerhalb der Forschungsseite scrollt nur, ohne die URL zu ändern.
