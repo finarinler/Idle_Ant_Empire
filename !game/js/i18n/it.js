@@ -543,7 +543,7 @@ I18N.register("it", {
     "achievement.purchasedAnts1000.title": "Mille formiche addestrate",
     "achievement.purchasedAnts1000.locked": "{goal} formiche normali addestrate in totale",
     "achievement.purchasedAnts1000.unlocked": "{goal} formiche normali addestrate in totale",
-    "achievement.purchasedAnts1000.reward": "Ricompensa: ogni formica acquistata attualmente presente produce +0,1 F/s"
+    "achievement.purchasedAnts1000.reward": "Ricompensa: ogni formica addestrata manualmente attualmente presente produce +0,1 F/s"
 });
 
 
