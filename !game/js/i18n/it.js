@@ -112,7 +112,7 @@ I18N.register("it", {
     "card.label.cost": "Costo",
     "card.stat.bought": "Acquistate",
     "card.stat.foodProduction": "Produzione",
-    "card.stat.foodProductionPerAnt": "Produzione per formica acquistata",
+    "card.stat.foodProductionPerAnt": "Produzione per formica addestrata manualmente",
     "card.stat.totalProduction": "Produzione totale",
     "card.stat.foodConsumption": "Consumo",
     "card.stat.larvaeProduction": "Produzione",
