@@ -22,7 +22,7 @@
     window.__IDLE_ANT_MAINTENANCE_STARTED__ = true;
     // Muss mit ?v=... in den <script>-Tags (index.html, game.html, maintenance.html) übereinstimmen,
     // damit Browser/GitHub-Pages-Cache (ca. 10 Min.) nach einem Update kein altes Skript ausliefern.
-    const SCRIPT_VERSION = "20261126c";
+    const SCRIPT_VERSION = window.GAME_CACHE_VERSION || "dev";
     window.IDLE_ANT_MAINTENANCE_VERSION = SCRIPT_VERSION;
 
     const POLL_MS = 5000, TICK_MS = 250, FETCH_TIMEOUT_MS = 8000;
