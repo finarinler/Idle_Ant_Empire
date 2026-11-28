@@ -14,7 +14,7 @@
 {
     "use strict";
 
-    const MAX_ITERATIONS = 2000000;
+    const MAX_ITERATIONS = 100000;
 
     /* ---------- Hilfen ---------- */
 
