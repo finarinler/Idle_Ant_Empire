@@ -10,6 +10,9 @@
     function initGameNavigation()
     {
         const nav = document.querySelector(".game-navigation");
+        const navToggle = document.getElementById("game-navigation-toggle");
+        const navItems = document.getElementById("game-navigation-items");
+        const gameShell = nav?.closest(".game-shell");
         const header = document.querySelector(".sticky-top");
 
         // Die Navigation bleibt direkt unter dem tatsächlich sichtbaren Header.
@@ -36,6 +39,39 @@
         const optionsPanel = document.getElementById("options-menu");
         const achievementPanel = document.getElementById("achievement-container");
         const logPanel = document.getElementById("log-container");
+
+        // Auf Mobilgeräten startet das Menü standardmäßig geschlossen.
+        // Die letzte Auswahl bleibt lokal erhalten.
+        const navigationStorageKey = "idleAntEmpireNavigationCollapsed";
+        function setNavigationCollapsed(collapsed, persist = true)
+        {
+            if (!nav || !navToggle || !navItems) return;
+            nav.classList.toggle("is-collapsed", collapsed);
+            if (gameShell) gameShell.classList.toggle("navigation-collapsed", collapsed);
+            navItems.hidden = collapsed;
+            navToggle.setAttribute("aria-expanded", collapsed ? "false" : "true");
+
+            if (persist)
+            {
+                try { localStorage.setItem(navigationStorageKey, collapsed ? "1" : "0"); }
+                catch (error) { /* Navigation funktioniert auch ohne lokalen Speicher. */ }
+            }
+        }
+
+        if (nav && navToggle && navItems)
+        {
+            let savedState = null;
+            try { savedState = localStorage.getItem(navigationStorageKey); }
+            catch (error) { /* Auf mobilen Browsern kann Speicher gesperrt sein. */ }
+            const initiallyCollapsed = savedState === null
+                ? window.matchMedia("(max-width: 800px)").matches
+                : savedState === "1";
+            setNavigationCollapsed(initiallyCollapsed, false);
+            navToggle.addEventListener("click", () =>
+            {
+                setNavigationCollapsed(!nav.classList.contains("is-collapsed"));
+            });
+        }
 
         if (!nav || !navButtons.length || !views.length)
         {
@@ -100,6 +136,10 @@
                     unlocked: Boolean(achievements.firstSteps),
                     hint: I18N.t("nav.hint.firstSteps")
                 },
+                prestige: {
+                    unlocked: false,
+                    hint: I18N.t("nav.hint.comingSoon")
+                },
                 statistics: {
                     unlocked: false,
                     hint: I18N.t("nav.hint.underRevision")
@@ -126,7 +166,8 @@
                     // Eigener Tooltip im Spiel-Design statt des nativen Browser-Titels.
                     button.dataset.tooltip = gate.hint;
                     button.setAttribute("aria-description", gate.hint);
-                    button.removeAttribute("title");
+                    // Nativer Tooltip als zuverlässiger Fallback, falls der eigene Tooltip
+                    // durch scrollende/überlaufende Navigationscontainer abgeschnitten wird.\n                    button.title = gate.hint;
                 }
 
                 const activeView = views.find(view => view.dataset.gameViewPanel === name);
@@ -146,6 +187,7 @@
         {
             if (button.getAttribute("aria-disabled") === "true") return;
             showView(button.dataset.gameView);
+            if (window.matchMedia("(max-width: 800px)").matches) setNavigationCollapsed(true);
         }));
 
         document.querySelectorAll("[data-game-view-target]").forEach(button =>

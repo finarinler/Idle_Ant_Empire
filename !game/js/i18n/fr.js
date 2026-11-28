@@ -8,6 +8,7 @@ I18N.register("fr", {
 
     /* ---------- Seitenbereiche (alpha-v0.00.006c) ---------- */
     "nav.aria": "Sections du jeu",
+    "nav.menu": "Navigation",
     "nav.expeditions": "Expéditions",
     "nav.units": "Unités",
     "nav.structures": "Bâtiments",
@@ -15,6 +16,7 @@ I18N.register("fr", {
     "nav.military": "Armée",
     "nav.logbook": "Journal de bord",
     "nav.achievements": "Succès",
+    "nav.prestige": "Prestige",
     "nav.statistics": "Statistiques",
     "nav.options": "Options",
     "expedition.eyebrow": "EXPLORATION & BUTIN",
@@ -98,17 +100,19 @@ I18N.register("fr", {
     "loading.scriptError": "Échec du chargement de\u00a0: {path}",
 
     /* ---------- Ressources ---------- */
-    "resource.food": "Nourriture (F)",
+    "resource.food": "Nourriture ([[F]])",
     "resource.maxRate": "Max.",
-    "resource.larvae": "Larves (L)",
+    "resource.larvae": "Larves ([[L]])",
 
     /* ---------- Interface générale ---------- */
     "card.type.unitBasic": "Unité · Basique",
     "card.type.unitElite": "Unité · Élite",
     "card.type.structureBasic": "Bâtiment · Basique",
+    "card.type.structureElite": "Bâtiment · Élite",
     "card.label.cost": "Coût",
     "card.stat.bought": "Achetées",
     "card.stat.foodProduction": "Production",
+    "card.stat.foodProductionPerAnt": "Production par fourmi entraînée manuellement",
     "card.stat.totalProduction": "Production totale",
     "card.stat.foodConsumption": "Consommation",
     "card.stat.larvaeProduction": "Production",
@@ -143,10 +147,10 @@ I18N.register("fr", {
     "expedition.scoutLockedTitle": "L’éclaireuse mène les expéditions automatiquement.",
 
     /* ---------- Unités ---------- */
-    "unit.ant.name": "Fourmi (A)",
+    "unit.ant.name": "Fourmi ([[A]])",
     "unit.ant.desc": "Récolte de la nourriture pour ta colonie.",
     "unit.ant.buy": "Acheter une fourmi",
-    "unit.queen.name": "Reine (Q)",
+    "unit.queen.name": "Reine ([[Q]])",
     "unit.queen.desc": "Pond les larves dont naissent de nouvelles fourmis.",
     "unit.queen.buy": "Acheter une reine",
     "unit.scout.name": "Éclaireuse",
@@ -432,7 +436,7 @@ I18N.register("fr", {
     "structure.housing.name": "Chambre d'habitation",
     "structure.housing.desc": "Offre de l'espace de vie à tes fourmis.",
     "structure.housingUpgrade.name": "Amélioration des logements",
-    "structure.housingUpgrade.desc": "Améliore toutes les chambres à la fois.\nLes niveaux peuvent être sautés.",
+    "structure.housingUpgrade.desc": "Améliore toutes les chambres d’habitation.\nChaque niveau doit être recherché.",
     "structure.housingUpgrade.target": "Objectif : niveau {level}",
     "structure.mushroomFarm.name": "Champignonnière",
     "structure.mushroomFarm.desc": "Produit de la nourriture.\nLes collecteurs augmentent la production totale.",
@@ -539,7 +543,7 @@ I18N.register("fr", {
     "achievement.purchasedAnts1000.title": "Mille fourmis entraînées",
     "achievement.purchasedAnts1000.locked": "{goal} fourmis normales entraînées au total",
     "achievement.purchasedAnts1000.unlocked": "{goal} fourmis normales entraînées au total",
-    "achievement.purchasedAnts1000.reward": "Récompense : chaque fourmi achetée actuellement présente produit +0,1 F/s"
+    "achievement.purchasedAnts1000.reward": "Récompense : chaque fourmi entraînée manuellement actuellement présente produit +0,1 F/s"
 });
 
 
@@ -619,7 +623,9 @@ I18N.register("fr", {
     "changelog.entry.storageBroodBuildTime": "La chambre de stockage et la chambre de couvain nécessitent chacune exactement 15 minutes de construction avec un bâtisseur.",
     "changelog.entry.broodExpertRebalance": "Experte en couvain ajustée.",
     "changelog.entry.hideCappedCostProgress": "Le coût et la barre de progression sont masqués pour les unités et les bâtiments ayant atteint leur maximum.",
-    "tooltip.preview.expectedProduction": "Augmentation de production prévue",
+    "tooltip.preview.expectedProduction": "Production",
+    "tooltip.preview.expectedConsumption": "Consommation",
+    "tooltip.preview.expectedTime": "Durée",
     "tooltip.preview.expectedCosts": "Coûts prévus",
     "tooltip.preview.expectedDuration": "Durée prévue",
     "tooltip.preview.effect": "Effet supplémentaire",
@@ -628,6 +634,10 @@ I18N.register("fr", {
     "changelog.entry.actionPreview": "Les info-bulles dynamiques affichent les effets, les coûts totaux et la durée des actions simples et des lots 10×, 25× et MAX.",
     "changelog.entry.housingCostScaling": "Coût des chambres d’habitation ajusté.",
     "changelog.entry.strayAntHousing": "Les fourmis égarées ne rejoignent la colonie que si l’espace disponible est suffisant.",
+    "changelog.entry.builderUpkeepDisplay": "La consommation de nourriture est désormais affichée sur la carte du bâtisseur.",
+    "changelog.entry.collapsibleNavigation": "La navigation peut désormais être dépliée et repliée à l’aide du bouton en forme de mandibules.",
+    "changelog.entry.maxBuildSlot": "Le bouton MAX est désactivé lorsque l’emplacement de construction requis est occupé.",
+    "changelog.entry.goldResourceAbbreviations": "Les abréviations des ressources et des unités sont désormais mises en évidence en doré dans les affichages et les noms.",
     "tooltip.preview.production.food": "Production de nourriture",
     "tooltip.preview.production.larvae": "Production de larves",
     "tooltip.preview.consumption.food": "Consommation de nourriture",
@@ -653,5 +663,163 @@ I18N.register("fr", {
 I18N.register("fr", {
     "options.tooltips": "Info-bulles d’action",
     "options.tooltipsDescription": "Afficher les info-bulles d’action avec les effets, les variations de production et les coûts",
+    "changelog.entry.tooltipsUpdated": "Info-bulles mises à jour.",
+    "changelog.entry.layoutUpdated": "Mise en page revue.",
     "changelog.entry.actionPreview": "Les info-bulles affichent désormais les variations de production prévues et peuvent être activées ou désactivées dans les options.",
+});
+
+
+/* ---------- alpha-v0.00.007d ---------- */
+I18N.register("fr", {
+});
+
+/* ---------- Queue completion counters ---------- */
+I18N.register("fr", {
+    "queue.progress.training": "{completed}/{total} formées",
+    "queue.progress.build": "{completed}/{total} construits"
+});
+
+I18N.register("fr", {
+    "changelog.entry.queueProgress": "Les files d’entraînement et de construction affichent désormais la progression terminée."
+});
+
+
+/* ---------- Neue Erfolge und Erfolgspunkte ---------- */
+I18N.register("fr", {
+    "achievements.cat.ep": "Jalons de PA",
+    "achievementPoints.current": "Points de réussite actuels",
+    "achievementPoints.lifetime": "Total cumulé",
+    "statistics.totalAchievementPoints": "Total des points de réussite obtenus",
+    "achievements.series.foodReserves": "Réserves de nourriture",
+    "achievements.series.larvaeReserves": "Réserves de larves",
+    "achievementPoints.reward": "+{points} PA",
+    "changelog.entry.achievementPointsAdded": "Nouveaux succès et points de réussite ajoutés.",
+    "achievement.foodReserve1000.title": "Un garde-manger bien rempli",
+    "achievement.foodReserve1000.locked": "Détenir au moins {goal} nourriture en même temps.",
+    "achievement.foodReserve1000.unlocked": "Vous détenez au moins {goal} nourriture.",
+    "achievement.foodReserve1000.reward": "—",
+    "achievement.foodReserve10000.title": "Le stock déborde",
+    "achievement.foodReserve10000.locked": "Détenir au moins {goal} nourriture en même temps.",
+    "achievement.foodReserve10000.unlocked": "Vous détenez au moins {goal} nourriture.",
+    "achievement.foodReserve10000.reward": "—",
+    "achievement.larvaeReserve100.title": "Petite réserve de larves",
+    "achievement.larvaeReserve100.locked": "Détenir au moins {goal} larves en même temps.",
+    "achievement.larvaeReserve100.unlocked": "Vous détenez au moins {goal} larves.",
+    "achievement.larvaeReserve100.reward": "—",
+    "achievement.larvaeReserve500.title": "Une mer de larves",
+    "achievement.larvaeReserve500.locked": "Détenir au moins {goal} larves en même temps.",
+    "achievement.larvaeReserve500.unlocked": "Vous détenez au moins {goal} larves.",
+    "achievement.larvaeReserve500.reward": "—",
+    "achievement.queenCourt250.title": "Cour royale",
+    "achievement.queenCourt250.locked": "Détenir au moins {goal} reines en même temps.",
+    "achievement.queenCourt250.unlocked": "Vous détenez au moins {goal} reines.",
+    "achievement.queenCourt250.reward": "—",
+    "achievement.queenEmpire500.title": "Un royaume de reines",
+    "achievement.queenEmpire500.locked": "Détenir au moins {goal} reines en même temps.",
+    "achievement.queenEmpire500.unlocked": "Vous détenez au moins {goal} reines.",
+    "achievement.queenEmpire500.reward": "—",
+    "achievement.collectorHarvest500.title": "Récolteuses diligentes",
+    "achievement.collectorHarvest500.locked": "Détenir au moins {goal} cueilleuses de champignons en même temps.",
+    "achievement.collectorHarvest500.unlocked": "Vous détenez au moins {goal} cueilleuses de champignons.",
+    "achievement.collectorHarvest500.reward": "—",
+    "achievement.collectorHarvest1000.title": "La grande récolte",
+    "achievement.collectorHarvest1000.locked": "Détenir au moins {goal} cueilleuses de champignons en même temps.",
+    "achievement.collectorHarvest1000.unlocked": "Vous détenez au moins {goal} cueilleuses de champignons.",
+    "achievement.collectorHarvest1000.reward": "—",
+    "achievement.mushroomFarmSettlement500.title": "Village de fermes à champignons",
+    "achievement.mushroomFarmSettlement500.locked": "Construire un total de {goal} fermes à champignons.",
+    "achievement.mushroomFarmSettlement500.unlocked": "Vous avez construit un total de {goal} fermes à champignons.",
+    "achievement.mushroomFarmSettlement500.reward": "—",
+    "achievement.mushroomFarmMetropolis1000.title": "Métropole de fermes à champignons",
+    "achievement.mushroomFarmMetropolis1000.locked": "Construire un total de {goal} fermes à champignons.",
+    "achievement.mushroomFarmMetropolis1000.unlocked": "Vous avez construit un total de {goal} fermes à champignons.",
+    "achievement.mushroomFarmMetropolis1000.reward": "—",
+    "achievement.purchasedAnts2000.title": "Tout un essaim",
+    "achievement.purchasedAnts2000.locked": "Former un total de {goal} fourmis normales.",
+    "achievement.purchasedAnts2000.unlocked": "Vous avez formé un total de {goal} fourmis normales.",
+    "achievement.purchasedAnts2000.reward": "—",
+    "achievement.purchasedAnts5000.title": "Une colonie inarrêtable",
+    "achievement.purchasedAnts5000.locked": "Former un total de {goal} fourmis normales.",
+    "achievement.purchasedAnts5000.unlocked": "Vous avez formé un total de {goal} fourmis normales.",
+    "achievement.purchasedAnts5000.reward": "—",
+    "achievement.expeditionColony2500.title": "Colonie voyageuse",
+    "achievement.expeditionColony2500.locked": "Terminer un total de {goal} expéditions.",
+    "achievement.expeditionColony2500.unlocked": "Vous avez terminé un total de {goal} expéditions.",
+    "achievement.expeditionColony2500.reward": "—",
+    "achievement.expeditionWorld5000.title": "Exploration mondiale",
+    "achievement.expeditionWorld5000.locked": "Terminer un total de {goal} expéditions.",
+    "achievement.expeditionWorld5000.unlocked": "Vous avez terminé un total de {goal} expéditions.",
+    "achievement.expeditionWorld5000.reward": "—",
+    "achievement.criticalFortune500.title": "Maître de la chance",
+    "achievement.criticalFortune500.locked": "Obtenir {goal} succès critiques en expédition.",
+    "achievement.criticalFortune500.unlocked": "Vous avez obtenu {goal} succès critiques en expédition.",
+    "achievement.criticalFortune500.reward": "—",
+    "achievement.criticalFortune1000.title": "Chance incroyable",
+    "achievement.criticalFortune1000.locked": "Obtenir {goal} succès critiques en expédition.",
+    "achievement.criticalFortune1000.unlocked": "Vous avez obtenu {goal} succès critiques en expédition.",
+    "achievement.criticalFortune1000.reward": "—",
+    "achievement.colonyRescuer25.title": "Sauveur de la colonie",
+    "achievement.colonyRescuer25.locked": "Trouver un total de {goal} fourmis égarées en expédition.",
+    "achievement.colonyRescuer25.unlocked": "Vous avez trouvé un total de {goal} fourmis égarées en expédition.",
+    "achievement.colonyRescuer25.reward": "—",
+    "achievement.epFirstSpark5.title": "La première étincelle",
+    "achievement.epFirstSpark5.locked": "Obtenir un total de {goal} points de réussite.",
+    "achievement.epFirstSpark5.unlocked": "Vous avez obtenu un total de {goal} points de réussite.",
+    "achievement.epFirstSpark5.reward": "Jalon de progression uniquement – aucune récompense en PA.",
+    "achievement.epMore10.title": "De plus en plus",
+    "achievement.epMore10.locked": "Obtenir un total de {goal} points de réussite.",
+    "achievement.epMore10.unlocked": "Vous avez obtenu un total de {goal} points de réussite.",
+    "achievement.epMore10.reward": "Jalon de progression uniquement – aucune récompense en PA.",
+    "achievement.epOnTrack25.title": "Sur la bonne voie",
+    "achievement.epOnTrack25.locked": "Obtenir un total de {goal} points de réussite.",
+    "achievement.epOnTrack25.unlocked": "Vous avez obtenu un total de {goal} points de réussite.",
+    "achievement.epOnTrack25.reward": "Jalon de progression uniquement – aucune récompense en PA.",
+    "achievement.epSmallTreasure50.title": "Petit trésor",
+    "achievement.epSmallTreasure50.locked": "Obtenir un total de {goal} points de réussite.",
+    "achievement.epSmallTreasure50.unlocked": "Vous avez obtenu un total de {goal} points de réussite.",
+    "achievement.epSmallTreasure50.reward": "Jalon de progression uniquement – aucune récompense en PA.",
+    "achievement.epSuccessful100.title": "Réussi",
+    "achievement.epSuccessful100.locked": "Obtenir un total de {goal} points de réussite.",
+    "achievement.epSuccessful100.unlocked": "Vous avez obtenu un total de {goal} points de réussite.",
+    "achievement.epSuccessful100.reward": "Jalon de progression uniquement – aucune récompense en PA.",
+    "achievement.epBigStep250.title": "Un grand pas",
+    "achievement.epBigStep250.locked": "Obtenir un total de {goal} points de réussite.",
+    "achievement.epBigStep250.unlocked": "Vous avez obtenu un total de {goal} points de réussite.",
+    "achievement.epBigStep250.reward": "Jalon de progression uniquement – aucune récompense en PA.",
+    "achievement.epCollector500.title": "Collectionneur de succès",
+    "achievement.epCollector500.locked": "Obtenir un total de {goal} points de réussite.",
+    "achievement.epCollector500.unlocked": "Vous avez obtenu un total de {goal} points de réussite.",
+    "achievement.epCollector500.reward": "Jalon de progression uniquement – aucune récompense en PA.",
+    "achievement.epLegend1000.title": "Statut légendaire",
+    "achievement.epLegend1000.locked": "Obtenir un total de {goal} points de réussite.",
+    "achievement.epLegend1000.unlocked": "Vous avez obtenu un total de {goal} points de réussite.",
+    "achievement.epLegend1000.reward": "Jalon de progression uniquement – aucune récompense en PA."
+});
+
+
+I18N.register("fr", {
+    "button.alreadyTrained": "Déjà formé",
+    "button.alreadyBuilt": "Déjà construit"
+});
+
+
+/* ---------- Research-gated storage and brood chamber upgrades ---------- */
+I18N.register("fr", {
+    "structure.storageUpgrade.name": "Amélioration de la chambre à réserves",
+    "structure.storageUpgrade.desc": "Augmente le stockage de nourriture de 10 000 par niveau. Chaque niveau doit être recherché.",
+    "structure.broodUpgrade.name": "Amélioration de la chambre d’élevage",
+    "structure.broodUpgrade.desc": "Augmente le stockage de larves de 2 500 par niveau. Chaque niveau doit être recherché.",
+    "structure.capacityUpgrade.target": "Niveau cible : {level}",
+    "status.structureUpgrade.balancePending": "Les coûts et les durées de construction seront définis ultérieurement.",
+    "changelog.entry.storageBroodUpgrades": "Neuf niveaux d’amélioration soumis à la recherche ont été préparés pour les chambres de stockage et d’élevage."
+});
+
+
+I18N.register("fr", {
+    "status.structureUpgrade.requiresBuilding": "La chambre correspondante doit d’abord être construite."
+});
+
+
+I18N.register("fr", {
+    "changelog.entry.unitBalanceUpdated": "Équilibrage des unités ajusté."
 });

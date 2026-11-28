@@ -31,6 +31,8 @@ const GameState = {
         hasNursery: false,
         housingCount: 1,
         housingLevel: 1,
+        storageRoomLevel: 1,
+        broodChamberLevel: 1,
         mushroomFarmCount: 0,
         constructionLevel: 0
     },
@@ -51,6 +53,7 @@ const GameState = {
         broodExpertEnabled: true,
         trainings: {},
         trainingQueues: {},
+        trainingQueueProgress: {},
         unmet: { food: Big(0), larvae: Big(0) }   // nicht erfüllter Verbrauch (kumuliert)
     },
 
@@ -58,7 +61,8 @@ const GameState = {
     construction: {
         free: null,
         builder: null,
-        queues: {}
+        queues: {},
+        queueProgress: {}
     },
 
     stats: {
@@ -67,11 +71,23 @@ const GameState = {
         criticalExpeditionsCount: 0,
         failedExpeditionsCount: 0,
         totalPlayTimeSeconds: 0,
-        totalPurchasedAnts: 0
+        totalPurchasedAnts: 0,
+        currentAchievementPoints: 0,
+        totalAchievementPointsEarned: 0,
+        achievementPointsInitialized: false,
+        achievementPointsIntegrityFixApplied: false,
+        prestigeCount: 0,
+        prestigePoints: 0,
+        totalPrestigePointsEarned: 0
     },
 
     research: {
-        housingUpgrade: false
+        housingUpgrade: false,
+        // Stufe 1 = Grundgebäude; spätere Forschung schaltet die Ausbaustufen 2–10 frei.
+        storageRoomUpgradeLevel: 1,
+        broodChamberUpgradeLevel: 1,
+        // Höchste freigeschaltete Baukammer; Forschung erhöht diesen Wert später stufenweise.
+        constructionChamberLevel: 1
     },
 
     achievements: {
@@ -109,6 +125,35 @@ const GameState = {
         expeditionMisfortune: false,
         expeditionMisfortuneMaster: false,
         expeditionMisfortuneLegend: false,
+
+        // Neue normale Erfolge mit EP
+        foodReserve1000: false,
+        foodReserve10000: false,
+        larvaeReserve100: false,
+        larvaeReserve500: false,
+        queenCourt250: false,
+        queenEmpire500: false,
+        collectorHarvest500: false,
+        collectorHarvest1000: false,
+        mushroomFarmSettlement500: false,
+        mushroomFarmMetropolis1000: false,
+        purchasedAnts2000: false,
+        purchasedAnts5000: false,
+        expeditionColony2500: false,
+        expeditionWorld5000: false,
+        criticalFortune500: false,
+        criticalFortune1000: false,
+        colonyRescuer25: false,
+
+        // Dauerhafte EP-Meilensteine
+        epFirstSpark5: false,
+        epMore10: false,
+        epOnTrack25: false,
+        epSmallTreasure50: false,
+        epSuccessful100: false,
+        epBigStep250: false,
+        epCollector500: false,
+        epLegend1000: false
     },
 
     expedition: {

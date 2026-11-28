@@ -8,6 +8,7 @@ I18N.register("es", {
 
     /* ---------- Seitenbereiche (alpha-v0.00.006c) ---------- */
     "nav.aria": "Secciones del juego",
+    "nav.menu": "Navegación",
     "nav.expeditions": "Expediciones",
     "nav.units": "Unidades",
     "nav.structures": "Edificios",
@@ -15,6 +16,7 @@ I18N.register("es", {
     "nav.military": "Ejército",
     "nav.logbook": "Diario",
     "nav.achievements": "Logros",
+    "nav.prestige": "Prestigio",
     "nav.statistics": "Estadísticas",
     "nav.options": "Opciones",
     "expedition.eyebrow": "EXPLORACIÓN Y BOTÍN",
@@ -98,17 +100,19 @@ I18N.register("es", {
     "loading.scriptError": "Error al cargar: {path}",
 
     /* ---------- Recursos ---------- */
-    "resource.food": "Comida (F)",
+    "resource.food": "Comida ([[F]])",
     "resource.maxRate": "Máx.",
-    "resource.larvae": "Larvas (L)",
+    "resource.larvae": "Larvas ([[L]])",
 
     /* ---------- Interfaz general ---------- */
     "card.type.unitBasic": "Unidad · Básica",
     "card.type.unitElite": "Unidad · Élite",
     "card.type.structureBasic": "Edificio · Básico",
+    "card.type.structureElite": "Edificio · Élite",
     "card.label.cost": "Coste",
     "card.stat.bought": "Compradas",
     "card.stat.foodProduction": "Producción",
+    "card.stat.foodProductionPerAnt": "Producción por hormiga entrenada manualmente",
     "card.stat.totalProduction": "Producción total",
     "card.stat.foodConsumption": "Consumo",
     "card.stat.larvaeProduction": "Producción",
@@ -143,10 +147,10 @@ I18N.register("es", {
     "expedition.scoutLockedTitle": "La exploradora realiza las expediciones automáticamente.",
 
     /* ---------- Unidades ---------- */
-    "unit.ant.name": "Hormiga (A)",
+    "unit.ant.name": "Hormiga ([[A]])",
     "unit.ant.desc": "Recolecta comida para tu colonia.",
     "unit.ant.buy": "Comprar hormiga",
-    "unit.queen.name": "Reina (Q)",
+    "unit.queen.name": "Reina ([[Q]])",
     "unit.queen.desc": "Pone las larvas de las que nacen nuevas hormigas.",
     "unit.queen.buy": "Comprar reina",
     "unit.scout.name": "Exploradora",
@@ -432,7 +436,7 @@ I18N.register("es", {
     "structure.housing.name": "Cámara de alojamiento",
     "structure.housing.desc": "Ofrece espacio vital para tus hormigas.",
     "structure.housingUpgrade.name": "Mejora de alojamiento",
-    "structure.housingUpgrade.desc": "Mejora todas las cámaras a la vez.\nSe pueden saltar niveles.",
+    "structure.housingUpgrade.desc": "Mejora todas las cámaras de vivienda.\nCada nivel debe investigarse.",
     "structure.housingUpgrade.target": "Objetivo: nivel {level}",
     "structure.mushroomFarm.name": "Granja de hongos",
     "structure.mushroomFarm.desc": "Produce comida.\nLos recolectores aumentan la producción total.",
@@ -539,7 +543,7 @@ I18N.register("es", {
     "achievement.purchasedAnts1000.title": "Mil hormigas entrenadas",
     "achievement.purchasedAnts1000.locked": "{goal} hormigas normales entrenadas en total",
     "achievement.purchasedAnts1000.unlocked": "{goal} hormigas normales entrenadas en total",
-    "achievement.purchasedAnts1000.reward": "Recompensa: cada hormiga comprada que tengas actualmente produce +0,1 F/s"
+    "achievement.purchasedAnts1000.reward": "Recompensa: cada hormiga entrenada manualmente que tengas actualmente produce +0,1 F/s"
 });
 
 
@@ -619,7 +623,9 @@ I18N.register("es", {
     "changelog.entry.storageBroodBuildTime": "La Cámara de Almacenamiento y la Cámara de Cría tardan exactamente 15 minutos cada una en construirse con un Constructor.",
     "changelog.entry.broodExpertRebalance": "Experta en cría ajustada.",
     "changelog.entry.hideCappedCostProgress": "Se ocultan el coste y la barra de progreso de las unidades y edificios que han alcanzado su máximo.",
-    "tooltip.preview.expectedProduction": "Aumento de producción previsto",
+    "tooltip.preview.expectedProduction": "Producción",
+    "tooltip.preview.expectedConsumption": "Consumo",
+    "tooltip.preview.expectedTime": "Tiempo",
     "tooltip.preview.expectedCosts": "Costes previstos",
     "tooltip.preview.expectedDuration": "Duración prevista",
     "tooltip.preview.effect": "Efecto adicional",
@@ -628,6 +634,10 @@ I18N.register("es", {
     "changelog.entry.actionPreview": "Los tooltips dinámicos muestran efectos, costes totales y duración para acciones individuales y lotes de 10×, 25× y MAX.",
     "changelog.entry.housingCostScaling": "Costes de la Cámara de Vivienda ajustados.",
     "changelog.entry.strayAntHousing": "Las hormigas extraviadas solo se unen si hay suficiente espacio disponible.",
+    "changelog.entry.builderUpkeepDisplay": "Ahora se muestra el consumo de comida en la tarjeta del constructor.",
+    "changelog.entry.collapsibleNavigation": "Ahora se puede desplegar y contraer la navegación mediante el control de mandíbulas.",
+    "changelog.entry.maxBuildSlot": "El botón MAX se desactiva cuando el espacio de construcción necesario está ocupado.",
+    "changelog.entry.goldResourceAbbreviations": "Las abreviaturas de recursos y unidades ahora se resaltan en dorado en los indicadores y nombres.",
     "tooltip.preview.production.food": "Producción de alimento",
     "tooltip.preview.production.larvae": "Producción de larvas",
     "tooltip.preview.consumption.food": "Consumo de alimento",
@@ -653,5 +663,163 @@ I18N.register("es", {
 I18N.register("es", {
     "options.tooltips": "Tooltips de acción",
     "options.tooltipsDescription": "Mostrar tooltips de acción con efectos, cambios de producción y costes",
+    "changelog.entry.tooltipsUpdated": "Tooltips actualizados.",
+    "changelog.entry.layoutUpdated": "Diseño actualizado.",
     "changelog.entry.actionPreview": "Los tooltips de acción ahora muestran los cambios de producción previstos y pueden activarse o desactivarse en Opciones.",
+});
+
+
+/* ---------- alpha-v0.00.007d ---------- */
+I18N.register("es", {
+});
+
+/* ---------- Queue completion counters ---------- */
+I18N.register("es", {
+    "queue.progress.training": "{completed}/{total} entrenadas",
+    "queue.progress.build": "{completed}/{total} construidos"
+});
+
+I18N.register("es", {
+    "changelog.entry.queueProgress": "Las colas de entrenamiento y construcción ahora muestran el progreso completado."
+});
+
+
+/* ---------- Neue Erfolge und Erfolgspunkte ---------- */
+I18N.register("es", {
+    "achievements.cat.ep": "Hitos de EP",
+    "achievementPoints.current": "Puntos de logro actuales",
+    "achievementPoints.lifetime": "Total acumulado",
+    "statistics.totalAchievementPoints": "Puntos de logro acumulados",
+    "achievements.series.foodReserves": "Reservas de alimento",
+    "achievements.series.larvaeReserves": "Reservas de larvas",
+    "achievementPoints.reward": "+{points} EP",
+    "changelog.entry.achievementPointsAdded": "Se añadieron nuevos logros y puntos de logro.",
+    "achievement.foodReserve1000.title": "Una despensa bien llena",
+    "achievement.foodReserve1000.locked": "Mantén al menos {goal} de alimento al mismo tiempo.",
+    "achievement.foodReserve1000.unlocked": "Mantienes al menos {goal} de alimento.",
+    "achievement.foodReserve1000.reward": "—",
+    "achievement.foodReserve10000.title": "El almacén rebosa",
+    "achievement.foodReserve10000.locked": "Mantén al menos {goal} de alimento al mismo tiempo.",
+    "achievement.foodReserve10000.unlocked": "Mantienes al menos {goal} de alimento.",
+    "achievement.foodReserve10000.reward": "—",
+    "achievement.larvaeReserve100.title": "Pequeña reserva de larvas",
+    "achievement.larvaeReserve100.locked": "Mantén al menos {goal} larvas al mismo tiempo.",
+    "achievement.larvaeReserve100.unlocked": "Mantienes al menos {goal} larvas.",
+    "achievement.larvaeReserve100.reward": "—",
+    "achievement.larvaeReserve500.title": "Un mar de larvas",
+    "achievement.larvaeReserve500.locked": "Mantén al menos {goal} larvas al mismo tiempo.",
+    "achievement.larvaeReserve500.unlocked": "Mantienes al menos {goal} larvas.",
+    "achievement.larvaeReserve500.reward": "—",
+    "achievement.queenCourt250.title": "Corte real",
+    "achievement.queenCourt250.locked": "Mantén al menos {goal} reinas al mismo tiempo.",
+    "achievement.queenCourt250.unlocked": "Mantienes al menos {goal} reinas.",
+    "achievement.queenCourt250.reward": "—",
+    "achievement.queenEmpire500.title": "Un reino de reinas",
+    "achievement.queenEmpire500.locked": "Mantén al menos {goal} reinas al mismo tiempo.",
+    "achievement.queenEmpire500.unlocked": "Mantienes al menos {goal} reinas.",
+    "achievement.queenEmpire500.reward": "—",
+    "achievement.collectorHarvest500.title": "Recolectoras laboriosas",
+    "achievement.collectorHarvest500.locked": "Mantén al menos {goal} recolectoras de hongos al mismo tiempo.",
+    "achievement.collectorHarvest500.unlocked": "Mantienes al menos {goal} recolectoras de hongos.",
+    "achievement.collectorHarvest500.reward": "—",
+    "achievement.collectorHarvest1000.title": "La gran cosecha",
+    "achievement.collectorHarvest1000.locked": "Mantén al menos {goal} recolectoras de hongos al mismo tiempo.",
+    "achievement.collectorHarvest1000.unlocked": "Mantienes al menos {goal} recolectoras de hongos.",
+    "achievement.collectorHarvest1000.reward": "—",
+    "achievement.mushroomFarmSettlement500.title": "Asentamiento de granjas",
+    "achievement.mushroomFarmSettlement500.locked": "Construye un total de {goal} granjas de hongos.",
+    "achievement.mushroomFarmSettlement500.unlocked": "Has construido un total de {goal} granjas de hongos.",
+    "achievement.mushroomFarmSettlement500.reward": "—",
+    "achievement.mushroomFarmMetropolis1000.title": "Metrópolis de granjas",
+    "achievement.mushroomFarmMetropolis1000.locked": "Construye un total de {goal} granjas de hongos.",
+    "achievement.mushroomFarmMetropolis1000.unlocked": "Has construido un total de {goal} granjas de hongos.",
+    "achievement.mushroomFarmMetropolis1000.reward": "—",
+    "achievement.purchasedAnts2000.title": "Todo un enjambre",
+    "achievement.purchasedAnts2000.locked": "Entrena un total de {goal} hormigas normales.",
+    "achievement.purchasedAnts2000.unlocked": "Has entrenado un total de {goal} hormigas normales.",
+    "achievement.purchasedAnts2000.reward": "—",
+    "achievement.purchasedAnts5000.title": "Una colonia imparable",
+    "achievement.purchasedAnts5000.locked": "Entrena un total de {goal} hormigas normales.",
+    "achievement.purchasedAnts5000.unlocked": "Has entrenado un total de {goal} hormigas normales.",
+    "achievement.purchasedAnts5000.reward": "—",
+    "achievement.expeditionColony2500.title": "Colonia viajera",
+    "achievement.expeditionColony2500.locked": "Completa un total de {goal} expediciones.",
+    "achievement.expeditionColony2500.unlocked": "Has completado un total de {goal} expediciones.",
+    "achievement.expeditionColony2500.reward": "—",
+    "achievement.expeditionWorld5000.title": "Exploración mundial",
+    "achievement.expeditionWorld5000.locked": "Completa un total de {goal} expediciones.",
+    "achievement.expeditionWorld5000.unlocked": "Has completado un total de {goal} expediciones.",
+    "achievement.expeditionWorld5000.reward": "—",
+    "achievement.criticalFortune500.title": "Maestro de la buena suerte",
+    "achievement.criticalFortune500.locked": "Consigue {goal} éxitos críticos en expediciones.",
+    "achievement.criticalFortune500.unlocked": "Has conseguido {goal} éxitos críticos en expediciones.",
+    "achievement.criticalFortune500.reward": "—",
+    "achievement.criticalFortune1000.title": "Suerte increíble",
+    "achievement.criticalFortune1000.locked": "Consigue {goal} éxitos críticos en expediciones.",
+    "achievement.criticalFortune1000.unlocked": "Has conseguido {goal} éxitos críticos en expediciones.",
+    "achievement.criticalFortune1000.reward": "—",
+    "achievement.colonyRescuer25.title": "Salvador de la colonia",
+    "achievement.colonyRescuer25.locked": "Encuentra un total de {goal} hormigas extraviadas en expediciones.",
+    "achievement.colonyRescuer25.unlocked": "Has encontrado un total de {goal} hormigas extraviadas en expediciones.",
+    "achievement.colonyRescuer25.reward": "—",
+    "achievement.epFirstSpark5.title": "La primera chispa",
+    "achievement.epFirstSpark5.locked": "Consigue un total de {goal} puntos de logro.",
+    "achievement.epFirstSpark5.unlocked": "Has conseguido un total de {goal} puntos de logro.",
+    "achievement.epFirstSpark5.reward": "Hito de progreso; no otorga EP.",
+    "achievement.epMore10.title": "Cada vez más",
+    "achievement.epMore10.locked": "Consigue un total de {goal} puntos de logro.",
+    "achievement.epMore10.unlocked": "Has conseguido un total de {goal} puntos de logro.",
+    "achievement.epMore10.reward": "Hito de progreso; no otorga EP.",
+    "achievement.epOnTrack25.title": "Por buen camino",
+    "achievement.epOnTrack25.locked": "Consigue un total de {goal} puntos de logro.",
+    "achievement.epOnTrack25.unlocked": "Has conseguido un total de {goal} puntos de logro.",
+    "achievement.epOnTrack25.reward": "Hito de progreso; no otorga EP.",
+    "achievement.epSmallTreasure50.title": "Pequeño tesoro",
+    "achievement.epSmallTreasure50.locked": "Consigue un total de {goal} puntos de logro.",
+    "achievement.epSmallTreasure50.unlocked": "Has conseguido un total de {goal} puntos de logro.",
+    "achievement.epSmallTreasure50.reward": "Hito de progreso; no otorga EP.",
+    "achievement.epSuccessful100.title": "Con éxito",
+    "achievement.epSuccessful100.locked": "Consigue un total de {goal} puntos de logro.",
+    "achievement.epSuccessful100.unlocked": "Has conseguido un total de {goal} puntos de logro.",
+    "achievement.epSuccessful100.reward": "Hito de progreso; no otorga EP.",
+    "achievement.epBigStep250.title": "Un gran paso",
+    "achievement.epBigStep250.locked": "Consigue un total de {goal} puntos de logro.",
+    "achievement.epBigStep250.unlocked": "Has conseguido un total de {goal} puntos de logro.",
+    "achievement.epBigStep250.reward": "Hito de progreso; no otorga EP.",
+    "achievement.epCollector500.title": "Coleccionista de logros",
+    "achievement.epCollector500.locked": "Consigue un total de {goal} puntos de logro.",
+    "achievement.epCollector500.unlocked": "Has conseguido un total de {goal} puntos de logro.",
+    "achievement.epCollector500.reward": "Hito de progreso; no otorga EP.",
+    "achievement.epLegend1000.title": "Estatus legendario",
+    "achievement.epLegend1000.locked": "Consigue un total de {goal} puntos de logro.",
+    "achievement.epLegend1000.unlocked": "Has conseguido un total de {goal} puntos de logro.",
+    "achievement.epLegend1000.reward": "Hito de progreso; no otorga EP."
+});
+
+
+I18N.register("es", {
+    "button.alreadyTrained": "Ya entrenado",
+    "button.alreadyBuilt": "Ya construido"
+});
+
+
+/* ---------- Research-gated storage and brood chamber upgrades ---------- */
+I18N.register("es", {
+    "structure.storageUpgrade.name": "Mejora de la cámara de reservas",
+    "structure.storageUpgrade.desc": "Aumenta el almacén de comida en 10.000 por nivel. Cada nivel debe investigarse.",
+    "structure.broodUpgrade.name": "Mejora de la cámara de cría",
+    "structure.broodUpgrade.desc": "Aumenta el almacén de larvas en 2.500 por nivel. Cada nivel debe investigarse.",
+    "structure.capacityUpgrade.target": "Objetivo: nivel {level}",
+    "status.structureUpgrade.balancePending": "Los costes y tiempos de construcción se definirán más adelante.",
+    "changelog.entry.storageBroodUpgrades": "Preparados nueve niveles de mejora sujetos a investigación para las cámaras de reservas y cría."
+});
+
+
+I18N.register("es", {
+    "status.structureUpgrade.requiresBuilding": "Primero debes construir la cámara correspondiente."
+});
+
+
+I18N.register("es", {
+    "changelog.entry.unitBalanceUpdated": "Balance de unidades ajustado."
 });

@@ -26,7 +26,7 @@ const BALANCE = {
         "collector": 30,
         "storage-keeper": 150,
         "grand-nurse": 150,
-        "builder": 300,
+        "builder": 300, // Basiswert; die tatsächliche Ausbildungszeit steht in BALANCE.builder.trainingSecondsByCount
         "brood-expert": 300,
         "scout": 600
     },
@@ -36,15 +36,21 @@ const BALANCE = {
 
     builder: {
         reductionPerBuilder: 0.05,   // 5 % je Baumeister
-        maxBuilders: 10
+        maxBuilders: 10,
+        // Benötigte und für das jeweilige Ausbauprojekt gebundene Baumeister.
+        housingUpgradeRequirements: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+        capacityUpgradeRequirements: [2, 3, 4, 5, 6, 7, 8, 9, 10],
+        // Ausbildungszeit je Baumeister Nr. 1 bis 10 (Sekunden).
+        trainingSecondsByCount: [300, 450, 600, 750, 900, 1050, 1200, 1350, 1500, 1800]
     },
 
     housing: {
         baseCapacityPerChamber: 10,
         costGrowth: 1.10,                                             // +10 % je weiterer Wohnkammer
-        maxLevel: 10,
-        // Zeit je Upgrade-Stufe in Sekunden: 1→2 ... 9→10
-        upgradeSeconds: [120, 300, 600, 900, 1200, 1800, 2700, 3600, 7200],
+        // Internes Level 1 entspricht der sichtbaren Ausbaustufe 0.
+        maxLevel: 11,
+        // Bauzeit je sichtbarer Ausbaustufe: 0→1 ... 9→10 (Sekunden)
+        upgradeSeconds: [120, 300, 600, 900, 1200, 1800, 2700, 3600, 5400, 7200],
         skipCostSurcharge: 1.2,                                       // übersprungene Stufen: Kosten +20 %
         skipTimeFactor: 2                                             // übersprungene Stufen: Zeit ×2
     },
@@ -113,8 +119,8 @@ const BALANCE = {
 
     carriedOver: {
         queen: {
-            baseFood: 500, foodScaling: 1.075,
-            baseAnts: 1,   antsScaling: 1.05
+            baseFood: 500, foodScaling: 1.075
+            // Ameisenkosten: linear nach Königinnen-Nummer (1 A, 2 A, 3 A, ...).
         },
         scout: { cost: { ants: 50, food: 5000, larvae: 1000, queens: 1 }, maxCount: 1 },
         broodExpert: { baseCost: { ants: 100, food: 1000, larvae: 250, queens: 1 }, maxCount: 5 },
@@ -141,9 +147,9 @@ const BALANCE = {
         housing: {
             baseCost: { food: 150 },
             buildSeconds: 10,
-            capacityBonusPerLevel: 5,                 // Wohnraum je Wohnkammer: 10 + 5 × (Stufe − 1)
-            // Nahrungskosten je Upgrade-Stufe 1→2 ... 9→10
-            upgradeFood: [500, 1500, 4000, 10000, 25000, 60000, 150000, 400000, 1000000]
+            capacityBonusPerLevel: 5,                 // +5 Wohnraum je Ausbaustufe; internes Level 1 = sichtbare Stufe 0
+            // Nahrungskosten je sichtbarer Ausbaustufe 0→1 ... 9→10
+            upgradeFood: [500, 1000, 5000, 10000, 15000, 50000, 100000, 250000, 500000, 1000000]
         },
 
         mushroomFarm: { baseCost: { food: 150 }, costGrowth: 1.10, buildSeconds: 10 },
@@ -161,10 +167,20 @@ const BALANCE = {
             { max: Infinity, seconds: 60 }
         ],
 
-        constructionChamber: { cost: { food: 1000, larvae: 75, ants: 50, queens: 1 }, buildSeconds: 600 },
+        constructionChamber: {
+            cost: { food: 1000, larvae: 75, ants: 50, queens: 1 },
+            // Bauzeit je Baukammer Nr. 1 bis 10 (Sekunden).
+            buildSecondsByCount: [600, 900, 1200, 1500, 1800, 2100, 2400, 2700, 3000, 3600]
+        },
 
         storageRoomBuildSeconds: 900,
         broodChamberBuildSeconds: 900,
+
+        // Gemeinsame Ausbaukurve für Vorratskammer und Brutkammer.
+        capacityUpgrade: {
+            upgradeFood: [10000, 25000, 50000, 75000, 100000, 250000, 500000, 750000, 1000000],
+            upgradeSeconds: [600, 900, 1800, 2700, 3600, 5400, 7200, 9000, 10800]
+        },
 
         builder: {
             baseCost: { ants: 25, food: 1500, larvae: 150, queens: 1 },

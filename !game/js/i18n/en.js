@@ -8,6 +8,7 @@ I18N.register("en", {
 
     /* ---------- Seitenbereiche (alpha-v0.00.006c) ---------- */
     "nav.aria": "Game sections",
+    "nav.menu": "Navigation",
     "nav.expeditions": "Expeditions",
     "nav.units": "Units",
     "nav.structures": "Buildings",
@@ -15,6 +16,7 @@ I18N.register("en", {
     "nav.military": "Military",
     "nav.logbook": "Logbook",
     "nav.achievements": "Achievements",
+    "nav.prestige": "Prestige",
     "nav.statistics": "Statistics",
     "nav.options": "Options",
     "expedition.eyebrow": "EXPLORATION & LOOT",
@@ -98,17 +100,19 @@ I18N.register("en", {
     "loading.scriptError": "Failed to load: {path}",
 
     /* ---------- Resources ---------- */
-    "resource.food": "Food (F)",
+    "resource.food": "Food ([[F]])",
     "resource.maxRate": "Max.",
-    "resource.larvae": "Larvae (L)",
+    "resource.larvae": "Larvae ([[L]])",
 
     /* ---------- General UI ---------- */
     "card.type.unitBasic": "Unit · Basic",
     "card.type.unitElite": "Unit · Elite",
     "card.type.structureBasic": "Building · Basic",
+    "card.type.structureElite": "Building · Elite",
     "card.label.cost": "Cost",
     "card.stat.bought": "Bought",
     "card.stat.foodProduction": "Production",
+    "card.stat.foodProductionPerAnt": "Production per manually trained ant",
     "card.stat.totalProduction": "Total production",
     "card.stat.foodConsumption": "Consumption",
     "card.stat.larvaeProduction": "Production",
@@ -143,10 +147,10 @@ I18N.register("en", {
     "expedition.scoutLockedTitle": "The scout runs expeditions automatically.",
 
     /* ---------- Units ---------- */
-    "unit.ant.name": "Ant (A)",
+    "unit.ant.name": "Ant ([[A]])",
     "unit.ant.desc": "Gathers food for your colony.",
     "unit.ant.buy": "Buy ant",
-    "unit.queen.name": "Queen (Q)",
+    "unit.queen.name": "Queen ([[Q]])",
     "unit.queen.desc": "Lays the larvae from which new ants emerge.",
     "unit.queen.buy": "Buy queen",
     "unit.scout.name": "Scout",
@@ -233,22 +237,22 @@ I18N.register("en", {
     "achievement.firstSteps.reward": "Reward: Achievements menu unlocked",
 
     "achievement.smallCollector.title": "Small Collector",
-    "achievement.smallCollector.locked": "{goal} food collected",
-    "achievement.smallCollector.unlocked": "{goal} food collected",
+    "achievement.smallCollector.locked": "Have {goal} food in storage",
+    "achievement.smallCollector.unlocked": "Have {goal} food in storage",
     "achievement.smallCollector.reward": "Reward: Chance to find a stray ant on expeditions",
 
     "achievement.smallColony.title": "Small Ant State",
-    "achievement.smallColony.locked": "5 queens trained",
-    "achievement.smallColony.unlocked": "5 queens trained",
+    "achievement.smallColony.locked": "Keep 5 queens in your colony",
+    "achievement.smallColony.unlocked": "Keep 5 queens in your colony",
     "achievement.smallColony.reward": "Reward: +5% larvae production",
     "achievement.queenColonyTwentyFive.title": "Growing Queen Colony",
-    "achievement.queenColonyTwentyFive.locked": "{goal} queens trained",
-    "achievement.queenColonyTwentyFive.unlocked": "{goal} queens trained",
+    "achievement.queenColonyTwentyFive.locked": "Keep {goal} queens in your colony",
+    "achievement.queenColonyTwentyFive.unlocked": "Keep {goal} queens in your colony",
     "achievement.queenColonyTwentyFive.reward": "Reward: +10% larvae production",
 
     "achievement.queenColonyHundred.title": "Queen Dynasty",
-    "achievement.queenColonyHundred.locked": "{goal} queens trained",
-    "achievement.queenColonyHundred.unlocked": "{goal} queens trained",
+    "achievement.queenColonyHundred.locked": "Keep {goal} queens in your colony",
+    "achievement.queenColonyHundred.unlocked": "Keep {goal} queens in your colony",
     "achievement.queenColonyHundred.reward": "Reward: +25% larvae production",
 
 
@@ -431,7 +435,7 @@ I18N.register("en", {
     "structure.housing.name": "Housing Chamber",
     "structure.housing.desc": "Provides living space for your ants.",
     "structure.housingUpgrade.name": "Housing Upgrade",
-    "structure.housingUpgrade.desc": "Upgrades all housing chambers at once.\nLevels may be skipped.",
+    "structure.housingUpgrade.desc": "Improves all housing chambers.\nEach level must be researched.",
     "structure.housingUpgrade.target": "Target: level {level}",
     "structure.mushroomFarm.name": "Mushroom Farm",
     "structure.mushroomFarm.desc": "Produces food.\nCollectors boost total output.",
@@ -523,24 +527,24 @@ I18N.register("en", {
     "changelog.entry.foodProduction": "Core food production settings revised.",
     "changelog.entry.economy": "Colony costs and economic settings rebalanced.",
     "achievement.collector10.title": "Mushroom Collector Apprentice",
-    "achievement.collector10.locked": "10 mushroom collectors trained",
-    "achievement.collector10.unlocked": "10 mushroom collectors trained",
+    "achievement.collector10.locked": "Keep 10 mushroom collectors in your colony",
+    "achievement.collector10.unlocked": "Keep 10 mushroom collectors in your colony",
     "achievement.collector10.reward": "Total bonus: +5% mushroom farm production",
     "achievement.collector25.title": "Mushroom Collector Specialist",
-    "achievement.collector25.locked": "25 mushroom collectors trained",
-    "achievement.collector25.unlocked": "25 mushroom collectors trained",
+    "achievement.collector25.locked": "Keep 25 mushroom collectors in your colony",
+    "achievement.collector25.unlocked": "Keep 25 mushroom collectors in your colony",
     "achievement.collector25.reward": "Total bonus: +2.5% mushroom farm production",
     "achievement.collector50.title": "Mushroom Collector Master",
-    "achievement.collector50.locked": "50 mushroom collectors trained",
-    "achievement.collector50.unlocked": "50 mushroom collectors trained",
+    "achievement.collector50.locked": "Keep 50 mushroom collectors in your colony",
+    "achievement.collector50.unlocked": "Keep 50 mushroom collectors in your colony",
     "achievement.collector50.reward": "Total bonus: +5% mushroom farm production",
     "achievement.collector100.title": "Mushroom Collector Expert",
-    "achievement.collector100.locked": "100 mushroom collectors trained",
-    "achievement.collector100.unlocked": "100 mushroom collectors trained",
+    "achievement.collector100.locked": "Keep 100 mushroom collectors in your colony",
+    "achievement.collector100.unlocked": "Keep 100 mushroom collectors in your colony",
     "achievement.collector100.reward": "Total bonus: +7.5% mushroom farm production",
     "achievement.collector250.title": "Mushroom Collector Legend",
-    "achievement.collector250.locked": "250 mushroom collectors trained",
-    "achievement.collector250.unlocked": "250 mushroom collectors trained",
+    "achievement.collector250.locked": "Keep 250 mushroom collectors in your colony",
+    "achievement.collector250.unlocked": "Keep 250 mushroom collectors in your colony",
     "achievement.collector250.reward": "Total bonus: +10% mushroom farm production",
 });
 
@@ -550,7 +554,7 @@ I18N.register("en", {
     "achievement.purchasedAnts1000.title": "A Thousand Trained Ants",
     "achievement.purchasedAnts1000.locked": "{goal} normal ants trained in total",
     "achievement.purchasedAnts1000.unlocked": "{goal} normal ants trained in total",
-    "achievement.purchasedAnts1000.reward": "Reward: Each currently owned purchased ant produces +0.1 F/s"
+    "achievement.purchasedAnts1000.reward": "Reward: Each currently owned manually trained ant produces +0.1 F/s"
 });
 
 
@@ -630,7 +634,9 @@ I18N.register("en", {
     "changelog.entry.storageBroodBuildTime": "The Storage Chamber and Brood Chamber each take exactly 15 minutes to build with one Builder.",
     "changelog.entry.broodExpertRebalance": "Brood Expert adjusted.",
     "changelog.entry.hideCappedCostProgress": "The cost display and progress bar are hidden for units and buildings that have reached their maximum.",
-    "tooltip.preview.expectedProduction": "Expected production increase",
+    "tooltip.preview.expectedProduction": "Production",
+    "tooltip.preview.expectedConsumption": "Consumption",
+    "tooltip.preview.expectedTime": "Time",
     "tooltip.preview.expectedCosts": "Expected costs",
     "tooltip.preview.expectedDuration": "Expected duration",
     "tooltip.preview.effect": "Additional effect",
@@ -639,6 +645,10 @@ I18N.register("en", {
     "changelog.entry.actionPreview": "Dynamic tooltips show effects, total costs and durations for single actions and 10×, 25× and MAX batches.",
     "changelog.entry.housingCostScaling": "Housing Chamber costs adjusted.",
     "changelog.entry.strayAntHousing": "Stray ants only join when enough housing space is available.",
+    "changelog.entry.builderUpkeepDisplay": "Food consumption is now displayed on the Builder card.",
+    "changelog.entry.collapsibleNavigation": "The navigation can now be expanded and collapsed using the mandible control.",
+    "changelog.entry.maxBuildSlot": "The MAX button is disabled when the required construction slot is occupied.",
+    "changelog.entry.goldResourceAbbreviations": "Resource and unit abbreviations are now highlighted in gold in displays and labels.",
     "tooltip.preview.production.food": "Food production",
     "tooltip.preview.production.larvae": "Larvae production",
     "tooltip.preview.consumption.food": "Food consumption",
@@ -664,5 +674,163 @@ I18N.register("en", {
 I18N.register("en", {
     "options.tooltips": "Action tooltips",
     "options.tooltipsDescription": "Show action tooltips with effects, production changes and costs",
+    "changelog.entry.tooltipsUpdated": "Tooltips updated.",
+    "changelog.entry.layoutUpdated": "Layout updated.",
     "changelog.entry.actionPreview": "Action tooltips now show expected production changes and can be enabled or disabled in Options.",
+});
+
+
+/* ---------- alpha-v0.00.007d ---------- */
+I18N.register("en", {
+});
+
+/* ---------- Queue completion counters ---------- */
+I18N.register("en", {
+    "queue.progress.training": "{completed}/{total} trained",
+    "queue.progress.build": "{completed}/{total} built"
+});
+
+I18N.register("en", {
+    "changelog.entry.queueProgress": "Training and construction queues now show completed progress."
+});
+
+
+/* ---------- Neue Erfolge und Erfolgspunkte ---------- */
+I18N.register("en", {
+    "achievements.cat.ep": "EP Milestones",
+    "achievementPoints.current": "Current achievement points",
+    "achievementPoints.lifetime": "Earned in total",
+    "statistics.totalAchievementPoints": "Achievement points earned in total",
+    "achievements.series.foodReserves": "Food Reserves",
+    "achievements.series.larvaeReserves": "Larval Reserves",
+    "achievementPoints.reward": "+{points} EP",
+    "changelog.entry.achievementPointsAdded": "Added new achievements and achievement points.",
+    "achievement.foodReserve1000.title": "A Well-Stocked Pantry",
+    "achievement.foodReserve1000.locked": "Hold at least {goal} food at the same time.",
+    "achievement.foodReserve1000.unlocked": "You are holding at least {goal} food.",
+    "achievement.foodReserve1000.reward": "—",
+    "achievement.foodReserve10000.title": "The Food Store Overflows",
+    "achievement.foodReserve10000.locked": "Hold at least {goal} food at the same time.",
+    "achievement.foodReserve10000.unlocked": "You are holding at least {goal} food.",
+    "achievement.foodReserve10000.reward": "—",
+    "achievement.larvaeReserve100.title": "A Small Larval Reserve",
+    "achievement.larvaeReserve100.locked": "Hold at least {goal} larvae at the same time.",
+    "achievement.larvaeReserve100.unlocked": "You are holding at least {goal} larvae.",
+    "achievement.larvaeReserve100.reward": "—",
+    "achievement.larvaeReserve500.title": "A Sea of Larvae",
+    "achievement.larvaeReserve500.locked": "Hold at least {goal} larvae at the same time.",
+    "achievement.larvaeReserve500.unlocked": "You are holding at least {goal} larvae.",
+    "achievement.larvaeReserve500.reward": "—",
+    "achievement.queenCourt250.title": "Royal Court",
+    "achievement.queenCourt250.locked": "Hold at least {goal} queens at the same time.",
+    "achievement.queenCourt250.unlocked": "You are holding at least {goal} queens.",
+    "achievement.queenCourt250.reward": "—",
+    "achievement.queenEmpire500.title": "A Realm of Queens",
+    "achievement.queenEmpire500.locked": "Hold at least {goal} queens at the same time.",
+    "achievement.queenEmpire500.unlocked": "You are holding at least {goal} queens.",
+    "achievement.queenEmpire500.reward": "—",
+    "achievement.collectorHarvest500.title": "Diligent Harvesters",
+    "achievement.collectorHarvest500.locked": "Hold at least {goal} mushroom collectors at the same time.",
+    "achievement.collectorHarvest500.unlocked": "You are holding at least {goal} mushroom collectors.",
+    "achievement.collectorHarvest500.reward": "—",
+    "achievement.collectorHarvest1000.title": "The Great Harvest",
+    "achievement.collectorHarvest1000.locked": "Hold at least {goal} mushroom collectors at the same time.",
+    "achievement.collectorHarvest1000.unlocked": "You are holding at least {goal} mushroom collectors.",
+    "achievement.collectorHarvest1000.reward": "—",
+    "achievement.mushroomFarmSettlement500.title": "Mushroom Farm Settlement",
+    "achievement.mushroomFarmSettlement500.locked": "Build a total of {goal} mushroom farms.",
+    "achievement.mushroomFarmSettlement500.unlocked": "You have built a total of {goal} mushroom farms.",
+    "achievement.mushroomFarmSettlement500.reward": "—",
+    "achievement.mushroomFarmMetropolis1000.title": "Mushroom Farm Metropolis",
+    "achievement.mushroomFarmMetropolis1000.locked": "Build a total of {goal} mushroom farms.",
+    "achievement.mushroomFarmMetropolis1000.unlocked": "You have built a total of {goal} mushroom farms.",
+    "achievement.mushroomFarmMetropolis1000.reward": "—",
+    "achievement.purchasedAnts2000.title": "A Whole Swarm",
+    "achievement.purchasedAnts2000.locked": "Train a total of {goal} normal ants.",
+    "achievement.purchasedAnts2000.unlocked": "You have trained a total of {goal} normal ants.",
+    "achievement.purchasedAnts2000.reward": "—",
+    "achievement.purchasedAnts5000.title": "An Unstoppable Colony",
+    "achievement.purchasedAnts5000.locked": "Train a total of {goal} normal ants.",
+    "achievement.purchasedAnts5000.unlocked": "You have trained a total of {goal} normal ants.",
+    "achievement.purchasedAnts5000.reward": "—",
+    "achievement.expeditionColony2500.title": "A Well-Travelled Colony",
+    "achievement.expeditionColony2500.locked": "Complete a total of {goal} expeditions.",
+    "achievement.expeditionColony2500.unlocked": "You have completed a total of {goal} expeditions.",
+    "achievement.expeditionColony2500.reward": "—",
+    "achievement.expeditionWorld5000.title": "World-Spanning Exploration",
+    "achievement.expeditionWorld5000.locked": "Complete a total of {goal} expeditions.",
+    "achievement.expeditionWorld5000.unlocked": "You have completed a total of {goal} expeditions.",
+    "achievement.expeditionWorld5000.reward": "—",
+    "achievement.criticalFortune500.title": "Master of Good Fortune",
+    "achievement.criticalFortune500.locked": "Achieve {goal} critical expedition successes.",
+    "achievement.criticalFortune500.unlocked": "You have achieved {goal} critical expedition successes.",
+    "achievement.criticalFortune500.reward": "—",
+    "achievement.criticalFortune1000.title": "Unbelievable Luck",
+    "achievement.criticalFortune1000.locked": "Achieve {goal} critical expedition successes.",
+    "achievement.criticalFortune1000.unlocked": "You have achieved {goal} critical expedition successes.",
+    "achievement.criticalFortune1000.reward": "—",
+    "achievement.colonyRescuer25.title": "Colony Rescuer",
+    "achievement.colonyRescuer25.locked": "Find a total of {goal} stray ants on expeditions.",
+    "achievement.colonyRescuer25.unlocked": "You have found a total of {goal} stray ants on expeditions.",
+    "achievement.colonyRescuer25.reward": "—",
+    "achievement.epFirstSpark5.title": "The First Spark",
+    "achievement.epFirstSpark5.locked": "Earn a total of {goal} achievement points.",
+    "achievement.epFirstSpark5.unlocked": "You have earned a total of {goal} achievement points.",
+    "achievement.epFirstSpark5.reward": "Progress milestone only – no EP reward.",
+    "achievement.epMore10.title": "More to Come",
+    "achievement.epMore10.locked": "Earn a total of {goal} achievement points.",
+    "achievement.epMore10.unlocked": "You have earned a total of {goal} achievement points.",
+    "achievement.epMore10.reward": "Progress milestone only – no EP reward.",
+    "achievement.epOnTrack25.title": "On Track",
+    "achievement.epOnTrack25.locked": "Earn a total of {goal} achievement points.",
+    "achievement.epOnTrack25.unlocked": "You have earned a total of {goal} achievement points.",
+    "achievement.epOnTrack25.reward": "Progress milestone only – no EP reward.",
+    "achievement.epSmallTreasure50.title": "A Small Treasure",
+    "achievement.epSmallTreasure50.locked": "Earn a total of {goal} achievement points.",
+    "achievement.epSmallTreasure50.unlocked": "You have earned a total of {goal} achievement points.",
+    "achievement.epSmallTreasure50.reward": "Progress milestone only – no EP reward.",
+    "achievement.epSuccessful100.title": "Successful",
+    "achievement.epSuccessful100.locked": "Earn a total of {goal} achievement points.",
+    "achievement.epSuccessful100.unlocked": "You have earned a total of {goal} achievement points.",
+    "achievement.epSuccessful100.reward": "Progress milestone only – no EP reward.",
+    "achievement.epBigStep250.title": "A Big Step",
+    "achievement.epBigStep250.locked": "Earn a total of {goal} achievement points.",
+    "achievement.epBigStep250.unlocked": "You have earned a total of {goal} achievement points.",
+    "achievement.epBigStep250.reward": "Progress milestone only – no EP reward.",
+    "achievement.epCollector500.title": "Achievement Collector",
+    "achievement.epCollector500.locked": "Earn a total of {goal} achievement points.",
+    "achievement.epCollector500.unlocked": "You have earned a total of {goal} achievement points.",
+    "achievement.epCollector500.reward": "Progress milestone only – no EP reward.",
+    "achievement.epLegend1000.title": "Legendary Status",
+    "achievement.epLegend1000.locked": "Earn a total of {goal} achievement points.",
+    "achievement.epLegend1000.unlocked": "You have earned a total of {goal} achievement points.",
+    "achievement.epLegend1000.reward": "Progress milestone only – no EP reward."
+});
+
+
+I18N.register("en", {
+    "button.alreadyTrained": "Already Trained",
+    "button.alreadyBuilt": "Already Built"
+});
+
+
+/* ---------- Research-gated storage and brood chamber upgrades ---------- */
+I18N.register("en", {
+    "structure.storageUpgrade.name": "Storage Chamber Upgrade",
+    "structure.storageUpgrade.desc": "Increases food storage by 10,000 per level. Each level must be researched.",
+    "structure.broodUpgrade.name": "Brood Chamber Upgrade",
+    "structure.broodUpgrade.desc": "Increases larva storage by 2,500 per level. Each level must be researched.",
+    "structure.capacityUpgrade.target": "Target: level {level}",
+    "status.structureUpgrade.balancePending": "Upgrade costs and construction times will be defined later.",
+    "changelog.entry.storageBroodUpgrades": "Prepared nine research-gated upgrade levels for the Storage Chamber and Brood Chamber."
+});
+
+
+I18N.register("en", {
+    "status.structureUpgrade.requiresBuilding": "The corresponding chamber must be built first."
+});
+
+
+I18N.register("en", {
+    "changelog.entry.unitBalanceUpdated": "Unit balance adjusted."
 });

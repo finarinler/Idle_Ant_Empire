@@ -3,19 +3,21 @@
 ========================= */
 const ACHIEVEMENT_CATEGORY_ORDER = [
  {id:"basic",icon:"✦"},{id:"collect",icon:"📦"},{id:"build",icon:"🏗"},{id:"units",icon:"🐜"},
- {id:"expedition",icon:"🧭"},{id:"research",icon:"⚗"},{id:"military",icon:"⚔"},{id:"other",icon:"🏆"}
+ {id:"expedition",icon:"🧭"},{id:"research",icon:"⚗"},{id:"military",icon:"⚔"},{id:"ep",icon:"⭐"},{id:"other",icon:"🏆"}
 ];
 const ACHIEVEMENT_SERIES = [
  {id:"colonyMilestones",category:"basic",titleKey:"achievements.series.colonyMilestones",icon:"🏡",ids:["firstSteps","goldenAge","knowledgeIsPower"]},
  {id:"gatheringAchievements",category:"collect",titleKey:"achievements.series.gatheringAchievements",icon:"📦",ids:["smallCollector"]},
+ {id:"foodReserves",category:"collect",titleKey:"achievements.series.foodReserves",icon:"🥫",ids:["foodReserve1000","foodReserve10000"]},
+ {id:"larvaeReserves",category:"units",titleKey:"achievements.series.larvaeReserves",icon:"🐛",ids:["larvaeReserve100","larvaeReserve500"]},
  {id:"colonyConstruction",category:"build",titleKey:"achievements.series.colonyConstruction",icon:"🏗️",ids:["buildColony"]},
- {id:"ants",category:"units",titleKey:"achievements.series.ants",icon:"🐜",ids:["purchasedAnts1","purchasedAnts10","purchasedAnts50","purchasedAnts100","purchasedAnts250","purchasedAnts500","purchasedAnts1000"]},
- {id:"queens",category:"units",titleKey:"achievements.series.queens",icon:"👑",ids:["smallColony","queenColonyTwentyFive","queenColonyHundred"]},
- {id:"collectors",category:"units",titleKey:"achievements.series.collectors",icon:"🍄",ids:["collector10","collector25","collector50","collector100","collector250"]},
- {id:"farms",category:"build",titleKey:"achievements.series.farms",icon:"🍄",ids:["mushroomFarmTen","mushroomFarmTwentyFive","mushroomFarmFifty","mushroomFarmHundred","mushroomFarmTwoFifty"]},
- {id:"completedExpeditions",category:"expedition",titleKey:"achievements.series.completedExpeditions",icon:"🧭",ids:["expeditionVeteran","speedExpeditions","expeditionCommander"]},
- {id:"verySuccessfulExpeditions",category:"expedition",titleKey:"achievements.series.verySuccessfulExpeditions",icon:"⭐",ids:["criticalMastery"]},
- {id:"expeditionAchievements",category:"expedition",titleKey:"achievements.series.expeditionAchievements",icon:"🏆",ids:["foundTenAnts"]},
+ {id:"ants",category:"units",titleKey:"achievements.series.ants",icon:"🐜",ids:["purchasedAnts1","purchasedAnts10","purchasedAnts50","purchasedAnts100","purchasedAnts250","purchasedAnts500","purchasedAnts1000","purchasedAnts2000","purchasedAnts5000"]},
+ {id:"queens",category:"units",titleKey:"achievements.series.queens",icon:"👑",ids:["smallColony","queenColonyTwentyFive","queenColonyHundred","queenCourt250","queenEmpire500"]},
+ {id:"collectors",category:"units",titleKey:"achievements.series.collectors",icon:"🍄",ids:["collector10","collector25","collector50","collector100","collector250","collectorHarvest500","collectorHarvest1000"]},
+ {id:"farms",category:"build",titleKey:"achievements.series.farms",icon:"🍄",ids:["mushroomFarmTen","mushroomFarmTwentyFive","mushroomFarmFifty","mushroomFarmHundred","mushroomFarmTwoFifty","mushroomFarmSettlement500","mushroomFarmMetropolis1000"]},
+ {id:"completedExpeditions",category:"expedition",titleKey:"achievements.series.completedExpeditions",icon:"🧭",ids:["expeditionVeteran","speedExpeditions","expeditionCommander","expeditionColony2500","expeditionWorld5000"]},
+ {id:"verySuccessfulExpeditions",category:"expedition",titleKey:"achievements.series.verySuccessfulExpeditions",icon:"⭐",ids:["criticalMastery","criticalFortune500","criticalFortune1000"]},
+ {id:"expeditionAchievements",category:"expedition",titleKey:"achievements.series.expeditionAchievements",icon:"🏆",ids:["foundTenAnts","colonyRescuer25"]},
  {id:"expeditionFailures",category:"expedition",titleKey:"achievements.series.expeditionFailures",icon:"🛡️",ids:["expeditionMisfortune","expeditionMisfortuneMaster","expeditionMisfortuneLegend"]}
 ];
 function getAchievementDefinition(id){return ACHIEVEMENTS.find(item=>item.id===id);}
@@ -31,7 +33,7 @@ function isAchievementSeriesStageVisible(id){
 function createAchievementToggle(group,title,icon,countClass,cards,expanded){
  const heading=document.createElement("button"); heading.type="button"; heading.className="achievement-category-toggle";
  heading.setAttribute("aria-expanded",String(expanded));
- heading.innerHTML='<span class="achievement-category-icon" aria-hidden="true">'+icon+'</span><span class="achievement-category-name">'+title+'</span><span class="achievement-category-count '+countClass+'">0 / 0</span><span class="achievement-category-chevron" aria-hidden="true">⌄</span>';
+ heading.innerHTML='<span class="achievement-category-icon" aria-hidden="true">'+icon+'</span><span class="achievement-category-name">'+title+'</span><span class="achievement-points-count">0 / 0 EP</span><span class="achievement-category-count '+countClass+'">0 / 0</span><span class="achievement-category-chevron" aria-hidden="true">⌄</span>';
  cards.hidden=!expanded;
  heading.addEventListener("click",()=>{const open=heading.getAttribute("aria-expanded")==="true";heading.setAttribute("aria-expanded",String(!open));cards.hidden=open;group.classList.toggle("is-collapsed",open);});
  group.append(heading,cards);
@@ -67,14 +69,23 @@ function refreshAchievementCategoryCounts(){
   const categoryId=group.dataset.achievementCategory;
   const definitions=ACHIEVEMENTS.filter(item=>(item.category||"other")===categoryId);
   const unlocked=definitions.filter(item=>GameState.achievements[item.id]).length;
+  const earnedEP=definitions.reduce((sum,item)=>sum+(GameState.achievements[item.id]?Math.max(0,Number(item.epReward)||0):0),0);
+  const possibleEP=definitions.reduce((sum,item)=>sum+Math.max(0,Number(item.epReward)||0),0);
+  const epCount=group.querySelector(":scope > .achievement-category-toggle .achievement-points-count");
   const count=group.querySelector(":scope > .achievement-category-toggle .achievement-category-count");
+  if(epCount)epCount.textContent=formatGameNumber(earnedEP)+" / "+formatGameNumber(possibleEP)+" EP";
   if(count)count.textContent=unlocked+" / "+definitions.length;
  });
  ACHIEVEMENT_SERIES.forEach(series=>{
   const group=DOM.achievementList.querySelector('[data-achievement-series="'+series.id+'"]');if(!group)return;
-  const unlocked=series.ids.filter(id=>GameState.achievements[id]).length;
+  const definitions=series.ids.map(getAchievementDefinition).filter(Boolean);
+  const unlocked=definitions.filter(item=>GameState.achievements[item.id]).length;
+  const earnedEP=definitions.reduce((sum,item)=>sum+(GameState.achievements[item.id]?Math.max(0,Number(item.epReward)||0):0),0);
+  const possibleEP=definitions.reduce((sum,item)=>sum+Math.max(0,Number(item.epReward)||0),0);
+  const epCount=group.querySelector(".achievement-points-count");
   const count=group.querySelector(".achievement-series-count");
-  if(count)count.textContent=I18N.t("achievements.series.progress",{unlocked:unlocked,total:series.ids.length});
+  if(epCount)epCount.textContent=formatGameNumber(earnedEP)+" / "+formatGameNumber(possibleEP)+" EP";
+  if(count)count.textContent=I18N.t("achievements.series.progress",{unlocked:unlocked,total:definitions.length});
  });
 }
 function renderAchievementCard(id,content,isUnlocked=false,progressPercent=0){

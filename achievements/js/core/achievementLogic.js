@@ -7,6 +7,73 @@ function getAchievementTitleKey(id)
     return `achievement.${id}.title`;
 }
 
+function grantAchievementPoints(points)
+{
+    const amount = Math.max(0, Math.floor(Number(points) || 0));
+    if (amount > 0)
+    {
+        GameState.stats.currentAchievementPoints =
+            (Number(GameState.stats.currentAchievementPoints) || 0) + amount;
+        GameState.stats.totalAchievementPointsEarned =
+            (Number(GameState.stats.totalAchievementPointsEarned) || 0) + amount;
+    }
+
+    updateAchievementPointsDisplay();
+    if (typeof updateStatistics === "function") updateStatistics();
+}
+
+function updateAchievementPointsDisplay()
+{
+    const current = Math.max(0, Number(GameState.stats.currentAchievementPoints) || 0);
+    const total = Math.max(0, Number(GameState.stats.totalAchievementPointsEarned) || 0);
+    const currentNode = document.getElementById("achievement-points-current");
+    const totalNode = document.getElementById("achievement-points-total");
+    if (currentNode) currentNode.textContent = formatGameNumber(current);
+    if (totalNode) totalNode.textContent = formatGameNumber(total);
+}
+
+let achievementPointsLocaleListenerRegistered = false;
+
+function initializeAchievementPointsForExistingAchievements()
+{
+    if (!achievementPointsLocaleListenerRegistered
+        && typeof I18N !== "undefined"
+        && typeof I18N.onChange === "function")
+    {
+        I18N.onChange(updateAchievementPointsDisplay);
+        achievementPointsLocaleListenerRegistered = true;
+    }
+
+    const stats = GameState.stats;
+
+    // Einmalige Integritätskorrektur: Die EP werden aus den tatsächlich
+    // freigeschalteten Erfolgen neu berechnet. Vor dem Prestige-System sind
+    // aktueller EP-Stand und lebenslange EP identisch. Damit werden sowohl
+    // alte Spielstände nachvergütet als auch frühere Doppelgutschriften repariert.
+    if (stats.achievementPointsIntegrityFixApplied !== true)
+    {
+        const verifiedPoints = ACHIEVEMENTS.reduce((sum, definition) =>
+        {
+            return sum + (GameState.achievements[definition.id]
+                ? Math.max(0, Number(definition.epReward) || 0)
+                : 0);
+        }, 0);
+
+        stats.currentAchievementPoints = verifiedPoints;
+        stats.totalAchievementPointsEarned = verifiedPoints;
+        stats.achievementPointsInitialized = true;
+        stats.achievementPointsIntegrityFixApplied = true;
+    }
+    else if (stats.achievementPointsInitialized !== true)
+    {
+        // Defensive fallback for saves created during the first EP rollout.
+        stats.achievementPointsInitialized = true;
+    }
+
+    updateAchievementPointsDisplay();
+    if (typeof updateStatistics === "function") updateStatistics();
+}
+
 // Jeden Tick aus updateResources() aufgerufen
 function checkAchievements()
 {
@@ -66,6 +133,7 @@ function unlockAchievement(definition)
     }
 
     GameState.achievements[definition.id] = true;
+    grantAchievementPoints(definition.epReward);
 
     // Forschungsabhängige Gebäudekarten sofort nach der Freischaltung einblenden.
     if (typeof CardBuilder !== "undefined")
@@ -110,7 +178,7 @@ function renderUnlockedAchievement(definition)
         {
             title: I18N.t(getAchievementTitleKey(definition.id)),
             desc: I18N.t(`achievement.${definition.id}.unlocked`, { goal }),
-            rewardText: I18N.t(`achievement.${definition.id}.reward`),
+            rewardText: I18N.t(`achievement.${definition.id}.reward`) + (definition.epReward > 0 ? " · " + I18N.t("achievementPoints.reward", { points: definition.epReward }) : ""),
             progressText: ""
         },
         true
@@ -132,6 +200,7 @@ function renderUnlockedAchievements()
 // Nach dem Laden: Karten und freigeschaltete Bereiche wiederherstellen (ohne Meldungen)
 function rebuildAchievementsUI()
 {
+    updateAchievementPointsDisplay();
     ACHIEVEMENTS.forEach(definition =>
     {
         if (!GameState.achievements[definition.id])

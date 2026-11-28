@@ -34,6 +34,8 @@ async function loadAchievementModules()
     await loadUnitAchievements();
     await loadExpeditionAchievements();
     await loadResearchAchievements();
+    await loadScripts(["achievements/js/core/achievementPoints.js"]);
+
 
     // Alle Erfolge direkt beim Start darstellen – nicht erst nach dem ersten Ressourcen-Tick.
     // Bereits erfüllte, aber noch nicht gespeicherte Erfolge werden regulär freigeschaltet.

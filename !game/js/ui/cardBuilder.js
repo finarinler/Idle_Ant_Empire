@@ -49,7 +49,10 @@ const CardBuilder = (function ()
     function orderedStats(stats)
     {
         return (stats || []).map((stat, index) => ({ stat, index }))
-            .sort((a, b) => statPriority(a.stat) - statPriority(b.stat) || a.index - b.index)
+            .sort((a, b) =>
+                (Number.isFinite(a.stat.cardOrder) ? a.stat.cardOrder : statPriority(a.stat)) -
+                (Number.isFinite(b.stat.cardOrder) ? b.stat.cardOrder : statPriority(b.stat)) ||
+                a.index - b.index)
             .map(item => item.stat);
     }
 
@@ -103,6 +106,13 @@ const CardBuilder = (function ()
         I18N.renderInto(node, text);
     }
 
+    // Aktionslabels enthalten nur Klartext/Übersetzungen. Direktes textContent
+    // verhindert, dass die Labels durch die allgemeine Rich-Text-Auflösung leer bleiben.
+    function setActionLabel(node, spec)
+    {
+        if (node) { node.textContent = toText(spec); }
+    }
+
     function create(tag, className, parent, attributes)
     {
         const node = document.createElement(tag);
@@ -125,12 +135,29 @@ const CardBuilder = (function ()
         return node;
     }
 
-    function hidePreview(nodes)
+    function positionPreview(nodes, event)
     {
-        if (nodes.preview) { nodes.preview.hidden = true; }
+        if (!nodes.preview || nodes.preview.hidden || !event) { return; }
+        const offset = 18;
+        const rect = nodes.preview.getBoundingClientRect();
+        const left = Math.min(event.clientX + offset, window.innerWidth - rect.width - 10);
+        const top = Math.min(event.clientY + offset, window.innerHeight - rect.height - 10);
+        nodes.preview.style.left = Math.max(10, left) + "px";
+        nodes.preview.style.top = Math.max(10, top) + "px";
     }
 
-    function showPreview(entry, nodes, requested)
+    function hidePreview(nodes)
+    {
+        if (!nodes.preview) { return; }
+        nodes.preview.hidden = true;
+        if (nodes.previewMoveHandler)
+        {
+            document.removeEventListener("mousemove", nodes.previewMoveHandler);
+            nodes.previewMoveHandler = null;
+        }
+    }
+
+    function showPreview(entry, nodes, requested, event)
     {
         if (!previewsEnabled || !nodes.preview || !entry.action.preview || (entry.id === "scout" && hasScout())) { return; }
         let quantity = requested === "max" ? entry.action.batchOptions().max : Number(requested);
@@ -138,39 +165,48 @@ const CardBuilder = (function ()
         const preview = Economy.getActionPreview(entry.action.preview.kind, entry.action.preview.id, quantity);
         if (!preview.quantity) { hidePreview(nodes); return; }
 
-        const lines = [];
+        const productionLines = [];
+        const consumptionLines = [];
+        const otherLines = [];
+        const timeLines = [];
         const unit = preview.quantity === 1 ? "" : ` · ${preview.quantity}×`;
         const resourceNames = { food: "F", larvae: "L", ants: "A", queens: "K" };
 
-        // 1) Erwartete Mehrproduktion und weitere positive Effekte
-        lines.push(`${I18N.t("tooltip.preview.expectedProduction")}${unit}`);
         RESOURCE_IDS.forEach(resource =>
         {
             const produced = preview.produced[resource];
             const consumed = preview.consumed[resource];
-            if (produced && produced.isPositive()) { lines.push(`${I18N.t("tooltip.preview.production." + resource)}: +${formatRate(produced)} ${resourceNames[resource]}/s`); }
-            if (consumed && consumed.isPositive()) { lines.push(`${I18N.t("tooltip.preview.consumption." + resource)}: −${formatRate(consumed)} ${resourceNames[resource]}/s`); }
+            if (produced && produced.isPositive())
+            {
+                productionLines.push({ text: `${I18N.t("tooltip.preview.production." + resource)}: +${formatRate(produced)} ${resourceNames[resource]}/s`, tone: "production" });
+            }
+            if (consumed && consumed.isPositive())
+            {
+                consumptionLines.push({ text: `${I18N.t("tooltip.preview.consumption." + resource)}: −${formatRate(consumed)} ${resourceNames[resource]}/s`, tone: "consumption" });
+            }
             const capacity = preview.capacity[resource];
-            if (capacity && capacity.isPositive()) { lines.push(`+${formatGameNumber(capacity)} ${resourceNames[resource]} ${I18N.t("tooltip.preview.capacity")}`); }
+            if (capacity && capacity.isPositive())
+            {
+                otherLines.push({ text: `+${formatGameNumber(capacity)}`, abbreviation: resourceNames[resource] , suffix: ` ${I18N.t("tooltip.preview.capacity")}` });
+            }
         });
 
         if (entry.action.preview.kind === "unit")
         {
             const unitDef = UnitRegistry.get(entry.action.preview.id);
-            if (unitDef.housing > 0) { lines.push(I18N.t("tooltip.preview.housingUsed") + ": +" + formatGameNumber(unitDef.housing * preview.quantity)); }
+            if (unitDef.housing > 0) { otherLines.push({ text: I18N.t("tooltip.preview.housingUsed") + ": +" + formatGameNumber(unitDef.housing * preview.quantity) }); }
             if (entry.action.preview.id === "builder")
             {
                 const before = Economy.getUnitNumber("builder");
                 const after = Math.min(BALANCE.builder.maxBuilders, before + preview.quantity);
                 const reduction = (after - before) * BALANCE.builder.reductionPerBuilder;
-                if (reduction > 0) { lines.push(I18N.t("tooltip.preview.buildSpeed") + ": −" + formatDecimal(reduction * 100, 1) + " %"); }
+                if (reduction > 0) { otherLines.push({ text: I18N.t("tooltip.preview.buildSpeed") + ": −" + formatDecimal(reduction * 100, 1) + " %" }); }
             }
         }
-        else if (entry.action.preview.id === "housing-chamber") { lines.push(I18N.t("tooltip.preview.housingCapacity") + ": +" + formatGameNumber(Economy.getHousingPerChamber() * preview.quantity)); }
-        else if (entry.action.preview.id === "construction-chamber") { lines.push(I18N.t("tooltip.preview.builderLimit") + ": +" + formatGameNumber(preview.quantity)); }
+        else if (entry.action.preview.id === "housing-chamber") { otherLines.push({ text: I18N.t("tooltip.preview.housingCapacity") + ": +" + formatGameNumber(Economy.getHousingPerChamber() * preview.quantity) }); }
+        else if (entry.action.preview.id === "construction-chamber") { otherLines.push({ text: I18N.t("tooltip.preview.builderLimit") + ": +" + formatGameNumber(preview.quantity) }); }
 
-        // 2) Erwartete Gesamtkosten
-        lines.push(I18N.t("tooltip.preview.expectedCosts"));
+        const costLines = [];
         Object.keys(resourceNames).forEach(resource =>
         {
             const value = preview.costs[resource];
@@ -179,20 +215,88 @@ const CardBuilder = (function ()
                 : resource === "larvae" ? I18N.t("resource.larvae")
                 : resource === "ants" ? I18N.t("tooltip.preview.ants")
                 : I18N.t("tooltip.preview.queens");
-            lines.push(`${formatGameNumber(value)} ${label}`);
+            costLines.push({ cost: value, label, abbreviation: resourceNames[resource] });
         });
 
-        // 3) Erwartete Gesamtdauer
-        lines.push(`${I18N.t("tooltip.preview.expectedDuration")}: ${formatDuration(preview.seconds)}`);
+        const lines = [];
+        if (productionLines.length)
+        {
+            lines.push({ text: `${I18N.t("tooltip.preview.expectedProduction")}${unit}`, heading: true });
+            lines.push(...productionLines);
+        }
+        if (consumptionLines.length)
+        {
+            lines.push({ text: I18N.t("tooltip.preview.expectedConsumption"), heading: true });
+            lines.push(...consumptionLines);
+        }
+        if (otherLines.length || costLines.length)
+        {
+            lines.push({ text: I18N.t("tooltip.preview.expectedCosts"), heading: true });
+            lines.push(...otherLines);
+            lines.push(...costLines);
+        }
+        timeLines.push({ text: `${I18N.t("tooltip.preview.expectedDuration")}: ${formatDuration(preview.seconds)}` });
+        if (timeLines.length)
+        {
+            lines.push({ text: I18N.t("tooltip.preview.expectedTime"), heading: true });
+            lines.push(...timeLines);
+        }
+
         nodes.preview.textContent = "";
-        lines.forEach((line, index) =>
+        lines.forEach(line =>
         {
             const row = document.createElement("div");
-            row.textContent = line;
-            if (index === 0 || line === I18N.t("tooltip.preview.expectedCosts")) { row.className = "iae-card-preview-heading"; }
+            row.className = line.heading ? "iae-card-preview-heading" : line.tone ? "iae-card-preview-" + line.tone : "";
+            if (line.cost !== undefined)
+            {
+                // Kosten aufrunden und Ressourcen-Kürzel als goldene Abbreviation rendern.
+                row.append(document.createTextNode(formatCostNumber(line.cost) + " "));
+                const abbr = document.createElement("span");
+                abbr.className = "abbr-gold";
+                abbr.textContent = line.abbreviation;
+                row.append(abbr);
+            }
+            else
+            {
+                if (line.abbreviation)
+                {
+                    row.append(document.createTextNode(line.text + " "));
+                    const abbr = document.createElement("span");
+                    abbr.className = "abbr-gold";
+                    abbr.textContent = line.abbreviation;
+                    row.append(abbr);
+                    if (line.suffix) { row.append(document.createTextNode(line.suffix)); }
+                }
+                else
+                {
+                const suffixStart = line.text.lastIndexOf(" ");
+            const suffix = suffixStart >= 0 ? line.text.slice(suffixStart + 1) : "";
+            const abbreviation = line.tone && suffix.length === 3 && "FLAK".includes(suffix[0]) && suffix.slice(1) === "/s"
+                ? [line.text.slice(0, suffixStart + 1), suffix[0], "/s"]
+                : null;
+            if (abbreviation)
+                {
+                    row.append(document.createTextNode(abbreviation[0]));
+                    const abbr = document.createElement("span");
+                    abbr.className = "abbr-gold";
+                    abbr.textContent = abbreviation[1];
+                    row.append(abbr, document.createTextNode(abbreviation[2]));
+                }
+                else
+                {
+                    row.textContent = line.text;
+                }
+                }
+            }
             nodes.preview.appendChild(row);
         });
         nodes.preview.hidden = false;
+        if (event) { positionPreview(nodes, event); }
+        if (!nodes.previewMoveHandler)
+        {
+            nodes.previewMoveHandler = moveEvent => positionPreview(nodes, moveEvent);
+            document.addEventListener("mousemove", nodes.previewMoveHandler, { passive: true });
+        }
     }
 
     /* ---------- Karte erzeugen ---------- */
@@ -248,23 +352,6 @@ const CardBuilder = (function ()
         nodes.costLabel = create("span", "iae-card-label", costBlock);
         nodes.cost = create("div", "iae-card-cost-line", costBlock, { id: `${entry.id}-cost-display` });
 
-        // Fester Platzhalter sorgt dafür, dass Kosten, Fortschritt und Button
-        // unabhängig von der Anzahl der Stat-Zeilen immer an derselben Stelle sitzen.
-        const progress = create("div", "iae-card-progress iae-card-progress-slot", card);
-        nodes.progress = progress;
-
-        if (entry.progressId)
-        {
-            const track = create("div", "iae-card-progress-track", progress);
-            create("div", "iae-card-progress-fill", track, { id: entry.progressId });
-        }
-        else if (entry.trainingProgressId)
-        {
-            progress.classList.add("iae-card-training-progress");
-            const track = create("div", "iae-card-progress-track", progress);
-            create("div", "iae-card-progress-fill iae-card-training-progress-fill", track, { id: entry.trainingProgressId });
-        }
-
         if (entry.stepper)
         {
             const stepper = create("div", "iae-card-stepper", card);
@@ -278,6 +365,7 @@ const CardBuilder = (function ()
         }
 
         nodes.button = create("button", "iae-card-action", card, { type: "button", id: `buy-${entry.id}-btn` });
+        nodes.buttonProgress = create("div", "iae-card-action-progress", nodes.button, { "aria-hidden": "true" });
         nodes.buttonLabel = create("span", "iae-card-action-label", nodes.button);
         create("span", "iae-card-action-glyph", nodes.button, { "aria-hidden": "true" });
 
@@ -298,7 +386,7 @@ const CardBuilder = (function ()
         if (entry.action && entry.action.preview)
         {
             nodes.button.dataset.previewQuantity = "1";
-            nodes.button.addEventListener("mouseenter", () => showPreview(entry, nodes, 1));
+            nodes.button.addEventListener("mouseenter", event => showPreview(entry, nodes, 1, event));
             nodes.button.addEventListener("focus", () => showPreview(entry, nodes, 1));
             nodes.button.addEventListener("blur", () => hidePreview(nodes));
         }
@@ -316,7 +404,7 @@ const CardBuilder = (function ()
                 button.addEventListener("click", () => entry.action.batchRun(amount));
                 if (entry.action.preview)
                 {
-                    button.addEventListener("mouseenter", () => showPreview(entry, nodes, amount));
+                    button.addEventListener("mouseenter", event => showPreview(entry, nodes, amount, event));
                     button.addEventListener("focus", () => showPreview(entry, nodes, amount));
                     button.addEventListener("blur", () => hidePreview(nodes));
                 }
@@ -326,7 +414,7 @@ const CardBuilder = (function ()
 
         if (entry.action && entry.action.preview)
         {
-            nodes.preview = create("div", "iae-card-preview", card, { role: "tooltip", "aria-live": "polite" });
+            nodes.preview = create("div", "iae-card-preview", document.body, { role: "tooltip", "aria-live": "polite" });
             nodes.preview.hidden = true;
             card.addEventListener("mouseleave", () => hidePreview(nodes));
         }
@@ -390,7 +478,6 @@ const CardBuilder = (function ()
         // Bei dauerhaft ausgeschöpften Karten sind Kosten und Fortschritt nicht mehr relevant.
         const limitReached = state === "max" || state === "built" || (typeof entry.limitReached === "function" && entry.limitReached());
         nodes.costBlock.hidden = limitReached;
-        nodes.progress.hidden = limitReached;
 
         const action = entry.action || {};
         let label = action.label;
@@ -405,10 +492,36 @@ const CardBuilder = (function ()
         }
         else if (STATE_LABEL_KEYS[state] && !action.keepLabel)
         {
-            label = { key: STATE_LABEL_KEYS[state] };
+            label = state === "max" && action.maxLabel
+                ? action.maxLabel
+                : state === "built" && action.builtLabel
+                    ? action.builtLabel
+                    : { key: STATE_LABEL_KEYS[state] };
         }
 
-        setText(nodes.buttonLabel, label);
+        const queueProgress = action.queueProgress ? action.queueProgress() : null;
+        const hasBatchProgress = !!(queueProgress && queueProgress.total > 0);
+        const hasTimedProgress = !!(queueProgress && Number.isFinite(Number(queueProgress.fraction)));
+        const hasActionProgress = hasBatchProgress || hasTimedProgress;
+        nodes.button.classList.toggle("has-queue-progress", hasActionProgress);
+        if (hasBatchProgress)
+        {
+            const completed = Math.max(0, Math.min(Number(queueProgress.completed) || 0, Number(queueProgress.total) || 0));
+            const total = Math.max(1, Number(queueProgress.total) || 1);
+            nodes.buttonProgress.style.width = `${completed / total * 100}%`;
+            setActionLabel(nodes.buttonLabel, { key: queueProgress.key, params: { completed, total } });
+        }
+        else if (hasTimedProgress)
+        {
+            const fraction = Math.max(0, Math.min(1, Number(queueProgress.fraction) || 0));
+            nodes.buttonProgress.style.width = `${fraction * 100}%`;
+            setActionLabel(nodes.buttonLabel, queueProgress.key ? { key: queueProgress.key } : label);
+        }
+        else
+        {
+            nodes.buttonProgress.style.width = "0%";
+            setActionLabel(nodes.buttonLabel, label);
+        }
         nodes.button.disabled = state !== "available";
 
         if (nodes.toggleButton)
@@ -419,13 +532,12 @@ const CardBuilder = (function ()
             nodes.toggleButton.hidden = !toggleVisible;
             if (toggleVisible)
             {
-                setText(nodes.toggleButtonLabel, entry.toggleAction.label);
+                setActionLabel(nodes.toggleButtonLabel, entry.toggleAction.label);
                 nodes.toggleButton.disabled = false;
             }
         }
 
         setText(nodes.hint, status.hint || "");
-
         if (nodes.batchButtons)
         {
             const options = entry.action.batchOptions();

@@ -8,6 +8,7 @@ I18N.register("tr", {
 
     /* ---------- Seitenbereiche (alpha-v0.00.006c) ---------- */
     "nav.aria": "Oyun bölümleri",
+    "nav.menu": "Gezinme",
     "nav.expeditions": "Keşifler",
     "nav.units": "Birimler",
     "nav.structures": "Binalar",
@@ -15,6 +16,7 @@ I18N.register("tr", {
     "nav.military": "Ordu",
     "nav.logbook": "Günlük",
     "nav.achievements": "Başarımlar",
+    "nav.prestige": "Prestij",
     "nav.statistics": "İstatistikler",
     "nav.options": "Seçenekler",
     "expedition.eyebrow": "KEŞİF VE GANİMET",
@@ -98,17 +100,19 @@ I18N.register("tr", {
     "loading.scriptError": "Yüklenemedi: {path}",
 
     /* ---------- Kaynaklar ---------- */
-    "resource.food": "Yiyecek (F)",
+    "resource.food": "Yiyecek ([[F]])",
     "resource.maxRate": "Maks.",
-    "resource.larvae": "Larva (L)",
+    "resource.larvae": "Larva ([[L]])",
 
     /* ---------- Genel arayüz ---------- */
     "card.type.unitBasic": "Birim · Temel",
     "card.type.unitElite": "Birim · Elit",
     "card.type.structureBasic": "Bina · Temel",
+    "card.type.structureElite": "Bina · Elit",
     "card.label.cost": "Maliyet",
     "card.stat.bought": "Satın alınan",
     "card.stat.foodProduction": "Üretim",
+    "card.stat.foodProductionPerAnt": "Elle başına manuel olarak eğitilmiş karınca üretimi",
     "card.stat.totalProduction": "Toplam üretim",
     "card.stat.foodConsumption": "Tüketim",
     "card.stat.larvaeProduction": "Üretim",
@@ -143,10 +147,10 @@ I18N.register("tr", {
     "expedition.scoutLockedTitle": "Kaşif, keşifleri otomatik olarak yapar.",
 
     /* ---------- Birimler ---------- */
-    "unit.ant.name": "Karınca (A)",
+    "unit.ant.name": "Karınca ([[A]])",
     "unit.ant.desc": "Kolonin için yiyecek toplar.",
     "unit.ant.buy": "Karınca satın al",
-    "unit.queen.name": "Kraliçe (Q)",
+    "unit.queen.name": "Kraliçe ([[Q]])",
     "unit.queen.desc": "Yeni karıncaların çıkacağı larvaları bırakır.",
     "unit.queen.buy": "Kraliçe satın al",
     "unit.scout.name": "Kaşif",
@@ -432,7 +436,7 @@ I18N.register("tr", {
     "structure.housing.name": "Barınak Odası",
     "structure.housing.desc": "Karıncaların için yaşam alanı sağlar.",
     "structure.housingUpgrade.name": "Barınak Geliştirmesi",
-    "structure.housingUpgrade.desc": "Tüm barınak odalarını birlikte geliştirir.\nSeviyeler atlanabilir.",
+    "structure.housingUpgrade.desc": "Tüm yaşam odalarını geliştirir.\nHer seviye araştırılmalıdır.",
     "structure.housingUpgrade.target": "Hedef: seviye {level}",
     "structure.mushroomFarm.name": "Mantar Çiftliği",
     "structure.mushroomFarm.desc": "Yiyecek üretir.\nToplayıcılar toplam üretimi artırır.",
@@ -539,7 +543,7 @@ I18N.register("tr", {
     "achievement.purchasedAnts1000.title": "Bin eğitilmiş karınca",
     "achievement.purchasedAnts1000.locked": "Toplam {goal} normal karınca eğitildi",
     "achievement.purchasedAnts1000.unlocked": "Toplam {goal} normal karınca eğitildi",
-    "achievement.purchasedAnts1000.reward": "Ödül: Şu anda mevcut olan her satın alınmış karınca +0,1 F/s üretir"
+    "achievement.purchasedAnts1000.reward": "Ödül: Şu anda mevcut olan her manuel olarak eğitilmiş karınca +0,1 F/s üretir"
 });
 
 
@@ -619,7 +623,9 @@ I18N.register("tr", {
     "changelog.entry.storageBroodBuildTime": "Erzak Odası ve Kuluçka Odası, bir İnşaatçı ile ayrı ayrı tam 15 dakika sürer.",
     "changelog.entry.broodExpertRebalance": "Kuluçka Uzmanı ayarlandı.",
     "changelog.entry.hideCappedCostProgress": "Maksimum sayıya ulaşan birim ve binalarda maliyet alanı ile ilerleme çubuğu gizlenir.",
-    "tooltip.preview.expectedProduction": "Beklenen üretim artışı",
+    "tooltip.preview.expectedProduction": "Üretim",
+    "tooltip.preview.expectedConsumption": "Tüketim",
+    "tooltip.preview.expectedTime": "Süre",
     "tooltip.preview.expectedCosts": "Beklenen maliyetler",
     "tooltip.preview.expectedDuration": "Beklenen süre",
     "tooltip.preview.effect": "Ek etki",
@@ -628,6 +634,10 @@ I18N.register("tr", {
     "changelog.entry.actionPreview": "Dinamik ipuçları tekli işlemler ve 10×, 25×, MAX grupları için etkileri, toplam maliyetleri ve süreleri gösterir.",
     "changelog.entry.housingCostScaling": "Barınma Odası maliyetleri ayarlandı.",
     "changelog.entry.strayAntHousing": "Kaybolmuş karıncalar yalnızca yeterli barınma alanı varsa koloniye katılır.",
+    "changelog.entry.builderUpkeepDisplay": "Yiyecek tüketimi artık İnşaatçı kartında gösteriliyor.",
+    "changelog.entry.collapsibleNavigation": "Gezinme menüsü artık mandibula düğmesiyle açılıp kapatılabilir.",
+    "changelog.entry.maxBuildSlot": "Gerekli inşaat yuvası doluyken MAX düğmesi devre dışı bırakılır.",
+    "changelog.entry.goldResourceAbbreviations": "Kaynak ve birim kısaltmaları artık göstergelerde ve adlarda altın rengiyle vurgulanıyor.",
     "tooltip.preview.production.food": "Yiyecek üretimi",
     "tooltip.preview.production.larvae": "Larva üretimi",
     "tooltip.preview.consumption.food": "Yiyecek tüketimi",
@@ -653,5 +663,163 @@ I18N.register("tr", {
 I18N.register("tr", {
     "options.tooltips": "İşlem ipuçları",
     "options.tooltipsDescription": "Etkileri, üretim değişikliklerini ve maliyetleri işlem ipuçlarında göster",
+    "changelog.entry.tooltipsUpdated": "İpuçları güncellendi.",
+    "changelog.entry.layoutUpdated": "Düzen güncellendi.",
     "changelog.entry.actionPreview": "İşlem ipuçları artık beklenen üretim değişikliklerini gösterir ve Seçenekler bölümünden açılıp kapatılabilir.",
+});
+
+
+/* ---------- alpha-v0.00.007d ---------- */
+I18N.register("tr", {
+});
+
+/* ---------- Queue completion counters ---------- */
+I18N.register("tr", {
+    "queue.progress.training": "{completed}/{total} eğitildi",
+    "queue.progress.build": "{completed}/{total} inşa edildi"
+});
+
+I18N.register("tr", {
+    "changelog.entry.queueProgress": "Eğitim ve inşaat kuyrukları artık tamamlanan ilerlemeyi gösteriyor."
+});
+
+
+/* ---------- Neue Erfolge und Erfolgspunkte ---------- */
+I18N.register("tr", {
+    "achievements.cat.ep": "EP Kilometre Taşları",
+    "achievementPoints.current": "Mevcut başarı puanları",
+    "achievementPoints.lifetime": "Toplam kazanılan",
+    "statistics.totalAchievementPoints": "Toplam kazanılan başarı puanları",
+    "achievements.series.foodReserves": "Yiyecek Stokları",
+    "achievements.series.larvaeReserves": "Larva Stokları",
+    "achievementPoints.reward": "+{points} EP",
+    "changelog.entry.achievementPointsAdded": "Yeni başarılar ve başarı puanları eklendi.",
+    "achievement.foodReserve1000.title": "Dolu Bir Erzak Deposu",
+    "achievement.foodReserve1000.locked": "Aynı anda en az {goal} yiyecek bulundur.",
+    "achievement.foodReserve1000.unlocked": "En az {goal} yiyecek bulunduruyorsun.",
+    "achievement.foodReserve1000.reward": "—",
+    "achievement.foodReserve10000.title": "Erzak Deposu Taşıyor",
+    "achievement.foodReserve10000.locked": "Aynı anda en az {goal} yiyecek bulundur.",
+    "achievement.foodReserve10000.unlocked": "En az {goal} yiyecek bulunduruyorsun.",
+    "achievement.foodReserve10000.reward": "—",
+    "achievement.larvaeReserve100.title": "Küçük Larva Stoğu",
+    "achievement.larvaeReserve100.locked": "Aynı anda en az {goal} larva bulundur.",
+    "achievement.larvaeReserve100.unlocked": "En az {goal} larva bulunduruyorsun.",
+    "achievement.larvaeReserve100.reward": "—",
+    "achievement.larvaeReserve500.title": "Larva Denizi",
+    "achievement.larvaeReserve500.locked": "Aynı anda en az {goal} larva bulundur.",
+    "achievement.larvaeReserve500.unlocked": "En az {goal} larva bulunduruyorsun.",
+    "achievement.larvaeReserve500.reward": "—",
+    "achievement.queenCourt250.title": "Kraliyet Sarayı",
+    "achievement.queenCourt250.locked": "Aynı anda en az {goal} kraliçe bulundur.",
+    "achievement.queenCourt250.unlocked": "En az {goal} kraliçe bulunduruyorsun.",
+    "achievement.queenCourt250.reward": "—",
+    "achievement.queenEmpire500.title": "Kraliçeler Diyarı",
+    "achievement.queenEmpire500.locked": "Aynı anda en az {goal} kraliçe bulundur.",
+    "achievement.queenEmpire500.unlocked": "En az {goal} kraliçe bulunduruyorsun.",
+    "achievement.queenEmpire500.reward": "—",
+    "achievement.collectorHarvest500.title": "Çalışkan Toplayıcılar",
+    "achievement.collectorHarvest500.locked": "Aynı anda en az {goal} mantar toplayıcısı bulundur.",
+    "achievement.collectorHarvest500.unlocked": "En az {goal} mantar toplayıcısı bulunduruyorsun.",
+    "achievement.collectorHarvest500.reward": "—",
+    "achievement.collectorHarvest1000.title": "Büyük Hasat",
+    "achievement.collectorHarvest1000.locked": "Aynı anda en az {goal} mantar toplayıcısı bulundur.",
+    "achievement.collectorHarvest1000.unlocked": "En az {goal} mantar toplayıcısı bulunduruyorsun.",
+    "achievement.collectorHarvest1000.reward": "—",
+    "achievement.mushroomFarmSettlement500.title": "Mantar Çiftliği Yerleşimi",
+    "achievement.mushroomFarmSettlement500.locked": "Toplam {goal} mantar çiftliği inşa et.",
+    "achievement.mushroomFarmSettlement500.unlocked": "Toplam {goal} mantar çiftliği inşa ettin.",
+    "achievement.mushroomFarmSettlement500.reward": "—",
+    "achievement.mushroomFarmMetropolis1000.title": "Mantar Çiftliği Metropolü",
+    "achievement.mushroomFarmMetropolis1000.locked": "Toplam {goal} mantar çiftliği inşa et.",
+    "achievement.mushroomFarmMetropolis1000.unlocked": "Toplam {goal} mantar çiftliği inşa ettin.",
+    "achievement.mushroomFarmMetropolis1000.reward": "—",
+    "achievement.purchasedAnts2000.title": "Koca Bir Sürü",
+    "achievement.purchasedAnts2000.locked": "Toplam {goal} normal karınca eğit.",
+    "achievement.purchasedAnts2000.unlocked": "Toplam {goal} normal karınca eğittin.",
+    "achievement.purchasedAnts2000.reward": "—",
+    "achievement.purchasedAnts5000.title": "Durdurulamaz Koloni",
+    "achievement.purchasedAnts5000.locked": "Toplam {goal} normal karınca eğit.",
+    "achievement.purchasedAnts5000.unlocked": "Toplam {goal} normal karınca eğittin.",
+    "achievement.purchasedAnts5000.reward": "—",
+    "achievement.expeditionColony2500.title": "Gezgin Koloni",
+    "achievement.expeditionColony2500.locked": "Toplam {goal} keşif tamamla.",
+    "achievement.expeditionColony2500.unlocked": "Toplam {goal} keşif tamamladın.",
+    "achievement.expeditionColony2500.reward": "—",
+    "achievement.expeditionWorld5000.title": "Dünya Çapında Keşif",
+    "achievement.expeditionWorld5000.locked": "Toplam {goal} keşif tamamla.",
+    "achievement.expeditionWorld5000.unlocked": "Toplam {goal} keşif tamamladın.",
+    "achievement.expeditionWorld5000.reward": "—",
+    "achievement.criticalFortune500.title": "Şans Ustası",
+    "achievement.criticalFortune500.locked": "{goal} kritik keşif başarısı elde et.",
+    "achievement.criticalFortune500.unlocked": "{goal} kritik keşif başarısı elde ettin.",
+    "achievement.criticalFortune500.reward": "—",
+    "achievement.criticalFortune1000.title": "İnanılmaz Şans",
+    "achievement.criticalFortune1000.locked": "{goal} kritik keşif başarısı elde et.",
+    "achievement.criticalFortune1000.unlocked": "{goal} kritik keşif başarısı elde ettin.",
+    "achievement.criticalFortune1000.reward": "—",
+    "achievement.colonyRescuer25.title": "Koloninin Kurtarıcısı",
+    "achievement.colonyRescuer25.locked": "Keşiflerde toplam {goal} kayıp karınca bul.",
+    "achievement.colonyRescuer25.unlocked": "Keşiflerde toplam {goal} kayıp karınca buldun.",
+    "achievement.colonyRescuer25.reward": "—",
+    "achievement.epFirstSpark5.title": "İlk Kıvılcım",
+    "achievement.epFirstSpark5.locked": "Toplam {goal} başarı puanına ulaş.",
+    "achievement.epFirstSpark5.unlocked": "Toplam {goal} başarı puanı topladın.",
+    "achievement.epFirstSpark5.reward": "Yalnızca ilerleme kilometre taşı – EP ödülü yok.",
+    "achievement.epMore10.title": "Daha Fazlası",
+    "achievement.epMore10.locked": "Toplam {goal} başarı puanına ulaş.",
+    "achievement.epMore10.unlocked": "Toplam {goal} başarı puanı topladın.",
+    "achievement.epMore10.reward": "Yalnızca ilerleme kilometre taşı – EP ödülü yok.",
+    "achievement.epOnTrack25.title": "Doğru Yolda",
+    "achievement.epOnTrack25.locked": "Toplam {goal} başarı puanına ulaş.",
+    "achievement.epOnTrack25.unlocked": "Toplam {goal} başarı puanı topladın.",
+    "achievement.epOnTrack25.reward": "Yalnızca ilerleme kilometre taşı – EP ödülü yok.",
+    "achievement.epSmallTreasure50.title": "Küçük Hazine",
+    "achievement.epSmallTreasure50.locked": "Toplam {goal} başarı puanına ulaş.",
+    "achievement.epSmallTreasure50.unlocked": "Toplam {goal} başarı puanı topladın.",
+    "achievement.epSmallTreasure50.reward": "Yalnızca ilerleme kilometre taşı – EP ödülü yok.",
+    "achievement.epSuccessful100.title": "Başarılı",
+    "achievement.epSuccessful100.locked": "Toplam {goal} başarı puanına ulaş.",
+    "achievement.epSuccessful100.unlocked": "Toplam {goal} başarı puanı topladın.",
+    "achievement.epSuccessful100.reward": "Yalnızca ilerleme kilometre taşı – EP ödülü yok.",
+    "achievement.epBigStep250.title": "Büyük Bir Adım",
+    "achievement.epBigStep250.locked": "Toplam {goal} başarı puanına ulaş.",
+    "achievement.epBigStep250.unlocked": "Toplam {goal} başarı puanı topladın.",
+    "achievement.epBigStep250.reward": "Yalnızca ilerleme kilometre taşı – EP ödülü yok.",
+    "achievement.epCollector500.title": "Başarı Koleksiyoncusu",
+    "achievement.epCollector500.locked": "Toplam {goal} başarı puanına ulaş.",
+    "achievement.epCollector500.unlocked": "Toplam {goal} başarı puanı topladın.",
+    "achievement.epCollector500.reward": "Yalnızca ilerleme kilometre taşı – EP ödülü yok.",
+    "achievement.epLegend1000.title": "Efsanevi Statü",
+    "achievement.epLegend1000.locked": "Toplam {goal} başarı puanına ulaş.",
+    "achievement.epLegend1000.unlocked": "Toplam {goal} başarı puanı topladın.",
+    "achievement.epLegend1000.reward": "Yalnızca ilerleme kilometre taşı – EP ödülü yok."
+});
+
+
+I18N.register("tr", {
+    "button.alreadyTrained": "Zaten eğitildi",
+    "button.alreadyBuilt": "Zaten inşa edildi"
+});
+
+
+/* ---------- Research-gated storage and brood chamber upgrades ---------- */
+I18N.register("tr", {
+    "structure.storageUpgrade.name": "Depo Odası Geliştirmesi",
+    "structure.storageUpgrade.desc": "Her seviyede yiyecek deposunu 10.000 artırır. Her seviye araştırılmalıdır.",
+    "structure.broodUpgrade.name": "Kuluçka Odası Geliştirmesi",
+    "structure.broodUpgrade.desc": "Her seviyede larva deposunu 2.500 artırır. Her seviye araştırılmalıdır.",
+    "structure.capacityUpgrade.target": "Hedef seviye: {level}",
+    "status.structureUpgrade.balancePending": "Geliştirme maliyetleri ve inşaat süreleri daha sonra belirlenecek.",
+    "changelog.entry.storageBroodUpgrades": "Depo ve kuluçka odaları için araştırma gerektiren dokuz geliştirme seviyesi hazırlandı."
+});
+
+
+I18N.register("tr", {
+    "status.structureUpgrade.requiresBuilding": "Önce ilgili oda inşa edilmelidir."
+});
+
+
+I18N.register("tr", {
+    "changelog.entry.unitBalanceUpdated": "Birim dengesi ayarlandı."
 });

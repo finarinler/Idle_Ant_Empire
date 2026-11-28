@@ -8,6 +8,7 @@ I18N.register("it", {
 
     /* ---------- Seitenbereiche (alpha-v0.00.006c) ---------- */
     "nav.aria": "Sezioni di gioco",
+    "nav.menu": "Navigazione",
     "nav.expeditions": "Spedizioni",
     "nav.units": "Unità",
     "nav.structures": "Edifici",
@@ -15,6 +16,7 @@ I18N.register("it", {
     "nav.military": "Esercito",
     "nav.logbook": "Diario di bordo",
     "nav.achievements": "Obiettivi",
+    "nav.prestige": "Prestigio",
     "nav.statistics": "Statistiche",
     "nav.options": "Opzioni",
     "expedition.eyebrow": "ESPLORAZIONE E BOTTINO",
@@ -98,17 +100,19 @@ I18N.register("it", {
     "loading.scriptError": "Errore durante il caricamento di: {path}",
 
     /* ---------- Risorse ---------- */
-    "resource.food": "Cibo (F)",
+    "resource.food": "Cibo ([[F]])",
     "resource.maxRate": "Max.",
-    "resource.larvae": "Larve (L)",
+    "resource.larvae": "Larve ([[L]])",
 
     /* ---------- Interfaccia generale ---------- */
     "card.type.unitBasic": "Unità · Base",
     "card.type.unitElite": "Unità · Élite",
     "card.type.structureBasic": "Edificio · Base",
+    "card.type.structureElite": "Edificio · Elite",
     "card.label.cost": "Costo",
     "card.stat.bought": "Acquistate",
     "card.stat.foodProduction": "Produzione",
+    "card.stat.foodProductionPerAnt": "Produzione per formica addestrata manualmente",
     "card.stat.totalProduction": "Produzione totale",
     "card.stat.foodConsumption": "Consumo",
     "card.stat.larvaeProduction": "Produzione",
@@ -143,10 +147,10 @@ I18N.register("it", {
     "expedition.scoutLockedTitle": "L’esploratrice conduce le spedizioni automaticamente.",
 
     /* ---------- Unità ---------- */
-    "unit.ant.name": "Formica (A)",
+    "unit.ant.name": "Formica ([[A]])",
     "unit.ant.desc": "Raccoglie cibo per la tua colonia.",
     "unit.ant.buy": "Compra formica",
-    "unit.queen.name": "Regina (Q)",
+    "unit.queen.name": "Regina ([[Q]])",
     "unit.queen.desc": "Depone le larve da cui nascono nuove formiche.",
     "unit.queen.buy": "Compra regina",
     "unit.scout.name": "Esploratrice",
@@ -432,7 +436,7 @@ I18N.register("it", {
     "structure.housing.name": "Camera abitativa",
     "structure.housing.desc": "Offre spazio abitativo alle tue formiche.",
     "structure.housingUpgrade.name": "Potenziamento alloggi",
-    "structure.housingUpgrade.desc": "Potenzia tutte le camere insieme.\nI livelli possono essere saltati.",
+    "structure.housingUpgrade.desc": "Migliora tutte le camere abitative.\nOgni livello deve essere ricercato.",
     "structure.housingUpgrade.target": "Obiettivo: livello {level}",
     "structure.mushroomFarm.name": "Fungaia",
     "structure.mushroomFarm.desc": "Produce cibo.\nI raccoglitori aumentano la produzione totale.",
@@ -539,7 +543,7 @@ I18N.register("it", {
     "achievement.purchasedAnts1000.title": "Mille formiche addestrate",
     "achievement.purchasedAnts1000.locked": "{goal} formiche normali addestrate in totale",
     "achievement.purchasedAnts1000.unlocked": "{goal} formiche normali addestrate in totale",
-    "achievement.purchasedAnts1000.reward": "Ricompensa: ogni formica acquistata attualmente presente produce +0,1 F/s"
+    "achievement.purchasedAnts1000.reward": "Ricompensa: ogni formica addestrata manualmente attualmente presente produce +0,1 F/s"
 });
 
 
@@ -619,7 +623,9 @@ I18N.register("it", {
     "changelog.entry.storageBroodBuildTime": "La camera di stoccaggio e la camera della covata richiedono ciascuna esattamente 15 minuti di costruzione con un Costruttore.",
     "changelog.entry.broodExpertRebalance": "Esperta della covata modificata.",
     "changelog.entry.hideCappedCostProgress": "Il costo e la barra di avanzamento vengono nascosti per le unità e gli edifici che hanno raggiunto il limite massimo.",
-    "tooltip.preview.expectedProduction": "Aumento della produzione previsto",
+    "tooltip.preview.expectedProduction": "Produzione",
+    "tooltip.preview.expectedConsumption": "Consumo",
+    "tooltip.preview.expectedTime": "Tempo",
     "tooltip.preview.expectedCosts": "Costi previsti",
     "tooltip.preview.expectedDuration": "Durata prevista",
     "tooltip.preview.effect": "Effetto aggiuntivo",
@@ -628,6 +634,10 @@ I18N.register("it", {
     "changelog.entry.actionPreview": "I tooltip dinamici mostrano effetti, costi totali e durata per azioni singole e gruppi 10×, 25× e MAX.",
     "changelog.entry.housingCostScaling": "Costi della Camera Abitativa modificati.",
     "changelog.entry.strayAntHousing": "Le formiche smarrite si uniscono alla colonia solo se c’è spazio abitativo sufficiente.",
+    "changelog.entry.builderUpkeepDisplay": "Il consumo di cibo è ora mostrato nella scheda del costruttore.",
+    "changelog.entry.collapsibleNavigation": "La navigazione può ora essere espansa e compressa tramite il comando a mandibola.",
+    "changelog.entry.maxBuildSlot": "Il pulsante MAX è disattivato quando lo spazio di costruzione necessario è occupato.",
+    "changelog.entry.goldResourceAbbreviations": "Le abbreviazioni di risorse e unità sono ora evidenziate in oro nelle visualizzazioni e nei nomi.",
     "tooltip.preview.production.food": "Produzione di cibo",
     "tooltip.preview.production.larvae": "Produzione di larve",
     "tooltip.preview.consumption.food": "Consumo di cibo",
@@ -653,5 +663,163 @@ I18N.register("it", {
 I18N.register("it", {
     "options.tooltips": "Tooltip azioni",
     "options.tooltipsDescription": "Mostra i tooltip delle azioni con effetti, variazioni di produzione e costi",
+    "changelog.entry.tooltipsUpdated": "Tooltip aggiornati.",
+    "changelog.entry.layoutUpdated": "Layout aggiornato.",
     "changelog.entry.actionPreview": "I tooltip delle azioni mostrano ora le variazioni di produzione previste e possono essere attivati o disattivati nelle Opzioni.",
+});
+
+
+/* ---------- alpha-v0.00.007d ---------- */
+I18N.register("it", {
+});
+
+/* ---------- Queue completion counters ---------- */
+I18N.register("it", {
+    "queue.progress.training": "{completed}/{total} addestrate",
+    "queue.progress.build": "{completed}/{total} costruiti"
+});
+
+I18N.register("it", {
+    "changelog.entry.queueProgress": "Le code di addestramento e costruzione mostrano ora l’avanzamento completato."
+});
+
+
+/* ---------- Neue Erfolge und Erfolgspunkte ---------- */
+I18N.register("it", {
+    "achievements.cat.ep": "Traguardi EP",
+    "achievementPoints.current": "Punti obiettivo attuali",
+    "achievementPoints.lifetime": "Totale accumulato",
+    "statistics.totalAchievementPoints": "Punti obiettivo ottenuti in totale",
+    "achievements.series.foodReserves": "Riserve di cibo",
+    "achievements.series.larvaeReserves": "Riserve di larve",
+    "achievementPoints.reward": "+{points} EP",
+    "changelog.entry.achievementPointsAdded": "Aggiunti nuovi obiettivi e punti obiettivo.",
+    "achievement.foodReserve1000.title": "Una dispensa ben fornita",
+    "achievement.foodReserve1000.locked": "Mantieni almeno {goal} cibo contemporaneamente.",
+    "achievement.foodReserve1000.unlocked": "Stai mantenendo almeno {goal} cibo.",
+    "achievement.foodReserve1000.reward": "—",
+    "achievement.foodReserve10000.title": "Il magazzino trabocca",
+    "achievement.foodReserve10000.locked": "Mantieni almeno {goal} cibo contemporaneamente.",
+    "achievement.foodReserve10000.unlocked": "Stai mantenendo almeno {goal} cibo.",
+    "achievement.foodReserve10000.reward": "—",
+    "achievement.larvaeReserve100.title": "Piccola riserva di larve",
+    "achievement.larvaeReserve100.locked": "Mantieni almeno {goal} larve contemporaneamente.",
+    "achievement.larvaeReserve100.unlocked": "Stai mantenendo almeno {goal} larve.",
+    "achievement.larvaeReserve100.reward": "—",
+    "achievement.larvaeReserve500.title": "Un mare di larve",
+    "achievement.larvaeReserve500.locked": "Mantieni almeno {goal} larve contemporaneamente.",
+    "achievement.larvaeReserve500.unlocked": "Stai mantenendo almeno {goal} larve.",
+    "achievement.larvaeReserve500.reward": "—",
+    "achievement.queenCourt250.title": "Corte reale",
+    "achievement.queenCourt250.locked": "Mantieni almeno {goal} regine contemporaneamente.",
+    "achievement.queenCourt250.unlocked": "Stai mantenendo almeno {goal} regine.",
+    "achievement.queenCourt250.reward": "—",
+    "achievement.queenEmpire500.title": "Un regno di regine",
+    "achievement.queenEmpire500.locked": "Mantieni almeno {goal} regine contemporaneamente.",
+    "achievement.queenEmpire500.unlocked": "Stai mantenendo almeno {goal} regine.",
+    "achievement.queenEmpire500.reward": "—",
+    "achievement.collectorHarvest500.title": "Raccoglitrici laboriose",
+    "achievement.collectorHarvest500.locked": "Mantieni almeno {goal} raccoglitrici di funghi contemporaneamente.",
+    "achievement.collectorHarvest500.unlocked": "Stai mantenendo almeno {goal} raccoglitrici di funghi.",
+    "achievement.collectorHarvest500.reward": "—",
+    "achievement.collectorHarvest1000.title": "Il grande raccolto",
+    "achievement.collectorHarvest1000.locked": "Mantieni almeno {goal} raccoglitrici di funghi contemporaneamente.",
+    "achievement.collectorHarvest1000.unlocked": "Stai mantenendo almeno {goal} raccoglitrici di funghi.",
+    "achievement.collectorHarvest1000.reward": "—",
+    "achievement.mushroomFarmSettlement500.title": "Insediamento di fungaie",
+    "achievement.mushroomFarmSettlement500.locked": "Costruisci un totale di {goal} fungaie.",
+    "achievement.mushroomFarmSettlement500.unlocked": "Hai costruito un totale di {goal} fungaie.",
+    "achievement.mushroomFarmSettlement500.reward": "—",
+    "achievement.mushroomFarmMetropolis1000.title": "Metropoli di fungaie",
+    "achievement.mushroomFarmMetropolis1000.locked": "Costruisci un totale di {goal} fungaie.",
+    "achievement.mushroomFarmMetropolis1000.unlocked": "Hai costruito un totale di {goal} fungaie.",
+    "achievement.mushroomFarmMetropolis1000.reward": "—",
+    "achievement.purchasedAnts2000.title": "Uno sciame intero",
+    "achievement.purchasedAnts2000.locked": "Addestra un totale di {goal} formiche normali.",
+    "achievement.purchasedAnts2000.unlocked": "Hai addestrato un totale di {goal} formiche normali.",
+    "achievement.purchasedAnts2000.reward": "—",
+    "achievement.purchasedAnts5000.title": "Una colonia inarrestabile",
+    "achievement.purchasedAnts5000.locked": "Addestra un totale di {goal} formiche normali.",
+    "achievement.purchasedAnts5000.unlocked": "Hai addestrato un totale di {goal} formiche normali.",
+    "achievement.purchasedAnts5000.reward": "—",
+    "achievement.expeditionColony2500.title": "Colonia viaggiatrice",
+    "achievement.expeditionColony2500.locked": "Completa un totale di {goal} spedizioni.",
+    "achievement.expeditionColony2500.unlocked": "Hai completato un totale di {goal} spedizioni.",
+    "achievement.expeditionColony2500.reward": "—",
+    "achievement.expeditionWorld5000.title": "Esplorazione mondiale",
+    "achievement.expeditionWorld5000.locked": "Completa un totale di {goal} spedizioni.",
+    "achievement.expeditionWorld5000.unlocked": "Hai completato un totale di {goal} spedizioni.",
+    "achievement.expeditionWorld5000.reward": "—",
+    "achievement.criticalFortune500.title": "Maestro della fortuna",
+    "achievement.criticalFortune500.locked": "Ottieni {goal} successi critici nelle spedizioni.",
+    "achievement.criticalFortune500.unlocked": "Hai ottenuto {goal} successi critici nelle spedizioni.",
+    "achievement.criticalFortune500.reward": "—",
+    "achievement.criticalFortune1000.title": "Fortuna incredibile",
+    "achievement.criticalFortune1000.locked": "Ottieni {goal} successi critici nelle spedizioni.",
+    "achievement.criticalFortune1000.unlocked": "Hai ottenuto {goal} successi critici nelle spedizioni.",
+    "achievement.criticalFortune1000.reward": "—",
+    "achievement.colonyRescuer25.title": "Salvatore della colonia",
+    "achievement.colonyRescuer25.locked": "Trova un totale di {goal} formiche smarrite durante le spedizioni.",
+    "achievement.colonyRescuer25.unlocked": "Hai trovato un totale di {goal} formiche smarrite durante le spedizioni.",
+    "achievement.colonyRescuer25.reward": "—",
+    "achievement.epFirstSpark5.title": "La prima scintilla",
+    "achievement.epFirstSpark5.locked": "Ottieni un totale di {goal} punti obiettivo.",
+    "achievement.epFirstSpark5.unlocked": "Hai ottenuto un totale di {goal} punti obiettivo.",
+    "achievement.epFirstSpark5.reward": "Solo traguardo di progresso – nessuna ricompensa EP.",
+    "achievement.epMore10.title": "Sempre di più",
+    "achievement.epMore10.locked": "Ottieni un totale di {goal} punti obiettivo.",
+    "achievement.epMore10.unlocked": "Hai ottenuto un totale di {goal} punti obiettivo.",
+    "achievement.epMore10.reward": "Solo traguardo di progresso – nessuna ricompensa EP.",
+    "achievement.epOnTrack25.title": "Sulla buona strada",
+    "achievement.epOnTrack25.locked": "Ottieni un totale di {goal} punti obiettivo.",
+    "achievement.epOnTrack25.unlocked": "Hai ottenuto un totale di {goal} punti obiettivo.",
+    "achievement.epOnTrack25.reward": "Solo traguardo di progresso – nessuna ricompensa EP.",
+    "achievement.epSmallTreasure50.title": "Piccolo tesoro",
+    "achievement.epSmallTreasure50.locked": "Ottieni un totale di {goal} punti obiettivo.",
+    "achievement.epSmallTreasure50.unlocked": "Hai ottenuto un totale di {goal} punti obiettivo.",
+    "achievement.epSmallTreasure50.reward": "Solo traguardo di progresso – nessuna ricompensa EP.",
+    "achievement.epSuccessful100.title": "Di successo",
+    "achievement.epSuccessful100.locked": "Ottieni un totale di {goal} punti obiettivo.",
+    "achievement.epSuccessful100.unlocked": "Hai ottenuto un totale di {goal} punti obiettivo.",
+    "achievement.epSuccessful100.reward": "Solo traguardo di progresso – nessuna ricompensa EP.",
+    "achievement.epBigStep250.title": "Un grande passo",
+    "achievement.epBigStep250.locked": "Ottieni un totale di {goal} punti obiettivo.",
+    "achievement.epBigStep250.unlocked": "Hai ottenuto un totale di {goal} punti obiettivo.",
+    "achievement.epBigStep250.reward": "Solo traguardo di progresso – nessuna ricompensa EP.",
+    "achievement.epCollector500.title": "Collezionista di successi",
+    "achievement.epCollector500.locked": "Ottieni un totale di {goal} punti obiettivo.",
+    "achievement.epCollector500.unlocked": "Hai ottenuto un totale di {goal} punti obiettivo.",
+    "achievement.epCollector500.reward": "Solo traguardo di progresso – nessuna ricompensa EP.",
+    "achievement.epLegend1000.title": "Status leggendario",
+    "achievement.epLegend1000.locked": "Ottieni un totale di {goal} punti obiettivo.",
+    "achievement.epLegend1000.unlocked": "Hai ottenuto un totale di {goal} punti obiettivo.",
+    "achievement.epLegend1000.reward": "Solo traguardo di progresso – nessuna ricompensa EP."
+});
+
+
+I18N.register("it", {
+    "button.alreadyTrained": "Già addestrato",
+    "button.alreadyBuilt": "Già costruito"
+});
+
+
+/* ---------- Research-gated storage and brood chamber upgrades ---------- */
+I18N.register("it", {
+    "structure.storageUpgrade.name": "Potenziamento della camera di stoccaggio",
+    "structure.storageUpgrade.desc": "Aumenta la capacità di cibo di 10.000 per livello. Ogni livello deve essere ricercato.",
+    "structure.broodUpgrade.name": "Potenziamento della camera di covata",
+    "structure.broodUpgrade.desc": "Aumenta la capacità di larve di 2.500 per livello. Ogni livello deve essere ricercato.",
+    "structure.capacityUpgrade.target": "Livello obiettivo: {level}",
+    "status.structureUpgrade.balancePending": "Costi e tempi di costruzione saranno definiti in seguito.",
+    "changelog.entry.storageBroodUpgrades": "Preparati nove livelli di potenziamento soggetti a ricerca per le camere di stoccaggio e covata."
+});
+
+
+I18N.register("it", {
+    "status.structureUpgrade.requiresBuilding": "La camera corrispondente deve essere costruita prima."
+});
+
+
+I18N.register("it", {
+    "changelog.entry.unitBalanceUpdated": "Bilanciamento delle unità aggiornato."
 });

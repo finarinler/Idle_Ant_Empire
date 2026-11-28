@@ -12,7 +12,8 @@
     const SECOND = () => I18N.t("statistics.unit.second");
     const rate = (sign, value, decimals, abbr) => `${sign}${formatDecimal(value, decimals)} [[${abbr}]]/s`;
 
-    const totalProductionStat = (id, resource) => ({
+    const totalProductionStat = (id, resource, cardOrder) => ({
+        ...(Number.isFinite(cardOrder) ? { cardOrder } : {}),
         label: { key: "card.stat.totalProduction" },
         value: () =>
         {
@@ -26,8 +27,17 @@
     const trainAction = (run, id) => ({
         label: { key: "button.train" },
         missingLabel: { key: "button.missingResources" },
+        maxLabel: { key: "button.alreadyTrained" },
         preview: { kind: "unit", id },
         batchOptions: () => Economy.getTrainingBatchOptions(id),
+        queueProgress: () => {
+            const batch = Economy.getTrainingQueueProgress(id);
+            if (batch) { return { ...batch, key: "queue.progress.training" }; }
+            const training = GameState.economy.trainings && GameState.economy.trainings[id];
+            return training && training.duration > 0
+                ? { fraction: 1 - training.remaining / training.duration, key: "button.train" }
+                : null;
+        },
         batchRun: amount => recruitUnitBatch(id, amount),
         run
     });
@@ -84,10 +94,11 @@
             desc: { key: "unit.ant.desc" },
             count: { value: () => formatGameNumber(getTotalAnts()) },
             stats: [
-                { label: { key: "card.stat.foodProduction" }, value: () => rate("+", GameState.achievements.purchasedAnts1000 ? GameState.resources.ants.mul(0.1).toNumber() : 0, 1, "F"), tone: "positive" },
-                totalProductionStat("normal-ant", "food"),
+                { label: { key: "card.stat.foodProductionPerAnt" }, value: () => rate("+", GameState.achievements.purchasedAnts1000 ? 0.1 : 0, 1, "F"), tone: "positive", cardOrder: 0 },
+                totalProductionStat("normal-ant", "food", 2),
                 {
                     label: { key: "card.stat.foodConsumption" },
+                    cardOrder: 1,
                     value: () => GameState.achievements.goldenAge
                         ? rate("−", 0, 0, "F")
                         : rate("−", UnitRegistry.get("normal-ant").consumption[0].rate, 2, "F")
@@ -148,6 +159,7 @@
             stats: [
                 { label: { key: "card.stat.buildSpeed" }, value: () => `−${formatDecimal(BALANCE.builder.reductionPerBuilder * 100, 0)} %`, tone: "positive" },
                 { label: { key: "card.stat.buildTimeNow" }, value: () => `−${formatDecimal((1 - Economy.getBuildTimeFactor()) * 100, 0)} %`, tone: "positive" },
+                survivalUpkeep("builder", 0),
                 housingStat("builder"),
                 trainingStat("builder")
             ],
@@ -188,6 +200,10 @@
                 keepLabel: true,
                 preview: { kind: "unit", id: "scout" },
                 batchOptions: () => hasScout() ? { ten: false, twentyFive: false, max: 0 } : Economy.getTrainingBatchOptions("scout"),
+                queueProgress: () => {
+                    const progress = Economy.getTrainingQueueProgress("scout");
+                    return progress ? { ...progress, key: "queue.progress.training" } : null;
+                },
                 batchRun: amount => recruitUnitBatch("scout", amount),
                 run: () => hasScout() ? toggleScoutAutomation() : buyScout()
             },
@@ -260,8 +276,13 @@
             action: {
                 label: { key: "button.train" },
                 missingLabel: { key: "button.missingResources" },
+                maxLabel: { key: "button.alreadyTrained" },
                 preview: { kind: "unit", id: "brood-expert" },
                 batchOptions: () => Economy.getTrainingBatchOptions("brood-expert"),
+                queueProgress: () => {
+                    const progress = Economy.getTrainingQueueProgress("brood-expert");
+                    return progress ? { ...progress, key: "queue.progress.training" } : null;
+                },
                 batchRun: amount => recruitUnitBatch("brood-expert", amount),
                 run: buyBroodExpert
             },

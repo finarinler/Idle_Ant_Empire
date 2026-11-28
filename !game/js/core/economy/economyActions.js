@@ -180,6 +180,12 @@
             return BALANCE.getCountBasedSeconds(nextCollector, BALANCE.collector.trainingSecondsByCount);
         }
 
+        if (id === "builder")
+        {
+            const nextBuilder = Economy.getUnitNumber(id) + 1;
+            return BALANCE.builder.trainingSecondsByCount[Math.min(BALANCE.builder.maxBuilders, nextBuilder) - 1];
+        }
+
         return BALANCE.trainingSeconds[id];
     };
 
@@ -292,6 +298,9 @@
         if (!Number.isFinite(quantity) || quantity < 1 || quantity > 1000 || factor <= 0 || factor > 1 || (factor <= 0.80 && quantity < 26)) { return { ok: false, reason: { key: "status.elite.cannotAfford" } }; }
         const options = Economy.getTrainingBatchOptions(id);
         if (quantity > options.max) { return { ok: false, reason: { key: "status.elite.cannotAfford" } }; }
+        const progress = GameState.economy.trainingQueueProgress[id];
+        if (!progress || progress.completed >= progress.total) GameState.economy.trainingQueueProgress[id] = { completed: 0, total: quantity };
+        else progress.total += quantity;
         const queue = GameState.economy.trainingQueues[id] || [];
         const last = queue[queue.length - 1];
         if (last && last.factor === factor) { last.count += quantity; }
@@ -299,6 +308,26 @@
         GameState.economy.trainingQueues[id] = queue;
         Economy._startQueuedTraining(id);
         return { ok: true, queued: quantity };
+    };
+
+    Economy.getTrainingQueueProgress = function (id)
+    {
+        const eco = GameState.economy;
+        const progress = eco.trainingQueueProgress && eco.trainingQueueProgress[id];
+        if (!progress || progress.total <= 1 || progress.completed >= progress.total) { return null; }
+
+        // Die Mehrfachanzeige ist nur sichtbar, solange der Batch noch läuft.
+        const training = eco.trainings && eco.trainings[id];
+        const hasActiveBatch = !!(training && training.queueBatch && training.remaining > 0);
+        const hasQueuedBatch = !!(eco.trainingQueues[id] && eco.trainingQueues[id].length);
+        if (!hasActiveBatch && !hasQueuedBatch)
+        {
+            // Verwaiste Fortschrittsdaten aus älteren Spielständen dürfen keinen Button-Zähler anzeigen.
+            delete eco.trainingQueueProgress[id];
+            return null;
+        }
+
+        return { completed: progress.completed, total: progress.total };
     };
 
     Economy._startQueuedTraining = function (id)
@@ -312,7 +341,7 @@
         if (state.state !== "available") { return false; }
         const duration = Economy.getTrainingSeconds(id) * job.factor;
         if (!Number.isFinite(duration) || duration <= 0 || !Economy._spend(Economy.getRecruitCost(id))) { return false; }
-        eco.trainings[id] = { duration, remaining: duration, batchFactor: job.factor };
+        eco.trainings[id] = { duration, remaining: duration, batchFactor: job.factor, queueBatch: true };
         job.count--;
         if (job.count <= 0) { queue.shift(); }
         if (!queue.length) { delete eco.trainingQueues[id]; }
@@ -375,11 +404,21 @@
 
     /* ---------- Bauprojekte ---------- */
 
-    Economy.getBuildTimeFactor = function ()
+    Economy.getBuildTimeFactor = function (assignedBuilders)
     {
-        const builders = Math.min(Economy.getUnitNumber("builder"), BALANCE.builder.maxBuilders);
+        const available = Economy.getUnitNumber("builder");
+        const builders = Math.min(
+            assignedBuilders === undefined ? available : assignedBuilders,
+            BALANCE.builder.maxBuilders
+        );
         return 1 - BALANCE.builder.reductionPerBuilder * builders;
     };
+
+    function getStructureMaxCount(def)
+    {
+        const max = typeof def.maxCount === "function" ? def.maxCount() : def.maxCount;
+        return max === undefined || max === null ? Infinity : max;
+    }
 
     function getOperation(def, kind)
     {
@@ -395,7 +434,26 @@
             ? operation.getInfo(targetLevel)
             : operation.getInfo();
 
-        let requiresBuilder = Boolean(operation.requiresBuilder);
+        let requiredBuilders = operation.requiresBuilder ? 1 : 0;
+
+        // Baukammern nutzen und binden alle bereits ausgebildeten Baumeister.
+        // Die erste Baukammer kann deshalb auch ohne Baumeister gestartet werden.
+        if (kind === "build" && structureId === "construction-chamber")
+        {
+            requiredBuilders = Math.min(Economy.getUnitNumber("builder"), BALANCE.builder.maxBuilders);
+        }
+
+        // Ausbauprojekte reservieren die für ihre sichtbare Zielstufe festgelegte Baumeisterzahl.
+        if (kind === "upgrade" && structureId === "housing-chamber")
+        {
+            requiredBuilders = BALANCE.builder.housingUpgradeRequirements[Math.max(0, (targetLevel || GameState.structures.housingLevel + 1) - 2)] || 1;
+        }
+        else if (kind === "upgrade" && (structureId === "storage-room" || structureId === "brood-chamber"))
+        {
+            requiredBuilders = BALANCE.builder.capacityUpgradeRequirements[Math.max(0, (targetLevel || GameState.structures[operation.levelKey] + 1) - 2)] || 1;
+        }
+
+        let requiresBuilder = requiredBuilders > 0;
 
         // Ab der 16. Wohnkammer bzw. der 26. Pilzfarm wird ein Baumeister benötigt.
         // Die Nummer bezieht sich auf das als Nächstes gestartete Bauprojekt.
@@ -408,11 +466,15 @@
             requiresBuilder = requiresBuilder || Economy.getStructureNumber(structureId) + 1 >= 26;
         }
 
+        // Auch ältere Bauprojekte mit einfachem Baumeisterbedarf reservieren mindestens einen.
+        if (requiresBuilder) { requiredBuilders = Math.max(1, requiredBuilders); }
+
         return {
             cost: info.cost,
             baseSeconds: info.seconds,
-            seconds: info.seconds * Economy.getBuildTimeFactor(),
-            requiresBuilder
+            seconds: info.seconds * Economy.getBuildTimeFactor(requiresBuilder ? requiredBuilders : undefined),
+            requiresBuilder,
+            requiredBuilders
         };
     };
 
@@ -449,9 +511,15 @@
             return { state: "locked", hint: blocked.key ? blocked : undefined, reason: blocked };
         }
 
+        if (kind === "upgrade" && Economy.getStructureNumber(structureId) <= 0)
+        {
+            const info = { key: "status.structureUpgrade.requiresBuilding" };
+            return { state: "locked", hint: info, reason: info };
+        }
+
         if (kind === "build")
         {
-            const maxCount = def.maxCount === undefined ? Infinity : def.maxCount;
+            const maxCount = getStructureMaxCount(def);
 
             if (findProject(structureId, "build"))
             {
@@ -476,6 +544,13 @@
                 return { state: "locked", hint: info, reason: info };
             }
 
+            // Lager-Upgrades bleiben bis zur späteren Balance-Festlegung deaktiviert.
+            if (operation.configured === false)
+            {
+                const info = { key: "status.structureUpgrade.balancePending" };
+                return { state: "soon", hint: info, reason: info };
+            }
+
             if (findProject(structureId, "upgrade"))
             {
                 return { state: "missing", hint: { key: "status.build.inProgress" }, reason: { key: "status.build.inProgress" } };
@@ -491,7 +566,7 @@
             return { state: "missing", hint: message, reason: message };
         }
 
-        if (info.requiresBuilder && Economy.getUnitNumber("builder") < 1)
+        if (info.requiresBuilder && Economy.getUnitNumber("builder") < info.requiredBuilders)
         {
             const message = { key: "status.build.needBuilder" };
             return { state: "missing", hint: message, reason: message };
@@ -510,9 +585,12 @@
         const def = StructureRegistry.get(id), store = def.store;
         if (!def.build) { return { ten: false, twentyFive: false, max: 0 }; }
         const current = Economy.getStructureNumber(id), queue = (GameState.construction.queues || {})[id] || [];
+        const info = Economy.getProjectInfo(id, "build");
+        const slot = info.requiresBuilder ? "builder" : "free";
+        const buildingSlotBusy = Boolean(GameState.construction[slot]);
         const active = ["free", "builder"].filter(slot => GameState.construction[slot] && GameState.construction[slot].structureId === id && GameState.construction[slot].kind === "build").length;
         const pending = active + queue.reduce((n, job) => n + (Number(job.count) || 0), 0);
-        const limit = Math.max(0, Math.min(1000, Math.floor((def.maxCount === undefined ? Infinity : def.maxCount) - current - pending)));
+        const limit = Math.max(0, Math.min(1000, Math.floor(getStructureMaxCount(def) - current - pending)));
         const stock = { ants: getTotalAnts(), food: GameState.resources.food, larvae: GameState.resources.larvae, queens: GameState.resources.queens };
         let affordable = 0;
         // Aktive und bereits vorgemerkte Bauaufträge bei dynamischen Folgekosten berücksichtigen.
@@ -525,7 +603,8 @@
                 GameState[store.section][store.key]++;
             }
         } finally { GameState[store.section][store.key] -= pending + affordable; }
-        return { ten: affordable >= 10, twentyFive: affordable >= 25, max: affordable };
+        // MAX bleibt deaktiviert, solange der für dieses Gebäude benötigte Bauplatz belegt ist.
+        return { ten: affordable >= 10, twentyFive: affordable >= 25, max: buildingSlotBusy ? 0 : affordable };
     };
 
     Economy.queueProjectBatch = function (id, amount)
@@ -536,11 +615,27 @@
         const options = Economy.getProjectBatchOptions(id);
         if (quantity > options.max) return { ok: false, reason: { key: "status.elite.cannotAfford" } };
         GameState.construction.queues = GameState.construction.queues || {};
+        GameState.construction.queueProgress = GameState.construction.queueProgress || {};
+        const progress = GameState.construction.queueProgress[id];
+        if (!progress || progress.completed >= progress.total) GameState.construction.queueProgress[id] = { completed: 0, total: quantity };
+        else progress.total += quantity;
         const queue = GameState.construction.queues[id] || [], last = queue[queue.length - 1];
         if (last && last.factor === factor) last.count += quantity; else queue.push({ count: quantity, factor });
         GameState.construction.queues[id] = queue;
         Economy._startQueuedProject(id);
         return { ok: true, queued: quantity };
+    };
+
+    Economy.getProjectQueueProgress = function (id)
+    {
+        const progress = GameState.construction.queueProgress && GameState.construction.queueProgress[id];
+        const queues = GameState.construction.queues && GameState.construction.queues[id];
+        const active = ["free", "builder"].some(slot => {
+            const project = GameState.construction[slot];
+            return project && project.structureId === id && project.kind === "build" && project.queueBatch;
+        });
+        if (!progress || progress.total <= 1 || progress.completed >= progress.total || (!active && !(queues && queues.length))) { return null; }
+        return { completed: progress.completed, total: progress.total };
     };
 
     Economy._startQueuedProject = function (id)
@@ -549,11 +644,11 @@
         if (!queue || !queue.length) { delete queues[id]; return false; }
         if (["free", "builder"].some(slot => GameState.construction[slot] && GameState.construction[slot].structureId === id && GameState.construction[slot].kind === "build")) return false;
         const def = StructureRegistry.get(id);
-        if ((def.requirement && def.requirement()) || Economy.getStructureNumber(id) >= (def.maxCount === undefined ? Infinity : def.maxCount)) return false;
+        if ((def.requirement && def.requirement()) || Economy.getStructureNumber(id) >= getStructureMaxCount(def)) return false;
         const job = queue[0], info = Economy.getProjectInfo(id, "build"), slot = info.requiresBuilder ? "builder" : "free";
         if (GameState.construction[slot] || (info.requiresBuilder && Economy.getUnitNumber("builder") < 1) || !Economy._spend(info.cost)) return false;
         const duration = info.seconds * job.factor;
-        GameState.construction[slot] = { structureId: id, kind: "build", targetLevel: 0, duration, remaining: duration, batchFactor: job.factor };
+        GameState.construction[slot] = { structureId: id, kind: "build", targetLevel: 0, duration, remaining: duration, batchFactor: job.factor, queueBatch: true };
         if (--job.count <= 0) queue.shift();
         if (!queue.length) delete queues[id];
         return true;
@@ -583,7 +678,9 @@
             kind,
             targetLevel: kind === "upgrade" ? targetLevel : 0,
             duration: info.seconds,
-            remaining: info.seconds
+            remaining: info.seconds,
+            // Baumeister sind während der gesamten Laufzeit diesem Projekt zugeordnet.
+            buildersAssigned: info.requiredBuilders
         };
 
         return { ok: true, durationSeconds: info.seconds };

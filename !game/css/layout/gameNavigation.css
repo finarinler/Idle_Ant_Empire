@@ -7,8 +7,16 @@
     grid-template-columns: 220px minmax(0, 1fr);
     align-items: start;
     gap: clamp(18px, 2.5vw, 30px);
-    margin-top: 22px;
+    margin-top: 8px;
 }
+.game-content {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    gap: 0;
+}
+.game-content > .resource-bar { margin-top: 0; }
+.game-content > .header-status-line { margin-top: 2px; }
 
 .game-navigation {
     position: sticky;
@@ -147,7 +155,7 @@
     box-shadow: none;
 }
 .achievements-page-view #achievement-container.collapsed { display: block; }
-.achievements-page-view .achievement-main-header { display: none; }
+/* EP-Gesamtanzeige wird oberhalb der Kategorien eingeblendet. */
 .achievements-page-view .achievement-content-padding { padding: 0; }
 
 .options-page-view .game-options-panel {
@@ -179,7 +187,7 @@
 
 @media (max-width: 800px) {
     .game-shell { grid-template-columns: 1fr; gap: 16px; }
-    .game-navigation { position: sticky; top: var(--game-navigation-sticky-top, 0px); z-index: 90; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .game-navigation { position: sticky; top: var(--game-navigation-sticky-top, 0px); z-index: 90; display: flex; }
     .game-nav-group-label, .game-nav-spacer, .game-nav-divider { grid-column: 1 / -1; }
     .game-nav-button { min-height: 42px; }
     .game-main { min-height: 360px; }
@@ -522,4 +530,188 @@
     .game-nav-button.is-locked[data-tooltip]:focus-visible::after {
         transform: translateY(0);
     }
+}
+
+
+/* Einklappbare Hauptnavigation – nutzt dieselben Mandibeln wie Kategorien */
+.game-navigation {
+    width: 100%;
+    box-sizing: border-box;
+}
+.game-navigation-toggle {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    width: 100%;
+    min-height: 0;
+    padding: 10px 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+.game-navigation-toggle:hover {
+    background: transparent;
+}
+.game-navigation-toggle:focus-visible {
+    outline: 2px solid var(--gold-brown);
+    outline-offset: 3px;
+    border-radius: 5px;
+}
+.game-navigation-toggle .category-title {
+    flex: 0 0 auto;
+    color: var(--game-muted);
+}
+.game-navigation-toggle .mandible-icon span {
+    background: var(--game-muted);
+}
+.game-navigation-toggle:hover .category-title {
+    color: var(--game-text);
+}
+.game-navigation-toggle:hover .mandible-icon span {
+    background: var(--game-text);
+}
+.game-navigation-toggle .category-divider {
+    min-width: 12px;
+}
+.game-navigation-toggle .mandible-icon {
+    flex: 0 0 auto;
+}
+.game-navigation.is-collapsed .game-navigation-toggle .mandible-icon span:first-child {
+    transform: rotate(45deg) translateY(2px);
+}
+.game-navigation.is-collapsed .game-navigation-toggle .mandible-icon span:last-child {
+    transform: rotate(-45deg) translateY(2px);
+}
+.game-navigation-items {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+    margin-top: 8px;
+}
+.game-navigation-items[hidden] { display: none !important; }
+.game-shell.navigation-collapsed {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+}
+.game-navigation.is-collapsed {
+    grid-column: 1 / -1;
+    padding: 7px;
+}
+.game-navigation.is-collapsed + .game-content {
+    grid-column: 1 / -1;
+}
+@media (max-width: 800px) {
+    .game-navigation { display: flex; flex-direction: column; position: static; }
+    .game-navigation-items {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 5px;
+    }
+    .game-navigation-items .game-nav-divider { grid-column: 1 / -1; }
+    .game-navigation-items .game-nav-button {
+        flex-direction: row;
+        justify-content: flex-start;
+        min-height: 44px;
+        padding: 9px 10px;
+        font-size: .82rem;
+    }
+    .game-navigation.is-collapsed {
+        position: static;
+        grid-column: 1;
+        margin: 0;
+    }
+    .game-navigation.is-collapsed + .game-content { grid-column: 1; }
+}
+@media (max-width: 460px) {
+    .game-navigation-items { grid-template-columns: 1fr 1fr; }
+    .game-navigation-items .game-nav-button { min-height: 42px; }
+}
+
+
+/* Navigation: nur bei Platzmangel innerhalb der Menüliste scrollen. */
+.game-navigation-items {
+    max-height: min(70vh, 640px);
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(181, 138, 72, .62) rgba(255, 255, 255, .035);
+}
+.game-navigation-items::-webkit-scrollbar { width: 7px; }
+.game-navigation-items::-webkit-scrollbar-track {
+    border-radius: 8px;
+    background: rgba(255, 255, 255, .035);
+}
+.game-navigation-items::-webkit-scrollbar-thumb {
+    border: 1px solid rgba(17, 17, 17, .9);
+    border-radius: 8px;
+    background: rgba(181, 138, 72, .62);
+}
+.game-navigation-items::-webkit-scrollbar-thumb:hover {
+    background: rgba(207, 169, 105, .82);
+}
+
+
+/* Abstand zwischen Statusmeldung und nachfolgenden Hinweis-/Wartungsleisten. */
+.game-content > .header-status-line {
+    margin-bottom: 12px;
+}
+
+
+/* Mobile: feste seitliche Slide-Navigation, die den Spielbereich verschiebt. */
+@media (max-width: 800px) {
+    .game-shell {
+        --mobile-nav-width: 240px;
+        grid-template-columns: 48px minmax(0, 1fr);
+        gap: 10px;
+        overflow-x: clip;
+        transition: grid-template-columns .28s ease;
+    }
+    .game-shell:not(.navigation-collapsed) {
+        grid-template-columns: var(--mobile-nav-width) minmax(0, 1fr);
+    }
+    .game-navigation,
+    .game-navigation.is-collapsed {
+        position: sticky;
+        top: var(--game-navigation-sticky-top, 0px);
+        width: var(--mobile-nav-width);
+        min-width: var(--mobile-nav-width);
+        max-height: min(70vh, 640px);
+        overflow: hidden;
+        padding: 8px;
+        transition: width .28s ease, min-width .28s ease, padding .28s ease;
+    }
+    .game-navigation.is-collapsed {
+        width: 48px;
+        min-width: 48px;
+        padding-inline: 5px;
+    }
+    .game-navigation-toggle {
+        min-height: 42px;
+        justify-content: center;
+        gap: 0;
+        white-space: nowrap;
+    }
+    .game-navigation-toggle .category-title,
+    .game-navigation-toggle .category-divider { display: none; }
+    .game-navigation-toggle .mandible-icon { margin: 0; }
+    .game-navigation-items {
+        max-height: calc(min(70vh, 640px) - 58px);
+        overflow-y: auto;
+        overflow-x: hidden;
+    }
+    .game-navigation.is-collapsed .game-navigation-items { display: none; }
+    .game-nav-button { white-space: nowrap; }
+    .game-content { min-width: 0; }
+    .game-main { min-width: 0; }
+}
+
+@media (max-width: 460px) {
+    .game-shell { --mobile-nav-width: 240px; gap: 8px; }
+    .game-navigation { border-radius: 10px; }
 }

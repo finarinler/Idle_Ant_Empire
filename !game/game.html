@@ -12,21 +12,22 @@
     <link rel="stylesheet" href="!game/css/core/loading-screen.css">
     <link rel="icon" type="image/png" href="!game/assets/images/header.png">
 
-    <script src="!game/js/stylesLoader.js?v=2026:11:26:23:25:00"></script>
+    <script src="!game/js/stylesLoader.js?v=2026:11:28:03:45:00"></script>
 
     <!-- Mehrsprachigkeit: klassische Skripte für file:// -->
     <script src="!game/js/i18n/i18n.js"></script>
-    <script src="!game/js/i18n/de.js?v=2026:11:27:00:05:00"></script>
-    <script src="!game/js/i18n/en.js?v=2026:11:27:00:05:00"></script>
-    <script src="!game/js/i18n/es.js?v=2026:11:27:00:05:00"></script>
-    <script src="!game/js/i18n/fr.js?v=2026:11:27:00:05:00"></script>
-    <script src="!game/js/i18n/it.js?v=2026:11:27:00:05:00"></script>
-    <script src="!game/js/i18n/tr.js?v=2026:11:27:00:05:00"></script>
+  
+    <script src="!game/js/i18n/de.js?v=2026:11:28:03:45:00"></script>
+    <script src="!game/js/i18n/en.js?v=2026:11:28:03:45:00"></script>
+    <script src="!game/js/i18n/es.js?v=2026:11:28:03:45:00"></script>
+    <script src="!game/js/i18n/fr.js?v=2026:11:28:03:45:00"></script>
+    <script src="!game/js/i18n/it.js?v=2026:11:28:03:45:00"></script>
+    <script src="!game/js/i18n/tr.js?v=2026:11:28:03:45:00"></script>
 
     <!-- Musik wird vor dem Modul-Loader geladen. -->
-    <script src="!game/js/musicController.js?v=2026:11:27:00:05:00"></script>
+    <script src="!game/js/musicController.js?v=2026:11:28:03:45:00"></script>
     <script src="!game/js/gameSections.js"></script>
-    <script src="!game/js/main.js?v=2026:11:27:00:05:00"></script>
+    <script src="!game/js/main.js?v=2026:11:28:03:45:00"></script>
 </head>
 
 <body data-initial-view="expeditions">
@@ -81,40 +82,16 @@
                     </h1>
                 </div>
             </div>
-
-            <div class="resource-bar">
-                <div class="res-item">
-                    <span class="res-label" data-i18n="resource.food">Nahrung</span>
-                    <div class="res-value-container">
-                        <span id="food-count" class="res-value resource-gold">0.00</span>
-                        <span id="food-max" class="res-max">/ 0</span>
-                    </div>
-                    <div id="food-rate" class="res-rate resource-rate-stack">
-                        <span class="food-rate-current rate-neutral">0,0/s</span>
-                        <span class="resource-rate-max" data-i18n="resource.maxRate">Max.</span>
-                    </div>
-                </div>
-
-                <div class="res-item">
-                    <span class="res-label" data-i18n="resource.larvae">Larven</span>
-                    <div class="res-value-container">
-                        <span id="larvae-count" class="res-value resource-gold">0.00</span>
-                        <span id="larvae-max" class="res-max">/ 0</span>
-                    </div>
-                    <div id="larvae-rate" class="res-rate resource-rate-stack">
-                        <span class="larvae-rate-current rate-neutral">0,0/s</span>
-                        <span class="larvae-rate-max resource-rate-max" data-i18n="resource.maxRate">Max.:</span>
-                    </div>
-                </div>
-            </div>
-            <button id="status-logbook-button" class="header-status-line" type="button">
-                <span class="status-label" data-i18n="status.label">Status:</span>
-                <span id="status-text" data-i18n="status.init">Initialisierung...</span>
-            </button>
         </header>
 
         <div class="game-shell">
             <nav class="game-navigation" aria-label="Spielbereiche" data-i18n-aria-label="nav.aria">
+                <button class="game-navigation-toggle category-header" id="game-navigation-toggle" type="button" aria-expanded="true" aria-controls="game-navigation-items">
+                    <span class="category-title" data-i18n="nav.menu">Navigation</span>
+                    <span class="category-divider" aria-hidden="true"></span>
+                    <span class="mandible-icon" aria-hidden="true"><span></span><span></span></span>
+                </button>
+                <div class="game-navigation-items" id="game-navigation-items">
                 <button class="game-nav-button is-active" type="button" data-game-view="expeditions" aria-controls="game-view-expeditions" aria-current="page">
                     <span class="game-nav-icon" aria-hidden="true">🧭</span><span data-i18n="nav.expeditions">Expeditionen</span>
                 </button>
@@ -138,6 +115,9 @@
                 <button class="game-nav-button" id="game-nav-achievements" type="button" data-game-view="achievements" aria-controls="game-view-achievements" aria-disabled="true">
                     <span class="game-nav-icon" aria-hidden="true">🏆</span><span data-i18n="nav.achievements">Erfolge</span>
                 </button>
+                <button class="game-nav-button is-locked" id="game-nav-prestige" type="button" data-game-view="prestige" aria-disabled="true">
+                    <span class="game-nav-icon" aria-hidden="true">👑</span><span data-i18n="nav.prestige">Prestige</span>
+                </button>
                 <button class="game-nav-button is-locked" id="game-nav-statistics" type="button" data-game-view="statistics" aria-controls="game-view-statistics" aria-disabled="true" data-tooltip="Wird überarbeitet">
                     <span class="game-nav-icon" aria-hidden="true">📊</span><span data-i18n="nav.statistics">Statistik</span>
                 </button>
@@ -148,9 +128,41 @@
                 <button class="game-nav-button" type="button" data-game-view="changelog" aria-controls="game-view-changelog">
                     <span class="game-nav-icon" aria-hidden="true">📜</span><span id="changelog-nav-version"></span>
                 </button>
+      
+                </div>
             </nav>
+            <div class="game-content">
+            <div class="resource-bar">
+                <div class="res-item">
+                    <span class="res-label" data-i18n="resource.food">Nahrung</span>
+                    <div class="res-value-container">
+                        <span id="food-count" class="res-value resource-gold">0.00</span>
+                        <span id="food-max" class="res-max">/ 0</span>
+                    </div>
+                    <div id="food-rate" class="res-rate resource-rate-stack">
+                        <span class="food-rate-current rate-neutral">0,0 <span class="abbr-gold">F</span>/s</span>
+                        <span class="resource-rate-max" data-i18n="resource.maxRate">Max.</span>
+                    </div>
+                </div>
 
+                <div class="res-item">
+                    <span class="res-label" data-i18n="resource.larvae">Larven</span>
+                    <div class="res-value-container">
+                        <span id="larvae-count" class="res-value resource-gold">0.00</span>
+                        <span id="larvae-max" class="res-max">/ 0</span>
+                    </div>
+                    <div id="larvae-rate" class="res-rate resource-rate-stack">
+                        <span class="larvae-rate-current rate-neutral">0,0 <span class="abbr-gold">L</span>/s</span>
+                        <span class="larvae-rate-max resource-rate-max" data-i18n="resource.maxRate">Max.:</span>
+                    </div>
+                </div>
+            </div>
+            <button id="status-logbook-button" class="header-status-line" type="button">
+                <span class="status-label" data-i18n="status.label">Status:</span>
+                <span id="status-text" data-i18n="status.init">Initialisierung...</span>
+            </button>
             <main class="game-main" id="game-main" aria-live="off"></main>
+            </div>
         </div> <!-- /.game-shell -->
 
         <!-- =========================

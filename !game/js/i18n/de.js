@@ -8,6 +8,7 @@ I18N.register("de", {
 
     /* ---------- Seitenbereiche (alpha-v0.00.006c) ---------- */
     "nav.aria": "Spielbereiche",
+    "nav.menu": "Navigation",
     "nav.expeditions": "Expeditionen",
     "nav.units": "Einheiten",
     "nav.structures": "Gebäude",
@@ -15,6 +16,7 @@ I18N.register("de", {
     "nav.military": "Militär",
     "nav.logbook": "Logbuch",
     "nav.achievements": "Erfolge",
+    "nav.prestige": "Prestige",
     "nav.statistics": "Statistik",
     "nav.options": "Optionen",
     "expedition.eyebrow": "ERKUNDUNG & BEUTE",
@@ -98,17 +100,19 @@ I18N.register("de", {
     "loading.scriptError": "Fehler beim Laden von: {path}",
 
     /* ---------- Ressourcen ---------- */
-    "resource.food": "Nahrung (F)",
+    "resource.food": "Nahrung ([[F]])",
     "resource.maxRate": "Max.",
-    "resource.larvae": "Larven (L)",
+    "resource.larvae": "Larven ([[L]])",
 
     /* ---------- Allgemeine UI ---------- */
     "card.type.unitBasic": "Einheit · Basis",
     "card.type.unitElite": "Einheit · Elite",
     "card.type.structureBasic": "Gebäude · Basis",
+    "card.type.structureElite": "Gebäude · Elite",
     "card.label.cost": "Kosten",
     "card.stat.bought": "Gekauft",
     "card.stat.foodProduction": "Produktion",
+    "card.stat.foodProductionPerAnt": "Produktion je manuell ausgebildeter Ameise",
     "card.stat.totalProduction": "Gesamte Produktion",
     "card.stat.foodConsumption": "Verbrauch",
     "card.stat.larvaeProduction": "Produktion",
@@ -143,10 +147,10 @@ I18N.register("de", {
     "expedition.scoutLockedTitle": "Die Kundschafterin führt Expeditionen automatisch durch.",
 
     /* ---------- Einheiten ---------- */
-    "unit.ant.name": "Ameise (A)",
+    "unit.ant.name": "Ameise ([[A]])",
     "unit.ant.desc": "Sammelt Nahrung für deine Kolonie.",
     "unit.ant.buy": "Ameise kaufen",
-    "unit.queen.name": "Königin (Q)",
+    "unit.queen.name": "Königin ([[Q]])",
     "unit.queen.desc": "Legt die Larven, aus denen neue Ameisen entstehen.",
     "unit.queen.buy": "Königin kaufen",
     "unit.scout.name": "Kundschafterin",
@@ -233,22 +237,22 @@ I18N.register("de", {
     "achievement.firstSteps.reward": "Belohnung: Erfolgsmenü freigeschaltet",
 
     "achievement.smallCollector.title": "Kleiner Sammler",
-    "achievement.smallCollector.locked": "{goal} Nahrung gesammelt",
-    "achievement.smallCollector.unlocked": "{goal} Nahrung gesammelt",
+    "achievement.smallCollector.locked": "{goal} Nahrung besitzen",
+    "achievement.smallCollector.unlocked": "{goal} Nahrung besitzen",
     "achievement.smallCollector.reward": "Belohnung: Chance eine verirrte Ameise auf Expeditionen zu finden",
 
     "achievement.smallColony.title": "Kleiner Ameisenstaat",
-    "achievement.smallColony.locked": "5 Königinnen ausgebildet",
-    "achievement.smallColony.unlocked": "5 Königinnen ausgebildet",
+    "achievement.smallColony.locked": "5 Königinnen in deiner Kolonie halten",
+    "achievement.smallColony.unlocked": "5 Königinnen in deiner Kolonie halten",
     "achievement.smallColony.reward": "Belohnung: +5 % Larvenproduktion",
     "achievement.queenColonyTwentyFive.title": "Wachsende Königinnenkolonie",
-    "achievement.queenColonyTwentyFive.locked": "{goal} Königinnen ausgebildet",
-    "achievement.queenColonyTwentyFive.unlocked": "{goal} Königinnen ausgebildet",
+    "achievement.queenColonyTwentyFive.locked": "{goal} Königinnen in deiner Kolonie halten",
+    "achievement.queenColonyTwentyFive.unlocked": "{goal} Königinnen in deiner Kolonie halten",
     "achievement.queenColonyTwentyFive.reward": "Belohnung: +10 % Larvenproduktion",
 
     "achievement.queenColonyHundred.title": "Königinnen-Dynastie",
-    "achievement.queenColonyHundred.locked": "{goal} Königinnen ausgebildet",
-    "achievement.queenColonyHundred.unlocked": "{goal} Königinnen ausgebildet",
+    "achievement.queenColonyHundred.locked": "{goal} Königinnen in deiner Kolonie halten",
+    "achievement.queenColonyHundred.unlocked": "{goal} Königinnen in deiner Kolonie halten",
     "achievement.queenColonyHundred.reward": "Belohnung: +25 % Larvenproduktion",
 
 
@@ -431,7 +435,7 @@ I18N.register("de", {
     "structure.housing.name": "Wohnkammer",
     "structure.housing.desc": "Bietet Wohnraum für deine Ameisen.",
     "structure.housingUpgrade.name": "Wohnkammer-Ausbau",
-    "structure.housingUpgrade.desc": "Verbessert alle Wohnkammern gleichzeitig.\nStufen dürfen übersprungen werden.",
+    "structure.housingUpgrade.desc": "Verbessert alle Wohnkammern.\nJede Stufe muss erforscht werden.",
     "structure.housingUpgrade.target": "Ziel: Stufe {level}",
     "structure.mushroomFarm.name": "Pilzfarm",
     "structure.mushroomFarm.desc": "Produziert Nahrung.\nSammler steigern die Gesamtproduktion.",
@@ -523,24 +527,24 @@ I18N.register("de", {
     "changelog.entry.foodProduction": "Grundlagen der Nahrungsproduktion überarbeitet.",
     "changelog.entry.economy": "Kosten und wirtschaftliche Rahmenbedingungen der Kolonie neu abgestimmt.",
     "achievement.collector10.title": "Pilzsammler-Lehrling",
-    "achievement.collector10.locked": "10 Pilzsammler ausgebildet",
-    "achievement.collector10.unlocked": "10 Pilzsammler ausgebildet",
+    "achievement.collector10.locked": "10 Pilzsammler in deiner Kolonie halten",
+    "achievement.collector10.unlocked": "10 Pilzsammler in deiner Kolonie halten",
     "achievement.collector10.reward": "Belohnung: +5 % Pilzfarm-Produktion",
     "achievement.collector25.title": "Pilzsammler-Spezialist",
-    "achievement.collector25.locked": "25 Pilzsammler ausgebildet",
-    "achievement.collector25.unlocked": "25 Pilzsammler ausgebildet",
+    "achievement.collector25.locked": "25 Pilzsammler in deiner Kolonie halten",
+    "achievement.collector25.unlocked": "25 Pilzsammler in deiner Kolonie halten",
     "achievement.collector25.reward": "Belohnung: +2,5 % Pilzfarm-Produktion",
     "achievement.collector50.title": "Pilzsammler-Meister",
-    "achievement.collector50.locked": "50 Pilzsammler ausgebildet",
-    "achievement.collector50.unlocked": "50 Pilzsammler ausgebildet",
+    "achievement.collector50.locked": "50 Pilzsammler in deiner Kolonie halten",
+    "achievement.collector50.unlocked": "50 Pilzsammler in deiner Kolonie halten",
     "achievement.collector50.reward": "Belohnung: +5 % Pilzfarm-Produktion",
     "achievement.collector100.title": "Pilzsammler-Experte",
-    "achievement.collector100.locked": "100 Pilzsammler ausgebildet",
-    "achievement.collector100.unlocked": "100 Pilzsammler ausgebildet",
+    "achievement.collector100.locked": "100 Pilzsammler in deiner Kolonie halten",
+    "achievement.collector100.unlocked": "100 Pilzsammler in deiner Kolonie halten",
     "achievement.collector100.reward": "Belohnung: +7,5 % Pilzfarm-Produktion",
     "achievement.collector250.title": "Pilzsammler-Legende",
-    "achievement.collector250.locked": "250 Pilzsammler ausgebildet",
-    "achievement.collector250.unlocked": "250 Pilzsammler ausgebildet",
+    "achievement.collector250.locked": "250 Pilzsammler in deiner Kolonie halten",
+    "achievement.collector250.unlocked": "250 Pilzsammler in deiner Kolonie halten",
     "achievement.collector250.reward": "Belohnung: +10 % Pilzfarm-Produktion",
 });
 
@@ -550,7 +554,7 @@ I18N.register("de", {
     "achievement.purchasedAnts1000.title": "Tausend ausgebildete Ameisen",
     "achievement.purchasedAnts1000.locked": "{goal} normale Ameisen insgesamt ausgebildet",
     "achievement.purchasedAnts1000.unlocked": "{goal} normale Ameisen insgesamt ausgebildet",
-    "achievement.purchasedAnts1000.reward": "Belohnung: Jede aktuell vorhandene gekaufte Ameise produziert +0,1 F/s"
+    "achievement.purchasedAnts1000.reward": "Belohnung: Jede aktuell vorhandene manuell ausgebildete Ameise produziert +0,1 F/s"
 });
 
 
@@ -630,7 +634,9 @@ I18N.register("de", {
     "changelog.entry.storageBroodBuildTime": "Vorratskammer und Brutkammer benötigen mit einem Baumeister jeweils exakt 15 Minuten Bauzeit.",
     "changelog.entry.broodExpertRebalance": "Brut-Expertin angepasst.",
     "changelog.entry.hideCappedCostProgress": "Bei Einheiten und Gebäuden, die ihr Maximum erreicht haben, werden Kostenanzeige und Fortschrittsbalken ausgeblendet.",
-    "tooltip.preview.expectedProduction": "Erwartete Mehrproduktion",
+    "tooltip.preview.expectedProduction": "Produktion",
+    "tooltip.preview.expectedConsumption": "Verbrauch",
+    "tooltip.preview.expectedTime": "Zeit",
     "tooltip.preview.expectedCosts": "Erwartete Kosten",
     "tooltip.preview.expectedDuration": "Erwartete Dauer",
     "tooltip.preview.effect": "Zusätzlicher Effekt",
@@ -639,6 +645,10 @@ I18N.register("de", {
     "changelog.entry.actionPreview": "Dynamische Tooltips zeigen Effekte, Gesamtkosten und Zeiten für Einzelaktionen sowie 10×-, 25×- und MAX-Aufträge.",
     "changelog.entry.housingCostScaling": "Wohnkammerkosten angepasst.",
     "changelog.entry.strayAntHousing": "Verirrte Ameisen schließen sich nur an, wenn ausreichend Wohnraum frei ist.",
+    "changelog.entry.builderUpkeepDisplay": "Der Nahrungsverbrauch wird jetzt auf der Baumeister-Karte angezeigt.",
+    "changelog.entry.collapsibleNavigation": "Die Navigation lässt sich jetzt über die Mandibel-Schaltfläche ein- und ausklappen.",
+    "changelog.entry.maxBuildSlot": "Die MAX-Schaltfläche ist deaktiviert, wenn der benötigte Bauplatz belegt ist.",
+    "changelog.entry.goldResourceAbbreviations": "Ressourcen- und Einheiten-Kürzel werden in Anzeigen und Bezeichnungen jetzt golden hervorgehoben.",
     "tooltip.preview.production.food": "Nahrungsproduktion",
     "tooltip.preview.production.larvae": "Larvenproduktion",
     "tooltip.preview.consumption.food": "Nahrungsverbrauch",
@@ -664,5 +674,163 @@ I18N.register("de", {
 I18N.register("de", {
     "options.tooltips": "Aktions-Tooltips",
     "options.tooltipsDescription": "Aktions-Tooltips mit Effekten, Produktionsänderungen und Kosten anzeigen",
+    "changelog.entry.tooltipsUpdated": "Tooltips überarbeitet.",
+    "changelog.entry.layoutUpdated": "Layout überarbeitet.",
     "changelog.entry.actionPreview": "Aktions-Tooltips zeigen jetzt die erwarteten Produktionsänderungen; die Anzeige lässt sich in den Optionen ein- und ausschalten.",
+});
+
+
+/* ---------- alpha-v0.00.007d ---------- */
+I18N.register("de", {
+});
+
+/* ---------- Queue completion counters ---------- */
+I18N.register("de", {
+    "queue.progress.training": "{completed}/{total} Ausgebildet",
+    "queue.progress.build": "{completed}/{total} Errichtet"
+});
+
+I18N.register("de", {
+    "changelog.entry.queueProgress": "Ausbildungs- und Bauwarteschlangen zeigen jetzt den bereits abgeschlossenen Fortschritt."
+});
+
+
+/* ---------- Neue Erfolge und Erfolgspunkte ---------- */
+I18N.register("de", {
+    "achievements.cat.ep": "EP-Meilensteine",
+    "achievementPoints.current": "Aktuelle Erfolgspunkte",
+    "achievementPoints.lifetime": "Insgesamt gesammelt",
+    "statistics.totalAchievementPoints": "Erfolgspunkte insgesamt gesammelt",
+    "achievements.series.foodReserves": "Nahrungsvorräte",
+    "achievements.series.larvaeReserves": "Larvenvorräte",
+    "achievementPoints.reward": "+{points} EP",
+    "changelog.entry.achievementPointsAdded": "Neue Erfolge und Erfolgspunkte hinzugefügt.",
+    "achievement.foodReserve1000.title": "Ein gut gefüllter Vorrat",
+    "achievement.foodReserve1000.locked": "Halte gleichzeitig mindestens {goal} Nahrung.",
+    "achievement.foodReserve1000.unlocked": "Du hältst mindestens {goal} Nahrung.",
+    "achievement.foodReserve1000.reward": "—",
+    "achievement.foodReserve10000.title": "Der Nahrungsspeicher platzt",
+    "achievement.foodReserve10000.locked": "Halte gleichzeitig mindestens {goal} Nahrung.",
+    "achievement.foodReserve10000.unlocked": "Du hältst mindestens {goal} Nahrung.",
+    "achievement.foodReserve10000.reward": "—",
+    "achievement.larvaeReserve100.title": "Kleine Larvenreserve",
+    "achievement.larvaeReserve100.locked": "Halte gleichzeitig mindestens {goal} Larven.",
+    "achievement.larvaeReserve100.unlocked": "Du hältst mindestens {goal} Larven.",
+    "achievement.larvaeReserve100.reward": "—",
+    "achievement.larvaeReserve500.title": "Ein Meer aus Larven",
+    "achievement.larvaeReserve500.locked": "Halte gleichzeitig mindestens {goal} Larven.",
+    "achievement.larvaeReserve500.unlocked": "Du hältst mindestens {goal} Larven.",
+    "achievement.larvaeReserve500.reward": "—",
+    "achievement.queenCourt250.title": "Königlicher Hofstaat",
+    "achievement.queenCourt250.locked": "Halte gleichzeitig mindestens {goal} Königinnen.",
+    "achievement.queenCourt250.unlocked": "Du hältst mindestens {goal} Königinnen.",
+    "achievement.queenCourt250.reward": "—",
+    "achievement.queenEmpire500.title": "Ein Reich voller Königinnen",
+    "achievement.queenEmpire500.locked": "Halte gleichzeitig mindestens {goal} Königinnen.",
+    "achievement.queenEmpire500.unlocked": "Du hältst mindestens {goal} Königinnen.",
+    "achievement.queenEmpire500.reward": "—",
+    "achievement.collectorHarvest500.title": "Fleißige Erntehelfer",
+    "achievement.collectorHarvest500.locked": "Halte gleichzeitig mindestens {goal} Pilzsammler.",
+    "achievement.collectorHarvest500.unlocked": "Du hältst mindestens {goal} Pilzsammler.",
+    "achievement.collectorHarvest500.reward": "—",
+    "achievement.collectorHarvest1000.title": "Die große Ernte",
+    "achievement.collectorHarvest1000.locked": "Halte gleichzeitig mindestens {goal} Pilzsammler.",
+    "achievement.collectorHarvest1000.unlocked": "Du hältst mindestens {goal} Pilzsammler.",
+    "achievement.collectorHarvest1000.reward": "—",
+    "achievement.mushroomFarmSettlement500.title": "Pilzfarm-Siedlung",
+    "achievement.mushroomFarmSettlement500.locked": "Errichte insgesamt {goal} Pilzfarmen.",
+    "achievement.mushroomFarmSettlement500.unlocked": "Du hast insgesamt {goal} Pilzfarmen errichtet.",
+    "achievement.mushroomFarmSettlement500.reward": "—",
+    "achievement.mushroomFarmMetropolis1000.title": "Pilzfarm-Metropole",
+    "achievement.mushroomFarmMetropolis1000.locked": "Errichte insgesamt {goal} Pilzfarmen.",
+    "achievement.mushroomFarmMetropolis1000.unlocked": "Du hast insgesamt {goal} Pilzfarmen errichtet.",
+    "achievement.mushroomFarmMetropolis1000.reward": "—",
+    "achievement.purchasedAnts2000.title": "Ein ganzer Schwarm",
+    "achievement.purchasedAnts2000.locked": "Bilde insgesamt {goal} normale Ameisen aus.",
+    "achievement.purchasedAnts2000.unlocked": "Du hast insgesamt {goal} normale Ameisen ausgebildet.",
+    "achievement.purchasedAnts2000.reward": "—",
+    "achievement.purchasedAnts5000.title": "Eine unaufhaltsame Kolonie",
+    "achievement.purchasedAnts5000.locked": "Bilde insgesamt {goal} normale Ameisen aus.",
+    "achievement.purchasedAnts5000.unlocked": "Du hast insgesamt {goal} normale Ameisen ausgebildet.",
+    "achievement.purchasedAnts5000.reward": "—",
+    "achievement.expeditionColony2500.title": "Weitgereiste Kolonie",
+    "achievement.expeditionColony2500.locked": "Schließe insgesamt {goal} Expeditionen ab.",
+    "achievement.expeditionColony2500.unlocked": "Du hast insgesamt {goal} Expeditionen abgeschlossen.",
+    "achievement.expeditionColony2500.reward": "—",
+    "achievement.expeditionWorld5000.title": "Weltumspannende Erkundung",
+    "achievement.expeditionWorld5000.locked": "Schließe insgesamt {goal} Expeditionen ab.",
+    "achievement.expeditionWorld5000.unlocked": "Du hast insgesamt {goal} Expeditionen abgeschlossen.",
+    "achievement.expeditionWorld5000.reward": "—",
+    "achievement.criticalFortune500.title": "Meister der Glücksfälle",
+    "achievement.criticalFortune500.locked": "Erziele {goal} kritische Expeditionserfolge.",
+    "achievement.criticalFortune500.unlocked": "Du hast {goal} kritische Expeditionserfolge erzielt.",
+    "achievement.criticalFortune500.reward": "—",
+    "achievement.criticalFortune1000.title": "Unfassbares Glück",
+    "achievement.criticalFortune1000.locked": "Erziele {goal} kritische Expeditionserfolge.",
+    "achievement.criticalFortune1000.unlocked": "Du hast {goal} kritische Expeditionserfolge erzielt.",
+    "achievement.criticalFortune1000.reward": "—",
+    "achievement.colonyRescuer25.title": "Retter der Kolonie",
+    "achievement.colonyRescuer25.locked": "Finde insgesamt {goal} verirrte Ameisen auf Expeditionen.",
+    "achievement.colonyRescuer25.unlocked": "Du hast insgesamt {goal} verirrte Ameisen auf Expeditionen gefunden.",
+    "achievement.colonyRescuer25.reward": "—",
+    "achievement.epFirstSpark5.title": "Der erste Funke",
+    "achievement.epFirstSpark5.locked": "Erreiche insgesamt {goal} Erfolgspunkte.",
+    "achievement.epFirstSpark5.unlocked": "Du hast insgesamt {goal} Erfolgspunkte gesammelt.",
+    "achievement.epFirstSpark5.reward": "Reiner Fortschrittsmeilenstein – keine EP-Belohnung.",
+    "achievement.epMore10.title": "Es wird mehr",
+    "achievement.epMore10.locked": "Erreiche insgesamt {goal} Erfolgspunkte.",
+    "achievement.epMore10.unlocked": "Du hast insgesamt {goal} Erfolgspunkte gesammelt.",
+    "achievement.epMore10.reward": "Reiner Fortschrittsmeilenstein – keine EP-Belohnung.",
+    "achievement.epOnTrack25.title": "Auf Kurs",
+    "achievement.epOnTrack25.locked": "Erreiche insgesamt {goal} Erfolgspunkte.",
+    "achievement.epOnTrack25.unlocked": "Du hast insgesamt {goal} Erfolgspunkte gesammelt.",
+    "achievement.epOnTrack25.reward": "Reiner Fortschrittsmeilenstein – keine EP-Belohnung.",
+    "achievement.epSmallTreasure50.title": "Kleiner Schatz",
+    "achievement.epSmallTreasure50.locked": "Erreiche insgesamt {goal} Erfolgspunkte.",
+    "achievement.epSmallTreasure50.unlocked": "Du hast insgesamt {goal} Erfolgspunkte gesammelt.",
+    "achievement.epSmallTreasure50.reward": "Reiner Fortschrittsmeilenstein – keine EP-Belohnung.",
+    "achievement.epSuccessful100.title": "Erfolgsreich",
+    "achievement.epSuccessful100.locked": "Erreiche insgesamt {goal} Erfolgspunkte.",
+    "achievement.epSuccessful100.unlocked": "Du hast insgesamt {goal} Erfolgspunkte gesammelt.",
+    "achievement.epSuccessful100.reward": "Reiner Fortschrittsmeilenstein – keine EP-Belohnung.",
+    "achievement.epBigStep250.title": "Ein großer Schritt",
+    "achievement.epBigStep250.locked": "Erreiche insgesamt {goal} Erfolgspunkte.",
+    "achievement.epBigStep250.unlocked": "Du hast insgesamt {goal} Erfolgspunkte gesammelt.",
+    "achievement.epBigStep250.reward": "Reiner Fortschrittsmeilenstein – keine EP-Belohnung.",
+    "achievement.epCollector500.title": "Erfolgssammler",
+    "achievement.epCollector500.locked": "Erreiche insgesamt {goal} Erfolgspunkte.",
+    "achievement.epCollector500.unlocked": "Du hast insgesamt {goal} Erfolgspunkte gesammelt.",
+    "achievement.epCollector500.reward": "Reiner Fortschrittsmeilenstein – keine EP-Belohnung.",
+    "achievement.epLegend1000.title": "Legendenstatus",
+    "achievement.epLegend1000.locked": "Erreiche insgesamt {goal} Erfolgspunkte.",
+    "achievement.epLegend1000.unlocked": "Du hast insgesamt {goal} Erfolgspunkte gesammelt.",
+    "achievement.epLegend1000.reward": "Reiner Fortschrittsmeilenstein – keine EP-Belohnung."
+});
+
+
+I18N.register("de", {
+    "button.alreadyTrained": "Bereits Ausgebildet",
+    "button.alreadyBuilt": "Bereits Errichtet"
+});
+
+
+/* ---------- Research-gated storage and brood chamber upgrades ---------- */
+I18N.register("de", {
+    "structure.storageUpgrade.name": "Vorratskammer-Ausbau",
+    "structure.storageUpgrade.desc": "Erhöht das Nahrungslager um 10.000 je Stufe. Jede Stufe muss erforscht werden.",
+    "structure.broodUpgrade.name": "Brutkammer-\nAusbau",
+    "structure.broodUpgrade.desc": "Erhöht das Larvenlager um 2.500 je Stufe. Jede Stufe muss erforscht werden.",
+    "structure.capacityUpgrade.target": "Ziel: Stufe {level}",
+    "status.structureUpgrade.balancePending": "Kosten und Bauzeiten für dieses Upgrade werden später festgelegt.",
+    "changelog.entry.storageBroodUpgrades": "Neun erforschungspflichtige Ausbaustufen für Vorratskammer und Brutkammer vorbereitet."
+});
+
+
+I18N.register("de", {
+    "status.structureUpgrade.requiresBuilding": "Die zugehörige Kammer muss zuerst errichtet werden."
+});
+
+
+I18N.register("de", {
+    "changelog.entry.unitBalanceUpdated": "Einheiten-Balance angepasst."
 });

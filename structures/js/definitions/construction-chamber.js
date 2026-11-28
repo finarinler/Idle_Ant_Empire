@@ -10,7 +10,8 @@ StructureRegistry.register({
     id: "construction-chamber",
     nameKey: "structure.construction.name",
     store: { section: "structures", key: "constructionLevel" },
-    maxCount: 1,
+    // Die nächste Baukammer wird erst nach ihrer jeweiligen Forschung freigeschaltet.
+    maxCount: () => Math.min(BALANCE.builder.maxBuilders, Math.max(1, Number(GameState.research.constructionChamberLevel) || 1)),
 
     requirement: () => GameState.achievements.smallColony ? null : { key: null },
 
@@ -18,7 +19,7 @@ StructureRegistry.register({
         requiresBuilder: BALANCE.provisional.requiresBuilder.constructionChamber,
         getInfo: () => ({
             cost: BALANCE.provisional.constructionChamber.cost,
-            seconds: BALANCE.provisional.constructionChamber.buildSeconds
+            seconds: BALANCE.provisional.constructionChamber.buildSecondsByCount[Math.min(BALANCE.builder.maxBuilders, Economy.getStructureNumber("construction-chamber") + 1) - 1]
         })
     }
 });
