@@ -107,7 +107,7 @@
             // Alle Bereiche laden parallel. Ein fehlendes/fehlerhaftes Dokument
             // kann bei iframes ohne error-Event erkannt werden, sobald das Timeout greift.
             timeout = window.setTimeout(() => {
-                activeReject(new Error("Zeitüberschreitung beim Laden der Spielbereiche (12 s)."));
+                activeReject(new Error("Zeitüberschreitung beim Laden der Spielbereiche (20 s)."));
             }, 20000);
 
             SECTION_FILES.forEach(item => {
@@ -119,7 +119,13 @@
                 const cacheVersion = encodeURIComponent(window.GAME_CACHE_VERSION || "dev");
                 frame.src = item.path + "?v=" + cacheVersion;
                 frames.set(item.name, frame);
-                frame.addEventListener("error", () => activeReject(new Error(`Datei konnte nicht geladen werden: ${item.path}`)), { once: true });
+                frame.addEventListener("error", () =>
+                {
+                    if (typeof activeReject === "function")
+                    {
+                        activeReject(new Error(`Datei konnte nicht geladen werden: ${item.path}`));
+                    }
+                }, { once: true });
                 document.body.appendChild(frame);
             });
         });
