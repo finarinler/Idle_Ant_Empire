@@ -862,3 +862,40 @@ I18N.register("tr", {
     "research.science.professor.action": "Profesörleri eğit",
     "research.science.professor.hint": "Laboratuvarda boş yer gerekir.",
 });
+
+
+/* ---------- Research page: complete localization ---------- */
+I18N.register("tr", {
+    "research.page.colony": "KOLONİ",
+    "research.page.resources": "Kaynaklar",
+    "research.page.sharedStock": "Koloninin ortak stoğu",
+    "research.page.fp": "Araştırma puanları",
+    "research.page.fpRate": "+0,00 AP/sn",
+    "research.page.food": "Yiyecek",
+    "research.page.larvae": "Larvalar",
+    "research.page.ants": "Karıncalar",
+    "research.page.colonyStock": "Koloni stoğu",
+    "research.page.availableWorkers": "Mevcut işçiler",
+    "research.page.overview": "Bilimsel genel bakış",
+    "research.page.buildings": "Bilimsel binalar",
+    "research.page.buildingsDetail": "Okullar, üniversiteler ve laboratuvarlar",
+    "research.page.staff": "Bilimsel personel",
+    "research.page.staffDetail": "Öğrenciler ve profesörler",
+    "research.page.training": "Devam eden eğitimler",
+    "research.page.trainingDetail": "Tamamlanan eğitim üretimin kilidini açar",
+    "research.page.sections": "Araştırma alanları",
+    "research.page.science": "Bilim",
+    "research.page.tree": "Araştırma ağacı",
+    "research.page.later": "Daha sonra",
+    "research.page.scienceEyebrow": "İNŞA VE EĞİTİM",
+    "research.page.scienceNote": "Bilimsel üretim zincirini genişlet.",
+    "research.page.chain": "Bilimsel üretim zincirinin sırası",
+    "research.page.progress": "İLERLEME",
+    "research.page.processes": "0 işlem",
+    "research.page.emptyTitle": "Devam eden eğitim yok",
+    "research.page.emptyDesc": "Devam eden eğitim süreçlerin, ilerlemeleri ve kalan süreleriyle burada görünecek.",
+    "research.page.preparing": "HAZIRLANIYOR",
+    "research.page.outlook": "Araştırma ağacı",
+    "research.page.outlookDesc": "Yeni keşifler, uzmanlıklar ve geliştirmeler sonraki bir güncellemede eklenecek.",
+    "research.page.unavailable": "Henüz kullanılamıyor"
+});
