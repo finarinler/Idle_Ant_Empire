@@ -121,7 +121,6 @@
         function refreshVisibility()
         {
             const achievements = typeof GameState !== "undefined" && GameState.achievements ? GameState.achievements : {};
-            const state = typeof GameState !== "undefined" ? GameState : {};
             const gates = {
                 research: {
                     // Forschungsbereich bleibt bis zur vollständigen Implementierung dauerhaft gesperrt.
