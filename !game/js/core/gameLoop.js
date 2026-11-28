@@ -124,11 +124,13 @@ function gameTick()
     // Aktualisierung reicht alle 300 ms und reduziert unnötige Renderarbeit.
     if (GameState.time.ticks % 3 === 0)
     {
-        updateResources();
+        updateResources({ skipCardUpdate: true });
     }
 
+    // Karten und Erfolge seltener aktualisieren als die laufenden Ressourcenwerte.
     if (GameState.time.ticks % 10 === 0)
     {
+        updateCardUI();
         warnAboutShortages();
     }
 }
