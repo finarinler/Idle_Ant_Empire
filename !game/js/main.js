@@ -42,8 +42,6 @@ const APP_MODULES = [
     Loading Screen
 ========================= */
 
-let loadingStartTime = 0;
-
 
 /* =========================
     Loading Status
@@ -163,8 +161,6 @@ async function loadScripts(paths) {
 ========================= */
 
 async function loadModules() {
-    loadingStartTime = Date.now();
-
     try {
         updateLoadingStatus(I18N.t("loading.gathering"));
 
