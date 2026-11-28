@@ -112,6 +112,7 @@ I18N.register("fr", {
     "card.label.cost": "Coût",
     "card.stat.bought": "Achetées",
     "card.stat.foodProduction": "Production",
+    "card.stat.foodProductionPerAnt": "Production par fourmi achetée",
     "card.stat.totalProduction": "Production totale",
     "card.stat.foodConsumption": "Consommation",
     "card.stat.larvaeProduction": "Production",
