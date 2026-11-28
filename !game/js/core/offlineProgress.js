@@ -32,6 +32,7 @@ function applyOfflineProgress()
     // Wenn Economy.advance sein Iterationslimit erreicht, wird die restliche
     // Offline-Zeit im laufenden Spiel über Economy.update weiter nachgeholt.
     GameState.economy.lastUpdateMs = simulationStartMs + processedMs;
+    GameState.economy.pendingCatchUpUntilMs = processedMs < cappedMs - 0.5 ? now : 0;
 
     return result;
 }
