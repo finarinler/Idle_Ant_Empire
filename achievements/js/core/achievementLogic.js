@@ -78,6 +78,10 @@ function initializeAchievementPointsForExistingAchievements()
 function checkAchievements()
 {
     ACHIEVEMENTS.forEach(checkAchievement);
+    if (typeof refreshAchievementCategoryCounts === "function")
+    {
+        refreshAchievementCategoryCounts();
+    }
 }
 
 function getAchievementProgressText(definition, progress, current, goal)
