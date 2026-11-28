@@ -49,7 +49,9 @@ let saveInProgress = false;
 window.addEventListener("pagehide", () =>
 {
     window.__IDLE_ANT_GAME_UNLOADING__ = true;
-    if (typeof saveGame === "function") saveGame();
+    // Vor Abschluss des Ladens darf ein pagehide den alten Offline-Zeitanker
+    // nicht überschreiben.
+    if (window.__IDLE_ANT_GAME_READY__ && typeof saveGame === "function") saveGame();
 });
 
 // Wird eine Seite aus dem Back/Forward-Cache wiederhergestellt, muss Autosave
