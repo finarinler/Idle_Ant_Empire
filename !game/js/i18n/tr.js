@@ -812,7 +812,7 @@ I18N.register("tr", {
 
 
 I18N.register("tr", {
-    "changelog.entry.unitBalanceUpdated": "Birim dengesi ayarlandı."
+    "changelog.entry.unitBalanceUpdated": "Birim dengesi ayarlandı.",
 
     /* ---------- Forschungszentrum: Wissenschaftskette ---------- */
     "research.science.type.building": "Bina · Kademe {tier}",
