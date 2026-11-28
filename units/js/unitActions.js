@@ -54,7 +54,7 @@ function toggleBroodExpert()
     if (Economy.getUnitNumber("brood-expert") <= 0) { return false; }
 
     // Erst bis zum Klickzeitpunkt mit dem bisherigen Zustand abrechnen.
-    Economy.update();
+    updateEconomyWithEvents();
     GameState.economy.broodExpertEnabled = !isBroodExpertOn();
 
     updateStatus(isBroodExpertOn() ? "status.broodExpert.on" : "status.broodExpert.off", "status");
