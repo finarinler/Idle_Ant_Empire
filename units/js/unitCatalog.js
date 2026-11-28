@@ -93,7 +93,7 @@
             desc: { key: "unit.ant.desc" },
             count: { value: () => formatGameNumber(getTotalAnts()) },
             stats: [
-                { label: { key: "card.stat.foodProduction" }, value: () => rate("+", GameState.achievements.purchasedAnts1000 ? GameState.resources.ants.mul(0.1).toNumber() : 0, 1, "F"), tone: "positive" },
+                { label: { key: "card.stat.foodProductionPerAnt" }, value: () => rate("+", GameState.achievements.purchasedAnts1000 ? 0.1 : 0, 1, "F"), tone: "positive" },
                 totalProductionStat("normal-ant", "food"),
                 {
                     label: { key: "card.stat.foodConsumption" },
