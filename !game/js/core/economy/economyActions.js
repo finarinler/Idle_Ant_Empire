@@ -101,7 +101,6 @@
 
         if (kind === "unit")
         {
-            const def = UnitRegistry.get(id);
             try
             {
                 for (; completed < amount; completed++)
