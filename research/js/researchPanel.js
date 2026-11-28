@@ -9,7 +9,7 @@
     "use strict";
 
     const SOON = "missing"; // Karte normal dargestellt, Button deaktiviert
-    const t = key => I18N.t(key);
+    const t = key => () => I18N.t(key);
 
     function building(id, icon, tier, key, max, productionLabelKey)
     {
@@ -17,7 +17,7 @@
         return {
             id: `science-${id}`,
             icon,
-            type: t("research.science.type.building").replace("{tier}", tier),
+            type: () => I18N.t("research.science.type.building").replace("{tier}", tier),
             name: t(`${base}.name`),
             desc: t(`${base}.desc`),
             count: { value: "0", max },
@@ -39,7 +39,7 @@
             id: `science-${id}`,
             icon,
             symbolClass: "is-scientist",
-            type: t("research.science.type.unit").replace("{tier}", tier),
+            type: () => I18N.t("research.science.type.unit").replace("{tier}", tier),
             name: t(`${base}.name`),
             desc: t(`${base}.desc`),
             count: { value: "0", max: "0" },
