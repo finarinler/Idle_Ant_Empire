@@ -13,7 +13,7 @@ UnitRegistry.register({
     maxCount: BALANCE.carriedOver.scout.maxCount,
 
     // 18 Nahrung pro Minute = 0,3 Nahrung/s; bei deaktivierter Automatik 0,1 Nahrung/s.
-    consumption: [{ resource: "food", rate: () => 0.3 * (GameState.expedition.scoutEnabled === false ? 1 / 3 : 1), kind: "survival" }],
+    consumption: [{ resource: "food", rate: () => GameState.expedition.scoutEnabled === false ? BALANCE.scout.inactiveFoodPerSecond : BALANCE.scout.foodPerSecond, kind: "survival" }],
     production: [],
     refund: { food: BALANCE.refunds["scout"] },
 
