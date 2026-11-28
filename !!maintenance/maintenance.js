@@ -47,8 +47,9 @@
     const pageName = isMaintenancePage ? "maintenance" : isGamePage ? "game" : "landing";
     const lastRedirectKey = "idleAntEmpireLastMaintenanceRedirect";
     const maintenanceDir = resolveMaintenanceDir();
-    const maintenanceUrl = () => new URL("maintenance.html", maintenanceDir).href;
-    const indexUrl = () => new URL("../index.html", maintenanceDir).href;
+    const cacheQuery = "?v=" + encodeURIComponent(SCRIPT_VERSION);
+    const maintenanceUrl = () => new URL("maintenance.html" + cacheQuery, maintenanceDir).href;
+    const indexUrl = () => new URL("../index.html" + cacheQuery, maintenanceDir).href;
 
     /* ---------- Tab-Marker: lief dieses Spiel schon vor dem Countdown? ---------- */
     function hasExistingGameSession() {
