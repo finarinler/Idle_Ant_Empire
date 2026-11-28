@@ -4,7 +4,31 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <script src="!!maintenance/maintenance.js?v=20261126c"></script>
+    <!-- Eine zentrale Version für alle Skripte und Stylesheets. -->
+    <script>
+        document.write('<script src="!game/js/cacheVersion.js?v=' + Date.now() + '"><\\/script>');
+    </script>
+    <script>
+        (() => {
+            const version = encodeURIComponent(window.GAME_CACHE_VERSION);
+            const script = path => `<script src="${path}?v=${version}"><\\/script>`;
+            const deferredScript = path => `<script defer src="${path}?v=${version}"><\\/script>`;
+            const stylesheet = path => `<link rel="stylesheet" href="${path}?v=${version}">`;
+
+            document.write(
+                stylesheet("!game/css/layout/landing.css") +
+                script("!!maintenance/maintenance.js") +
+                script("!game/js/i18n/i18n.js") +
+                script("!game/js/i18n/de.js") +
+                script("!game/js/i18n/en.js") +
+                script("!game/js/i18n/es.js") +
+                script("!game/js/i18n/fr.js") +
+                script("!game/js/i18n/it.js") +
+                script("!game/js/i18n/tr.js") +
+                deferredScript("!game/js/landing.js")
+            );
+        })();
+    </script>
 
     <title data-i18n="landing.pageTitle">Idle Ant Empire</title>
 
@@ -15,17 +39,6 @@
     >
 
     <link rel="icon" type="image/png" href="!game/assets/images/header.png">
-    <link rel="stylesheet" href="!game/css/layout/landing.css">
-
-    <!-- Mehrsprachigkeit (normale Skripte, file://-tauglich) -->
-    <script src="!game/js/i18n/i18n.js"></script>
-    <script src="!game/js/i18n/de.js?v=2026:11:26:13:20:00"></script>
-    <script src="!game/js/i18n/en.js?v=2026:11:26:13:20:00"></script>
-    <script src="!game/js/i18n/es.js?v=2026:11:26:13:20:00"></script>
-    <script src="!game/js/i18n/fr.js?v=2026:11:26:13:20:00"></script>
-    <script src="!game/js/i18n/it.js?v=2026:11:26:13:20:00"></script>
-    <script src="!game/js/i18n/tr.js?v=2026:11:26:13:20:00"></script>
-    <script src="!game/js/landing.js" defer></script>
 </head>
 
 <body>
