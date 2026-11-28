@@ -17,101 +17,101 @@
             <section class="research-resource-panel" aria-labelledby="research-resources-title">
                 <div class="section-heading resource-heading">
                     <div>
-                        <p class="eyebrow">DIE KOLONIE</p>
-                        <h2 id="research-resources-title">Ressourcen</h2>
+                        <p class="eyebrow" data-i18n="research.page.colony">DIE KOLONIE</p>
+                        <h2 id="research-resources-title" data-i18n="research.page.resources">Ressourcen</h2>
                     </div>
-                    <p class="section-note">Gemeinsamer Bestand deiner Kolonie</p>
+                    <p class="section-note" data-i18n="research.page.sharedStock">Gemeinsamer Bestand deiner Kolonie</p>
                 </div>
 
                 <div class="resource-grid">
-                    <article class="resource-tile resource-tile-primary" aria-label="Forschungspunkte">
+                    <article class="resource-tile resource-tile-primary" aria-label="Forschungspunkte" data-i18n-aria-label="research.page.fp">
                         <span class="resource-icon" aria-hidden="true">✧</span>
                         <div class="resource-copy">
-                            <span class="resource-name">Forschungspunkte (FP)</span>
+                            <span class="resource-name" data-i18n="research.page.fp">Forschungspunkte (FP)</span>
                             <strong class="resource-amount" id="research-fp-count">0</strong>
-                            <span class="resource-rate" id="research-fp-rate">+0,00 FP/s</span>
+                            <span class="resource-rate" id="research-fp-rate" data-i18n="research.page.fpRate">+0,00 FP/s</span>
                         </div>
                     </article>
-                    <article class="resource-tile" aria-label="Nahrung">
+                    <article class="resource-tile" aria-label="Nahrung" data-i18n-aria-label="research.page.food">
                         <span class="resource-icon" aria-hidden="true">❖</span>
                         <div class="resource-copy">
-                            <span class="resource-name">Nahrung</span>
+                            <span class="resource-name" data-i18n="research.page.food">Nahrung</span>
                             <strong class="resource-amount" id="research-food-count">—</strong>
-                            <span class="resource-rate" id="research-food-rate">Bestand der Kolonie</span>
+                            <span class="resource-rate" id="research-food-rate" data-i18n="research.page.colonyStock">Bestand der Kolonie</span>
                         </div>
                     </article>
-                    <article class="resource-tile" aria-label="Larven">
+                    <article class="resource-tile" aria-label="Larven" data-i18n-aria-label="research.page.larvae">
                         <span class="resource-icon" aria-hidden="true">◉</span>
                         <div class="resource-copy">
-                            <span class="resource-name">Larven</span>
+                            <span class="resource-name" data-i18n="research.page.larvae">Larven</span>
                             <strong class="resource-amount" id="research-larvae-count">—</strong>
-                            <span class="resource-rate">Bestand der Kolonie</span>
+                            <span class="resource-rate" data-i18n="research.page.colonyStock">Bestand der Kolonie</span>
                         </div>
                     </article>
-                    <article class="resource-tile" aria-label="Ameisen">
+                    <article class="resource-tile" aria-label="Ameisen" data-i18n-aria-label="research.page.ants">
                         <span class="resource-icon" aria-hidden="true">♟</span>
                         <div class="resource-copy">
-                            <span class="resource-name">Ameisen</span>
+                            <span class="resource-name" data-i18n="research.page.ants">Ameisen</span>
                             <strong class="resource-amount" id="research-ants-count">—</strong>
-                            <span class="resource-rate">Verfügbare Arbeitskräfte</span>
+                            <span class="resource-rate" data-i18n="research.page.availableWorkers">Verfügbare Arbeitskräfte</span>
                         </div>
                     </article>
                 </div>
             </section>
 
-            <section class="rs-overview-grid" aria-label="Wissenschaftlicher Überblick">
+            <section class="rs-overview-grid" aria-label="Wissenschaftlicher Überblick" data-i18n-aria-label="research.page.overview">
                 <article class="rs-overview-card">
                     <div class="rs-overview-icon" aria-hidden="true">⌂</div>
                     <div class="rs-overview-copy">
-                        <span class="rs-overview-label">Wissenschaftliche Gebäude</span>
+                        <span class="rs-overview-label" data-i18n="research.page.buildings">Wissenschaftliche Gebäude</span>
                         <strong id="research-building-total">0 / 35</strong>
-                        <span class="rs-overview-detail">Schulen, Universitäten und Labore</span>
+                        <span class="rs-overview-detail" data-i18n="research.page.buildingsDetail">Schulen, Universitäten und Labore</span>
                     </div>
                 </article>
                 <article class="rs-overview-card">
                     <div class="rs-overview-icon" aria-hidden="true">♙</div>
                     <div class="rs-overview-copy">
-                        <span class="rs-overview-label">Wissenschaftliches Personal</span>
+                        <span class="rs-overview-label" data-i18n="research.page.staff">Wissenschaftliches Personal</span>
                         <strong id="research-scientist-total">0</strong>
-                        <span class="rs-overview-detail">Schüler, Studenten und Professoren</span>
+                        <span class="rs-overview-detail" data-i18n="research.page.staffDetail">Schüler, Studenten und Professoren</span>
                     </div>
                 </article>
                 <article class="rs-overview-card">
                     <div class="rs-overview-icon" aria-hidden="true">◷</div>
                     <div class="rs-overview-copy">
-                        <span class="rs-overview-label">Laufende Ausbildungen</span>
+                        <span class="rs-overview-label" data-i18n="research.page.training">Laufende Ausbildungen</span>
                         <strong id="research-training-total">0</strong>
-                        <span class="rs-overview-detail">Abgeschlossene Ausbildung schaltet Produktion frei</span>
+                        <span class="rs-overview-detail" data-i18n="research.page.trainingDetail">Abgeschlossene Ausbildung schaltet Produktion frei</span>
                     </div>
                 </article>
             </section>
 
-            <nav class="research-section-nav" aria-label="Forschungsbereiche">
+            <nav class="research-section-nav" aria-label="Forschungsbereiche" data-i18n-aria-label="research.page.sections">
                 <a class="research-nav-item is-active" href="#science-buildings" aria-current="page">
-                    <span aria-hidden="true">⌂</span> Wissenschaft
+                    <span aria-hidden="true">⌂</span> <span data-i18n="research.page.science">Wissenschaft</span>
                 </a>
                 <a class="research-nav-item" href="#research-outlook">
-                    <span aria-hidden="true">✧</span> Forschungsbaum
-                    <span class="nav-soon">Später</span>
+                    <span aria-hidden="true">✧</span> <span data-i18n="research.page.tree">Forschungsbaum</span>
+                    <span class="nav-soon" data-i18n="research.page.later">Später</span>
                 </a>
             </nav>
 
             <section class="science-section" id="science-buildings" aria-labelledby="science-title">
                 <div class="section-heading">
                     <div>
-                        <p class="eyebrow">AUFBAU & AUSBILDUNG</p>
+                        <p class="eyebrow" data-i18n="research.page.scienceEyebrow">AUFBAU & AUSBILDUNG</p>
                         <h2 id="science-title">Wissenschaft</h2>
                     </div>
-                    <p class="section-note">Baue deine wissenschaftliche Produktionskette aus.</p>
+                    <p class="section-note" data-i18n="research.page.scienceNote">Baue deine wissenschaftliche Produktionskette aus.</p>
                 </div>
 
-                <div class="science-chain" aria-label="Reihenfolge der wissenschaftlichen Produktionskette">
-                    <span>Schule</span><span class="chain-arrow" aria-hidden="true">→</span>
-                    <span>Schüler</span><span class="chain-arrow" aria-hidden="true">→</span>
-                    <span>Universität</span><span class="chain-arrow" aria-hidden="true">→</span>
-                    <span>Studenten</span><span class="chain-arrow" aria-hidden="true">→</span>
-                    <span>Labor</span><span class="chain-arrow" aria-hidden="true">→</span>
-                    <span>Professoren</span>
+                <div class="science-chain" aria-label="Reihenfolge der wissenschaftlichen Produktionskette" data-i18n-aria-label="research.page.chain">
+                    <span data-i18n="research.science.school.name">Schule</span><span class="chain-arrow" aria-hidden="true">→</span>
+                    <span data-i18n="research.science.pupil.name">Schüler</span><span class="chain-arrow" aria-hidden="true">→</span>
+                    <span data-i18n="research.science.university.name">Universität</span><span class="chain-arrow" aria-hidden="true">→</span>
+                    <span data-i18n="research.science.student.name">Studenten</span><span class="chain-arrow" aria-hidden="true">→</span>
+                    <span data-i18n="research.science.lab.name">Labor</span><span class="chain-arrow" aria-hidden="true">→</span>
+                    <span data-i18n="research.science.professor.name">Professoren</span>
                 </div>
 
                 <div class="iae-card-grid" data-card-group="research-science"></div>
@@ -119,20 +119,20 @@
 
             <section class="training-section" id="research-training" aria-labelledby="training-title">
                 <div class="section-heading">
-                    <div><p class="eyebrow">FORTSCHRITT</p><h2 id="training-title">Laufende Ausbildungen</h2></div>
-                    <span class="section-counter" id="training-queue-count">0 Prozesse</span>
+                    <div><p class="eyebrow" data-i18n="research.page.progress">FORTSCHRITT</p><h2 id="training-title" data-i18n="research.page.training">Laufende Ausbildungen</h2></div>
+                    <span class="section-counter" id="training-queue-count" data-i18n="research.page.processes">0 Prozesse</span>
                 </div>
                 <div class="training-empty-state" id="training-empty-state">
                     <span class="empty-state-icon" aria-hidden="true">◷</span>
-                    <div><h3>Noch keine Ausbildung im Gange</h3><p>Hier erscheinen später deine laufenden Ausbildungsprozesse samt Fortschritt und verbleibender Zeit.</p></div>
+                    <div><h3 data-i18n="research.page.emptyTitle">Noch keine Ausbildung im Gange</h3><p data-i18n="research.page.emptyDesc">Hier erscheinen später deine laufenden Ausbildungsprozesse samt Fortschritt und verbleibender Zeit.</p></div>
                 </div>
                 <div class="training-queue" id="research-training-queue" aria-live="polite"></div>
             </section>
 
             <section class="research-outlook" id="research-outlook" aria-labelledby="outlook-title">
                 <div class="outlook-mark" aria-hidden="true">✧</div>
-                <div class="outlook-copy"><p class="eyebrow">IN VORBEREITUNG</p><h2 id="outlook-title">Der Forschungsbaum</h2><p>Neue Erkenntnisse, Spezialisierungen und Verbesserungen werden in einer späteren Ausbaustufe ergänzt.</p></div>
-                <span class="outlook-status">Noch nicht verfügbar</span>
+                <div class="outlook-copy"><p class="eyebrow" data-i18n="research.page.preparing">IN VORBEREITUNG</p><h2 id="outlook-title" data-i18n="research.page.outlook">Der Forschungsbaum</h2><p data-i18n="research.page.outlookDesc">Neue Erkenntnisse, Spezialisierungen und Verbesserungen werden in einer späteren Ausbaustufe ergänzt.</p></div>
+                <span class="outlook-status" data-i18n="research.page.unavailable">Noch nicht verfügbar</span>
             </section>
         </div>
     </section>
