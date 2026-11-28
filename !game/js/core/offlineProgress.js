@@ -25,9 +25,13 @@ function applyOfflineProgress()
     }
 
     const cappedMs = Math.min(elapsedMs, CORE_CONFIG.MAX_OFFLINE_TIME_MS);
+    const simulationStartMs = now - cappedMs;
     const result = Economy.advance(cappedMs / 1000);
+    const processedMs = Math.min(cappedMs, Math.max(0, result.elapsed * 1000));
 
-    GameState.economy.lastUpdateMs = Date.now();
+    // Wenn Economy.advance sein Iterationslimit erreicht, wird die restliche
+    // Offline-Zeit im laufenden Spiel über Economy.update weiter nachgeholt.
+    GameState.economy.lastUpdateMs = simulationStartMs + processedMs;
 
     return result;
 }
