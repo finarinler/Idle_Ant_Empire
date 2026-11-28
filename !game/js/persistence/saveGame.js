@@ -50,7 +50,16 @@ window.addEventListener("pagehide", () =>
 {
     window.__IDLE_ANT_GAME_UNLOADING__ = true;
     if (typeof saveGame === "function") saveGame();
-}, { once: true });
+});
+
+// Wird eine Seite aus dem Back/Forward-Cache wiederhergestellt, muss Autosave
+// weiterlaufen und der nächste pagehide erneut gespeichert werden.
+window.addEventListener("pageshow", event =>
+{
+    if (!event.persisted) return;
+    window.__IDLE_ANT_GAME_UNLOADING__ = false;
+    if (typeof restartAutosaveTimer === "function") restartAutosaveTimer();
+});
 
 function saveGame()
 {
@@ -81,7 +90,13 @@ function saveGame()
             console.error("Wirtschaft konnte vor dem Speichern nicht vollständig aktualisiert werden:", economyError);
         }
 
-        GameState.time.lastSaveTimestamp = Date.now();
+        const now = Date.now();
+        const economyTimestamp = Number(GameState.economy && GameState.economy.lastUpdateMs);
+        // Bei noch laufendem Catch-up muss der offene Zeitrest auch einen Reload
+        // überleben. Deshalb den zuletzt wirklich simulierten Zeitpunkt speichern.
+        GameState.time.lastSaveTimestamp = Number.isFinite(economyTimestamp) && economyTimestamp > 0
+            ? Math.min(now, economyTimestamp)
+            : now;
 
         const saveData = {
             version: SAVE_VERSION,
