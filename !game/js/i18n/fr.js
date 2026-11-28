@@ -543,7 +543,7 @@ I18N.register("fr", {
     "achievement.purchasedAnts1000.title": "Mille fourmis entraînées",
     "achievement.purchasedAnts1000.locked": "{goal} fourmis normales entraînées au total",
     "achievement.purchasedAnts1000.unlocked": "{goal} fourmis normales entraînées au total",
-    "achievement.purchasedAnts1000.reward": "Récompense : chaque fourmi achetée actuellement présente produit +0,1 F/s"
+    "achievement.purchasedAnts1000.reward": "Récompense : chaque fourmi entraînée manuellement actuellement présente produit +0,1 F/s"
 });
 
 
