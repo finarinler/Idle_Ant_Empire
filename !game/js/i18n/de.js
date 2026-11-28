@@ -148,7 +148,6 @@ I18N.register("de", {
 
     /* ---------- Einheiten ---------- */
     "unit.ant.name": "Ameise ([[A]])",
-    "unit.ant.desc": "Sammelt Nahrung für deine Kolonie.",
     "unit.ant.buy": "Ameise kaufen",
     "unit.queen.name": "Königin ([[Q]])",
     "unit.queen.desc": "Legt die Larven, aus denen neue Ameisen entstehen.",
@@ -160,7 +159,6 @@ I18N.register("de", {
     "unit.grandNurse.name": "Groß-Amme",
     "unit.grandNurse.desc": "Verdoppelt das Larvenlager.",
     "unit.broodExpert.name": "Brut-Expertin",
-    "unit.broodExpert.desc": "Züchtet neue Ameisen aus Larven.",
     "unit.broodExpert.on": "An",
     "unit.broodExpert.off": "Aus",
     "unit.broodExpert.switchOn": "Brut-Expertin einschalten",
@@ -174,7 +172,6 @@ I18N.register("de", {
     "structure.storage.name": "Vorratskammer",
     "structure.storage.desc": "Perfektioniert die Lagerung\nErhöht das Nahrungslimit",
     "structure.nursery.name": "Brutkammer",
-    "structure.nursery.desc": "Perfektioniert die Lagerung\nErhöht das Larvenlimit",
     "structure.royalChamber.name": "Königinnenkammer",
     "structure.royalChamber.desc": "Zentrum der Macht.\nProduziert Königinnen",
 
@@ -459,14 +456,6 @@ I18N.register("de", {
 
 /* ---------- Changelog: alpha-v0.00.007a ---------- */
 I18N.register("de", {
-    "changelog.eyebrow": "ÄNDERUNGSVERLAUF",
-    "changelog.title": "Änderungen",
-    "changelog.intro": "Hier findest du die wichtigsten Neuerungen und Anpassungen dieser Spielversion.",
-    "changelog.release": "Aktuelle Version",
-    "changelog.group.balance": "Spielbalance & Wirtschaft",
-    "changelog.entry.foodUpkeep": "Nahrungsverbrauch der Sammler angepasst.",
-    "changelog.entry.foodProduction": "Grundlagen der Nahrungsproduktion überarbeitet.",
-    "changelog.entry.economy": "Kosten und wirtschaftliche Rahmenbedingungen der Kolonie neu abgestimmt.",
 });
 
 
@@ -617,7 +606,6 @@ I18N.register("de", {
 
 I18N.register("de", {
     "status.unit.trainingQueued": "{count}× {unit} zur Ausbildungswarteschlange hinzugefügt.",
-    "changelog.entry.batchTraining": "Mehrfachausbildung mit Warteschlange für alle Einheitentypen ergänzt."
 });
 
 
@@ -642,17 +630,12 @@ I18N.register("de", {
     "tooltip.preview.effect": "Zusätzlicher Effekt",
     "tooltip.preview.cost": "Gesamtkosten",
     "tooltip.preview.capacity": "Kapazität",
-    "changelog.entry.actionPreview": "Dynamische Tooltips zeigen Effekte, Gesamtkosten und Zeiten für Einzelaktionen sowie 10×-, 25×- und MAX-Aufträge.",
     "changelog.entry.housingCostScaling": "Wohnkammerkosten angepasst.",
     "changelog.entry.strayAntHousing": "Verirrte Ameisen schließen sich nur an, wenn ausreichend Wohnraum frei ist.",
     "changelog.entry.builderUpkeepDisplay": "Der Nahrungsverbrauch wird jetzt auf der Baumeister-Karte angezeigt.",
     "changelog.entry.collapsibleNavigation": "Die Navigation lässt sich jetzt über die Mandibel-Schaltfläche ein- und ausklappen.",
     "changelog.entry.maxBuildSlot": "Die MAX-Schaltfläche ist deaktiviert, wenn der benötigte Bauplatz belegt ist.",
     "changelog.entry.goldResourceAbbreviations": "Ressourcen- und Einheiten-Kürzel werden in Anzeigen und Bezeichnungen jetzt golden hervorgehoben.",
-    "tooltip.preview.production.food": "Nahrungsproduktion",
-    "tooltip.preview.production.larvae": "Larvenproduktion",
-    "tooltip.preview.consumption.food": "Nahrungsverbrauch",
-    "tooltip.preview.consumption.larvae": "Larvenverbrauch",
     "tooltip.preview.ants": "Ameisen",
     "tooltip.preview.queens": "Königinnen",
     "tooltip.preview.production.food": "Nahrungsproduktion",
