@@ -543,7 +543,7 @@ I18N.register("es", {
     "achievement.purchasedAnts1000.title": "Mil hormigas entrenadas",
     "achievement.purchasedAnts1000.locked": "{goal} hormigas normales entrenadas en total",
     "achievement.purchasedAnts1000.unlocked": "{goal} hormigas normales entrenadas en total",
-    "achievement.purchasedAnts1000.reward": "Recompensa: cada hormiga comprada que tengas actualmente produce +0,1 F/s"
+    "achievement.purchasedAnts1000.reward": "Recompensa: cada hormiga entrenada manualmente que tengas actualmente produce +0,1 F/s"
 });
 
 
