@@ -812,7 +812,7 @@ I18N.register("it", {
 
 
 I18N.register("it", {
-    "changelog.entry.unitBalanceUpdated": "Bilanciamento delle unità aggiornato."
+    "changelog.entry.unitBalanceUpdated": "Bilanciamento delle unità aggiornato.",
 
     /* ---------- Forschungszentrum: Wissenschaftskette ---------- */
     "research.science.type.building": "Edificio · Livello {tier}",
