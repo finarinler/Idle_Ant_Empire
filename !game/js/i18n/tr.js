@@ -148,7 +148,6 @@ I18N.register("tr", {
 
     /* ---------- Birimler ---------- */
     "unit.ant.name": "Karınca ([[A]])",
-    "unit.ant.desc": "Kolonin için yiyecek toplar.",
     "unit.ant.buy": "Karınca satın al",
     "unit.queen.name": "Kraliçe ([[Q]])",
     "unit.queen.desc": "Yeni karıncaların çıkacağı larvaları bırakır.",
@@ -160,7 +159,6 @@ I18N.register("tr", {
     "unit.grandNurse.name": "Baş Dadı",
     "unit.grandNurse.desc": "Larva deposunu ikiye katlar.",
     "unit.broodExpert.name": "Kuluçka Uzmanı",
-    "unit.broodExpert.desc": "Larvalardan yeni karıncalar yetiştirir.",
     "unit.broodExpert.on": "Açık",
     "unit.broodExpert.off": "Kapalı",
     "unit.broodExpert.switchOn": "Kuluçka Uzmanlarını aç",
@@ -174,7 +172,6 @@ I18N.register("tr", {
     "structure.storage.name": "Erzak Odası",
     "structure.storage.desc": "Depolamayı mükemmelleştirir\nYiyecek sınırını artırır",
     "structure.nursery.name": "Kuluçka Odası",
-    "structure.nursery.desc": "Depolamayı mükemmelleştirir\nLarva sınırını artırır",
     "structure.royalChamber.name": "Kraliçe Odası",
     "structure.royalChamber.desc": "Gücün merkezi.\nKraliçe üretir",
 
@@ -606,7 +603,6 @@ I18N.register("tr", {
 
 I18N.register("tr", {
     "status.unit.trainingQueued": "{count}× {unit} eğitim kuyruğuna eklendi.",
-    "changelog.entry.batchTraining": "Tüm birim türleri için toplu eğitim kuyrukları eklendi."
 });
 
 
@@ -631,17 +627,12 @@ I18N.register("tr", {
     "tooltip.preview.effect": "Ek etki",
     "tooltip.preview.cost": "Toplam maliyet",
     "tooltip.preview.capacity": "kapasite",
-    "changelog.entry.actionPreview": "Dinamik ipuçları tekli işlemler ve 10×, 25×, MAX grupları için etkileri, toplam maliyetleri ve süreleri gösterir.",
     "changelog.entry.housingCostScaling": "Barınma Odası maliyetleri ayarlandı.",
     "changelog.entry.strayAntHousing": "Kaybolmuş karıncalar yalnızca yeterli barınma alanı varsa koloniye katılır.",
     "changelog.entry.builderUpkeepDisplay": "Yiyecek tüketimi artık İnşaatçı kartında gösteriliyor.",
     "changelog.entry.collapsibleNavigation": "Gezinme menüsü artık mandibula düğmesiyle açılıp kapatılabilir.",
     "changelog.entry.maxBuildSlot": "Gerekli inşaat yuvası doluyken MAX düğmesi devre dışı bırakılır.",
     "changelog.entry.goldResourceAbbreviations": "Kaynak ve birim kısaltmaları artık göstergelerde ve adlarda altın rengiyle vurgulanıyor.",
-    "tooltip.preview.production.food": "Yiyecek üretimi",
-    "tooltip.preview.production.larvae": "Larva üretimi",
-    "tooltip.preview.consumption.food": "Yiyecek tüketimi",
-    "tooltip.preview.consumption.larvae": "Larva tüketimi",
     "tooltip.preview.ants": "karıncalar",
     "tooltip.preview.queens": "kraliçeler",
     "tooltip.preview.production.food": "Yiyecek üretimi",
