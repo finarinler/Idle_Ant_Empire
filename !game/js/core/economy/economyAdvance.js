@@ -15,6 +15,7 @@
     "use strict";
 
     const MAX_ITERATIONS = 100000;
+    let lastIterationWarningAt = 0;
 
     /* ---------- Hilfen ---------- */
 
@@ -117,7 +118,13 @@
             {
                 if (++iterations > MAX_ITERATIONS)
                 {
-                    console.warn("[Economy] Iterationslimit erreicht, Rest der Zeit wird verworfen.");
+                    const now = Date.now();
+                    if (now - lastIterationWarningAt >= 10000)
+                    {
+                        lastIterationWarningAt = now;
+                        console.warn("[Economy] Catch-up in Portionen fortgesetzt; noch offene Simulationszeit bleibt erhalten.", remaining);
+                    }
+                    result.limitReached = true;
                     break;
                 }
 
@@ -386,9 +393,15 @@
             return { elapsed: 0, completed: [], deaths: [] };
         }
 
-        eco.lastUpdateMs = now;
+        // Maximal die konfigurierte Offline-Spanne berücksichtigen. Wird das
+        // Iterationslimit erreicht, bleibt die nicht verarbeitete Zeit für den
+        // nächsten Tick erhalten, statt stillschweigend verloren zu gehen.
         deltaMs = Math.min(deltaMs, CORE_CONFIG.MAX_OFFLINE_TIME_MS);
+        const simulationStartMs = now - deltaMs;
+        const result = Economy.advance(deltaMs / 1000);
+        const processedMs = Math.min(deltaMs, Math.max(0, result.elapsed * 1000));
+        eco.lastUpdateMs = simulationStartMs + processedMs;
 
-        return Economy.advance(deltaMs / 1000);
+        return result;
     };
 })();
