@@ -112,7 +112,7 @@ I18N.register("es", {
     "card.label.cost": "Coste",
     "card.stat.bought": "Compradas",
     "card.stat.foodProduction": "Producción",
-    "card.stat.foodProductionPerAnt": "Producción por hormiga comprada",
+    "card.stat.foodProductionPerAnt": "Producción por hormiga entrenada manualmente",
     "card.stat.totalProduction": "Producción total",
     "card.stat.foodConsumption": "Consumo",
     "card.stat.larvaeProduction": "Producción",
