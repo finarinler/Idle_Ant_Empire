@@ -120,7 +120,8 @@
 
         function refreshVisibility()
         {
-            const achievements = typeof GameState !== "undefined" && GameState.achievements ? GameState.achievements : {};
+            const state = typeof GameState !== "undefined" ? GameState : {};
+            const achievements = state.achievements || {};
             const gates = {
                 research: {
                     // Forschungsbereich bleibt bis zur vollständigen Implementierung dauerhaft gesperrt.
@@ -129,8 +130,8 @@
                 },
                 military: {
                     unlocked: Boolean(
-                        (GameState.research && GameState.research.militaryUnlocked)
-                        || (GameState.unlocks && GameState.unlocks.military)
+                        (state.research && state.research.militaryUnlocked)
+                        || (state.unlocks && state.unlocks.military)
                         || achievements.militaryUnlocked
                     ),
                     hint: I18N.t("nav.hint.comingSoon")
