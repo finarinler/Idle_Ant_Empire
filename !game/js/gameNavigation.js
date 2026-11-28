@@ -201,6 +201,10 @@
         // Von Erfolgen aufgerufen (achievementLogic.js)
         window.updateResearchButtonVisibility = refreshVisibility;
         window.updateGameNavigationVisibility = refreshVisibility;
+        if (typeof I18N !== "undefined" && typeof I18N.onChange === "function")
+        {
+            I18N.onChange(refreshVisibility);
+        }
         refreshVisibility();
         showView("expeditions");
         updateMilitaryOverview();
