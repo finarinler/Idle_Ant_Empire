@@ -692,10 +692,10 @@
 
         if (project.kind === "upgrade")
         {
-            GameState.structures[def.upgrade.levelKey] = Math.max(
-                GameState.structures[def.upgrade.levelKey] + 1,
-                Number(project.targetLevel) || 0
-            );
+            const currentLevel = Math.max(1, Number(GameState.structures[def.upgrade.levelKey]) || 1);
+            const requestedLevel = Number(project.targetLevel);
+            const nextLevel = Math.max(currentLevel + 1, Number.isFinite(requestedLevel) ? Math.floor(requestedLevel) : 0);
+            GameState.structures[def.upgrade.levelKey] = Math.min(def.upgrade.maxLevel || nextLevel, nextLevel);
             return;
         }
 
