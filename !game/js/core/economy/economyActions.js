@@ -68,14 +68,14 @@
     // Gutschrift (z. B. Expeditionsfund) unter Beachtung der Lagergrenzen
     Economy.grant = function (resource, amount)
     {
-        Economy.update();
+        updateEconomyWithEvents();
         return Economy._store(resource, amount);
     };
 
     // Gefundene Ameisen können nur aufgenommen werden, wenn ausreichend Wohnraum frei ist.
     Economy.addFoundAnt = function (amount = 1)
     {
-        Economy.update();
+        updateEconomyWithEvents();
 
         const count = Math.max(0, Math.floor(Number(amount) || 0));
         if (count === 0 || Economy.getHousingFree().lt(count))
@@ -292,7 +292,7 @@
 
     Economy.recruitBatch = function (id, amount, factorOverride)
     {
-        Economy.update();
+        updateEconomyWithEvents();
         const quantity = Math.floor(Number(amount));
         const factor = Number.isFinite(factorOverride) ? factorOverride : quantity >= 26 ? 0.80 : quantity >= 25 ? 0.85 : quantity >= 10 ? 0.90 : 1;
         if (!Number.isFinite(quantity) || quantity < 1 || quantity > 1000 || factor <= 0 || factor > 1 || (factor <= 0.80 && quantity < 26)) { return { ok: false, reason: { key: "status.elite.cannotAfford" } }; }
@@ -351,7 +351,7 @@
 
     Economy.recruit = function (id)
     {
-        Economy.update();
+        updateEconomyWithEvents();
 
         const state = Economy.getRecruitState(id);
 
@@ -609,7 +609,7 @@
 
     Economy.queueProjectBatch = function (id, amount)
     {
-        Economy.update();
+        updateEconomyWithEvents();
         const quantity = Math.floor(Number(amount)), factor = quantity >= 26 ? 0.80 : quantity >= 25 ? 0.85 : quantity >= 10 ? 0.90 : 1;
         if (!Number.isFinite(quantity) || quantity < 1 || quantity > 1000 || (factor === 0.80 && quantity < 26)) return { ok: false, reason: { key: "status.elite.cannotAfford" } };
         const options = Economy.getProjectBatchOptions(id);
@@ -656,7 +656,7 @@
 
     Economy.startProject = function (structureId, kind, targetLevel)
     {
-        Economy.update();
+        updateEconomyWithEvents();
 
         const state = Economy.getProjectState(structureId, kind, targetLevel);
 
