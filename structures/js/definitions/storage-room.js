@@ -32,7 +32,7 @@ StructureRegistry.register({
 
     build: {
         requiresBuilder: BALANCE.provisional.requiresBuilder.storageRoom,
-        getInfo: () => ({ cost: BALANCE.carriedOver.storageRoom.cost, seconds: BALANCE.provisional.storageRoomBuildSeconds / Economy.getBuildTimeFactor(1) })
+        getInfo: () => ({ cost: BALANCE.carriedOver.storageRoom.cost, seconds: BALANCE.provisional.storageRoomBuildSeconds })
     },
 
     upgrade: {
