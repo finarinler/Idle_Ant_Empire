@@ -112,7 +112,7 @@ I18N.register("en", {
     "card.label.cost": "Cost",
     "card.stat.bought": "Bought",
     "card.stat.foodProduction": "Production",
-    "card.stat.foodProductionPerAnt": "Production per purchased ant",
+    "card.stat.foodProductionPerAnt": "Production per manually trained ant",
     "card.stat.totalProduction": "Total production",
     "card.stat.foodConsumption": "Consumption",
     "card.stat.larvaeProduction": "Production",
