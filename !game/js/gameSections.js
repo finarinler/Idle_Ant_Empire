@@ -82,24 +82,33 @@
             const pending = new Map();
             activePending = pending;
             activeResolve = resolve;
-            activeReject = error => {
+            let timeout = null;
+            const cleanup = () => {
+                if (timeout !== null) {
+                    window.clearTimeout(timeout);
+                    timeout = null;
+                }
                 window.removeEventListener("message", onMessage);
                 frames.forEach(frame => frame.remove());
                 frames.clear();
+                activePending = activeResolve = activeReject = null;
+            };
+
+            activeReject = error => {
+                cleanup();
                 reject(error);
+            };
+            activeResolve = value => {
+                cleanup();
+                resolve(value);
             };
             window.addEventListener("message", onMessage);
 
-            const timeout = window.setTimeout(() => {
-                activeReject(new Error("Zeitüberschreitung beim Laden der Spielbereiche."));
-            }, 20000);
-
-            const finish = resolve;
-            activeResolve = value => {
-                window.clearTimeout(timeout);
-                activePending = activeResolve = activeReject = null;
-                finish(value);
-            };
+            // Alle Bereiche laden parallel. Ein fehlendes/fehlerhaftes Dokument
+            // kann bei iframes ohne error-Event erkannt werden, sobald das Timeout greift.
+            timeout = window.setTimeout(() => {
+                activeReject(new Error("Zeitüberschreitung beim Laden der Spielbereiche (12 s)."));
+            }, 12000);
 
             SECTION_FILES.forEach(item => {
                 const frame = document.createElement("iframe");
