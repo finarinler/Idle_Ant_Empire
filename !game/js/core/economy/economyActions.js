@@ -693,7 +693,10 @@
 
         if (project.kind === "upgrade")
         {
-            GameState.structures[def.upgrade.levelKey] = project.targetLevel;
+            GameState.structures[def.upgrade.levelKey] = Math.max(
+                GameState.structures[def.upgrade.levelKey] + 1,
+                Number(project.targetLevel) || 0
+            );
             return;
         }
 
