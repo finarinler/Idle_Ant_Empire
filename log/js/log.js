@@ -72,7 +72,7 @@ function addLogEntry(key, type = "status", params = null)
     // So wächst das Log nicht sekündlich um weitere Todesmeldungen.
     if (key === "status.units.starved")
     {
-        const existing = logEntries.find(item => item.key === key);
+        const existing = logEntries[0]?.key === key ? logEntries[0] : null;
         if (existing)
         {
             existing.timestamp = new Date();
