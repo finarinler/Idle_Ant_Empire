@@ -865,3 +865,40 @@ I18N.register("en", {
     "research.science.professor.action": "Train professors",
     "research.science.professor.hint": "Requires free slots in a laboratory.",
 });
+
+
+/* ---------- Research page: complete localization ---------- */
+I18N.register("en", {
+    "research.page.colony": "THE COLONY",
+    "research.page.resources": "Resources",
+    "research.page.sharedStock": "Your colony's shared stock",
+    "research.page.fp": "Research points",
+    "research.page.fpRate": "+0.00 FP/s",
+    "research.page.food": "Food",
+    "research.page.larvae": "Larvae",
+    "research.page.ants": "Ants",
+    "research.page.colonyStock": "Colony stock",
+    "research.page.availableWorkers": "Available workers",
+    "research.page.overview": "Scientific overview",
+    "research.page.buildings": "Scientific buildings",
+    "research.page.buildingsDetail": "Schools, universities and laboratories",
+    "research.page.staff": "Scientific staff",
+    "research.page.staffDetail": "Pupils, students and professors",
+    "research.page.training": "Ongoing training",
+    "research.page.trainingDetail": "Completed training unlocks production",
+    "research.page.sections": "Research areas",
+    "research.page.science": "Science",
+    "research.page.tree": "Research tree",
+    "research.page.later": "Later",
+    "research.page.scienceEyebrow": "BUILDING & TRAINING",
+    "research.page.scienceNote": "Expand your scientific production chain.",
+    "research.page.chain": "Scientific production chain order",
+    "research.page.progress": "PROGRESS",
+    "research.page.processes": "0 processes",
+    "research.page.emptyTitle": "No training in progress",
+    "research.page.emptyDesc": "Your ongoing training processes, including progress and remaining time, will appear here.",
+    "research.page.preparing": "IN PREPARATION",
+    "research.page.outlook": "The research tree",
+    "research.page.outlookDesc": "New discoveries, specializations and improvements will be added in a later update.",
+    "research.page.unavailable": "Not available yet"
+});
