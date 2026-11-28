@@ -148,7 +148,6 @@ I18N.register("en", {
 
     /* ---------- Units ---------- */
     "unit.ant.name": "Ant ([[A]])",
-    "unit.ant.desc": "Gathers food for your colony.",
     "unit.ant.buy": "Buy ant",
     "unit.queen.name": "Queen ([[Q]])",
     "unit.queen.desc": "Lays the larvae from which new ants emerge.",
@@ -160,7 +159,6 @@ I18N.register("en", {
     "unit.grandNurse.name": "Grand Nurse",
     "unit.grandNurse.desc": "Doubles the larvae storage.",
     "unit.broodExpert.name": "Brood Expert",
-    "unit.broodExpert.desc": "Breeds new ants from larvae.",
     "unit.broodExpert.on": "On",
     "unit.broodExpert.off": "Off",
     "unit.broodExpert.switchOn": "Turn Brood Experts on",
@@ -174,7 +172,6 @@ I18N.register("en", {
     "structure.storage.name": "Storage Chamber",
     "structure.storage.desc": "Perfects storage\nRaises the food limit",
     "structure.nursery.name": "Nursery",
-    "structure.nursery.desc": "Perfects storage\nRaises the larvae limit",
     "structure.royalChamber.name": "Royal Chamber",
     "structure.royalChamber.desc": "Center of power.\nProduces queens",
 
@@ -459,14 +456,6 @@ I18N.register("en", {
 
 /* ---------- Changelog: alpha-v0.00.007a ---------- */
 I18N.register("en", {
-    "changelog.eyebrow": "CHANGELOG",
-    "changelog.title": "Changes",
-    "changelog.intro": "Here you can find the most important additions and adjustments in this game version.",
-    "changelog.release": "Current version",
-    "changelog.group.balance": "Game balance & economy",
-    "changelog.entry.foodUpkeep": "Collector food consumption adjusted.",
-    "changelog.entry.foodProduction": "Core food production settings revised.",
-    "changelog.entry.economy": "Colony costs and economic settings rebalanced.",
 });
 
 
@@ -617,7 +606,6 @@ I18N.register("en", {
 
 I18N.register("en", {
     "status.unit.trainingQueued": "{count}× {unit} added to the training queue.",
-    "changelog.entry.batchTraining": "Added batch training queues for all unit types."
 });
 
 
@@ -642,17 +630,12 @@ I18N.register("en", {
     "tooltip.preview.effect": "Additional effect",
     "tooltip.preview.cost": "Total costs",
     "tooltip.preview.capacity": "capacity",
-    "changelog.entry.actionPreview": "Dynamic tooltips show effects, total costs and durations for single actions and 10×, 25× and MAX batches.",
     "changelog.entry.housingCostScaling": "Housing Chamber costs adjusted.",
     "changelog.entry.strayAntHousing": "Stray ants only join when enough housing space is available.",
     "changelog.entry.builderUpkeepDisplay": "Food consumption is now displayed on the Builder card.",
     "changelog.entry.collapsibleNavigation": "The navigation can now be expanded and collapsed using the mandible control.",
     "changelog.entry.maxBuildSlot": "The MAX button is disabled when the required construction slot is occupied.",
     "changelog.entry.goldResourceAbbreviations": "Resource and unit abbreviations are now highlighted in gold in displays and labels.",
-    "tooltip.preview.production.food": "Food production",
-    "tooltip.preview.production.larvae": "Larvae production",
-    "tooltip.preview.consumption.food": "Food consumption",
-    "tooltip.preview.consumption.larvae": "Larvae consumption",
     "tooltip.preview.ants": "ants",
     "tooltip.preview.queens": "queens",
     "tooltip.preview.production.food": "Food production",
