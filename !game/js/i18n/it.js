@@ -148,7 +148,6 @@ I18N.register("it", {
 
     /* ---------- Unità ---------- */
     "unit.ant.name": "Formica ([[A]])",
-    "unit.ant.desc": "Raccoglie cibo per la tua colonia.",
     "unit.ant.buy": "Compra formica",
     "unit.queen.name": "Regina ([[Q]])",
     "unit.queen.desc": "Depone le larve da cui nascono nuove formiche.",
@@ -160,7 +159,6 @@ I18N.register("it", {
     "unit.grandNurse.name": "Grande balia",
     "unit.grandNurse.desc": "Raddoppia la scorta di larve.",
     "unit.broodExpert.name": "Esperta della covata",
-    "unit.broodExpert.desc": "Alleva nuove formiche dalle larve.",
     "unit.broodExpert.on": "Attiva",
     "unit.broodExpert.off": "Disattiva",
     "unit.broodExpert.switchOn": "Attiva le Esperte della covata",
@@ -174,7 +172,6 @@ I18N.register("it", {
     "structure.storage.name": "Dispensa",
     "structure.storage.desc": "Perfeziona l’immagazzinamento\nAumenta il limite di cibo",
     "structure.nursery.name": "Camera della covata",
-    "structure.nursery.desc": "Perfeziona l’immagazzinamento\nAumenta il limite di larve",
     "structure.royalChamber.name": "Camera reale",
     "structure.royalChamber.desc": "Centro del potere.\nProduce regine",
 
@@ -606,7 +603,6 @@ I18N.register("it", {
 
 I18N.register("it", {
     "status.unit.trainingQueued": "{count}× {unit} aggiunto/i alla coda di addestramento.",
-    "changelog.entry.batchTraining": "Aggiunte code di addestramento multiplo per tutti i tipi di unità."
 });
 
 
@@ -631,17 +627,12 @@ I18N.register("it", {
     "tooltip.preview.effect": "Effetto aggiuntivo",
     "tooltip.preview.cost": "Costo totale",
     "tooltip.preview.capacity": "di capacità",
-    "changelog.entry.actionPreview": "I tooltip dinamici mostrano effetti, costi totali e durata per azioni singole e gruppi 10×, 25× e MAX.",
     "changelog.entry.housingCostScaling": "Costi della Camera Abitativa modificati.",
     "changelog.entry.strayAntHousing": "Le formiche smarrite si uniscono alla colonia solo se c’è spazio abitativo sufficiente.",
     "changelog.entry.builderUpkeepDisplay": "Il consumo di cibo è ora mostrato nella scheda del costruttore.",
     "changelog.entry.collapsibleNavigation": "La navigazione può ora essere espansa e compressa tramite il comando a mandibola.",
     "changelog.entry.maxBuildSlot": "Il pulsante MAX è disattivato quando lo spazio di costruzione necessario è occupato.",
     "changelog.entry.goldResourceAbbreviations": "Le abbreviazioni di risorse e unità sono ora evidenziate in oro nelle visualizzazioni e nei nomi.",
-    "tooltip.preview.production.food": "Produzione di cibo",
-    "tooltip.preview.production.larvae": "Produzione di larve",
-    "tooltip.preview.consumption.food": "Consumo di cibo",
-    "tooltip.preview.consumption.larvae": "Consumo di larve",
     "tooltip.preview.ants": "formiche",
     "tooltip.preview.queens": "regine",
     "tooltip.preview.production.food": "Produzione di cibo",
