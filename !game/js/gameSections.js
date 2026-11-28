@@ -108,7 +108,7 @@
             // kann bei iframes ohne error-Event erkannt werden, sobald das Timeout greift.
             timeout = window.setTimeout(() => {
                 activeReject(new Error("Zeitüberschreitung beim Laden der Spielbereiche (12 s)."));
-            }, 12000);
+            }, 20000);
 
             SECTION_FILES.forEach(item => {
                 const frame = document.createElement("iframe");
