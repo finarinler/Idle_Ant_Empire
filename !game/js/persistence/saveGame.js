@@ -43,48 +43,56 @@ function serializeEconomy()
     };
 }
 
+let saveInProgress = false;
+
 function saveGame()
 {
-    if (GameState.ui.isResetting)
+    if (GameState.ui.isResetting || saveInProgress)
     {
         return;
     }
 
-    // Wirtschaft bis zu diesem Moment fortschreiben, damit Bestand und Zeitstempel zusammenpassen
-    Economy.update();
-
-    GameState.time.lastSaveTimestamp = Date.now();
-
-    const saveData = {
-        version: SAVE_VERSION,
-        resetEpoch: RESET_EPOCH,
-        gameVersion: GAME_VERSION,
-        time: {
-            ticks: GameState.time.ticks,
-            lastSaveTimestamp: GameState.time.lastSaveTimestamp
-        },
-        resources: serializeResources(),
-        structures: GameState.structures,
-        eliteUnits: GameState.eliteUnits,
-        stats: GameState.stats,
-        achievements: GameState.achievements,
-        research: GameState.research,
-        expedition: GameState.expedition,
-        economy: serializeEconomy(),
-        construction: GameState.construction
-    };
+    saveInProgress = true;
 
     try
     {
+        // Wirtschaft fortschreiben und alle dabei ausgelösten Ereignisse verarbeiten.
+        updateEconomyWithEvents();
+
+        GameState.time.lastSaveTimestamp = Date.now();
+
+        const saveData = {
+            version: SAVE_VERSION,
+            resetEpoch: RESET_EPOCH,
+            gameVersion: GAME_VERSION,
+            time: {
+                ticks: GameState.time.ticks,
+                lastSaveTimestamp: GameState.time.lastSaveTimestamp
+            },
+            resources: serializeResources(),
+            structures: GameState.structures,
+            eliteUnits: GameState.eliteUnits,
+            stats: GameState.stats,
+            achievements: GameState.achievements,
+            research: GameState.research,
+            expedition: GameState.expedition,
+            economy: serializeEconomy(),
+            construction: GameState.construction
+        };
+
         localStorage.setItem(CORE_CONFIG.SAVE_KEY, JSON.stringify(saveData));
     }
     catch (e)
     {
         console.error("Fehler beim Speichern:", e);
     }
-
-    if (typeof restartAutosaveTimer === "function")
+    finally
     {
-        restartAutosaveTimer();
+        saveInProgress = false;
+        // Auch nach einem fehlgeschlagenen Speicherversuch bleibt Autosave aktiv.
+        if (typeof restartAutosaveTimer === "function")
+        {
+            restartAutosaveTimer();
+        }
     }
 }
