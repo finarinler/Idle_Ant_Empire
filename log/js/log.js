@@ -44,8 +44,9 @@ function buildLogEntryElement(entry)
     {
         const breakdown = Object.entries(entry.params.unitCounts).map(([unitId, count]) =>
         {
+            if (!UnitRegistry.has(unitId)) return "";
             const unit = UnitRegistry.get(unitId);
-            return unit ? `${count}× ${I18N.t(unit.nameKey)}` : "";
+            return `${count}× ${I18N.t(unit.nameKey)}`;
         }).filter(Boolean).join(" · ");
         messageParams = { ...entry.params, units: breakdown };
     }
