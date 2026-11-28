@@ -30,13 +30,45 @@ function isAchievementSeriesStageVisible(id){
  const i=s.ids.indexOf(id);
  return !!GameState.achievements[id] || s.ids.slice(0,i).every(previous=>GameState.achievements[previous]);
 }
-function createAchievementToggle(group,title,icon,countClass,cards,expanded){
- const heading=document.createElement("button"); heading.type="button"; heading.className="achievement-category-toggle";
- heading.setAttribute("aria-expanded",String(expanded));
- heading.innerHTML='<span class="achievement-category-icon" aria-hidden="true">'+icon+'</span><span class="achievement-category-name">'+title+'</span><span class="achievement-points-count">0 / 0 EP</span><span class="achievement-category-count '+countClass+'">0 / 0</span><span class="achievement-category-chevron" aria-hidden="true">⌄</span>';
- cards.hidden=!expanded;
- heading.addEventListener("click",()=>{const open=heading.getAttribute("aria-expanded")==="true";heading.setAttribute("aria-expanded",String(!open));cards.hidden=open;group.classList.toggle("is-collapsed",open);});
- group.append(heading,cards);
+function createAchievementToggle(group, title, icon, countClass, cards, expanded)
+{
+    const heading = document.createElement("button");
+    heading.type = "button";
+    heading.className = "achievement-category-toggle";
+    heading.setAttribute("aria-expanded", String(expanded));
+
+    const iconNode = document.createElement("span");
+    iconNode.className = "achievement-category-icon";
+    iconNode.setAttribute("aria-hidden", "true");
+    iconNode.textContent = icon;
+
+    const nameNode = document.createElement("span");
+    nameNode.className = "achievement-category-name";
+    nameNode.textContent = title;
+
+    const pointsNode = document.createElement("span");
+    pointsNode.className = "achievement-points-count";
+    pointsNode.textContent = "0 / 0 EP";
+
+    const countNode = document.createElement("span");
+    countNode.className = "achievement-category-count " + countClass;
+    countNode.textContent = "0 / 0";
+
+    const chevronNode = document.createElement("span");
+    chevronNode.className = "achievement-category-chevron";
+    chevronNode.setAttribute("aria-hidden", "true");
+    chevronNode.textContent = "⌄";
+
+    heading.append(iconNode, nameNode, pointsNode, countNode, chevronNode);
+    cards.hidden = !expanded;
+    heading.addEventListener("click", () =>
+    {
+        const open = heading.getAttribute("aria-expanded") === "true";
+        heading.setAttribute("aria-expanded", String(!open));
+        cards.hidden = open;
+        group.classList.toggle("is-collapsed", open);
+    });
+    group.append(heading, cards);
 }
 function getAchievementCategoryContainer(categoryId){
  if(!DOM.achievementList)return null;
@@ -115,5 +147,5 @@ function renderAchievementCard(id,content,isUnlocked=false,progressPercent=0){
   cards.sort((a,b)=>{const da=getAchievementDefinition(a.dataset.achievementId)||{},db=getAchievementDefinition(b.dataset.achievementId)||{};const diff=(da.unitGroupOrder||99)-(db.unitGroupOrder||99);if(diff)return diff;const unlocked=Number(b.classList.contains("unlocked"))-Number(a.classList.contains("unlocked"));return unlocked||(da.order||0)-(db.order||0);});
   cards.forEach(item=>target.appendChild(item));
  }
- refreshAchievementCategoryCounts();
+
 }
