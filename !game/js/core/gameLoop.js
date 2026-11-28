@@ -102,6 +102,7 @@ function tryGrantSmallCollectorReward()
 {
     const achievements = GameState.achievements;
     if (!achievements.smallCollector || achievements.smallCollectorAntRewardClaimed) return false;
+    if (Economy.getHousingFree().lt(1)) return false;
     if (!Economy.addFoundAnt(1)) return false;
 
     achievements.smallCollectorAntRewardClaimed = true;
@@ -115,7 +116,6 @@ function gameTick()
     GameState.time.ticks++;
 
     updateEconomyWithEvents();
-    tryGrantSmallCollectorReward();
 
     updateExpedition();
     updateScoutAutomation();
