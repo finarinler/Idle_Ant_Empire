@@ -45,6 +45,13 @@ function serializeEconomy()
 
 let saveInProgress = false;
 
+// Ein einziger, vom Statistikmodul unabhängiger Sicherungspunkt beim Verlassen der Seite.
+window.addEventListener("pagehide", () =>
+{
+    window.__IDLE_ANT_GAME_UNLOADING__ = true;
+    if (typeof saveGame === "function") saveGame();
+}, { once: true });
+
 function saveGame()
 {
     if (GameState.ui.isResetting || saveInProgress)
@@ -90,7 +97,7 @@ function saveGame()
     {
         saveInProgress = false;
         // Auch nach einem fehlgeschlagenen Speicherversuch bleibt Autosave aktiv.
-        if (typeof restartAutosaveTimer === "function")
+        if (!window.__IDLE_ANT_GAME_UNLOADING__ && typeof restartAutosaveTimer === "function")
         {
             restartAutosaveTimer();
         }
