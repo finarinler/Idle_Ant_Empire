@@ -14,6 +14,12 @@ const COLLECTOR_COST_CACHE_LIMIT = 128;
 const collectorCostCache = new Map();
 let highestCollectorCost = null;
 
+function getCollectorStepPercent(number)
+{
+    const step = BALANCE.collector.costSteps.find(entry => number >= entry.from && number <= entry.to);
+    return step ? step.percent : 0;
+}
+
 function getCollectorBaseCost()
 {
     return {
