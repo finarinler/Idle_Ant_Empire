@@ -12,7 +12,7 @@ UnitRegistry.register({
     housing: 0,
     maxCount: () => Math.min(BALANCE.builder.maxBuilders, GameState.structures.constructionLevel),
 
-    consumption: [{ resource: "food", rate: () => 5 * (GameState.eliteUnits.builderCount || 0) }],
+    consumption: [{ resource: "food", rate: () => 5 }],
     production: [],
     refund: { food: BALANCE.refunds["builder"] },
 
