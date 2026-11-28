@@ -4,25 +4,12 @@
     ohne Neuladen. Der Spielzustand wird dabei nicht verändert.
 ========================= */
 
-function refreshAchievementButtonTitle()
-{
-    if (!DOM.achievementToggleBtn)
-    {
-        return;
-    }
-
-    DOM.achievementToggleBtn.title = I18N.tPlain(
-        GameState.achievements.firstSteps ? "ui.achievements" : "ui.achievementsLocked"
-    );
-}
-
 // Zeichnet alles neu, was nicht über data-i18n im HTML steht
 function refreshLanguageDependentUI()
 {
     renderStatus();
     renderLog();
     renderUnlockedAchievements();
-    refreshAchievementButtonTitle();
 
     // Einheiten, Kosten, Expeditionsbutton und Erfolgskarten werden neu gezeichnet
     updateResources();
