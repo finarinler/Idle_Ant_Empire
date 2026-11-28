@@ -862,3 +862,40 @@ I18N.register("it", {
     "research.science.professor.action": "Forma professori",
     "research.science.professor.hint": "Richiede posti liberi in un laboratorio.",
 });
+
+
+/* ---------- Research page: complete localization ---------- */
+I18N.register("it", {
+    "research.page.colony": "LA COLONIA",
+    "research.page.resources": "Risorse",
+    "research.page.sharedStock": "Scorte condivise della colonia",
+    "research.page.fp": "Punti ricerca",
+    "research.page.fpRate": "+0,00 PR/s",
+    "research.page.food": "Cibo",
+    "research.page.larvae": "Larve",
+    "research.page.ants": "Formiche",
+    "research.page.colonyStock": "Scorte della colonia",
+    "research.page.availableWorkers": "Lavoratori disponibili",
+    "research.page.overview": "Panoramica scientifica",
+    "research.page.buildings": "Edifici scientifici",
+    "research.page.buildingsDetail": "Scuole, università e laboratori",
+    "research.page.staff": "Personale scientifico",
+    "research.page.staffDetail": "Allievi, studenti e professori",
+    "research.page.training": "Addestramenti in corso",
+    "research.page.trainingDetail": "L'addestramento completato sblocca la produzione",
+    "research.page.sections": "Aree di ricerca",
+    "research.page.science": "Scienza",
+    "research.page.tree": "Albero della ricerca",
+    "research.page.later": "Più avanti",
+    "research.page.scienceEyebrow": "COSTRUZIONE E FORMAZIONE",
+    "research.page.scienceNote": "Espandi la tua catena di produzione scientifica.",
+    "research.page.chain": "Ordine della catena di produzione scientifica",
+    "research.page.progress": "PROGRESSI",
+    "research.page.processes": "0 processi",
+    "research.page.emptyTitle": "Nessun addestramento in corso",
+    "research.page.emptyDesc": "Qui appariranno i processi di addestramento in corso, con progressi e tempo rimanente.",
+    "research.page.preparing": "IN PREPARAZIONE",
+    "research.page.outlook": "L'albero della ricerca",
+    "research.page.outlookDesc": "Nuove scoperte, specializzazioni e miglioramenti saranno aggiunti in un prossimo aggiornamento.",
+    "research.page.unavailable": "Non ancora disponibile"
+});
