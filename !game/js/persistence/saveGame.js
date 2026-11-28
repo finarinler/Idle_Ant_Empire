@@ -7,7 +7,7 @@
     Die Sprache wird NICHT im Spielstand, sondern separat gespeichert (i18n).
 
     Zeitpunkte: Autosave alle 60 s (setzt sich bei JEDEM Speichern zurück, auch beim
-    manuellen), pagehide/beforeunload als Sicherheitsnetz, Sonder-Save beim Abschluss
+    manuellen), pagehide als zentrales Sicherheitsnetz, Sonder-Save beim Abschluss
     automatischer Vorgänge von mindestens 60 s (siehe gameLoop.js).
 ========================= */
 
@@ -64,7 +64,22 @@ function saveGame()
     try
     {
         // Wirtschaft fortschreiben und alle dabei ausgelösten Ereignisse verarbeiten.
-        updateEconomyWithEvents();
+        // Während des frühen Ladens kann der Ereignis-Dispatcher noch fehlen.
+        try
+        {
+            if (typeof updateEconomyWithEvents === "function")
+            {
+                updateEconomyWithEvents();
+            }
+            else if (typeof Economy !== "undefined" && typeof Economy.update === "function")
+            {
+                Economy.update();
+            }
+        }
+        catch (economyError)
+        {
+            console.error("Wirtschaft konnte vor dem Speichern nicht vollständig aktualisiert werden:", economyError);
+        }
 
         GameState.time.lastSaveTimestamp = Date.now();
 
