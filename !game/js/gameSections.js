@@ -116,7 +116,8 @@
                 frame.setAttribute("aria-hidden", "true");
                 frame.tabIndex = -1;
                 frame.style.cssText = "position:absolute;width:1px;height:1px;left:-10000px;top:-10000px;border:0;visibility:hidden";
-                frame.src = item.path;
+                const cacheVersion = encodeURIComponent(window.GAME_CACHE_VERSION || "dev");
+                frame.src = item.path + "?v=" + cacheVersion;
                 frames.set(item.name, frame);
                 frame.addEventListener("error", () => activeReject(new Error(`Datei konnte nicht geladen werden: ${item.path}`)), { once: true });
                 document.body.appendChild(frame);
