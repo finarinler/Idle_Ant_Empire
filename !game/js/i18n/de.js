@@ -865,3 +865,40 @@ I18N.register("de", {
     "research.science.professor.action": "Professoren ausbilden",
     "research.science.professor.hint": "Benötigt freie Plätze in einem Labor.",
 });
+
+
+/* ---------- Research page: complete localization ---------- */
+I18N.register("de", {
+    "research.page.colony": "DIE KOLONIE",
+    "research.page.resources": "Ressourcen",
+    "research.page.sharedStock": "Gemeinsamer Bestand deiner Kolonie",
+    "research.page.fp": "Forschungspunkte",
+    "research.page.fpRate": "+0,00 FP/s",
+    "research.page.food": "Nahrung",
+    "research.page.larvae": "Larven",
+    "research.page.ants": "Ameisen",
+    "research.page.colonyStock": "Bestand der Kolonie",
+    "research.page.availableWorkers": "Verfügbare Arbeitskräfte",
+    "research.page.overview": "Wissenschaftlicher Überblick",
+    "research.page.buildings": "Wissenschaftliche Gebäude",
+    "research.page.buildingsDetail": "Schulen, Universitäten und Labore",
+    "research.page.staff": "Wissenschaftliches Personal",
+    "research.page.staffDetail": "Schüler, Studenten und Professoren",
+    "research.page.training": "Laufende Ausbildungen",
+    "research.page.trainingDetail": "Abgeschlossene Ausbildung schaltet Produktion frei",
+    "research.page.sections": "Forschungsbereiche",
+    "research.page.science": "Wissenschaft",
+    "research.page.tree": "Forschungsbaum",
+    "research.page.later": "Später",
+    "research.page.scienceEyebrow": "AUFBAU & AUSBILDUNG",
+    "research.page.scienceNote": "Baue deine wissenschaftliche Produktionskette aus.",
+    "research.page.chain": "Reihenfolge der wissenschaftlichen Produktionskette",
+    "research.page.progress": "FORTSCHRITT",
+    "research.page.processes": "0 Prozesse",
+    "research.page.emptyTitle": "Noch keine Ausbildung im Gange",
+    "research.page.emptyDesc": "Hier erscheinen später deine laufenden Ausbildungsprozesse samt Fortschritt und verbleibender Zeit.",
+    "research.page.preparing": "IN VORBEREITUNG",
+    "research.page.outlook": "Der Forschungsbaum",
+    "research.page.outlookDesc": "Neue Erkenntnisse, Spezialisierungen und Verbesserungen werden in einer späteren Ausbaustufe ergänzt.",
+    "research.page.unavailable": "Noch nicht verfügbar"
+});
