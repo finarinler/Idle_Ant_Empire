@@ -904,3 +904,9 @@ I18N.register("tr", {
     "research.page.outlookDesc": "Yeni keşifler, uzmanlıklar ve geliştirmeler sonraki bir güncellemede eklenecek.",
     "research.page.unavailable": "Henüz kullanılamıyor"
 });
+
+/* ---------- Batch completion summaries ---------- */
+I18N.register("tr", {
+    "status.unit.batchCompleted": "{count}× {unit} eğitildi.",
+    "status.build.batchCompleted": "{count}× {structure} inşa edildi."
+});
