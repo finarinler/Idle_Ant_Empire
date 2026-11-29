@@ -116,8 +116,7 @@ function loadScript(path) {
     return new Promise((resolve, reject) => {
         const script = document.createElement("script");
 
-        const cacheVersion = MAIN_SCRIPT_CACHE_VERSION;
-        script.src = path + (path.includes("?") ? "&" : "?") + "v=" + cacheVersion;
+        script.src = window.IAE_CACHE_URL(path);
 
         script.onload = resolve;
 
