@@ -1,4 +1,3 @@
-
 /* =========================
     Expedition: Ergebnis auswürfeln
 ========================= */
@@ -23,8 +22,15 @@ function completeExpedition()
         GameState.expedition.scoutRestUntil = Date.now() + CORE_CONFIG.SCOUT_REST_MS;
     }
 
-    const criticalSuccess = rollFoodReward();
-    rollStrayAnt(criticalSuccess);
+    const result = rollFoodReward();
+    const antMessageKey = rollStrayAnt(result.criticalSuccess);
+    const statusKey = antMessageKey ? result.statusKey + "WithAnt" : result.statusKey;
+
+    // Nahrung und ein möglicher Ameisenfund erscheinen als eine gemeinsame Logmeldung.
+    updateStatus(statusKey, result.tone, false, {
+        ...result.params,
+        ant: antMessageKey ? I18N.t(antMessageKey) : ""
+    });
 
     setExpeditionIdleUI();
     updateResources();   // Prüft auch die Erfolge
@@ -34,7 +40,7 @@ function completeExpedition()
 
 /**
  * Würfelt den Nahrungsfund.
- * Gibt true zurück, wenn es ein kritischer Erfolg war.
+ * Liefert Status, Belohnung und Kritikerfolg für die gemeinsame Expeditionsmeldung.
  */
 function rollFoodReward()
 {
@@ -49,11 +55,14 @@ function rollFoodReward()
     if (Math.random() * 100 < failureChance)
     {
         GameState.stats.failedExpeditionsCount++;
-
         triggerExpeditionFailureGlow();
 
-        updateStatus("status.expedition.failed", "warning");
-        return false;
+        return {
+            statusKey: "status.expedition.failed",
+            tone: "warning",
+            params: {},
+            criticalSuccess: false
+        };
     }
 
     // Kritische Erfolgswahrscheinlichkeit bestimmen
@@ -81,41 +90,36 @@ function rollFoodReward()
         // Goldener Glow bei kritischem Erfolg
         triggerExpeditionGlow();
 
-        updateStatus(
-            "status.expedition.criticalSuccess",
-            "success",
-            false,
-            { amount }
-        );
-
-        return true;
+        return {
+            statusKey: "status.expedition.criticalSuccess",
+            tone: "success",
+            params: { amount },
+            criticalSuccess: true
+        };
     }
 
     // Normaler Erfolg
     const amount = getNormalReward();
     Economy.grant("food", amount);
 
-    updateStatus(
-        "status.expedition.success",
-        "success",
-        false,
-        { amount }
-    );
-
-    return false;
+    return {
+        statusKey: "status.expedition.success",
+        tone: "success",
+        params: { amount },
+        criticalSuccess: false
+    };
 }
 
 /**
  * Würfelt den Fund einer verirrten Ameise.
+ * Gibt den Meldungsschlüssel nur zurück, wenn die Ameise aufgenommen wurde.
  */
 function rollStrayAnt(criticalSuccess)
 {
     if (criticalSuccess && GameState.achievements.criticalMastery)
     {
         // Garantierter Ameisenfund bei kritischem Erfolg
-        addFoundAnt("status.ant.foundCritical");
-
-        return;
+        return addFoundAnt("status.ant.foundCritical");
     }
 
     if (GameState.achievements.smallCollector)
@@ -124,9 +128,11 @@ function rollStrayAnt(criticalSuccess)
 
         if (Math.random() * 100 < antChance)
         {
-            addFoundAnt("status.ant.foundStray");
+            return addFoundAnt("status.ant.foundStray");
         }
     }
+
+    return null;
 }
 
 /**
@@ -136,11 +142,11 @@ function addFoundAnt(messageKey)
 {
     if (!Economy.addFoundAnt(1))
     {
+        // Ohne freien Schlafplatz bleibt die Warnung eine eigene Meldung.
         updateStatus("status.ant.noHousing", "warning");
-        return false;
+        return null;
     }
 
     GameState.stats.expeditionAntsFound++;
-    updateStatus(messageKey, "success");
-    return true;
+    return messageKey;
 }
