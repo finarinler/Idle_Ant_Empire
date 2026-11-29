@@ -904,3 +904,9 @@ I18N.register("es", {
     "research.page.outlookDesc": "Se añadirán nuevos descubrimientos, especializaciones y mejoras en una futura actualización.",
     "research.page.unavailable": "Todavía no disponible"
 });
+
+/* ---------- Batch completion summaries ---------- */
+I18N.register("es", {
+    "status.unit.batchCompleted": "Se han entrenado {count}× {unit}.",
+    "status.build.batchCompleted": "Se han construido {count}× {structure}."
+});
