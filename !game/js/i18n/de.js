@@ -907,3 +907,9 @@ I18N.register("de", {
     "research.page.outlookDesc": "Neue Erkenntnisse, Spezialisierungen und Verbesserungen werden in einer späteren Ausbaustufe ergänzt.",
     "research.page.unavailable": "Noch nicht verfügbar"
 });
+
+/* ---------- Batch completion summaries ---------- */
+I18N.register("de", {
+    "status.unit.batchCompleted": "{count}× {unit} wurden ausgebildet.",
+    "status.build.batchCompleted": "{count}× {structure} wurden errichtet."
+});
