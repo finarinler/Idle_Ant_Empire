@@ -35,6 +35,61 @@
             window.addEventListener("resize", syncNavigationOffset, { passive: true });
         }
         const navButtons = Array.from(document.querySelectorAll(".game-nav-button[data-game-view]"));
+        // Tooltips liegen außerhalb des scrollenden Navigationscontainers,
+        // damit sie nicht abgeschnitten werden und nie den nativen Browserstil nutzen.
+        const navTooltip = document.createElement("div");
+        navTooltip.className = "game-nav-tooltip";
+        navTooltip.id = "game-nav-tooltip";
+        navTooltip.setAttribute("role", "tooltip");
+        navTooltip.hidden = true;
+        document.body.appendChild(navTooltip);
+
+        function hideNavTooltip() { navTooltip.hidden = true; }
+
+        function showNavTooltip(button)
+        {
+            const message = button?.dataset.tooltip;
+            if (!message) return hideNavTooltip();
+            navTooltip.textContent = message;
+            navTooltip.hidden = false;
+            const rect = button.getBoundingClientRect();
+            const tipRect = navTooltip.getBoundingClientRect();
+            const gap = 12;
+            const margin = 8;
+            let left = rect.right + gap;
+            let top = rect.top + (rect.height - tipRect.height) / 2;
+            if (left + tipRect.width > window.innerWidth - margin) left = rect.left - tipRect.width - gap;
+            if (left < margin)
+            {
+                left = Math.max(margin, Math.min(rect.left, window.innerWidth - tipRect.width - margin));
+                top = rect.bottom + gap;
+                if (top + tipRect.height > window.innerHeight - margin) top = Math.max(margin, rect.top - tipRect.height - gap);
+            }
+            navTooltip.style.left = Math.round(left) + "px";
+            navTooltip.style.top = Math.round(top) + "px";
+        }
+
+        nav.addEventListener("pointerover", event =>
+        {
+            const button = event.target.closest(".game-nav-button.is-locked[data-tooltip]");
+            if (button && !button.contains(event.relatedTarget)) showNavTooltip(button);
+        });
+        nav.addEventListener("pointerout", event =>
+        {
+            const button = event.target.closest(".game-nav-button");
+            if (button && !button.contains(event.relatedTarget)) hideNavTooltip();
+        });
+        nav.addEventListener("focusin", event =>
+        {
+            const button = event.target.closest(".game-nav-button.is-locked[data-tooltip]");
+            if (button) showNavTooltip(button);
+        });
+        nav.addEventListener("focusout", event =>
+        {
+            if (event.target.closest(".game-nav-button")) hideNavTooltip();
+        });
+        window.addEventListener("scroll", hideNavTooltip, true);
+        window.addEventListener("resize", hideNavTooltip, { passive: true });
         const views = Array.from(document.querySelectorAll("[data-game-view-panel]"));
         const optionsPanel = document.getElementById("options-menu");
         const achievementPanel = document.getElementById("achievement-container");
@@ -163,16 +218,15 @@
                 if (gate.unlocked)
                 {
                     button.removeAttribute("data-tooltip");
+                    button.removeAttribute("title");
                     button.removeAttribute("aria-description");
                 }
                 else
                 {
-                    // Eigener Tooltip im Spiel-Design statt des nativen Browser-Titels.
+                    // Eigener Tooltip im Spiel-Design; kein nativer Browser-Titel.
                     button.dataset.tooltip = gate.hint;
+                    button.removeAttribute("title");
                     button.setAttribute("aria-description", gate.hint);
-                    // Nativer Tooltip als zuverlässiger Fallback, falls der eigene Tooltip
-                    // durch scrollende/überlaufende Navigationscontainer abgeschnitten wird.
-                    button.title = gate.hint;
                 }
 
                 const activeView = views.find(view => view.dataset.gameViewPanel === name);
