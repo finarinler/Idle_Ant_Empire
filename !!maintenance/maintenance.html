@@ -14,8 +14,7 @@
   </script>
   <script>
     (() => {
-      const version = encodeURIComponent(window.GAME_CACHE_VERSION);
-      const script = path => `<script src="${path}?v=${version}"><\/script>`;
+      const script = path => `<script src="${window.IAE_CACHE_URL(path)}"><\\/script>`;
       document.write(
         script("../!game/js/i18n/i18n.js") +
         script("../!game/js/i18n/de.js") +
