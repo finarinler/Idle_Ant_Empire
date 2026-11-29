@@ -29,7 +29,7 @@ function completeExpedition()
     // Nahrung und ein möglicher Ameisenfund erscheinen als eine gemeinsame Logmeldung.
     updateStatus(statusKey, result.tone, false, {
         ...result.params,
-        ant: antMessageKey ? I18N.t(antMessageKey) : ""
+        ant: antMessageKey ? I18N.t(antMessageKey === "status.ant.foundCritical" ? "status.expedition.antFoundCritical" : "status.expedition.antFound") : ""
     });
 
     setExpeditionIdleUI();
