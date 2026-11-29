@@ -202,6 +202,8 @@ I18N.register("de", {
     "status.expedition.success": "Expedition erfolgreich: {amount} Nahrung gefunden.",
     "status.expedition.failedWithAnt": "Expedition erfolglos: Nichts gefunden – aber {ant}",
     "status.expedition.successWithAnt": "Expedition erfolgreich: {amount} Nahrung gefunden – {ant}",
+    "status.expedition.antFound": "Eine verirrte Ameise hat sich deiner Kolonie angeschlossen.",
+    "status.expedition.antFoundCritical": "Eine Ameise hat sich deiner Kolonie angeschlossen.",
     "status.expedition.criticalSuccessWithAnt": "Expedition sehr erfolgreich: {amount} Nahrung gefunden – {ant}",
     "status.ant.foundCritical": "Kritischer Erfolg! Eine Ameise hat sich deiner Kolonie angeschlossen!",
     "status.ant.foundStray": "Eine verirrte Ameise hat sich deiner Kolonie angeschlossen!",
