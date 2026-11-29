@@ -287,7 +287,7 @@ window.MusicController = window.MusicController || (() =>
 
         if (loadedThemeIndex !== themeIndex)
         {
-            audio.src = THEMES[themeIndex];
+            audio.src = window.IAE_CACHE_URL(THEMES[themeIndex]);
             loadedThemeIndex = themeIndex;
         }
 
