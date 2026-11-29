@@ -12,9 +12,8 @@
     </script>
     <script>
         (() => {
-            const version = encodeURIComponent(window.GAME_CACHE_VERSION);
-            const script = path => `<script src="${path}?v=${version}"><\/script>`;
-            const stylesheet = path => `<link rel="stylesheet" href="${path}?v=${version}">`;
+            const script = path => `<script src="${window.IAE_CACHE_URL(path)}"><\\/script>`;
+            const stylesheet = path => `<link rel="stylesheet" href="${window.IAE_CACHE_URL(path)}">`;
 
             document.write(
                 stylesheet("!game/css/core/loading-screen.css") +
