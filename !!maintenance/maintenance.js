@@ -20,8 +20,7 @@
     // Mehrfaches Einbinden/Ausführen darf keine zweiten Timer, Warnungen oder Redirects erzeugen.
     if (window.__IDLE_ANT_MAINTENANCE_STARTED__) return;
     window.__IDLE_ANT_MAINTENANCE_STARTED__ = true;
-    // Muss mit ?v=... in den <script>-Tags (index.html, game.html, maintenance.html) übereinstimmen,
-    // damit Browser/GitHub-Pages-Cache (ca. 10 Min.) nach einem Update kein altes Skript ausliefern.
+    // Nur Diagnose-/Logversion aus der zentralen Cache-Datei; keine eigene Cache-Steuerung.
     const SCRIPT_VERSION = window.GAME_CACHE_VERSION || "dev";
     window.IDLE_ANT_MAINTENANCE_VERSION = SCRIPT_VERSION;
 
@@ -47,9 +46,9 @@
     const pageName = isMaintenancePage ? "maintenance" : isGamePage ? "game" : "landing";
     const lastRedirectKey = "idleAntEmpireLastMaintenanceRedirect";
     const maintenanceDir = resolveMaintenanceDir();
-    const cacheQuery = "?v=" + encodeURIComponent(SCRIPT_VERSION);
-    const maintenanceUrl = () => new URL("maintenance.html" + cacheQuery, maintenanceDir).href;
-    const indexUrl = () => new URL("../index.html" + cacheQuery, maintenanceDir).href;
+    // Die Zielseiten laden cacheVersion.js selbst frisch und steuern ihre Assets zentral.
+    const maintenanceUrl = () => new URL("maintenance.html", maintenanceDir).href;
+    const indexUrl = () => new URL("../index.html", maintenanceDir).href;
 
     /* ---------- Tab-Marker: lief dieses Spiel schon vor dem Countdown? ---------- */
     function hasExistingGameSession() {
