@@ -196,8 +196,7 @@
                 overlay.setAttribute("aria-hidden", "false");
                 document.body.style.overflow = "hidden";
                 if (!loadedOnce) {
-                    const version = encodeURIComponent(window.GAME_CACHE_VERSION || "dev");
-                    frame.src = "./!game/game.html?v=" + version;
+                    frame.src = window.IAE_CACHE_URL("./!game/game.html");
                     loadedOnce = true;
                 }
             }
