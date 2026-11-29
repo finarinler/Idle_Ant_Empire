@@ -149,7 +149,28 @@
             progressId: "progress-construction",
             cost: buildCost("construction-chamber"),
             action: buildAction("construction-chamber"),
-            status: () => projectStatus("construction-chamber", "build")
+            status: () =>
+            {
+                const level = Number(GameState.structures.constructionLevel) || 0;
+                const unlockedLevel = Math.min(
+                    BALANCE.builder.maxBuilders,
+                    Math.max(1, Number(GameState.research.constructionChamberLevel) || 1)
+                );
+
+                // Erst die vollständig ausgebaute Baukammer gilt als errichtet.
+                if (level >= BALANCE.builder.maxBuilders)
+                {
+                    return { state: "built", hint: { key: "status.elite.maxReached" } };
+                }
+
+                // Weitere Stufen werden einzeln durch Forschung freigeschaltet.
+                if (level >= unlockedLevel)
+                {
+                    return { state: "locked", hint: { key: "status.requires.research" } };
+                }
+
+                return projectStatus("construction-chamber", "build");
+            }
         },
         {
             id: "storage",
