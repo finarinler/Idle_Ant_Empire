@@ -116,8 +116,7 @@
                 frame.setAttribute("aria-hidden", "true");
                 frame.tabIndex = -1;
                 frame.style.cssText = "position:absolute;width:1px;height:1px;left:-10000px;top:-10000px;border:0;visibility:hidden";
-                const cacheVersion = encodeURIComponent(window.GAME_CACHE_VERSION || "dev");
-                frame.src = item.path + "?v=" + cacheVersion;
+                frame.src = window.IAE_CACHE_URL(item.path);
                 frames.set(item.name, frame);
                 frame.addEventListener("error", () =>
                 {
