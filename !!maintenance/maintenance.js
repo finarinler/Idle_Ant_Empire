@@ -21,8 +21,7 @@
     if (window.__IDLE_ANT_MAINTENANCE_STARTED__) return;
     window.__IDLE_ANT_MAINTENANCE_STARTED__ = true;
     // Nur Diagnose-/Logversion aus der zentralen Cache-Datei; keine eigene Cache-Steuerung.
-    const SCRIPT_VERSION = window.GAME_CACHE_VERSION || "dev";
-    window.IDLE_ANT_MAINTENANCE_VERSION = SCRIPT_VERSION;
+    const APP_BUILD_VERSION = window.GAME_CACHE_VERSION || "dev";
 
     const POLL_MS = 5000, TICK_MS = 250, FETCH_TIMEOUT_MS = 8000;
     const MILESTONES = [300,240,180,120,60,30,10,9,8,7,6,5,4,3,2,1,0]; // absteigend
@@ -185,9 +184,9 @@
         if (redirecting) return;
         redirecting = true;
         stopTimers();
-        try { console.info(`[Wartung v${SCRIPT_VERSION}] Weiterleitung (${pageName}) -> ${url} | Grund: ${reason}`); } catch (_) {}
+        try { console.info(`[Wartung v${APP_BUILD_VERSION}] Weiterleitung (${pageName}) -> ${url} | Grund: ${reason}`); } catch (_) {}
         try {
-            sessionStorage.setItem(lastRedirectKey, JSON.stringify({ version: SCRIPT_VERSION, page: pageName, reason, state: cfg.state, endAt: cfg.endAt ? new Date(cfg.endAt).toISOString() : null, at: new Date(nowMs()).toISOString(), url }));
+            sessionStorage.setItem(lastRedirectKey, JSON.stringify({ version: APP_BUILD_VERSION, page: pageName, reason, state: cfg.state, endAt: cfg.endAt ? new Date(cfg.endAt).toISOString() : null, at: new Date(nowMs()).toISOString(), url }));
         } catch (_) {}
         let target = window;
         try { if (window.top && window.top !== window) { void window.top.location.href; target = window.top; } } catch (_) { target = window; }
@@ -271,7 +270,7 @@
         }
         invalidReason = null;
         const stateLabel = parsed.state + (parsed.endAt ? ` (Ende ${new Date(parsed.endAt).toISOString()})` : "");
-        if (stateLabel !== lastStateLabel) { lastStateLabel = stateLabel; try { console.info(`[Wartung v${SCRIPT_VERSION}] Status (${pageName}): ${stateLabel}`); } catch (_) {} }
+        if (stateLabel !== lastStateLabel) { lastStateLabel = stateLabel; try { console.info(`[Wartung v${APP_BUILD_VERSION}] Status (${pageName}): ${stateLabel}`); } catch (_) {} }
         const wasCountdown = cfg.valid && cfg.state === "COUNTDOWN";
         cfg = { state: parsed.state, endAt: parsed.endAt, valid: true };
         if (!(cfg.state === "COUNTDOWN") && wasCountdown) resetLogTracking();
@@ -317,7 +316,7 @@
     }
     window.IDLE_ANT_MAINTENANCE_API = Object.freeze({ parseConfig });
     try {
-        console.info(`[Wartung v${SCRIPT_VERSION}] gestartet (${pageName})`);
+        console.info(`[Wartung v${APP_BUILD_VERSION}] gestartet (${pageName})`);
         if (isMaintenancePage) { const last = sessionStorage.getItem(lastRedirectKey); if (last) console.info("[Wartung] letzte Weiterleitung in diesem Tab:", last); }
     } catch (_) {}
     checkMaintenanceStatus();
