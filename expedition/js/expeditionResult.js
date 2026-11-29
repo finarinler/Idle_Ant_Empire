@@ -23,13 +23,22 @@ function completeExpedition()
     }
 
     const result = rollFoodReward();
-    const antMessageKey = rollStrayAnt(result.criticalSuccess);
+
+    // Nach einem Misserfolg gibt es grundsätzlich keinen Ameisenfund.
+    const antMessageKey = result.statusKey === "status.expedition.failed"
+        ? null
+        : rollStrayAnt(result.criticalSuccess);
     const statusKey = antMessageKey ? result.statusKey + "WithAnt" : result.statusKey;
 
     // Nahrung und ein möglicher Ameisenfund erscheinen als eine gemeinsame Logmeldung.
+    // Verirrte und garantierte Ameisenfunde behalten ihre jeweils passende Bezeichnung.
+    const antStatusKeys = {
+        "status.ant.foundStray": "status.expedition.antFound",
+        "status.ant.foundCritical": "status.expedition.antFoundCritical"
+    };
     updateStatus(statusKey, result.tone, false, {
         ...result.params,
-        ant: antMessageKey ? I18N.t(antMessageKey === "status.ant.foundCritical" ? "status.expedition.antFoundCritical" : "status.expedition.antFound") : ""
+        ant: antMessageKey ? I18N.t(antStatusKeys[antMessageKey] || "status.expedition.antFound") : ""
     });
 
     setExpeditionIdleUI();
