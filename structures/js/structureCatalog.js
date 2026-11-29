@@ -30,6 +30,8 @@
         batchOptions: () => Economy.getProjectBatchOptions(structureId),
         batchRun: amount => startStructureProjectBatch(structureId, amount),
         queueProgress: () => {
+            const batch = Economy.getProjectQueueProgress(structureId);
+            if (batch) { return { ...batch, key: "queue.progress.build" }; }
             const progress = Economy.getProjectProgress(structureId, "build");
             return Economy.getProject(structureId, "build") ? { fraction: progress, key: "button.build" } : null;
         },
