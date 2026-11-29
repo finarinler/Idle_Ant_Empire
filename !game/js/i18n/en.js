@@ -202,6 +202,8 @@ I18N.register("en", {
     "status.expedition.success": "Expedition successful: {amount} food found.",
     "status.expedition.failedWithAnt": "Expedition failed: Nothing found – but {ant}",
     "status.expedition.successWithAnt": "Expedition successful: {amount} food found – {ant}",
+    "status.expedition.antFound": "A stray ant has joined your colony.",
+    "status.expedition.antFoundCritical": "An ant has joined your colony.",
     "status.expedition.criticalSuccessWithAnt": "Expedition very successful: {amount} food found – {ant}",
     "status.ant.foundCritical": "Critical success! An ant has joined your colony!",
     "status.ant.foundStray": "A stray ant has joined your colony!",
