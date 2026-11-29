@@ -319,10 +319,9 @@
                     if (!training) { return; }
 
                     delete eco.trainings[candidate.id];
-                    if (training.queueBatch) {
-                        const progress = eco.trainingQueueProgress && eco.trainingQueueProgress[candidate.id];
-                        if (progress) progress.completed = Math.min(progress.total, progress.completed + 1);
-                    }
+                    const isBatch = !!training.queueBatch;
+                    const progress = isBatch && eco.trainingQueueProgress && eco.trainingQueueProgress[candidate.id];
+                    if (progress) progress.completed = Math.min(progress.total, progress.completed + 1);
                     Economy._addUnits(candidate.id, 1);
                     Economy._startQueuedTraining(candidate.id);
 
@@ -332,7 +331,20 @@
                         GameState.expedition.scoutEnabled = true;
                     }
 
-                    result.completed.push({ type: "training", unit: candidate.id, durationSeconds: training.duration });
+                    const batchFinished = isBatch
+                        && !!progress
+                        && !eco.trainings[candidate.id]
+                        && !(eco.trainingQueues[candidate.id] && eco.trainingQueues[candidate.id].length)
+                        && progress.completed >= progress.total;
+
+                    result.completed.push({
+                        type: "training",
+                        unit: candidate.id,
+                        durationSeconds: training.duration,
+                        queueBatch: isBatch,
+                        batchCompleted: batchFinished,
+                        batchCount: batchFinished ? progress.total : 0
+                    });
                 });
 
                 // 4. Bauprojekte abgeschlossen
@@ -343,16 +355,28 @@
                     if (project)
                     {
                         GameState.construction[candidate.id] = null;
-                        if (project.queueBatch) {
-                            const progress = GameState.construction.queueProgress && GameState.construction.queueProgress[project.structureId];
-                            if (progress) progress.completed = Math.min(progress.total, progress.completed + 1);
-                        }
+                        const isBatch = !!project.queueBatch;
+                        const progress = isBatch && GameState.construction.queueProgress && GameState.construction.queueProgress[project.structureId];
+                        if (progress) progress.completed = Math.min(progress.total, progress.completed + 1);
                         Economy._applyProject(project);
+                        const hasActiveBatch = ["free", "builder"].some(slot => {
+                            const active = GameState.construction[slot];
+                            return active && active.structureId === project.structureId && active.kind === "build" && active.queueBatch;
+                        });
+                        const queuedBatch = GameState.construction.queues && GameState.construction.queues[project.structureId];
+                        const batchFinished = isBatch
+                            && !!progress
+                            && !hasActiveBatch
+                            && !(queuedBatch && queuedBatch.length)
+                            && progress.completed >= progress.total;
                         result.completed.push({
                             type: "build",
                             structure: project.structureId,
                             kind: project.kind,
-                            durationSeconds: project.duration
+                            durationSeconds: project.duration,
+                            queueBatch: isBatch,
+                            batchCompleted: batchFinished,
+                            batchCount: batchFinished ? progress.total : 0
                         });
                     }
                 });
