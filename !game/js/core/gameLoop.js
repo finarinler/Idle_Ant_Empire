@@ -48,12 +48,25 @@ function handleEconomyResult(result)
         if (event.type === "training")
         {
             const def = UnitRegistry.get(event.unit);
-            updateStatus(
-                def.recruit.announce && def.recruit.messageKey ? def.recruit.messageKey : "status.unit.trainingCompleted",
-                "success",
-                false,
-                { unit: { key: def.nameKey } }
-            );
+            if (event.queueBatch)
+            {
+                if (event.batchCompleted)
+                {
+                    updateStatus("status.unit.batchCompleted", "success", false, {
+                        count: event.batchCount,
+                        unit: { key: def.nameKey }
+                    });
+                }
+            }
+            else
+            {
+                updateStatus(
+                    def.recruit.announce && def.recruit.messageKey ? def.recruit.messageKey : "status.unit.trainingCompleted",
+                    "success",
+                    false,
+                    { unit: { key: def.nameKey } }
+                );
+            }
 
             if (event.durationSeconds >= CORE_CONFIG.SPECIAL_SAVE_MIN_SECONDS)
             {
@@ -64,9 +77,22 @@ function handleEconomyResult(result)
 
         if (event.type !== "build") { return; }
 
-        updateStatus("status.build.completed", "success", false, {
-            structure: { key: StructureRegistry.get(event.structure).nameKey }
-        });
+        if (event.queueBatch)
+        {
+            if (event.batchCompleted)
+            {
+                updateStatus("status.build.batchCompleted", "success", false, {
+                    count: event.batchCount,
+                    structure: { key: StructureRegistry.get(event.structure).nameKey }
+                });
+            }
+        }
+        else
+        {
+            updateStatus("status.build.completed", "success", false, {
+                structure: { key: StructureRegistry.get(event.structure).nameKey }
+            });
+        }
 
         // Automatische Abschlüsse ab 60 s lösen (gemeinsam) einen Sonder-Save aus
         if (event.durationSeconds >= CORE_CONFIG.SPECIAL_SAVE_MIN_SECONDS)
