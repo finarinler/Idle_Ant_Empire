@@ -127,8 +127,8 @@ function rollStrayAnt(criticalSuccess)
 {
     if (criticalSuccess && GameState.achievements.criticalMastery)
     {
-        // Garantierter Ameisenfund bei kritischem Erfolg
-        return addFoundAnt("status.ant.foundCritical");
+        // Garantierter Fund: Auch diese Ameise ist eine verirrte Ameise.
+        return addFoundAnt("status.ant.foundStray");
     }
 
     if (GameState.achievements.smallCollector)
