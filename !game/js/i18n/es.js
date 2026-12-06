@@ -939,3 +939,11 @@ I18N.register("es", {
     "changelog.entry.researchPreparation": "¡NUEVA FUNCIÓN! Se han implementado los preparativos de investigación.",
     "changelog.entry.expeditionPreparation": "¡NUEVAS EXPEDICIONES! La expedición de madera y la expedición de investigación se han implementado de forma preliminar.",
 });
+
+
+/* ---------- Research action button ---------- */
+I18N.register("es", {
+    "research.startButton": "Iniciar investigación",
+    "research.startTooltip": "¡Próximamente!",
+    "research.startAriaLabel": "Iniciar investigación – ¡Próximamente!"
+});
