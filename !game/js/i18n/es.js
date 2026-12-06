@@ -915,4 +915,5 @@ I18N.register("es", {
 I18N.register("es", {
     "tooltip.preview.quantity": "Cantidad: {quantity}×",
     "changelog.entry.maxPreviewQuantity": "Las vistas previas de MAX ahora siempre muestran cuántas unidades se entrenarán o cuántos edificios se construirán, incluso si la producción no cambia."
+    "changelog.entry.queenCostHousingRebalance": "Costes de las reinas reajustados: la primera reina cuesta 1 hormiga y 250 de comida; la segunda, 3 hormigas y 500 de comida. A partir de la tercera, el coste aumenta en 2 hormigas y un 2,5 % de comida por reina. Las reinas ocupan ahora 5 espacios de vivienda y los recolectores 3.",
 });
