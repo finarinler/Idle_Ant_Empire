@@ -153,7 +153,7 @@ I18N.register("de", {
     "category.basisStructures": "Basis-Strukturen",
 
     /* ---------- Expedition ---------- */
-    "expedition.start": "AUF EXPEDITION GEHEN ({seconds}s)",
+    "expedition.start": "Auf Expedition Gehen ({seconds}s)",
     "expedition.running": "Auf Expedition",
     "expedition.scoutLockedTitle": "Die Kundschafterin führt Expeditionen automatisch durch.",
 

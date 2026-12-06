@@ -38,6 +38,7 @@ function updateExpeditionButtonState()
     const renderExpeditionStartLabel = (element, seconds = durationSeconds) =>
     {
         if (!element) return;
+        element.style.textTransform = "none";
         const label = I18N.tPlain("expedition.start", { seconds });
         const match = label.match(/^(.*?)\s*\((.*?)\)$/);
         if (!match)
@@ -76,14 +77,18 @@ function updateExpeditionButtonState()
     {
         if (running)
         {
-            I18N.setText(DOM.expeditionText, "expedition.running");
+            const actionLine = document.createElement("span");
+            actionLine.className = "expedition-action-line dot-animation";
+            actionLine.textContent = I18N.tPlain("expedition.running");
+            actionLine.style.textTransform = "none";
+            DOM.expeditionText.replaceChildren(actionLine);
         }
         else
         {
             renderExpeditionStartLabel(DOM.expeditionText);
         }
 
-        DOM.expeditionText.classList.toggle("dot-animation", running);
+        DOM.expeditionText.classList.remove("dot-animation");
     }
 }
 
