@@ -106,6 +106,55 @@ const CardBuilder = (function ()
         I18N.renderInto(node, text);
     }
 
+    function getQueenCostTooltip(quantity = 1)
+    {
+        const requested = Math.max(1, Math.min(1000, Math.floor(Number(quantity) || 1)));
+        let costs = null;
+        let actualQuantity = requested;
+
+        try
+        {
+            const preview = Economy.getActionPreview("unit", "queen", requested);
+            if (preview && preview.costs)
+            {
+                costs = preview.costs;
+                actualQuantity = Number(preview.quantity) || requested;
+            }
+        }
+        catch (error)
+        {
+            console.warn("[CardBuilder] Königinnen-Kostenvorschau nicht verfügbar:", error);
+        }
+
+        if (!costs)
+        {
+            const nextCost = Economy.getRecruitCost("queen") || {};
+            costs = Object.fromEntries(["ants", "food", "larvae", "queens"].map(key =>
+                [key, Big(nextCost[key] || 0)]));
+            actualQuantity = 1;
+        }
+
+        const names = {
+            ants: I18N.t("tooltip.preview.ants"),
+            food: I18N.t("resource.food"),
+            larvae: I18N.t("resource.larvae"),
+            queens: I18N.t("tooltip.preview.queens")
+        };
+        const parts = Object.keys(names).map(key =>
+        {
+            const value = costs[key];
+            return value && Big(value).isPositive()
+                ? formatCostNumber(value) + " " + names[key]
+                : "";
+        }).filter(Boolean);
+
+        const quantityLabel = actualQuantity > 1
+            ? " (" + formatGameNumber(actualQuantity) + " Königinnen)"
+            : " (1 Königin)";
+        return I18N.t("tooltip.preview.expectedCosts") + quantityLabel + ": "
+            + (parts.length ? parts.join(" + ") : "–");
+    }
+
     // Aktionslabels enthalten nur Klartext/Übersetzungen. Direktes textContent
     // verhindert, dass die Labels durch die allgemeine Rich-Text-Auflösung leer bleiben.
     function setActionLabel(node, spec)
@@ -432,7 +481,7 @@ const CardBuilder = (function ()
         if (entry.action && entry.action.preview)
         {
             nodes.button.dataset.previewQuantity = "1";
-            if (entry.id === "queen") { nodes.button.title = I18N.t("tooltip.preview.expectedCosts") + " – " + I18N.t("unit.queen.name"); }
+            if (entry.id === "queen") { nodes.button.title = getQueenCostTooltip(1); }
             nodes.button.addEventListener("mouseenter", event => showPreview(entry, nodes, 1, event));
             nodes.button.addEventListener("focus", () => showPreview(entry, nodes, 1));
             nodes.button.addEventListener("blur", () => hidePreview(nodes));
@@ -456,7 +505,7 @@ const CardBuilder = (function ()
                 buttonLabel.textContent = label;
                 if (entry.id === "queen")
                 {
-                    button.title = I18N.t("tooltip.preview.expectedCosts") + " – " + (label === "10" ? "10 Königinnen" : label === "25" ? "25 Königinnen" : "Maximale Anzahl Königinnen");
+                    button.title = getQueenCostTooltip(label === "10" ? 10 : label === "25" ? 25 : 1);
                     button.setAttribute("aria-label", label + ": " + button.title);
                 }
                 create("span", "iae-card-action-glyph", button, { "aria-hidden": "true" });
@@ -649,10 +698,6 @@ const CardBuilder = (function ()
                 canUse = false;
             }
 
-            if (entry.id === "queen")
-            {
-                nodes.card.title = I18N.t("tooltip.preview.expectedCosts") + " – " + I18N.t("unit.queen.name");
-            }
             nodes.batch.hidden = limitReached;
             nodes.batchButtons["10"].hidden = limitReached;
             nodes.batchButtons["25"].hidden = limitReached;
@@ -680,22 +725,9 @@ const CardBuilder = (function ()
                     // dynamische Vorschau ausnahmsweise nicht berechnet werden kann.
                     if (entry.id === "queen")
                     {
-                        wrapper.title = I18N.t("tooltip.preview.expectedCosts") + " – " + I18N.t("unit.queen.name");
+                        wrapper.title = button.title;
                         wrapper.setAttribute("aria-label", I18N.t("unit.queen.name") + ": " + wrapper.title);
-                        const nextCost = Economy.getRecruitCost("queen");
-                        const costText = Object.keys(nextCost || {}).map(resource =>
-                        {
-                            const value = nextCost[resource];
-                            if (!value || !Big(value).isPositive()) { return ""; }
-                            const name = resource === "ants" ? I18N.t("tooltip.preview.ants")
-                                : resource === "food" ? I18N.t("resource.food")
-                                : resource === "larvae" ? I18N.t("resource.larvae")
-                                : I18N.t("tooltip.preview.queens");
-                            return formatCostNumber(value) + " " + name;
-                        }).filter(Boolean).join(" + ");
-                        wrapper.title = costText
-                            ? I18N.t("tooltip.preview.expectedCosts") + ": " + costText
-                            : I18N.t("tooltip.preview.expectedCosts");
+                        wrapper.title = button.title;
                     }
                 }
             });
