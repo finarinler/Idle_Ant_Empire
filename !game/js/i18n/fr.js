@@ -934,6 +934,7 @@ I18N.register("fr", {
     "changelog.entry.queenBatchDisabled": "Ajustements de l’équilibrage des unités et des bâtiments.",
     "changelog.entry.achievementCardsGold": "Les succès débloqués apparaissent désormais dans des cartes sombres complètes bordées d’or.",
     "changelog.entry.cardHintIcons": "Les conseils des cartes affichent désormais un point d’exclamation doré.",
-    "changelog.entry.newResources": "Le bois (W) et les points de recherche (SP) ont été intégrés à titre préparatoire.",
+    "changelog.entry.newResources": "NOUVELLES RESSOURCES ! Le bois (W) et les points de recherche (SP) sont intégrés à titre préparatoire.",
     "changelog.entry.researchPreparation": "Préparation de la recherche mise en place.",
+    "changelog.entry.expeditionPreparation": "NOUVELLES EXPÉDITIONS ! L’expédition de bois et l’expédition de recherche sont intégrées à titre préparatoire.",
 });
