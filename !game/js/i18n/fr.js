@@ -921,15 +921,15 @@ I18N.register("fr", {
 /* ---------- alpha-v0.00.007e ---------- */
 I18N.register("fr", {
     "tooltip.preview.quantity": "Quantité : {quantity}×",
-    "changelog.entry.maxPreviewQuantity": "Les aperçus MAX indiquent désormais toujours combien d’unités seront entraînées ou de bâtiments construits, même si la production ne change pas.",
+    "changelog.entry.maxPreviewQuantity": "Correction de diverses erreurs d’affichage.",
     "changelog.entry.achievementLogGold": "Les notifications de succès du journal utilisent désormais la couleur dorée des succès.",
     "changelog.entry.achievementLogDetails": "Un clic sur un succès du journal ouvre sa description et sa récompense dans une fenêtre centrée.",
     "changelog.entry.queenCostHousingRebalance": "Coûts des reines rééquilibrés : la première reine coûte 1 fourmi et 250 nourriture ; la deuxième, 3 fourmis et 500 nourriture. À partir de la troisième reine, le coût augmente de 2 fourmis et de 2,5 % de nourriture par reine. Les reines occupent désormais 5 places de logement et les collecteurs 3.",
-    "changelog.entry.queenBatchDisabled": "Les boutons d’achat multiple sont désactivés lorsque les ressources ou le logement sont insuffisants.",
+    "changelog.entry.queenBatchDisabled": "Ajustements de l’équilibrage des unités et des bâtiments.",
     "changelog.entry.achievementCardsGold": "Les succès débloqués apparaissent désormais dans des cartes sombres complètes bordées d’or.",
     "changelog.entry.cardHintIcons": "Les conseils des cartes affichent désormais un point d’exclamation doré.",
     "changelog.entry.expeditionCards": "Les expéditions de bois et de recherche ont désormais leurs propres descriptions et l’indication « Bientôt disponible ! » ; elles restent désactivées.",
     "changelog.entry.expeditionButtonLabels": "Tous les boutons d’expédition utilisent le même libellé d’action avec une durée ; l’unité des secondes apparaît en plus petit.",
     "changelog.entry.queenBatchAffordability": "Les boutons d’achat multiple de reines vérifient directement les ressources et le logement et sont clairement désactivés si l’achat est impossible.",
-    "changelog.entry.newResources": "Le bois (W) et les points de recherche (SP) sont ajoutés comme ressources sauvegardables avec leurs propres affichages de stock et de production.",
+    "changelog.entry.newResources": "Le bois (W) et les points de recherche (SP) ont été intégrés à titre préparatoire.",
 });
