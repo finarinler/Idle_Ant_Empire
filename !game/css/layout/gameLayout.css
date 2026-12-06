@@ -55,7 +55,7 @@ body {
 
 .resource-bar {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 12px;
     padding: 12px;
     background: transparent;
@@ -198,6 +198,10 @@ body {
 #status-bar { border-color: var(--game-border); background: rgba(15, 15, 15, .97); }
 
 @media (min-width: 900px) {
+    .resource-bar { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+@media (max-width: 899px) {
     .resource-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
