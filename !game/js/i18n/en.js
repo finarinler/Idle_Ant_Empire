@@ -942,3 +942,11 @@ I18N.register("en", {
     "changelog.entry.researchPreparation": "NEW FEATURE! Research preparations implemented.",
     "changelog.entry.expeditionPreparation": "NEW EXPEDITIONS! Wood Expedition and Research Expedition implemented as preliminary features.",
 });
+
+
+/* ---------- Research action button ---------- */
+I18N.register("en", {
+    "research.startButton": "Start research",
+    "research.startTooltip": "Coming soon!",
+    "research.startAriaLabel": "Start research – Coming soon!"
+});
