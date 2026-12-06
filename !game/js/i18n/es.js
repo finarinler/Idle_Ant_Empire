@@ -503,6 +503,7 @@ I18N.register("es", {
     "changelog.release": "Versión actual",
     "changelog.group.unitsTraining": "Unidades y entrenamiento",
     "changelog.group.achievements": "Logros y recompensas",
+    "changelog.group.new": "NOVEDADES",
     "changelog.group.balance": "Equilibrio y economía",
     "changelog.group.navigation": "Navegación",
     "changelog.group.community": "Comunidad",
@@ -935,6 +936,6 @@ I18N.register("es", {
     "changelog.entry.achievementCardsGold": "Los logros desbloqueados aparecen como tarjetas oscuras completas con bordes dorados.",
     "changelog.entry.cardHintIcons": "Los avisos de las tarjetas ahora incluyen un signo de exclamación dorado.",
     "changelog.entry.newResources": "¡NUEVOS RECURSOS! La madera (W) y los puntos de investigación (SP) se han implementado de forma preliminar.",
-    "changelog.entry.researchPreparation": "Preparación de la investigación implementada.",
+    "changelog.entry.researchPreparation": "¡NUEVA FUNCIÓN! Se han implementado los preparativos de investigación.",
     "changelog.entry.expeditionPreparation": "¡NUEVAS EXPEDICIONES! La expedición de madera y la expedición de investigación se han implementado de forma preliminar.",
 });
