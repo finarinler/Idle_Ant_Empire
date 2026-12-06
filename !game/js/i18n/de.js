@@ -938,5 +938,5 @@ I18N.register("de", {
     "changelog.entry.achievementCardsGold": "Freigeschaltete Erfolge erscheinen als vollständige dunkle Karten mit goldenem Rahmen.",
     "changelog.entry.cardHintIcons": "Hinweise unter Karten erhalten ein goldenes Ausrufezeichen.",
     "changelog.entry.newResources": "Holz (W) und Forschungspunkte (SP) vorbereitend eingebaut.",
-    "changelog.entry.researchPreparation": "Forschungsvorbereitung implementiert.",
+    "changelog.entry.researchPreparation": "Erste Forschungsvorbereitungen implementiert.",
 });
