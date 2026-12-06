@@ -627,6 +627,8 @@ I18N.register("de", {
     "status.build.queued": "{count}× {structure} zur Bauwarteschlange hinzugefügt.",
     "category.eliteStructures": "Elite-Strukturen",
     "category.structureUpgrades": "Struktur Upgrades",
+    "category.researchStructures": "Forschungs-Strukturen",
+    "category.researchUnits": "Forschungs-Einheiten",
     "card.type.structureUpgrade": "Struktur-Upgrade",
     "changelog.entry.batchTraining": "Mehrfachausbildung mit Warteschlange für alle Einheitentypen ergänzt.",
     "changelog.entry.batchConstruction": "Mehrfachbau mit Warteschlange für Gebäude ergänzt.",
