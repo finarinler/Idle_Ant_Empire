@@ -782,3 +782,19 @@
         width: 100%;
     }
 }
+
+/* Expeditionsbutton: Aktionsname und Zeitangabe immer in getrennten Zeilen. */
+.expedition-page-view .btn-progress .btn-text .expedition-action-line,
+.expedition-page-view .btn-progress .btn-text .expedition-time-line {
+    display: block;
+    width: 100%;
+    text-align: center;
+    line-height: 1.2;
+}
+.expedition-page-view .btn-progress .btn-text .expedition-time-line {
+    margin-top: 2px;
+}
+.expedition-page-view .btn-progress .btn-text .expedition-time-unit {
+    font-size: .72em;
+    vertical-align: baseline;
+}
