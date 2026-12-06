@@ -13,6 +13,60 @@
             <h2 data-i18n="nav.research">Forschung</h2>
             <p data-i18n="research.intro">Entwickle dein Ameisenreich weiter und erschließe neue Möglichkeiten.</p>
         </div>
+        <style>
+            .research-action-wrap {
+                position: relative;
+                display: inline-flex;
+                margin: 0 0 24px;
+            }
+            .research-action-button {
+                min-width: 240px;
+                min-height: 48px;
+                padding: 12px 22px;
+                border: 1px solid #67502f;
+                border-radius: 10px;
+                background: linear-gradient(120deg, #382b18, #211a12);
+                color: #f1dfbd;
+                font: inherit;
+                font-weight: 800;
+                letter-spacing: .06em;
+                text-transform: uppercase;
+                opacity: .72;
+                cursor: not-allowed;
+            }
+            .research-action-tooltip {
+                position: absolute;
+                z-index: 120;
+                left: 50%;
+                bottom: calc(100% + 9px);
+                transform: translate(-50%, 4px);
+                padding: 8px 12px;
+                border: 1px solid #80602f;
+                border-radius: 8px;
+                background: linear-gradient(145deg, #211b12, #100f0d);
+                box-shadow: 0 8px 20px rgba(0,0,0,.4);
+                color: #e5c58c;
+                font-size: .82rem;
+                font-weight: 700;
+                white-space: nowrap;
+                opacity: 0;
+                visibility: hidden;
+                pointer-events: none;
+                transition: opacity .16s ease, transform .16s ease, visibility .16s ease;
+            }
+            .research-action-wrap:hover .research-action-tooltip,
+            .research-action-wrap:focus-within .research-action-tooltip {
+                opacity: 1;
+                visibility: visible;
+                transform: translate(-50%, 0);
+            }
+        </style>
+        <div class="research-action-wrap" tabindex="0" role="group" aria-label="Forschung starten – Kommt bald!">
+            <span class="research-action-tooltip" role="tooltip">Kommt bald!</span>
+            <button class="research-action-button" type="button" disabled aria-disabled="true" title="Kommt bald!">
+                Forschung starten
+            </button>
+        </div>
         <section class="category-wrapper" id="cat-research-structures">
             <div class="category-header" onclick="toggleCategory('research-structures')">
                 <span class="category-title" data-i18n="category.researchStructures">Forschungs-Strukturen</span>
