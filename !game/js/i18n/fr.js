@@ -25,7 +25,9 @@ I18N.register("fr", {
     "expedition.woodTitle": "Expédition de bois",
     "expedition.researchTitle": "Expédition de recherche",
     "expedition.comingSoon": "Cette expédition sera bientôt disponible."
-    "expedition.cardText": "Tes fourmis explorent les environs et rapportent, avec un peu de chance, de précieuses trouvailles.",
+    "expedition.cardText": "Tes fourmis explorent les environs et rapportent, avec un peu de chance, de la nourriture précieuse.",
+    "expedition.woodText": "Tes fourmis explorent les environs et rapportent, avec un peu de chance, du bois précieux.",
+    "expedition.researchText": "Tes fourmis explorent les environs et rapportent, avec un peu de chance, de précieux points de recherche.",
     "military.eyebrow": "DÉFENSE DE LA COLONIE",
     "military.intro": "Organise ta défense et prépare ta colonie aux dangers à venir.",
     "military.eliteSoldiers": "Soldats d’élite",
