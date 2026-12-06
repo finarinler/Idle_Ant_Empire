@@ -942,3 +942,11 @@ I18N.register("de", {
     "changelog.entry.researchPreparation": "NEUE FUNKTION! Forschungsvorbereitungen implementiert.",
     "changelog.entry.expeditionPreparation": "NEUE EXPEDITIONEN! Holzexpedition und Forschungsexpedition vorbereitend implementiert.",
 });
+
+
+/* ---------- Research action button ---------- */
+I18N.register("de", {
+    "research.startButton": "Forschung starten",
+    "research.startTooltip": "Kommt bald!",
+    "research.startAriaLabel": "Forschung starten – Kommt bald!"
+});
