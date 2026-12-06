@@ -21,7 +21,10 @@ I18N.register("fr", {
     "nav.options": "Options",
     "expedition.eyebrow": "EXPLORATION & BUTIN",
     "expedition.intro": "Envoie tes fourmis dehors, récolte des ressources et découvre de nouvelles possibilités pour ta colonie.",
-    "expedition.cardTitle": "Lancer une nouvelle expédition",
+    "expedition.cardTitle": "Lancer une expédition alimentaire",
+    "expedition.woodTitle": "Expédition de bois",
+    "expedition.researchTitle": "Expédition de recherche",
+    "expedition.comingSoon": "Cette expédition sera bientôt disponible."
     "expedition.cardText": "Tes fourmis explorent les environs et rapportent, avec un peu de chance, de précieuses trouvailles.",
     "military.eyebrow": "DÉFENSE DE LA COLONIE",
     "military.intro": "Organise ta défense et prépare ta colonie aux dangers à venir.",
