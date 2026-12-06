@@ -627,6 +627,8 @@ I18N.register("en", {
     "status.build.queued": "{count}× {structure} added to the construction queue.",
     "category.eliteStructures": "Elite Structures",
     "category.structureUpgrades": "Structure Upgrades",
+    "category.researchStructures": "Research Structures",
+    "category.researchUnits": "Research Units",
     "card.type.structureUpgrade": "Structure Upgrade",
     "changelog.entry.batchTraining": "Added batch training queues for all unit types.",
     "changelog.entry.batchConstruction": "Added batch construction queues for buildings.",
