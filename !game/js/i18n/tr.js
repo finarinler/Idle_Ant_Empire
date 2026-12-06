@@ -935,4 +935,5 @@ I18N.register("tr", {
     "changelog.entry.achievementCardsGold": "Açılan başarımlar artık altın kenarlıklı, tam boyutlu koyu kartlarda gösterilir.",
     "changelog.entry.cardHintIcons": "Kart ipuçlarına artık küçük altın bir ünlem işareti eklendi.",
     "changelog.entry.newResources": "Odun (W) ve araştırma puanları (SP) hazırlık amacıyla eklendi.",
+    "changelog.entry.researchPreparation": "Araştırma hazırlığı uygulandı.",
 });
