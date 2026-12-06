@@ -917,6 +917,7 @@ I18N.register("en", {
 /* ---------- alpha-v0.00.007e ---------- */
 I18N.register("en", {
     "tooltip.preview.quantity": "Quantity: {quantity}×",
-    "changelog.entry.maxPreviewQuantity": "MAX previews now always show how many units will be trained or buildings constructed, even when production does not change."
+    "changelog.entry.maxPreviewQuantity": "MAX previews now always show how many units will be trained or buildings constructed, even when production does not change.",
+    "changelog.entry.achievementLogGold": "Achievement notifications in the logbook now use the gold achievement color.",
     "changelog.entry.queenCostHousingRebalance": "Queen costs rebalanced: the first queen costs 1 ant and 250 food; the second costs 3 ants and 500 food. From the third queen onward, costs increase by 2 ants and 2.5% food per queen. Queens now use 5 housing spaces and collectors use 3.",
 });
