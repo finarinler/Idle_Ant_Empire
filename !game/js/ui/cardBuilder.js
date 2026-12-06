@@ -566,6 +566,11 @@ const CardBuilder = (function ()
             setActionLabel(nodes.buttonLabel, label);
         }
         nodes.button.disabled = state !== "available";
+        if (nodes.mainActionWrap)
+        {
+            nodes.mainActionWrap.classList.toggle("is-disabled", nodes.button.disabled);
+            nodes.mainActionWrap.setAttribute("aria-disabled", String(nodes.button.disabled));
+        }
 
         if (nodes.count)
         {
