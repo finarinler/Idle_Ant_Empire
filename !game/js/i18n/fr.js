@@ -915,4 +915,5 @@ I18N.register("fr", {
 I18N.register("fr", {
     "tooltip.preview.quantity": "Quantité : {quantity}×",
     "changelog.entry.maxPreviewQuantity": "Les aperçus MAX indiquent désormais toujours combien d’unités seront entraînées ou de bâtiments construits, même si la production ne change pas."
+    "changelog.entry.queenCostHousingRebalance": "Coûts des reines rééquilibrés : la première reine coûte 1 fourmi et 250 nourriture ; la deuxième, 3 fourmis et 500 nourriture. À partir de la troisième reine, le coût augmente de 2 fourmis et de 2,5 % de nourriture par reine. Les reines occupent désormais 5 places de logement et les collecteurs 3.",
 });
