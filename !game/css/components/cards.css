@@ -265,3 +265,19 @@
     box-shadow: none;
     cursor: not-allowed;
 }
+
+
+/* Königinnen-Mehrkauf: explizite Sperr-Optik unabhängig vom Browser-Button-Theme. */
+.iae-card-batch-btn:disabled,
+.iae-card-batch-btn.is-disabled,
+.iae-card-batch-wrap.is-disabled > .iae-card-batch-btn {
+    background: #292825 !important;
+    background-image: none !important;
+    border-color: #49453d !important;
+    color: #77736c !important;
+    opacity: .42 !important;
+    filter: grayscale(1) !important;
+    box-shadow: none !important;
+    cursor: not-allowed !important;
+}
+.iae-card-batch-wrap.is-disabled { cursor: not-allowed !important; }
