@@ -76,39 +76,39 @@
 .expedition-animated-dot
 {
     display: inline-block;
-    width: 0;
-    overflow: hidden;
-    vertical-align: bottom;
-    animation: expeditionDotReveal 2s steps(1, end) infinite;
+    visibility: hidden;
+    animation-duration: 2s;
+    animation-timing-function: steps(1, end);
+    animation-iteration-count: infinite;
 }
 
-.expedition-animated-dot:nth-of-type(1) { animation-name: expeditionDotRevealOne; }
-.expedition-animated-dot:nth-of-type(2) { animation-name: expeditionDotRevealTwo; }
-.expedition-animated-dot:nth-of-type(3) { animation-name: expeditionDotRevealThree; }
+.expedition-animated-dot:nth-of-type(1) { animation-name: expeditionDotShowOne; }
+.expedition-animated-dot:nth-of-type(2) { animation-name: expeditionDotShowTwo; }
+.expedition-animated-dot:nth-of-type(3) { animation-name: expeditionDotShowThree; }
 
-@keyframes expeditionDotRevealOne
+@keyframes expeditionDotShowOne
 {
-    0%, 24.99% { width: 0; }
-    25%, 100% { width: .38em; }
+    0%, 24.99% { visibility: hidden; }
+    25%, 100% { visibility: visible; }
 }
 
-@keyframes expeditionDotRevealTwo
+@keyframes expeditionDotShowTwo
 {
-    0%, 49.99% { width: 0; }
-    50%, 100% { width: .38em; }
+    0%, 49.99% { visibility: hidden; }
+    50%, 100% { visibility: visible; }
 }
 
-@keyframes expeditionDotRevealThree
+@keyframes expeditionDotShowThree
 {
-    0%, 74.99% { width: 0; }
-    75%, 100% { width: .38em; }
+    0%, 74.99% { visibility: hidden; }
+    75%, 100% { visibility: visible; }
 }
 
 @media (prefers-reduced-motion: reduce)
 {
     .expedition-animated-dot
     {
-        width: .38em;
+        visibility: visible;
         animation: none;
     }
 }
