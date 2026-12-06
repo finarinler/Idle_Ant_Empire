@@ -552,22 +552,44 @@ const CardBuilder = (function ()
         setText(nodes.hint, status.hint || "");
         if (nodes.batchButtons)
         {
-            const options = entry.action.batchOptions();
-            const queenCanAffordNext = entry.id !== "queen" || (
-                Economy.canAfford(Economy.getRecruitCost("queen")) &&
-                Economy.getHousingFree().gte(UnitRegistry.get("queen").housing)
-            );
-            const canUse = state === "available" && queenCanAffordNext;
-            // Alle Mehrkauf-Buttons bleiben sichtbar; jede Menge ist nur aktiv,
-            // wenn sie vollständig finanzierbar und verfügbar ist.
-            // Bei erreichtem Einheiten-/Gebäudemaximum sind Mehrkauf-Optionen nicht mehr relevant.
+            let options = { ten: false, twentyFive: false, max: 0 };
+            let canUse = false;
+            try
+            {
+                options = entry.action.batchOptions();
+                canUse = state === "available";
+
+                // Königinnen werden zusätzlich unmittelbar gegen Kosten UND Wohnraum
+                // geprüft. Bei einem Berechnungsfehler gilt aus Sicherheitsgründen: gesperrt.
+                if (entry.id === "queen")
+                {
+                    const queen = UnitRegistry.get("queen");
+                    canUse = canUse
+                        && Economy.canAfford(Economy.getRecruitCost("queen"))
+                        && Economy.getHousingFree().gte(queen.housing)
+                        && Number(options.max) >= 1;
+                }
+            }
+            catch (error)
+            {
+                console.error('[CardBuilder] Mehrkauf für "' + entry.id + '" konnte nicht geprüft werden:', error);
+                canUse = false;
+            }
+
+            // Jede Option wird explizit und fehlersicher deaktiviert, sobald sie
+            // nicht vollständig finanzierbar oder verfügbar ist.
             nodes.batch.hidden = limitReached;
             nodes.batchButtons["10"].hidden = limitReached;
             nodes.batchButtons["25"].hidden = limitReached;
             nodes.batchButtons.MAX.hidden = limitReached;
             nodes.batchButtons["10"].disabled = !canUse || !options.ten;
             nodes.batchButtons["25"].disabled = !canUse || !options.twentyFive;
-            nodes.batchButtons.MAX.disabled = !canUse || options.max < 1;
+            nodes.batchButtons.MAX.disabled = !canUse || Number(options.max) < 1;
+            ["10", "25", "MAX"].forEach(key =>
+            {
+                nodes.batchButtons[key].setAttribute("aria-disabled", String(nodes.batchButtons[key].disabled));
+                nodes.batchButtons[key].classList.toggle("is-disabled", nodes.batchButtons[key].disabled);
+            });
         }
 
         if (entry.stepper)
