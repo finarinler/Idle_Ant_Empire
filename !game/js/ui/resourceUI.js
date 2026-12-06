@@ -50,6 +50,7 @@ function updateResources(options = {})
     }
 
     if (DOM.woodCount) DOM.woodCount.textContent = formatGameNumber(resources.wood);
+    if (DOM.woodMax) DOM.woodMax.textContent = `/ ${formatGameNumber(flows.capacity.wood)}`;
     if (DOM.researchPointsCount) DOM.researchPointsCount.textContent = formatGameNumber(resources.researchPoints);
 
     /* 2. Nahrungsrate (eine Nachkommastelle) plus theoretisches Maximum */
