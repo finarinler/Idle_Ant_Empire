@@ -929,5 +929,6 @@ I18N.register("tr", {
     "changelog.entry.achievementCardsGold": "Açılan başarımlar artık altın kenarlıklı, tam boyutlu koyu kartlarda gösterilir.",
     "changelog.entry.cardHintIcons": "Kart ipuçlarına artık küçük altın bir ünlem işareti eklendi.",
     "changelog.entry.expeditionCards": "Odun ve araştırma keşifleri için özel açıklamalar ve “Yakında!” ipucu eklendi; ikisi de devre dışı kalır.",
+    "changelog.entry.expeditionButtonLabels": "Tüm keşif düğmeleri süre içeren aynı eylem etiketini kullanır; saniye birimi daha küçük gösterilir.",
     "changelog.entry.newResources": "Odun (W) ve araştırma puanları (SP), kaydedilebilir yeni kaynaklar olarak eklendi.",
 });
