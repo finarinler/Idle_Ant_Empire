@@ -21,7 +21,10 @@ I18N.register("en", {
     "nav.options": "Options",
     "expedition.eyebrow": "EXPLORATION & LOOT",
     "expedition.intro": "Send your ants out, gather resources and discover new opportunities for your colony.",
-    "expedition.cardTitle": "Start a new expedition",
+    "expedition.cardTitle": "Start food expedition",
+    "expedition.woodTitle": "Wood expedition",
+    "expedition.researchTitle": "Research expedition",
+    "expedition.comingSoon": "This expedition will be available soon."
     "expedition.cardText": "Your ants explore the surroundings and, with a little luck, bring back valuable finds.",
     "military.eyebrow": "DEFENCE OF THE COLONY",
     "military.intro": "Assemble your defences and prepare your colony for the dangers ahead.",
