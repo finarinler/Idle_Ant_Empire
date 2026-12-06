@@ -919,5 +919,6 @@ I18N.register("de", {
     "tooltip.preview.quantity": "Menge: {quantity}×",
     "changelog.entry.maxPreviewQuantity": "MAX-Vorschauen zeigen jetzt immer, wie viele Einheiten ausgebildet oder Gebäude errichtet werden – auch ohne Produktionsänderung.",
     "changelog.entry.achievementLogGold": "Erfolgsmeldungen im Logbuch werden jetzt in der goldenen Erfolgsfarbe angezeigt.",
+    "changelog.entry.achievementLogDetails": "Ein Klick auf einen Erfolg im Logbuch öffnet seine Beschreibung und Belohnung.",
     "changelog.entry.queenCostHousingRebalance": "Königinnenkosten überarbeitet: Die erste Königin kostet 1 Ameise und 250 Nahrung, die zweite 3 Ameisen und 500 Nahrung. Ab der dritten Königin steigen die Kosten jeweils um 2 Ameisen und 2,5 % Nahrung. Königinnen benötigen jetzt 5 Wohnplätze, Pilzsammler 3.",
 });
