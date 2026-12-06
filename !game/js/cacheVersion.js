@@ -6,7 +6,7 @@
  * IAE_CACHE_URL(), damit alle Assets denselben Cache-Stand erhalten.
  * Diese Datei selbst wird von den Einstiegspunkten mit Date.now() angefordert.
  */
-window.GAME_CACHE_VERSION = "2026-12-06-43";
+window.GAME_CACHE_VERSION = "2026-12-06-44";
 
 window.IAE_CACHE_URL = function (path) {
     const url = new URL(path, document.baseURI);
