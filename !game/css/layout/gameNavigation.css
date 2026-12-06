@@ -734,7 +734,7 @@
 
 /* Tooltips für deaktivierte Expeditionen: eigener Tooltip-Knoten, unabhängig vom Button. */
 .expedition-page-view .expedition-button-wrap {
-    cursor: pointer;
+    cursor: not-allowed;
     position: relative;
     display: block;
     flex: 0 0 min(320px, 42%);
