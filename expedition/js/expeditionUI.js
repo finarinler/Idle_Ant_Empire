@@ -39,7 +39,7 @@ function updateExpeditionButtonState()
     {
         if (!element) return;
         const label = I18N.tPlain("expedition.start", { seconds });
-        const match = label.match(/^(.*?)\\s*\\((.*?)\\)$/);
+        const match = label.match(/^(.*?)\s*\((.*?)\)$/);
         if (!match)
         {
             element.textContent = label;
