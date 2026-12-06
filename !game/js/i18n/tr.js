@@ -939,3 +939,11 @@ I18N.register("tr", {
     "changelog.entry.researchPreparation": "YENİ ÖZELLİK! Araştırma hazırlıkları uygulandı.",
     "changelog.entry.expeditionPreparation": "YENİ KEŞİFLER! Odun keşfi ve araştırma keşfi hazırlık amacıyla uygulandı.",
 });
+
+
+/* ---------- Research action button ---------- */
+I18N.register("tr", {
+    "research.startButton": "Araştırmayı başlat",
+    "research.startTooltip": "Çok yakında!",
+    "research.startAriaLabel": "Araştırmayı başlat – Çok yakında!"
+});
