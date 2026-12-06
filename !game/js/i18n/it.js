@@ -21,7 +21,10 @@ I18N.register("it", {
     "nav.options": "Opzioni",
     "expedition.eyebrow": "ESPLORAZIONE E BOTTINO",
     "expedition.intro": "Manda fuori le tue formiche, raccogli risorse e scopri nuove possibilità per la tua colonia.",
-    "expedition.cardTitle": "Avvia una nuova spedizione",
+    "expedition.cardTitle": "Avvia spedizione di cibo",
+    "expedition.woodTitle": "Spedizione per il legno",
+    "expedition.researchTitle": "Spedizione di ricerca",
+    "expedition.comingSoon": "Questa spedizione sarà disponibile a breve."
     "expedition.cardText": "Le tue formiche esplorano i dintorni e, con un po’ di fortuna, riportano preziosi ritrovamenti.",
     "military.eyebrow": "DIFESA DELLA COLONIA",
     "military.intro": "Organizza la tua difesa e prepara la colonia ai pericoli futuri.",
