@@ -24,7 +24,7 @@ I18N.register("fr", {
     "expedition.cardTitle": "Lancer une expédition alimentaire",
     "expedition.woodTitle": "Lancer l’expédition de bois",
     "expedition.researchTitle": "Lancer l’expédition de recherche",
-    "expedition.comingSoon": "Cette expédition sera bientôt disponible."
+    "expedition.comingSoon": "Cette expédition sera bientôt disponible.",
     "expedition.cardText": "Tes fourmis explorent les environs et rapportent, avec un peu de chance, de la nourriture précieuse.",
     "expedition.woodText": "Tes fourmis explorent les environs et rapportent, avec un peu de chance, du bois précieux.",
     "expedition.researchText": "Tes fourmis explorent les environs et rapportent, avec un peu de chance, de précieux points de recherche.",
