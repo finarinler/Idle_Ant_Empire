@@ -934,6 +934,7 @@ I18N.register("it", {
     "changelog.entry.queenBatchDisabled": "Modifiche al bilanciamento di unità ed edifici.",
     "changelog.entry.achievementCardsGold": "Gli obiettivi sbloccati ora appaiono come schede scure complete con bordi dorati.",
     "changelog.entry.cardHintIcons": "Gli avvisi sulle schede ora includono un punto esclamativo dorato.",
-    "changelog.entry.newResources": "Legno (W) e punti ricerca (SP) integrati in via preliminare.",
+    "changelog.entry.newResources": "NUOVE RISORSE! Il legno (W) e i punti ricerca (SP) sono stati implementati in via preliminare.",
     "changelog.entry.researchPreparation": "Preparazione della ricerca implementata.",
+    "changelog.entry.expeditionPreparation": "NUOVE SPEDIZIONI! La spedizione di legno e la spedizione di ricerca sono state implementate in via preliminare.",
 });
