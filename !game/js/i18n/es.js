@@ -934,6 +934,7 @@ I18N.register("es", {
     "changelog.entry.queenBatchDisabled": "Se realizaron ajustes de equilibrio en unidades y edificios.",
     "changelog.entry.achievementCardsGold": "Los logros desbloqueados aparecen como tarjetas oscuras completas con bordes dorados.",
     "changelog.entry.cardHintIcons": "Los avisos de las tarjetas ahora incluyen un signo de exclamación dorado.",
-    "changelog.entry.newResources": "La madera (W) y los puntos de investigación (SP) se incorporaron de forma preliminar.",
+    "changelog.entry.newResources": "¡NUEVOS RECURSOS! La madera (W) y los puntos de investigación (SP) se han implementado de forma preliminar.",
     "changelog.entry.researchPreparation": "Preparación de la investigación implementada.",
+    "changelog.entry.expeditionPreparation": "¡NUEVAS EXPEDICIONES! La expedición de madera y la expedición de investigación se han implementado de forma preliminar.",
 });
