@@ -723,7 +723,7 @@
     text-align: center;
     line-height: 1.25;
 }
-@media (max-width: 760px) {
+@media (max-width: 800px) {
     .expedition-page-view .expedition-action-card > .btn-progress {
         flex: 0 0 auto;
         width: 100%;
