@@ -161,7 +161,7 @@ const CardBuilder = (function ()
     function showPreview(entry, nodes, requested, event)
     {
         if (!nodes.preview || !entry.action.preview || (entry.id === "scout" && hasScout())) { return; }
-        if (!previewsEnabled && entry.id !== "queen") { return; }
+        if (!previewsEnabled) { return; }
 
         let quantity = 1;
         let preview;
@@ -411,7 +411,15 @@ const CardBuilder = (function ()
             nodes.stepperInc.addEventListener("click", () => entry.stepper.inc());
         }
 
-        nodes.button = create("button", "iae-card-action", card, { type: "button", id: `buy-${entry.id}-btn` });
+        const mainActionParent = entry.id === "queen"
+            ? create("span", "iae-card-main-action-wrap", card, {
+                tabindex: "0",
+                role: "group",
+                "aria-label": I18N.t("unit.queen.name")
+            })
+            : card;
+        nodes.button = create("button", "iae-card-action", mainActionParent, { type: "button", id: `buy-${entry.id}-btn` });
+        if (entry.id === "queen") { nodes.mainActionWrap = mainActionParent; }
         nodes.buttonProgress = create("div", "iae-card-action-progress", nodes.button, { "aria-hidden": "true" });
         nodes.buttonLabel = create("span", "iae-card-action-label", nodes.button);
         create("span", "iae-card-action-glyph", nodes.button, { "aria-hidden": "true" });
@@ -433,10 +441,14 @@ const CardBuilder = (function ()
         if (entry.action && entry.action.preview)
         {
             nodes.button.dataset.previewQuantity = "1";
-            if (entry.id === "queen") { nodes.button.title = "Königinnenkosten"; }
-            nodes.button.addEventListener("mouseenter", event => showPreview(entry, nodes, 1, event));
-            nodes.button.addEventListener("focus", () => showPreview(entry, nodes, 1));
-            nodes.button.addEventListener("blur", () => hidePreview(nodes));
+            const previewTarget = nodes.mainActionWrap || nodes.button;
+            previewTarget.addEventListener("pointerenter", event => showPreview(entry, nodes, 1, event));
+            previewTarget.addEventListener("pointermove", event => {
+                if (nodes.preview && !nodes.preview.hidden) { positionPreview(nodes, event); }
+            });
+            previewTarget.addEventListener("mouseenter", event => showPreview(entry, nodes, 1, event));
+            previewTarget.addEventListener("focus", () => showPreview(entry, nodes, 1));
+            previewTarget.addEventListener("blur", () => hidePreview(nodes));
         }
 
         if (entry.action && typeof entry.action.batchOptions === "function" && typeof entry.action.batchRun === "function")
@@ -455,11 +467,6 @@ const CardBuilder = (function ()
                 const button = create("button", "iae-card-action iae-card-batch-btn", wrapper, { type: "button" });
                 const buttonLabel = create("span", "iae-card-action-label", button);
                 buttonLabel.textContent = label;
-                if (entry.id === "queen")
-                {
-                    button.title = "Königinnenkosten";
-                    button.setAttribute("aria-label", label + ": " + button.title);
-                }
                 create("span", "iae-card-action-glyph", button, { "aria-hidden": "true" });
                 button.addEventListener("click", () => entry.action.batchRun(amount));
                 if (entry.action.preview)
@@ -619,30 +626,12 @@ const CardBuilder = (function ()
             let canUse = false;
             try
             {
-                // Exakt dieselbe zentrale Prüfung für Ameise, Königin und ALLE
-                // weiteren Einheiten: Status + tatsächlich bezahlbare Batch-Menge.
+                    // Dieselbe gemeinsame Batch-Prüfung für Ameisen, Königinnen
+                // und alle anderen Einheiten: Status plus bezahlbare Menge.
                 options = entry.action.batchOptions();
-                // Während einer laufenden Ausbildung dürfen weitere Aufträge in die
-            // Warteschlange. Die Batch-Optionen prüfen Kosten und Wohnraum bereits.
-            canUse = state === "available" || state === "training";
-            if (entry.id === "queen")
-            {
-                // Sicherheitskopplung an den Einzelkauf: Ist der Königinnen-
-                // Einzelkauf gesperrt, dürfen 10/25/MAX nicht freigegeben werden.
-                // Ausnahme nur bei tatsächlich laufender Königinnen-Ausbildung,
-                // weil dann weitere Aufträge in die Warteschlange dürfen.
-                const queenTrainingActive = Boolean(
-                    GameState.economy.trainings && GameState.economy.trainings.queen
-                );
-                const queenSinglePurchaseAllowed = state === "available" && !nodes.button.disabled;
-                const queenQueuePurchaseAllowed = state === "training" && queenTrainingActive;
-                options = {
-                    ten: options.ten === true,
-                    twentyFive: options.twentyFive === true,
-                    max: Math.max(0, Math.floor(Number(options.max) || 0))
-                };
-                canUse = (queenSinglePurchaseAllowed || queenQueuePurchaseAllowed) && options.max > 0;
-            }
+                // Während einer laufenden Ausbildung sind weitere Aufträge erlaubt,
+                // sofern Economy.getTrainingBatchOptions sie tatsächlich freigibt.
+                canUse = state === "available" || state === "training";
             }
             catch (error)
             {
@@ -663,24 +652,13 @@ const CardBuilder = (function ()
                 const disabled = button.disabled;
                 button.disabled = disabled;
                 button.setAttribute("aria-disabled", String(disabled));
-                if (entry.id === "queen")
-                {
-                    button.title = I18N.t("tooltip.preview.expectedCosts") + " – " + (key === "10" ? "10 Königinnen" : key === "25" ? "25 Königinnen" : "Maximale Anzahl Königinnen");
-                }
                 button.classList.toggle("is-disabled", disabled);
                 const wrapper = button.parentElement;
                 if (wrapper)
                 {
                     wrapper.classList.toggle("is-disabled", disabled);
                     wrapper.setAttribute("aria-disabled", String(disabled));
-                    // Native Tooltip-Reserve: funktioniert auch dann, wenn die
-                    // dynamische Vorschau ausnahmsweise nicht berechnet werden kann.
-                    if (entry.id === "queen")
-                    {
-                        wrapper.title = button.title;
-                        wrapper.setAttribute("aria-label", I18N.t("unit.queen.name") + ": " + wrapper.title);
-                        wrapper.title = button.title;
-                    }
+
                 }
             });
         }
