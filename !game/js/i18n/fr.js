@@ -935,4 +935,5 @@ I18N.register("fr", {
     "changelog.entry.achievementCardsGold": "Les succès débloqués apparaissent désormais dans des cartes sombres complètes bordées d’or.",
     "changelog.entry.cardHintIcons": "Les conseils des cartes affichent désormais un point d’exclamation doré.",
     "changelog.entry.newResources": "Le bois (W) et les points de recherche (SP) ont été intégrés à titre préparatoire.",
+    "changelog.entry.researchPreparation": "Préparation de la recherche mise en place.",
 });
