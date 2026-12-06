@@ -25,7 +25,9 @@ I18N.register("it", {
     "expedition.woodTitle": "Spedizione per il legno",
     "expedition.researchTitle": "Spedizione di ricerca",
     "expedition.comingSoon": "Questa spedizione sarà disponibile a breve."
-    "expedition.cardText": "Le tue formiche esplorano i dintorni e, con un po’ di fortuna, riportano preziosi ritrovamenti.",
+    "expedition.cardText": "Le tue formiche esplorano i dintorni e, con un po’ di fortuna, riportano cibo prezioso.",
+    "expedition.woodText": "Le tue formiche esplorano i dintorni e, con un po’ di fortuna, riportano legno prezioso.",
+    "expedition.researchText": "Le tue formiche esplorano i dintorni e, con un po’ di fortuna, riportano preziosi punti ricerca.",
     "military.eyebrow": "DIFESA DELLA COLONIA",
     "military.intro": "Organizza la tua difesa e prepara la colonia ai pericoli futuri.",
     "military.eliteSoldiers": "Soldati d’élite",
