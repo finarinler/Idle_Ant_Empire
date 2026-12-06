@@ -937,6 +937,7 @@ I18N.register("de", {
     "changelog.entry.queenBatchDisabled": "Balanceänderungen an Einheiten und Gebäuden.",
     "changelog.entry.achievementCardsGold": "Freigeschaltete Erfolge erscheinen als vollständige dunkle Karten mit goldenem Rahmen.",
     "changelog.entry.cardHintIcons": "Hinweise unter Karten erhalten ein goldenes Ausrufezeichen.",
-    "changelog.entry.newResources": "Holz (W) und Forschungspunkte (SP) vorbereitend eingebaut.",
+    "changelog.entry.newResources": "NEUE RESSOURCEN! Holz (W) und Forschungspunkte (SP) vorbereitend implementiert.",
     "changelog.entry.researchPreparation": "Erste Forschungsvorbereitungen implementiert.",
+    "changelog.entry.expeditionPreparation": "NEUE EXPEDITIONEN! Holzexpedition und Forschungsexpedition vorbereitend implementiert.",
 });
