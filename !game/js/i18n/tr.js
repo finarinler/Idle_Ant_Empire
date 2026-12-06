@@ -22,8 +22,8 @@ I18N.register("tr", {
     "expedition.eyebrow": "KEŞİF VE GANİMET",
     "expedition.intro": "Karıncalarını dışarı gönder, kaynak topla ve kolonin için yeni olanaklar keşfet.",
     "expedition.cardTitle": "Yiyecek seferini başlat",
-    "expedition.woodTitle": "Odun seferi",
-    "expedition.researchTitle": "Araştırma seferi",
+    "expedition.woodTitle": "Odun keşfini başlat",
+    "expedition.researchTitle": "Araştırma keşfini başlat",
     "expedition.comingSoon": "Bu sefer yakında kullanılabilir olacak."
     "expedition.cardText": "Karıncaların çevreyi keşfeder ve biraz şansla değerli yiyecekler getirir.",
     "expedition.woodText": "Karıncaların çevreyi keşfeder ve biraz şansla değerli odun getirir.",
@@ -149,7 +149,7 @@ I18N.register("tr", {
     "category.basisStructures": "Temel Yapılar",
 
     /* ---------- Keşif ---------- */
-    "expedition.start": "Keşfe çık ({seconds} sn)",
+    "expedition.start": "KEŞFE ÇIK ({seconds} sn)",
     "expedition.running": "Keşifte",
     "expedition.scoutLockedTitle": "Kaşif, keşifleri otomatik olarak yapar.",
 
@@ -925,5 +925,9 @@ I18N.register("tr", {
     "changelog.entry.achievementLogGold": "Günlükteki başarı bildirimleri artık altın başarı renginde gösteriliyor.",
     "changelog.entry.achievementLogDetails": "Günlükte bir başarıya tıklandığında açıklaması ve ödülü açılır.",
     "changelog.entry.queenCostHousingRebalance": "Kraliçe maliyetleri yeniden dengelendi: İlk kraliçe 1 karınca ve 250 yiyecek, ikinci kraliçe 3 karınca ve 500 yiyecek tutar. Üçüncü kraliçeden itibaren maliyet her kraliçede 2 karınca ve %2,5 yiyecek artar. Kraliçeler artık 5, toplayıcılar 3 barınma alanı kullanır.",
+    "changelog.entry.queenBatchDisabled": "Kaynak veya barınma alanı yetersizse toplu satın alma düğmeleri devre dışı bırakılır.",
+    "changelog.entry.achievementCardsGold": "Açılan başarımlar artık altın kenarlıklı, tam boyutlu koyu kartlarda gösterilir.",
+    "changelog.entry.cardHintIcons": "Kart ipuçlarına artık küçük altın bir ünlem işareti eklendi.",
+    "changelog.entry.expeditionCards": "Odun ve araştırma keşifleri için özel açıklamalar ve “Yakında!” ipucu eklendi; ikisi de devre dışı kalır.",
     "changelog.entry.newResources": "Odun (W) ve araştırma puanları (SP), kaydedilebilir yeni kaynaklar olarak eklendi.",
 });
