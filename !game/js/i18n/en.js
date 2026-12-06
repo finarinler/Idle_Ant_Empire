@@ -933,5 +933,6 @@ I18N.register("en", {
     "changelog.entry.cardHintIcons": "Card hints now feature a small gold exclamation mark.",
     "changelog.entry.expeditionCards": "Wood and research expeditions now have their own descriptions and a “Coming soon!” hint; both remain disabled.",
     "changelog.entry.expeditionButtonLabels": "All expedition buttons use the same action label with a duration; the seconds unit is displayed in smaller text.",
+    "changelog.entry.queenBatchAffordability": "Queen bulk-purchase buttons now directly recheck resources and housing and are clearly disabled when a purchase is not affordable.",
     "changelog.entry.newResources": "Wood (W) and Research Points (SP) added as saveable resources with their own stock and production displays.",
 });
