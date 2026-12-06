@@ -159,11 +159,54 @@ const CardBuilder = (function ()
 
     function showPreview(entry, nodes, requested, event)
     {
-        if (!previewsEnabled || !nodes.preview || !entry.action.preview || (entry.id === "scout" && hasScout())) { return; }
-        let quantity = requested === "max" ? entry.action.batchOptions().max : Number(requested);
-        if (!Number.isFinite(quantity) || quantity < 1) { hidePreview(nodes); return; }
-        const preview = Economy.getActionPreview(entry.action.preview.kind, entry.action.preview.id, quantity);
-        if (!preview.quantity) { hidePreview(nodes); return; }
+        if (!nodes.preview || !entry.action.preview || (entry.id === "scout" && hasScout())) { return; }
+        if (!previewsEnabled) { return; }
+
+        let quantity = 1;
+        let preview;
+        try
+        {
+            const options = typeof entry.action.batchOptions === "function"
+                ? entry.action.batchOptions()
+                : { max: 1 };
+            // MAX muss auch dann eine Vorschau zeigen, wenn aktuell noch keine
+            // Einheit bezahlbar ist: dann wird wenigstens der nächste Kauf erklärt.
+            quantity = requested === "max"
+                ? Math.max(1, Number(options.max) || 0)
+                : Math.max(1, Number(requested) || 1);
+            preview = Economy.getActionPreview(entry.action.preview.kind, entry.action.preview.id, quantity);
+            if (!preview || !preview.quantity) { throw new Error("Keine Vorschau-Menge berechnet."); }
+        }
+        catch (error)
+        {
+            console.error('[CardBuilder] Vorschau für "' + entry.id + '" fehlgeschlagen:', error);
+            // Robuster Fallback: mindestens die Kosten der nächsten Einheit anzeigen.
+            nodes.preview.textContent = "";
+            const heading = document.createElement("div");
+            heading.className = "iae-card-preview-heading";
+            heading.textContent = I18N.t("tooltip.preview.expectedCosts");
+            nodes.preview.appendChild(heading);
+            const costs = Economy.getRecruitCost(entry.action.preview.id) || {};
+            const names = { ants: I18N.t("tooltip.preview.ants"), food: I18N.t("resource.food"), larvae: I18N.t("resource.larvae"), queens: I18N.t("tooltip.preview.queens") };
+            Object.keys(names).forEach(key =>
+            {
+                const value = costs[key];
+                if (!value || !Big(value).isPositive()) { return; }
+                const line = document.createElement("div");
+                line.textContent = formatCostNumber(value) + " " + names[key];
+                nodes.preview.appendChild(line);
+            });
+            const unit = UnitRegistry.get(entry.action.preview.id);
+            if (unit && unit.housing > 0)
+            {
+                const line = document.createElement("div");
+                line.textContent = I18N.t("tooltip.preview.housingUsed") + ": " + formatGameNumber(unit.housing);
+                nodes.preview.appendChild(line);
+            }
+            nodes.preview.hidden = false;
+            if (event) { positionPreview(nodes, event); }
+            return;
+        }
 
         const productionLines = [];
         const consumptionLines = [];
@@ -414,6 +457,12 @@ const CardBuilder = (function ()
                 button.addEventListener("click", () => entry.action.batchRun(amount));
                 if (entry.action.preview)
                 {
+                    // Pointer-Events am deaktivierten Button sind abgeschaltet;
+                    // deshalb liegen Hover und Tooltip ausschließlich auf dem Wrapper.
+                    wrapper.addEventListener("pointerenter", event => showPreview(entry, nodes, amount, event));
+                    wrapper.addEventListener("pointermove", event => {
+                        if (nodes.preview && !nodes.preview.hidden) { positionPreview(nodes, event); }
+                    });
                     wrapper.addEventListener("mouseenter", event => showPreview(entry, nodes, amount, event));
                     wrapper.addEventListener("focus", () => showPreview(entry, nodes, amount));
                     wrapper.addEventListener("blur", () => hidePreview(nodes));
@@ -566,7 +615,9 @@ const CardBuilder = (function ()
                 // Exakt dieselbe zentrale Prüfung für Ameise, Königin und ALLE
                 // weiteren Einheiten: Status + tatsächlich bezahlbare Batch-Menge.
                 options = entry.action.batchOptions();
-                canUse = state === "available";
+                // Während einer laufenden Ausbildung dürfen weitere Aufträge in die
+            // Warteschlange. Die Batch-Optionen prüfen Kosten und Wohnraum bereits.
+            canUse = state === "available" || state === "training";
             }
             catch (error)
             {
@@ -592,6 +643,25 @@ const CardBuilder = (function ()
                 {
                     wrapper.classList.toggle("is-disabled", disabled);
                     wrapper.setAttribute("aria-disabled", String(disabled));
+                    // Native Tooltip-Reserve: funktioniert auch dann, wenn die
+                    // dynamische Vorschau ausnahmsweise nicht berechnet werden kann.
+                    if (entry.id === "queen")
+                    {
+                        const nextCost = Economy.getRecruitCost("queen");
+                        const costText = Object.keys(nextCost || {}).map(resource =>
+                        {
+                            const value = nextCost[resource];
+                            if (!value || !Big(value).isPositive()) { return ""; }
+                            const name = resource === "ants" ? I18N.t("tooltip.preview.ants")
+                                : resource === "food" ? I18N.t("resource.food")
+                                : resource === "larvae" ? I18N.t("resource.larvae")
+                                : I18N.t("tooltip.preview.queens");
+                            return formatCostNumber(value) + " " + name;
+                        }).filter(Boolean).join(" + ");
+                        wrapper.title = costText
+                            ? I18N.t("tooltip.preview.expectedCosts") + ": " + costText
+                            : I18N.t("tooltip.preview.expectedCosts");
+                    }
                 }
             });
         }
