@@ -103,6 +103,8 @@ I18N.register("it", {
     "resource.food": "Cibo ([[F]])",
     "resource.maxRate": "Max.",
     "resource.larvae": "Larve ([[L]])",
+    "resource.wood": "Legno ([[W]])",
+    "resource.researchPoints": "Punti ricerca ([[SP]])",
 
     /* ---------- Interfaccia generale ---------- */
     "card.type.unitBasic": "Unità · Base",
@@ -918,4 +920,5 @@ I18N.register("it", {
     "changelog.entry.achievementLogGold": "Le notifiche degli obiettivi nel registro ora usano il colore dorato degli obiettivi.",
     "changelog.entry.achievementLogDetails": "Facendo clic su un obiettivo nel registro si aprono la descrizione e la ricompensa.",
     "changelog.entry.queenCostHousingRebalance": "Costi delle regine riequilibrati: la prima regina costa 1 formica e 250 cibo; la seconda 3 formiche e 500 cibo. Dalla terza regina in poi, il costo aumenta di 2 formiche e del 2,5% di cibo per regina. Le regine ora occupano 5 posti abitativi e i raccoglitori 3.",
+    "changelog.entry.newResources": "Legno (W) e punti ricerca (SP) aggiunti come nuove risorse salvabili.",
 });
