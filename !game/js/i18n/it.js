@@ -914,6 +914,7 @@ I18N.register("it", {
 /* ---------- alpha-v0.00.007e ---------- */
 I18N.register("it", {
     "tooltip.preview.quantity": "Quantità: {quantity}×",
-    "changelog.entry.maxPreviewQuantity": "Le anteprime MAX mostrano sempre quante unità verranno addestrate o quanti edifici costruiti, anche quando la produzione non cambia."
+    "changelog.entry.maxPreviewQuantity": "Le anteprime MAX mostrano sempre quante unità verranno addestrate o quanti edifici costruiti, anche quando la produzione non cambia.",
+    "changelog.entry.achievementLogGold": "Le notifiche degli obiettivi nel registro ora usano il colore dorato degli obiettivi.",
     "changelog.entry.queenCostHousingRebalance": "Costi delle regine riequilibrati: la prima regina costa 1 formica e 250 cibo; la seconda 3 formiche e 500 cibo. Dalla terza regina in poi, il costo aumenta di 2 formiche e del 2,5% di cibo per regina. Le regine ora occupano 5 posti abitativi e i raccoglitori 3.",
 });
