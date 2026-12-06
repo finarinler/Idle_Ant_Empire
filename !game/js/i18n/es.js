@@ -929,5 +929,6 @@ I18N.register("es", {
     "changelog.entry.achievementCardsGold": "Los logros desbloqueados aparecen como tarjetas oscuras completas con bordes dorados.",
     "changelog.entry.cardHintIcons": "Los avisos de las tarjetas ahora incluyen un signo de exclamación dorado.",
     "changelog.entry.expeditionCards": "Se añadieron descripciones propias para las expediciones de madera e investigación y el aviso «¡Próximamente!»; ambas siguen desactivadas.",
+    "changelog.entry.expeditionButtonLabels": "Todos los botones de expedición usan la misma etiqueta de acción con duración; la unidad de segundos aparece en un tamaño menor.",
     "changelog.entry.newResources": "Se añaden madera (W) y puntos de investigación (SP) como nuevos recursos guardables.",
 });
