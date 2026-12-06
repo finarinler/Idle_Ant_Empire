@@ -624,6 +624,8 @@ I18N.register("es", {
     "status.build.queued": "{count}× {structure} añadido(s) a la cola de construcción.",
     "category.eliteStructures": "Estructuras de élite",
     "category.structureUpgrades": "Mejoras de estructuras",
+    "category.researchStructures": "Estructuras de investigación",
+    "category.researchUnits": "Unidades de investigación",
     "card.type.structureUpgrade": "Mejora de estructura",
     "changelog.entry.batchTraining": "Se añadieron colas de entrenamiento por lotes para todos los tipos de unidad.",
     "changelog.entry.batchConstruction": "Se añadieron colas de construcción por lotes para los edificios.",
