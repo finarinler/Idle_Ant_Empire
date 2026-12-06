@@ -931,8 +931,5 @@ I18N.register("en", {
     "changelog.entry.queenBatchDisabled": "Balance changes to units and buildings.",
     "changelog.entry.achievementCardsGold": "Unlocked achievements now appear as full-size dark cards with gold borders.",
     "changelog.entry.cardHintIcons": "Card hints now feature a small gold exclamation mark.",
-    "changelog.entry.expeditionCards": "Wood and research expeditions now have their own descriptions and a “Coming soon!” hint; both remain disabled.",
-    "changelog.entry.expeditionButtonLabels": "All expedition buttons use the same action label with a duration; the seconds unit is displayed in smaller text.",
-    "changelog.entry.queenBatchAffordability": "Queen bulk-purchase buttons now directly recheck resources and housing and are clearly disabled when a purchase is not affordable.",
     "changelog.entry.newResources": "Wood (W) and Research Points (SP) prepared for future use.",
 });
