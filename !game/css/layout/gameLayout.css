@@ -66,6 +66,7 @@ body {
 .res-item {
     align-items: flex-start;
     min-width: 0;
+    min-height: 115px;
     padding: 14px 17px;
     border: 1px solid var(--game-border);
     border-radius: 12px;
