@@ -8,8 +8,8 @@ StructureRegistry.register({
     id: "construction-chamber",
     nameKey: "structure.construction.name",
     store: { section: "structures", key: "constructionLevel" },
-    // Alle zehn Stufen sind von Spielbeginn an verfügbar.
-    maxCount: BALANCE.builder.maxBuilders,
+    // Stufe 1 ist sofort verfügbar; weitere Stufen werden später über Forschung freigeschaltet.
+    maxCount: () => Math.min(BALANCE.builder.maxBuilders, Math.max(1, Number(GameState.research.constructionChamberLevel) || 1)),
 
     build: {
         requiresBuilder: BALANCE.provisional.requiresBuilder.constructionChamber,
