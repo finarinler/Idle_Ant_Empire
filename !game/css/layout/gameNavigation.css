@@ -732,12 +732,14 @@
 }
 
 
-/* Disabled future expeditions: tooltip is hosted by a wrapper, not the disabled button. */
+/* Tooltips für deaktivierte Expeditionen: eigener Tooltip-Knoten, unabhängig vom Button. */
 .expedition-page-view .expedition-button-wrap {
     position: relative;
+    display: block;
     flex: 0 0 min(320px, 42%);
     width: min(320px, 42%);
     min-width: 0;
+    outline: none;
 }
 .expedition-page-view .expedition-button-wrap > .btn-progress {
     width: 100%;
@@ -746,12 +748,12 @@
     filter: grayscale(.55);
     opacity: .68;
 }
-.expedition-page-view .expedition-button-wrap::after {
-    content: attr(data-tooltip);
+.expedition-page-view .expedition-tooltip {
     position: absolute;
-    z-index: 150;
+    z-index: 9999;
     right: 0;
     bottom: calc(100% + 9px);
+    display: block;
     width: max-content;
     max-width: min(240px, calc(100vw - 40px));
     padding: 8px 12px;
@@ -770,8 +772,9 @@
     transform: translateY(3px);
     transition: opacity .16s ease, transform .16s ease, visibility .16s ease;
 }
-.expedition-page-view .expedition-button-wrap:hover::after,
-.expedition-page-view .expedition-button-wrap:focus-within::after {
+.expedition-page-view .expedition-button-wrap:hover .expedition-tooltip,
+.expedition-page-view .expedition-button-wrap:focus .expedition-tooltip,
+.expedition-page-view .expedition-button-wrap:focus-within .expedition-tooltip {
     opacity: 1;
     visibility: visible;
     transform: translateY(0);
