@@ -563,19 +563,10 @@ const CardBuilder = (function ()
             let canUse = false;
             try
             {
+                // Exakt dieselbe zentrale Prüfung für Ameise, Königin und ALLE
+                // weiteren Einheiten: Status + tatsächlich bezahlbare Batch-Menge.
                 options = entry.action.batchOptions();
                 canUse = state === "available";
-
-                // Königinnen werden zusätzlich unmittelbar gegen Kosten UND Wohnraum
-                // geprüft. Bei einem Berechnungsfehler gilt aus Sicherheitsgründen: gesperrt.
-                if (entry.id === "queen")
-                {
-                    const queen = UnitRegistry.get("queen");
-                    canUse = canUse
-                        && Economy.canAfford(Economy.getRecruitCost("queen"))
-                        && Economy.getHousingFree().gte(queen.housing)
-                        && Number(options.max) >= 1;
-                }
             }
             catch (error)
             {
@@ -583,19 +574,25 @@ const CardBuilder = (function ()
                 canUse = false;
             }
 
-            // Jede Option wird explizit und fehlersicher deaktiviert, sobald sie
-            // nicht vollständig finanzierbar oder verfügbar ist.
             nodes.batch.hidden = limitReached;
             nodes.batchButtons["10"].hidden = limitReached;
             nodes.batchButtons["25"].hidden = limitReached;
             nodes.batchButtons.MAX.hidden = limitReached;
-            nodes.batchButtons["10"].disabled = !canUse || !options.ten;
-            nodes.batchButtons["25"].disabled = !canUse || !options.twentyFive;
-            nodes.batchButtons.MAX.disabled = !canUse || Number(options.max) < 1;
+            nodes.batchButtons["10"].disabled = !canUse || options.ten !== true;
+            nodes.batchButtons["25"].disabled = !canUse || options.twentyFive !== true;
+            nodes.batchButtons.MAX.disabled = !canUse || !(Number(options.max) >= 1);
             ["10", "25", "MAX"].forEach(key =>
             {
-                nodes.batchButtons[key].setAttribute("aria-disabled", String(nodes.batchButtons[key].disabled));
-                nodes.batchButtons[key].classList.toggle("is-disabled", nodes.batchButtons[key].disabled);
+                const button = nodes.batchButtons[key];
+                const disabled = button.disabled;
+                button.setAttribute("aria-disabled", String(disabled));
+                button.classList.toggle("is-disabled", disabled);
+                const wrapper = button.parentElement;
+                if (wrapper)
+                {
+                    wrapper.classList.toggle("is-disabled", disabled);
+                    wrapper.setAttribute("aria-disabled", String(disabled));
+                }
             });
         }
 
