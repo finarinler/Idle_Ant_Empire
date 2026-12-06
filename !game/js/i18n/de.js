@@ -924,15 +924,15 @@ I18N.register("de", {
 /* ---------- alpha-v0.00.007e ---------- */
 I18N.register("de", {
     "tooltip.preview.quantity": "Menge: {quantity}×",
-    "changelog.entry.maxPreviewQuantity": "MAX-Vorschauen zeigen jetzt immer, wie viele Einheiten ausgebildet oder Gebäude errichtet werden – auch ohne Produktionsänderung.",
+    "changelog.entry.maxPreviewQuantity": "Verschiedene Anzeigefehler behoben.",
     "changelog.entry.achievementLogGold": "Erfolgsmeldungen im Logbuch werden jetzt in der goldenen Erfolgsfarbe angezeigt.",
     "changelog.entry.achievementLogDetails": "Ein Klick auf einen Erfolg im Logbuch öffnet seine Beschreibung und Belohnung in einem zentrierten Popup.",
     "changelog.entry.queenCostHousingRebalance": "Königinnenkosten überarbeitet: Die erste Königin kostet 1 Ameise und 250 Nahrung, die zweite 3 Ameisen und 500 Nahrung. Ab der dritten Königin steigen die Kosten jeweils um 2 Ameisen und 2,5 % Nahrung. Königinnen benötigen jetzt 5 Wohnplätze, Pilzsammler 3.",
-    "changelog.entry.queenBatchDisabled": "Mehrfach-Kaufbuttons sind deaktiviert, wenn Ressourcen oder Wohnraum fehlen.",
+    "changelog.entry.queenBatchDisabled": "Balanceänderungen an Einheiten und Gebäuden.",
     "changelog.entry.achievementCardsGold": "Freigeschaltete Erfolge erscheinen als vollständige dunkle Karten mit goldenem Rahmen.",
     "changelog.entry.cardHintIcons": "Hinweise unter Karten erhalten ein goldenes Ausrufezeichen.",
     "changelog.entry.expeditionCards": "Holz- und Forschungsexpeditionen mit eigenen Beschreibungen und „Kommt bald!“-Hinweis ergänzt; beide bleiben deaktiviert.",
     "changelog.entry.expeditionButtonLabels": "Alle Expeditionsbuttons verwenden dieselbe Aktionsbeschriftung mit Zeitangabe; das Sekundenkürzel ist kleiner dargestellt.",
     "changelog.entry.queenBatchAffordability": "Königinnen-Mehrkaufbuttons prüfen Ressourcen und Wohnraum zusätzlich direkt und sind bei fehlender Bezahlbarkeit eindeutig deaktiviert.",
-    "changelog.entry.newResources": "Holz (W) und Forschungspunkte (SP) als speicherbare Ressourcen mit eigenen Bestands- und Produktionsanzeigen ergänzt.",
+    "changelog.entry.newResources": "Holz (W) und Forschungspunkte (SP) vorbereitend eingebaut.",
 });
