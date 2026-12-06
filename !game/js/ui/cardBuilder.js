@@ -169,7 +169,6 @@ const CardBuilder = (function ()
         const consumptionLines = [];
         const otherLines = [];
         const timeLines = [];
-        const unit = preview.quantity === 1 ? "" : ` · ${preview.quantity}×`;
         const resourceNames = { food: "F", larvae: "L", ants: "A", queens: "Q" };
 
         RESOURCE_IDS.forEach(resource =>
@@ -219,9 +218,13 @@ const CardBuilder = (function ()
         });
 
         const lines = [];
+        if (requested === "max" || Number(requested) > 1)
+        {
+            lines.push({ text: I18N.t("tooltip.preview.quantity", { quantity: preview.quantity }), heading: true });
+        }
         if (productionLines.length)
         {
-            lines.push({ text: `${I18N.t("tooltip.preview.expectedProduction")}${unit}`, heading: true });
+            lines.push({ text: I18N.t("tooltip.preview.expectedProduction"), heading: true });
             lines.push(...productionLines);
         }
         if (consumptionLines.length)
