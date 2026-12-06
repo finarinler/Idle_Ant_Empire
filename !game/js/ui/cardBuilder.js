@@ -640,6 +640,10 @@ const CardBuilder = (function ()
                 canUse = false;
             }
 
+            if (entry.id === "queen")
+            {
+                nodes.card.title = I18N.t("tooltip.preview.expectedCosts") + " – " + I18N.t("unit.queen.name");
+            }
             nodes.batch.hidden = limitReached;
             nodes.batchButtons["10"].hidden = limitReached;
             nodes.batchButtons["25"].hidden = limitReached;
@@ -667,6 +671,8 @@ const CardBuilder = (function ()
                     // dynamische Vorschau ausnahmsweise nicht berechnet werden kann.
                     if (entry.id === "queen")
                     {
+                        wrapper.title = I18N.t("tooltip.preview.expectedCosts") + " – " + I18N.t("unit.queen.name");
+                        wrapper.setAttribute("aria-label", I18N.t("unit.queen.name") + ": " + wrapper.title);
                         const nextCost = Economy.getRecruitCost("queen");
                         const costText = Object.keys(nextCost || {}).map(resource =>
                         {
