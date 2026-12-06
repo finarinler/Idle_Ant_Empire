@@ -76,17 +76,41 @@
 .expedition-animated-dot
 {
     display: inline-block;
-    animation: expeditionDotPulse 1.2s ease-in-out infinite;
+    width: 0;
+    overflow: hidden;
+    vertical-align: bottom;
+    animation: expeditionDotReveal 2s steps(1, end) infinite;
 }
 
-.expedition-animated-dot:nth-of-type(1) { animation-delay: 0s; }
-.expedition-animated-dot:nth-of-type(2) { animation-delay: .2s; }
-.expedition-animated-dot:nth-of-type(3) { animation-delay: .4s; }
+.expedition-animated-dot:nth-of-type(1) { animation-name: expeditionDotRevealOne; }
+.expedition-animated-dot:nth-of-type(2) { animation-name: expeditionDotRevealTwo; }
+.expedition-animated-dot:nth-of-type(3) { animation-name: expeditionDotRevealThree; }
 
-@keyframes expeditionDotPulse
+@keyframes expeditionDotRevealOne
 {
-    0%, 60%, 100% { opacity: .2; }
-    30% { opacity: 1; }
+    0%, 24.99% { width: 0; }
+    25%, 100% { width: .38em; }
+}
+
+@keyframes expeditionDotRevealTwo
+{
+    0%, 49.99% { width: 0; }
+    50%, 100% { width: .38em; }
+}
+
+@keyframes expeditionDotRevealThree
+{
+    0%, 74.99% { width: 0; }
+    75%, 100% { width: .38em; }
+}
+
+@media (prefers-reduced-motion: reduce)
+{
+    .expedition-animated-dot
+    {
+        width: .38em;
+        animation: none;
+    }
 }
 
 @keyframes dots
