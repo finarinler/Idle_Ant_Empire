@@ -103,6 +103,8 @@ I18N.register("de", {
     "resource.food": "Nahrung ([[F]])",
     "resource.maxRate": "Max.",
     "resource.larvae": "Larven ([[L]])",
+    "resource.wood": "Holz ([[W]])",
+    "resource.researchPoints": "Forschungspunkte ([[SP]])",
 
     /* ---------- Allgemeine UI ---------- */
     "card.type.unitBasic": "Einheit · Basis",
@@ -921,4 +923,5 @@ I18N.register("de", {
     "changelog.entry.achievementLogGold": "Erfolgsmeldungen im Logbuch werden jetzt in der goldenen Erfolgsfarbe angezeigt.",
     "changelog.entry.achievementLogDetails": "Ein Klick auf einen Erfolg im Logbuch öffnet seine Beschreibung und Belohnung.",
     "changelog.entry.queenCostHousingRebalance": "Königinnenkosten überarbeitet: Die erste Königin kostet 1 Ameise und 250 Nahrung, die zweite 3 Ameisen und 500 Nahrung. Ab der dritten Königin steigen die Kosten jeweils um 2 Ameisen und 2,5 % Nahrung. Königinnen benötigen jetzt 5 Wohnplätze, Pilzsammler 3.",
+    "changelog.entry.newResources": "Holz (W) und Forschungspunkte (SP) als neue, speicherbare Ressourcen ergänzt.",
 });
