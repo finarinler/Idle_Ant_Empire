@@ -506,6 +506,7 @@ I18N.register("en", {
     "changelog.release": "Current version",
     "changelog.group.unitsTraining": "Units & Training",
     "changelog.group.achievements": "Achievements & Rewards",
+    "changelog.group.new": "NEW",
     "changelog.group.balance": "Game balance & economy",
     "changelog.group.navigation": "Navigation",
     "changelog.group.community": "Community",
@@ -938,6 +939,6 @@ I18N.register("en", {
     "changelog.entry.achievementCardsGold": "Unlocked achievements now appear as full-size dark cards with gold borders.",
     "changelog.entry.cardHintIcons": "Card hints now feature a small gold exclamation mark.",
     "changelog.entry.newResources": "NEW RESOURCES! Wood (W) and Research Points (SP) implemented as preliminary features.",
-    "changelog.entry.researchPreparation": "Research preparation implemented.",
+    "changelog.entry.researchPreparation": "NEW FEATURE! Research preparations implemented.",
     "changelog.entry.expeditionPreparation": "NEW EXPEDITIONS! Wood Expedition and Research Expedition implemented as preliminary features.",
 });
