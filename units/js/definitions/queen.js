@@ -2,27 +2,36 @@
     Königin (Definition)
     Produziert 0,1 Larven/s und verbraucht 0,5 Nahrung/s (Überlebensressource).
     Die Larvenproduktion skaliert mit der Effizienz (keine Alles-oder-nichts-Produktion mehr).
-    Wohnraum: 2.
+    Wohnraum: 5.
 ========================= */
 
 function getCurrentQueenFoodCost()
 {
-    const config = BALANCE.carriedOver.queen;
+    const queens = Math.max(0, Number(GameState.resources.queens) || 0);
 
-    return Big(config.baseFood).mul(Big(config.foodScaling).pow(GameState.resources.queens));
+    if (queens === 0) { return Big(250); }
+    if (queens === 1) { return Big(500); }
+
+    // Ab der dritten Königin steigen die Nahrungskosten je weiterer Königin um 2,5 %.
+    return Big(500).mul(Big(1.025).pow(queens - 1));
 }
 
 function getCurrentQueenAntCost()
 {
-    // Die nächste Königin kostet so viele Ameisen wie ihre laufende Nummer.
-    return Big(GameState.resources.queens).add(1);
+    const queens = Math.max(0, Number(GameState.resources.queens) || 0);
+
+    if (queens === 0) { return Big(1); }
+    if (queens === 1) { return Big(3); }
+
+    // Ab der dritten Königin steigen die Ameisenkosten jeweils um 2.
+    return Big(2 * queens + 1);
 }
 
 UnitRegistry.register({
     id: "queen",
     nameKey: "unit.queen.name",
     store: { kind: "resource", key: "queens" },
-    housing: 2,
+    housing: 5,
 
     consumption: [{ resource: "food", rate: BALANCE.upkeep["queen"], kind: "survival" }],
     production: [{ resource: "larvae", rate: BALANCE.larvaeProductionPerQueen }],
