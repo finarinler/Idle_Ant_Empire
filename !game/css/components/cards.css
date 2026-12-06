@@ -237,3 +237,29 @@
     box-shadow: none;
     cursor: not-allowed;
 }
+
+
+/* Mehrkauf-Wrapper hält Vorschau-Tooltips auch bei deaktivierten Buttons erreichbar. */
+.iae-card-batch-wrap {
+    display: flex;
+    flex: 1 1 0;
+    min-width: 0;
+    cursor: help;
+}
+.iae-card-batch-wrap .iae-card-batch-btn { width: 100%; }
+.iae-card-batch-wrap:focus-visible {
+    outline: 2px solid var(--research-gold-bright);
+    outline-offset: 3px;
+    border-radius: 10px;
+}
+
+/* Deaktivierte Mehrkauf-Optionen müssen eindeutig als gesperrt erkennbar sein. */
+.iae-card-batch-btn:disabled {
+    opacity: .38;
+    filter: grayscale(1) brightness(.72);
+    border-color: #34312c;
+    background: linear-gradient(135deg, #302f2c, #1d1d1b);
+    color: #77736c;
+    box-shadow: none;
+    cursor: not-allowed;
+}
