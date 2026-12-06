@@ -929,5 +929,6 @@ I18N.register("it", {
     "changelog.entry.achievementCardsGold": "Gli obiettivi sbloccati ora appaiono come schede scure complete con bordi dorati.",
     "changelog.entry.cardHintIcons": "Gli avvisi sulle schede ora includono un punto esclamativo dorato.",
     "changelog.entry.expeditionCards": "Aggiunte descrizioni dedicate alle spedizioni di legno e ricerca e l’avviso «In arrivo!»; entrambe restano disattivate.",
+    "changelog.entry.expeditionButtonLabels": "Tutti i pulsanti delle spedizioni usano la stessa etichetta d’azione con durata; l’unità dei secondi è visualizzata in piccolo.",
     "changelog.entry.newResources": "Legno (W) e punti ricerca (SP) aggiunti come nuove risorse salvabili.",
 });
