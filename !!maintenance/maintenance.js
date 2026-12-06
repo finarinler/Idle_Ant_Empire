@@ -136,9 +136,9 @@
     let maintenanceBar = null;
     function ensureMaintenanceBar() {
         if (!isGamePage || maintenanceBar || !document.body) return;
-        const header = document.querySelector(".sticky-top");
-        const anchor = header && header.querySelector("#status-logbook-button");
-        if (!header || !anchor) return;
+        // Der Statusbutton liegt im Spiel-Layout außerhalb von .sticky-top.
+        const anchor = document.getElementById("status-logbook-button");
+        if (!anchor) return;
         const style = document.createElement("style");
         style.textContent = ".header-maintenance-line{display:none;margin:8px auto 0;padding:9px 14px;max-width:100%;text-align:center;border:1px solid rgba(246,196,91,.55);border-radius:9px;background:rgba(104,67,18,.28);color:#ffe8a3;font-size:.82rem;font-weight:800;letter-spacing:.04em;box-shadow:0 2px 12px rgba(0,0,0,.18)}.header-maintenance-line.is-visible{display:block}.header-maintenance-line.is-urgent{border-color:rgba(255,111,91,.7);background:rgba(110,35,25,.32);color:#ffd0c5}";
         document.head.appendChild(style);
