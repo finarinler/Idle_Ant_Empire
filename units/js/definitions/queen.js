@@ -7,7 +7,7 @@
 
 function getCurrentQueenFoodCost()
 {
-    const queens = Math.max(0, Number(GameState.resources.queens) || 0);
+    const queens = Math.max(0, GameState.resources.queens.toNumber() || 0);
 
     if (queens === 0) { return Big(250); }
     if (queens === 1) { return Big(500); }
@@ -18,7 +18,7 @@ function getCurrentQueenFoodCost()
 
 function getCurrentQueenAntCost()
 {
-    const queens = Math.max(0, Number(GameState.resources.queens) || 0);
+    const queens = Math.max(0, GameState.resources.queens.toNumber() || 0);
 
     if (queens === 0) { return Big(1); }
     if (queens === 1) { return Big(3); }
