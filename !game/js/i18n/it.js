@@ -935,4 +935,5 @@ I18N.register("it", {
     "changelog.entry.achievementCardsGold": "Gli obiettivi sbloccati ora appaiono come schede scure complete con bordi dorati.",
     "changelog.entry.cardHintIcons": "Gli avvisi sulle schede ora includono un punto esclamativo dorato.",
     "changelog.entry.newResources": "Legno (W) e punti ricerca (SP) integrati in via preliminare.",
+    "changelog.entry.researchPreparation": "Preparazione della ricerca implementata.",
 });
