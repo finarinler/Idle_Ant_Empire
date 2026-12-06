@@ -21,7 +21,10 @@ I18N.register("tr", {
     "nav.options": "Seçenekler",
     "expedition.eyebrow": "KEŞİF VE GANİMET",
     "expedition.intro": "Karıncalarını dışarı gönder, kaynak topla ve kolonin için yeni olanaklar keşfet.",
-    "expedition.cardTitle": "Yeni keşif başlat",
+    "expedition.cardTitle": "Yiyecek seferini başlat",
+    "expedition.woodTitle": "Odun seferi",
+    "expedition.researchTitle": "Araştırma seferi",
+    "expedition.comingSoon": "Bu sefer yakında kullanılabilir olacak."
     "expedition.cardText": "Karıncaların çevreyi keşfeder ve biraz şansla değerli buluntular getirir.",
     "military.eyebrow": "KOLONİNİN SAVUNMASI",
     "military.intro": "Savunmanı kur ve kolonini gelecek tehlikelere hazırla.",
