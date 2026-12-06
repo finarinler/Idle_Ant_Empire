@@ -76,14 +76,18 @@ function updateExpeditionButtonState()
     {
         if (running)
         {
-            I18N.setText(DOM.expeditionText, "expedition.running");
+            const actionLine = document.createElement("span");
+            actionLine.className = "expedition-action-line dot-animation";
+            actionLine.textContent = I18N.tPlain("expedition.running");
+            actionLine.style.textTransform = "none";
+            DOM.expeditionText.replaceChildren(actionLine);
         }
         else
         {
             renderExpeditionStartLabel(DOM.expeditionText);
         }
 
-        DOM.expeditionText.classList.toggle("dot-animation", running);
+        DOM.expeditionText.classList.remove("dot-animation");
     }
 }
 
