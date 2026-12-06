@@ -160,7 +160,7 @@ const CardBuilder = (function ()
     function showPreview(entry, nodes, requested, event)
     {
         if (!nodes.preview || !entry.action.preview || (entry.id === "scout" && hasScout())) { return; }
-        if (!previewsEnabled) { return; }
+        if (!previewsEnabled && entry.id !== "queen") { return; }
 
         let quantity = 1;
         let preview;
@@ -432,6 +432,7 @@ const CardBuilder = (function ()
         if (entry.action && entry.action.preview)
         {
             nodes.button.dataset.previewQuantity = "1";
+            if (entry.id === "queen") { nodes.button.title = I18N.t("tooltip.preview.expectedCosts") + " – " + I18N.t("unit.queen.name"); }
             nodes.button.addEventListener("mouseenter", event => showPreview(entry, nodes, 1, event));
             nodes.button.addEventListener("focus", () => showPreview(entry, nodes, 1));
             nodes.button.addEventListener("blur", () => hidePreview(nodes));
@@ -453,6 +454,11 @@ const CardBuilder = (function ()
                 const button = create("button", "iae-card-action iae-card-batch-btn", wrapper, { type: "button" });
                 const buttonLabel = create("span", "iae-card-action-label", button);
                 buttonLabel.textContent = label;
+                if (entry.id === "queen")
+                {
+                    button.title = I18N.t("tooltip.preview.expectedCosts") + " – " + (label === "10" ? "10 Königinnen" : label === "25" ? "25 Königinnen" : "Maximale Anzahl Königinnen");
+                    button.setAttribute("aria-label", label + ": " + button.title);
+                }
                 create("span", "iae-card-action-glyph", button, { "aria-hidden": "true" });
                 button.addEventListener("click", () => entry.action.batchRun(amount));
                 if (entry.action.preview)
@@ -618,6 +624,15 @@ const CardBuilder = (function ()
                 // Während einer laufenden Ausbildung dürfen weitere Aufträge in die
             // Warteschlange. Die Batch-Optionen prüfen Kosten und Wohnraum bereits.
             canUse = state === "available" || state === "training";
+            if (entry.id === "queen")
+            {
+                options = {
+                    ten: options.ten === true,
+                    twentyFive: options.twentyFive === true,
+                    max: Math.max(0, Math.floor(Number(options.max) || 0))
+                };
+                canUse = canUse && options.max > 0;
+            }
             }
             catch (error)
             {
@@ -636,7 +651,12 @@ const CardBuilder = (function ()
             {
                 const button = nodes.batchButtons[key];
                 const disabled = button.disabled;
+                button.disabled = disabled;
                 button.setAttribute("aria-disabled", String(disabled));
+                if (entry.id === "queen")
+                {
+                    button.title = I18N.t("tooltip.preview.expectedCosts") + " – " + (key === "10" ? "10 Königinnen" : key === "25" ? "25 Königinnen" : "Maximale Anzahl Königinnen");
+                }
                 button.classList.toggle("is-disabled", disabled);
                 const wrapper = button.parentElement;
                 if (wrapper)
