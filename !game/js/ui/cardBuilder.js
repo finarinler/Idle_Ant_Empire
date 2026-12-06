@@ -553,7 +553,11 @@ const CardBuilder = (function ()
         if (nodes.batchButtons)
         {
             const options = entry.action.batchOptions();
-            const canUse = state === "available";
+            const queenCanAffordNext = entry.id !== "queen" || (
+                Economy.canAfford(Economy.getRecruitCost("queen")) &&
+                Economy.getHousingFree().gte(UnitRegistry.get("queen").housing)
+            );
+            const canUse = state === "available" && queenCanAffordNext;
             // Alle Mehrkauf-Buttons bleiben sichtbar; jede Menge ist nur aktiv,
             // wenn sie vollständig finanzierbar und verfügbar ist.
             // Bei erreichtem Einheiten-/Gebäudemaximum sind Mehrkauf-Optionen nicht mehr relevant.
