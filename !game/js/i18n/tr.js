@@ -25,7 +25,9 @@ I18N.register("tr", {
     "expedition.woodTitle": "Odun seferi",
     "expedition.researchTitle": "Araştırma seferi",
     "expedition.comingSoon": "Bu sefer yakında kullanılabilir olacak."
-    "expedition.cardText": "Karıncaların çevreyi keşfeder ve biraz şansla değerli buluntular getirir.",
+    "expedition.cardText": "Karıncaların çevreyi keşfeder ve biraz şansla değerli yiyecekler getirir.",
+    "expedition.woodText": "Karıncaların çevreyi keşfeder ve biraz şansla değerli odun getirir.",
+    "expedition.researchText": "Karıncaların çevreyi keşfeder ve biraz şansla değerli araştırma puanları getirir.",
     "military.eyebrow": "KOLONİNİN SAVUNMASI",
     "military.intro": "Savunmanı kur ve kolonini gelecek tehlikelere hazırla.",
     "military.eliteSoldiers": "Elit askerler",
