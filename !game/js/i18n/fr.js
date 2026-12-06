@@ -624,6 +624,8 @@ I18N.register("fr", {
     "status.build.queued": "{count}× {structure} ajouté(s) à la file de construction.",
     "category.eliteStructures": "Structures d’élite",
     "category.structureUpgrades": "Améliorations des structures",
+    "category.researchStructures": "Structures de recherche",
+    "category.researchUnits": "Unités de recherche",
     "card.type.structureUpgrade": "Amélioration de structure",
     "changelog.entry.batchTraining": "Ajout de files de formation par lots pour tous les types d’unités.",
     "changelog.entry.batchConstruction": "Ajout de files de construction par lots pour les bâtiments.",
