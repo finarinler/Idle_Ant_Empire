@@ -503,6 +503,7 @@ I18N.register("fr", {
     "changelog.release": "Version actuelle",
     "changelog.group.unitsTraining": "Unités et entraînement",
     "changelog.group.achievements": "Succès et récompenses",
+    "changelog.group.new": "NOUVEAU",
     "changelog.group.balance": "Équilibrage et économie",
     "changelog.group.navigation": "Navigation",
     "changelog.group.community": "Communauté",
@@ -935,6 +936,6 @@ I18N.register("fr", {
     "changelog.entry.achievementCardsGold": "Les succès débloqués apparaissent désormais dans des cartes sombres complètes bordées d’or.",
     "changelog.entry.cardHintIcons": "Les conseils des cartes affichent désormais un point d’exclamation doré.",
     "changelog.entry.newResources": "NOUVELLES RESSOURCES ! Le bois (W) et les points de recherche (SP) sont intégrés à titre préparatoire.",
-    "changelog.entry.researchPreparation": "Préparation de la recherche mise en place.",
+    "changelog.entry.researchPreparation": "NOUVELLE FONCTIONNALITÉ ! Les préparatifs de recherche sont implémentés.",
     "changelog.entry.expeditionPreparation": "NOUVELLES EXPÉDITIONS ! L’expédition de bois et l’expédition de recherche sont intégrées à titre préparatoire.",
 });
