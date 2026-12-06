@@ -910,3 +910,9 @@ I18N.register("it", {
     "status.unit.batchCompleted": "Sono stati addestrati {count}× {unit}.",
     "status.build.batchCompleted": "Sono stati costruiti {count}× {structure}."
 });
+
+/* ---------- alpha-v0.00.007e ---------- */
+I18N.register("it", {
+    "tooltip.preview.quantity": "Quantità: {quantity}×",
+    "changelog.entry.maxPreviewQuantity": "Le anteprime MAX mostrano sempre quante unità verranno addestrate o quanti edifici costruiti, anche quando la produzione non cambia."
+});
