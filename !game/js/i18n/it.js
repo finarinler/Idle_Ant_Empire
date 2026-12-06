@@ -24,7 +24,7 @@ I18N.register("it", {
     "expedition.cardTitle": "Avvia spedizione di cibo",
     "expedition.woodTitle": "Avvia spedizione di legno",
     "expedition.researchTitle": "Avvia spedizione di ricerca",
-    "expedition.comingSoon": "Questa spedizione sarà disponibile a breve."
+    "expedition.comingSoon": "Questa spedizione sarà disponibile a breve.",
     "expedition.cardText": "Le tue formiche esplorano i dintorni e, con un po’ di fortuna, riportano cibo prezioso.",
     "expedition.woodText": "Le tue formiche esplorano i dintorni e, con un po’ di fortuna, riportano legno prezioso.",
     "expedition.researchText": "Le tue formiche esplorano i dintorni e, con un po’ di fortuna, riportano preziosi punti ricerca.",
