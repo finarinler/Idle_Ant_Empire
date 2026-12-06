@@ -916,5 +916,6 @@ I18N.register("tr", {
     "tooltip.preview.quantity": "Miktar: {quantity}×",
     "changelog.entry.maxPreviewQuantity": "MAX önizlemeleri, üretim değişmese bile kaç birimin eğitileceğini veya kaç binanın inşa edileceğini artık her zaman gösterir.",
     "changelog.entry.achievementLogGold": "Günlükteki başarı bildirimleri artık altın başarı renginde gösteriliyor.",
+    "changelog.entry.achievementLogDetails": "Günlükte bir başarıya tıklandığında açıklaması ve ödülü açılır.",
     "changelog.entry.queenCostHousingRebalance": "Kraliçe maliyetleri yeniden dengelendi: İlk kraliçe 1 karınca ve 250 yiyecek, ikinci kraliçe 3 karınca ve 500 yiyecek tutar. Üçüncü kraliçeden itibaren maliyet her kraliçede 2 karınca ve %2,5 yiyecek artar. Kraliçeler artık 5, toplayıcılar 3 barınma alanı kullanır.",
 });
