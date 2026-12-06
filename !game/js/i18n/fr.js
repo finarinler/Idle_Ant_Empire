@@ -103,6 +103,8 @@ I18N.register("fr", {
     "resource.food": "Nourriture ([[F]])",
     "resource.maxRate": "Max.",
     "resource.larvae": "Larves ([[L]])",
+    "resource.wood": "Bois ([[W]])",
+    "resource.researchPoints": "Points de recherche ([[SP]])",
 
     /* ---------- Interface générale ---------- */
     "card.type.unitBasic": "Unité · Basique",
@@ -918,4 +920,5 @@ I18N.register("fr", {
     "changelog.entry.achievementLogGold": "Les notifications de succès du journal utilisent désormais la couleur dorée des succès.",
     "changelog.entry.achievementLogDetails": "Un clic sur un succès dans le journal affiche sa description et sa récompense.",
     "changelog.entry.queenCostHousingRebalance": "Coûts des reines rééquilibrés : la première reine coûte 1 fourmi et 250 nourriture ; la deuxième, 3 fourmis et 500 nourriture. À partir de la troisième reine, le coût augmente de 2 fourmis et de 2,5 % de nourriture par reine. Les reines occupent désormais 5 places de logement et les collecteurs 3.",
+    "changelog.entry.newResources": "Le bois (W) et les points de recherche (SP) sont ajoutés comme nouvelles ressources sauvegardables.",
 });
