@@ -929,5 +929,6 @@ I18N.register("fr", {
     "changelog.entry.achievementCardsGold": "Les succès débloqués apparaissent désormais dans des cartes sombres complètes bordées d’or.",
     "changelog.entry.cardHintIcons": "Les conseils des cartes affichent désormais un point d’exclamation doré.",
     "changelog.entry.expeditionCards": "Les expéditions de bois et de recherche ont désormais leurs propres descriptions et l’indication « Bientôt disponible ! » ; elles restent désactivées.",
+    "changelog.entry.expeditionButtonLabels": "Tous les boutons d’expédition utilisent le même libellé d’action avec une durée ; l’unité des secondes apparaît en plus petit.",
     "changelog.entry.newResources": "Le bois (W) et les points de recherche (SP) sont ajoutés comme nouvelles ressources sauvegardables.",
 });
