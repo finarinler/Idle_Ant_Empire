@@ -934,6 +934,7 @@ I18N.register("tr", {
     "changelog.entry.queenBatchDisabled": "Birimler ve binalar için denge değişiklikleri yapıldı.",
     "changelog.entry.achievementCardsGold": "Açılan başarımlar artık altın kenarlıklı, tam boyutlu koyu kartlarda gösterilir.",
     "changelog.entry.cardHintIcons": "Kart ipuçlarına artık küçük altın bir ünlem işareti eklendi.",
-    "changelog.entry.newResources": "Odun (W) ve araştırma puanları (SP) hazırlık amacıyla eklendi.",
+    "changelog.entry.newResources": "YENİ KAYNAKLAR! Odun (W) ve araştırma puanları (SP) hazırlık amacıyla uygulandı.",
     "changelog.entry.researchPreparation": "Araştırma hazırlığı uygulandı.",
+    "changelog.entry.expeditionPreparation": "YENİ KEŞİFLER! Odun keşfi ve araştırma keşfi hazırlık amacıyla uygulandı.",
 });
