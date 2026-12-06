@@ -938,4 +938,5 @@ I18N.register("en", {
     "changelog.entry.achievementCardsGold": "Unlocked achievements now appear as full-size dark cards with gold borders.",
     "changelog.entry.cardHintIcons": "Card hints now feature a small gold exclamation mark.",
     "changelog.entry.newResources": "Wood (W) and Research Points (SP) prepared for future use.",
+    "changelog.entry.researchPreparation": "Research preparation implemented.",
 });
