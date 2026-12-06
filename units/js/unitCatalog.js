@@ -17,7 +17,9 @@
         label: { key: "card.stat.totalProduction" },
         value: () =>
         {
-            const total = Economy.computeFlows().unitProduced[id][resource].roundTo(1);
+            const flows = Economy.computeFlows();
+            const unitFlows = flows.unitProduced[id] || {};
+            const total = (unitFlows[resource] || BigNum.ZERO).roundTo(1);
             const abbreviation = resource === "food" ? "F" : "L";
             return `${total.isPositive() ? "+" : ""}${formatRate(total)} [[${abbreviation}]]/s`;
         },
