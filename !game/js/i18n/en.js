@@ -24,7 +24,7 @@ I18N.register("en", {
     "expedition.cardTitle": "Start food expedition",
     "expedition.woodTitle": "Start wood expedition",
     "expedition.researchTitle": "Start research expedition",
-    "expedition.comingSoon": "This expedition will be available soon."
+    "expedition.comingSoon": "This expedition will be available soon.",
     "expedition.cardText": "Your ants explore the surroundings and, with a little luck, bring back valuable food.",
     "expedition.woodText": "Your ants explore the surroundings and, with a little luck, bring back valuable wood.",
     "expedition.researchText": "Your ants explore the surroundings and, with a little luck, bring back valuable research points.",
