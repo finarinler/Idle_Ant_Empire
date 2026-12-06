@@ -22,8 +22,8 @@ I18N.register("de", {
     "expedition.eyebrow": "ERKUNDUNG & BEUTE",
     "expedition.intro": "Schicke deine Ameisen hinaus, sammle Ressourcen und entdecke neue Möglichkeiten für deine Kolonie.",
     "expedition.cardTitle": "Nahrungsexpedition starten",
-    "expedition.woodTitle": "Holzexpedition",
-    "expedition.researchTitle": "Forschungsexpedition",
+    "expedition.woodTitle": "Holzexpedition starten",
+    "expedition.researchTitle": "Forschungsexpedition starten",
     "expedition.comingSoon": "Diese Expedition wird bald verfügbar sein.",
     "expedition.cardText": "Deine Ameisen erkunden die Umgebung und bringen mit etwas Glück wertvolle Nahrung zurück.",
     "expedition.woodText": "Deine Ameisen erkunden die Umgebung und bringen mit etwas Glück wertvolles Holz zurück.",
@@ -149,7 +149,7 @@ I18N.register("de", {
     "category.basisStructures": "Basis-Strukturen",
 
     /* ---------- Expedition ---------- */
-    "expedition.start": "Auf Expedition gehen ({seconds}s)",
+    "expedition.start": "AUF EXPEDITION GEHEN ({seconds}s)",
     "expedition.running": "Auf Expedition",
     "expedition.scoutLockedTitle": "Die Kundschafterin führt Expeditionen automatisch durch.",
 
@@ -928,5 +928,9 @@ I18N.register("de", {
     "changelog.entry.achievementLogGold": "Erfolgsmeldungen im Logbuch werden jetzt in der goldenen Erfolgsfarbe angezeigt.",
     "changelog.entry.achievementLogDetails": "Ein Klick auf einen Erfolg im Logbuch öffnet seine Beschreibung und Belohnung.",
     "changelog.entry.queenCostHousingRebalance": "Königinnenkosten überarbeitet: Die erste Königin kostet 1 Ameise und 250 Nahrung, die zweite 3 Ameisen und 500 Nahrung. Ab der dritten Königin steigen die Kosten jeweils um 2 Ameisen und 2,5 % Nahrung. Königinnen benötigen jetzt 5 Wohnplätze, Pilzsammler 3.",
+    "changelog.entry.queenBatchDisabled": "Mehrfach-Kaufbuttons sind deaktiviert, wenn Ressourcen oder Wohnraum fehlen.",
+    "changelog.entry.achievementCardsGold": "Freigeschaltete Erfolge erscheinen als vollständige dunkle Karten mit goldenem Rahmen.",
+    "changelog.entry.cardHintIcons": "Hinweise unter Karten erhalten ein goldenes Ausrufezeichen.",
+    "changelog.entry.expeditionCards": "Holz- und Forschungsexpeditionen mit eigenen Beschreibungen und „Kommt bald!“-Hinweis ergänzt; beide bleiben deaktiviert.",
     "changelog.entry.newResources": "Holz (W) und Forschungspunkte (SP) als neue, speicherbare Ressourcen ergänzt.",
 });
