@@ -108,7 +108,8 @@ const CardBuilder = (function ()
 
     function getQueenCostTooltip(requestedAmount = 1)
     {
-        let quantity = requestedAmount === "max"
+        const currentQueens = Math.max(0, Number(GameState.resources.queens) || 0);
+        const quantity = requestedAmount === "max"
             ? Math.max(1, Number(Economy.getTrainingBatchOptions("queen").max) || 0)
             : Math.max(1, Math.min(1000, Math.floor(Number(requestedAmount) || 1)));
 
@@ -119,26 +120,20 @@ const CardBuilder = (function ()
             queens: Big(0)
         };
 
-        // Die Königinnenpreise hängen von der bereits vorhandenen Königinnenzahl ab.
-        // Deshalb jede Preisstufe einzeln berechnen und ausschließlich BigNum-Methoden
-        // zum Addieren verwenden. Der Spielstand wird danach exakt wiederhergestellt.
-        const originalQueens = GameState.resources.queens;
-        let calculated = 0;
-        try
+        // Kostenformel aus queen.js nachbilden, ohne den Spielstand zu verändern.
+        // Die Königinnenpreise steigen abhängig von der Anzahl bereits vorhandener Königinnen.
+        for (let index = 0; index < quantity; index++)
         {
-            for (; calculated < quantity; calculated++)
-            {
-                const cost = Economy.getRecruitCost("queen") || {};
-                ["ants", "food", "larvae", "queens"].forEach(key =>
-                {
-                    totals[key] = totals[key].add(Big(cost[key] || 0));
-                });
-                GameState.resources.queens = originalQueens.add(calculated + 1);
-            }
-        }
-        finally
-        {
-            GameState.resources.queens = originalQueens;
+            const queenNumber = currentQueens + index;
+            const antCost = queenNumber === 0 ? 1
+                : queenNumber === 1 ? 3
+                    : (2 * queenNumber) + 1;
+            const foodCost = queenNumber === 0 ? Big(250)
+                : queenNumber === 1 ? Big(500)
+                    : Big(500).mul(Big(1.025).pow(queenNumber - 1));
+
+            totals.ants = totals.ants.add(Big(antCost));
+            totals.food = totals.food.add(foodCost);
         }
 
         const names = {
