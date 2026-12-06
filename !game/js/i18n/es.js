@@ -910,3 +910,9 @@ I18N.register("es", {
     "status.unit.batchCompleted": "Se han entrenado {count}× {unit}.",
     "status.build.batchCompleted": "Se han construido {count}× {structure}."
 });
+
+/* ---------- alpha-v0.00.007e ---------- */
+I18N.register("es", {
+    "tooltip.preview.quantity": "Cantidad: {quantity}×",
+    "changelog.entry.maxPreviewQuantity": "Las vistas previas de MAX ahora siempre muestran cuántas unidades se entrenarán o cuántos edificios se construirán, incluso si la producción no cambia."
+});
