@@ -157,7 +157,7 @@ function unlockAchievement(definition)
         updateResearchButtonVisibility();
     }
 
-    const params = { title: { key: getAchievementTitleKey(definition.id) } };
+    const params = { achievementId: definition.id, title: { key: getAchievementTitleKey(definition.id) } };
 
     // updateStatus schreibt den Erfolg bereits ins Logbuch.
     updateStatus("status.achievementUnlocked", "achievement", false, params);
