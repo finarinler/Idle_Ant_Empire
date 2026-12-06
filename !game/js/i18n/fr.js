@@ -939,3 +939,11 @@ I18N.register("fr", {
     "changelog.entry.researchPreparation": "NOUVELLE FONCTIONNALITÉ ! Les préparatifs de recherche sont implémentés.",
     "changelog.entry.expeditionPreparation": "NOUVELLES EXPÉDITIONS ! L’expédition de bois et l’expédition de recherche sont intégrées à titre préparatoire.",
 });
+
+
+/* ---------- Research action button ---------- */
+I18N.register("fr", {
+    "research.startButton": "Lancer la recherche",
+    "research.startTooltip": "Bientôt disponible !",
+    "research.startAriaLabel": "Lancer la recherche – Bientôt disponible !"
+});
