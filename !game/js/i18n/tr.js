@@ -624,6 +624,8 @@ I18N.register("tr", {
     "status.build.queued": "{count}× {structure} inşaat kuyruğuna eklendi.",
     "category.eliteStructures": "Seçkin Yapılar",
     "category.structureUpgrades": "Yapı Yükseltmeleri",
+    "category.researchStructures": "Araştırma Yapıları",
+    "category.researchUnits": "Araştırma Birimleri",
     "card.type.structureUpgrade": "Yapı Yükseltmesi",
     "changelog.entry.batchTraining": "Tüm birim türleri için toplu eğitim kuyrukları eklendi.",
     "changelog.entry.batchConstruction": "Binalar için toplu inşaat kuyrukları eklendi.",
