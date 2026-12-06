@@ -160,7 +160,7 @@ function unlockAchievement(definition)
     const params = { title: { key: getAchievementTitleKey(definition.id) } };
 
     // updateStatus schreibt den Erfolg bereits ins Logbuch.
-    updateStatus("status.achievementUnlocked", "success", false, params);
+    updateStatus("status.achievementUnlocked", "achievement", false, params);
     triggerTrophy();
     triggerFlash();
     triggerConfetti(1000);
