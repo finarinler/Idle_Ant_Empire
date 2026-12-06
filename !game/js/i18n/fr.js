@@ -930,5 +930,6 @@ I18N.register("fr", {
     "changelog.entry.cardHintIcons": "Les conseils des cartes affichent désormais un point d’exclamation doré.",
     "changelog.entry.expeditionCards": "Les expéditions de bois et de recherche ont désormais leurs propres descriptions et l’indication « Bientôt disponible ! » ; elles restent désactivées.",
     "changelog.entry.expeditionButtonLabels": "Tous les boutons d’expédition utilisent le même libellé d’action avec une durée ; l’unité des secondes apparaît en plus petit.",
+    "changelog.entry.queenBatchAffordability": "Les boutons d’achat multiple de reines vérifient directement les ressources et le logement et sont clairement désactivés si l’achat est impossible.",
     "changelog.entry.newResources": "Le bois (W) et les points de recherche (SP) sont ajoutés comme ressources sauvegardables avec leurs propres affichages de stock et de production.",
 });
