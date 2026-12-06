@@ -503,6 +503,7 @@ I18N.register("it", {
     "changelog.release": "Versione attuale",
     "changelog.group.unitsTraining": "Unità e addestramento",
     "changelog.group.achievements": "Obiettivi e ricompense",
+    "changelog.group.new": "NOVITÀ",
     "changelog.group.balance": "Bilanciamento ed economia",
     "changelog.group.navigation": "Navigazione",
     "changelog.group.community": "Comunità",
@@ -935,6 +936,6 @@ I18N.register("it", {
     "changelog.entry.achievementCardsGold": "Gli obiettivi sbloccati ora appaiono come schede scure complete con bordi dorati.",
     "changelog.entry.cardHintIcons": "Gli avvisi sulle schede ora includono un punto esclamativo dorato.",
     "changelog.entry.newResources": "NUOVE RISORSE! Il legno (W) e i punti ricerca (SP) sono stati implementati in via preliminare.",
-    "changelog.entry.researchPreparation": "Preparazione della ricerca implementata.",
+    "changelog.entry.researchPreparation": "NUOVA FUNZIONALITÀ! Preparativi per la ricerca implementati.",
     "changelog.entry.expeditionPreparation": "NUOVE SPEDIZIONI! La spedizione di legno e la spedizione di ricerca sono state implementate in via preliminare.",
 });
