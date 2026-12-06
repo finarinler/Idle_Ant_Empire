@@ -203,3 +203,26 @@
     background: rgba(224, 177, 99, .32);
     box-shadow: inset -2px 0 5px rgba(0, 0, 0, .28);
 }
+
+
+/* Hinweise auf Karten deutlicher kennzeichnen. */
+.iae-card-hint:not(:empty) {
+    display: flex;
+    align-items: flex-start;
+    gap: 7px;
+}
+.iae-card-hint:not(:empty)::before {
+    content: "!";
+    display: inline-grid;
+    flex: 0 0 15px;
+    width: 15px;
+    height: 15px;
+    place-items: center;
+    margin-top: 1px;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    color: var(--research-gold-bright);
+    font-size: .65rem;
+    font-weight: 900;
+    line-height: 1;
+}
