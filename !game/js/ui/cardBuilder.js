@@ -452,45 +452,6 @@ const CardBuilder = (function ()
             nodes.card.style.display = entry.visible() ? "" : "none";
         }
 
-        if (nodes.count)
-        {
-            setText(nodes.count, entry.count.value);
-
-            const max = entry.count.max === undefined ? "" : toText(entry.count.max);
-            setText(nodes.countMax, max === "" ? "" : ` / ${max}`);
-        }
-
-        orderedStats(entry.stats).forEach((stat, index) =>
-        {
-            setText(nodes.stats[index].label, stat.label);
-            setText(nodes.stats[index].value, stat.value);
-
-            // Positive Effekte bleiben grün; negative Werte werden als Warnung markiert.
-            // Explizit positive Boni (z. B. Zeitersparnis mit Minuszeichen) behalten Vorrang.
-            const valueText = nodes.stats[index].value.textContent.trim();
-            const isNegative = !stat.tone && /^[−-]/.test(valueText);
-            nodes.stats[index].row.classList.toggle("tone-positive", stat.tone === "positive");
-            nodes.stats[index].row.classList.toggle("tone-negative", isNegative);
-        });
-
-        setText(nodes.costLabel, entry.costLabel || { key: "card.label.cost" });
-
-        const cost = resolve(entry.cost);
-
-        if (cost && cost.values)
-        {
-            renderCostLine(nodes.cost, cost.values, cost.order);
-        }
-        else
-        {
-            nodes.cost.removeAttribute("data-cost-signature");
-            setText(nodes.cost, cost);
-        }
-
-        // Bei dauerhaft ausgeschöpften Karten sind Kosten und Fortschritt nicht mehr relevant.
-        const limitReached = state === "max" || state === "built" || (typeof entry.limitReached === "function" && entry.limitReached());
-        nodes.costBlock.hidden = limitReached;
-
         const action = entry.action || {};
         let label = action.label;
 
@@ -535,6 +496,45 @@ const CardBuilder = (function ()
             setActionLabel(nodes.buttonLabel, label);
         }
         nodes.button.disabled = state !== "available";
+
+        if (nodes.count)
+        {
+            setText(nodes.count, entry.count.value);
+
+            const max = entry.count.max === undefined ? "" : toText(entry.count.max);
+            setText(nodes.countMax, max === "" ? "" : ` / ${max}`);
+        }
+
+        orderedStats(entry.stats).forEach((stat, index) =>
+        {
+            setText(nodes.stats[index].label, stat.label);
+            setText(nodes.stats[index].value, stat.value);
+
+            // Positive Effekte bleiben grün; negative Werte werden als Warnung markiert.
+            // Explizit positive Boni (z. B. Zeitersparnis mit Minuszeichen) behalten Vorrang.
+            const valueText = nodes.stats[index].value.textContent.trim();
+            const isNegative = !stat.tone && /^[−-]/.test(valueText);
+            nodes.stats[index].row.classList.toggle("tone-positive", stat.tone === "positive");
+            nodes.stats[index].row.classList.toggle("tone-negative", isNegative);
+        });
+
+        setText(nodes.costLabel, entry.costLabel || { key: "card.label.cost" });
+
+        const cost = resolve(entry.cost);
+
+        if (cost && cost.values)
+        {
+            renderCostLine(nodes.cost, cost.values, cost.order);
+        }
+        else
+        {
+            nodes.cost.removeAttribute("data-cost-signature");
+            setText(nodes.cost, cost);
+        }
+
+        // Bei dauerhaft ausgeschöpften Karten sind Kosten und Fortschritt nicht mehr relevant.
+        const limitReached = state === "max" || state === "built" || (typeof entry.limitReached === "function" && entry.limitReached());
+        nodes.costBlock.hidden = limitReached;
 
         if (nodes.toggleButton)
         {
