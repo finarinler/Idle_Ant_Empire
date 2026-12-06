@@ -281,3 +281,18 @@
     cursor: not-allowed !important;
 }
 .iae-card-batch-wrap.is-disabled { cursor: not-allowed !important; }
+
+
+/* Königinnen-Hauptbutton: Wrapper hält Vorschau und Verbot-Cursor auch bei disabled aktiv. */
+.iae-card-main-action-wrap {
+    display: block;
+    width: 100%;
+    min-width: 0;
+}
+.iae-card-main-action-wrap.is-disabled {
+    cursor: not-allowed;
+}
+.iae-card-main-action-wrap.is-disabled > .iae-card-action {
+    pointer-events: none;
+    cursor: not-allowed;
+}
