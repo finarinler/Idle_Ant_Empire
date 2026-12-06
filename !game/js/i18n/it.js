@@ -921,15 +921,15 @@ I18N.register("it", {
 /* ---------- alpha-v0.00.007e ---------- */
 I18N.register("it", {
     "tooltip.preview.quantity": "Quantità: {quantity}×",
-    "changelog.entry.maxPreviewQuantity": "Le anteprime MAX mostrano sempre quante unità verranno addestrate o quanti edifici costruiti, anche quando la produzione non cambia.",
+    "changelog.entry.maxPreviewQuantity": "Corretti diversi errori di visualizzazione.",
     "changelog.entry.achievementLogGold": "Le notifiche degli obiettivi nel registro ora usano il colore dorato degli obiettivi.",
     "changelog.entry.achievementLogDetails": "Facendo clic su un obiettivo nel registro si apre una finestra centrata con descrizione e ricompensa.",
     "changelog.entry.queenCostHousingRebalance": "Costi delle regine riequilibrati: la prima regina costa 1 formica e 250 cibo; la seconda 3 formiche e 500 cibo. Dalla terza regina in poi, il costo aumenta di 2 formiche e del 2,5% di cibo per regina. Le regine ora occupano 5 posti abitativi e i raccoglitori 3.",
-    "changelog.entry.queenBatchDisabled": "I pulsanti per gli acquisti multipli sono disattivati se mancano risorse o spazio abitativo.",
+    "changelog.entry.queenBatchDisabled": "Modifiche al bilanciamento di unità ed edifici.",
     "changelog.entry.achievementCardsGold": "Gli obiettivi sbloccati ora appaiono come schede scure complete con bordi dorati.",
     "changelog.entry.cardHintIcons": "Gli avvisi sulle schede ora includono un punto esclamativo dorato.",
     "changelog.entry.expeditionCards": "Aggiunte descrizioni dedicate alle spedizioni di legno e ricerca e l’avviso «In arrivo!»; entrambe restano disattivate.",
     "changelog.entry.expeditionButtonLabels": "Tutti i pulsanti delle spedizioni usano la stessa etichetta d’azione con durata; l’unità dei secondi è visualizzata in piccolo.",
     "changelog.entry.queenBatchAffordability": "I pulsanti per l’acquisto multiplo delle regine verificano direttamente risorse e alloggi e vengono disattivati chiaramente se l’acquisto non è possibile.",
-    "changelog.entry.newResources": "Legno (W) e punti ricerca (SP) aggiunti come risorse salvabili con indicatori dedicati per quantità e produzione.",
+    "changelog.entry.newResources": "Legno (W) e punti ricerca (SP) integrati in via preliminare.",
 });
