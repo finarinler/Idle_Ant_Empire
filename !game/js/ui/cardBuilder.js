@@ -106,56 +106,6 @@ const CardBuilder = (function ()
         I18N.renderInto(node, text);
     }
 
-    function getQueenCostTooltip(requestedAmount = 1)
-    {
-        const currentQueens = Math.max(0, Number(GameState.resources.queens) || 0);
-        const quantity = requestedAmount === "max"
-            ? Math.max(1, Number(Economy.getTrainingBatchOptions("queen").max) || 0)
-            : Math.max(1, Math.min(1000, Math.floor(Number(requestedAmount) || 1)));
-
-        const totals = {
-            ants: Big(0),
-            food: Big(0),
-            larvae: Big(0),
-            queens: Big(0)
-        };
-
-        // Kostenformel aus queen.js nachbilden, ohne den Spielstand zu verändern.
-        // Die Königinnenpreise steigen abhängig von der Anzahl bereits vorhandener Königinnen.
-        for (let index = 0; index < quantity; index++)
-        {
-            const queenNumber = currentQueens + index;
-            const antCost = queenNumber === 0 ? 1
-                : queenNumber === 1 ? 3
-                    : (2 * queenNumber) + 1;
-            const foodCost = queenNumber === 0 ? Big(250)
-                : queenNumber === 1 ? Big(500)
-                    : Big(500).mul(Big(1.025).pow(queenNumber - 1));
-
-            totals.ants = totals.ants.add(Big(antCost));
-            totals.food = totals.food.add(foodCost);
-        }
-
-        const names = {
-            ants: I18N.t("tooltip.preview.ants"),
-            food: I18N.t("resource.food"),
-            larvae: I18N.t("resource.larvae"),
-            queens: I18N.t("tooltip.preview.queens")
-        };
-        const parts = Object.keys(names).map(key =>
-        {
-            const value = totals[key];
-            return value.isPositive()
-                ? formatCostNumber(value) + " " + names[key]
-                : "";
-        }).filter(Boolean);
-
-        const quantityLabel = quantity > 1
-            ? " (" + formatGameNumber(quantity) + " Königinnen)"
-            : " (1 Königin)";
-        return I18N.t("tooltip.preview.expectedCosts") + quantityLabel + ": "
-            + (parts.length ? parts.join(" + ") : "–");
-    }
 
     // Aktionslabels enthalten nur Klartext/Übersetzungen. Direktes textContent
     // verhindert, dass die Labels durch die allgemeine Rich-Text-Auflösung leer bleiben.
@@ -483,7 +433,7 @@ const CardBuilder = (function ()
         if (entry.action && entry.action.preview)
         {
             nodes.button.dataset.previewQuantity = "1";
-            if (entry.id === "queen") { nodes.button.title = getQueenCostTooltip(1); }
+            if (entry.id === "queen") { nodes.button.title = "Königinnenkosten"; }
             nodes.button.addEventListener("mouseenter", event => showPreview(entry, nodes, 1, event));
             nodes.button.addEventListener("focus", () => showPreview(entry, nodes, 1));
             nodes.button.addEventListener("blur", () => hidePreview(nodes));
@@ -507,7 +457,7 @@ const CardBuilder = (function ()
                 buttonLabel.textContent = label;
                 if (entry.id === "queen")
                 {
-                    button.title = getQueenCostTooltip(label === "10" ? 10 : label === "25" ? 25 : "max");
+                    button.title = "Königinnenkosten";
                     button.setAttribute("aria-label", label + ": " + button.title);
                 }
                 create("span", "iae-card-action-glyph", button, { "aria-hidden": "true" });
