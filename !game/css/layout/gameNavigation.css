@@ -691,3 +691,14 @@
     .game-shell { --mobile-nav-width: 240px; gap: 8px; }
     .game-navigation { border-radius: 10px; }
 }
+
+
+/* Zusätzliche Expeditionsarten: gleicher Kartenstil, vorerst deaktiviert */
+.expedition-page-view .expedition-action-card { width: 100%; }
+.expedition-page-view .expedition-coming-soon .btn-progress { filter: grayscale(.55); opacity: .58; cursor: not-allowed; }
+.expedition-page-view .expedition-coming-soon .btn-progress:disabled { pointer-events: none; }
+@media (max-width: 760px) {
+    .expedition-page-view .expedition-action-card { align-items: stretch; flex-direction: column; gap: 16px; }
+    .expedition-page-view #expedition-btn,
+    .expedition-page-view .expedition-coming-soon .btn-progress { flex: 1 1 auto; width: 100%; }
+}
