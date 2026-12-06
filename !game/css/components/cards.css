@@ -246,6 +246,8 @@
     min-width: 0;
     cursor: help;
 }
+.iae-card-batch-wrap.is-disabled { cursor: not-allowed; }
+.iae-card-batch-wrap.is-disabled .iae-card-batch-btn { pointer-events: none; }
 .iae-card-batch-wrap .iae-card-batch-btn { width: 100%; }
 .iae-card-batch-wrap:focus-visible {
     outline: 2px solid var(--research-gold-bright);
