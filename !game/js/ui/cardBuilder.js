@@ -411,15 +411,15 @@ const CardBuilder = (function ()
             nodes.stepperInc.addEventListener("click", () => entry.stepper.inc());
         }
 
-        const mainActionParent = entry.id === "queen"
+        const mainActionParent = entry.action && entry.action.preview
             ? create("span", "iae-card-main-action-wrap", card, {
                 tabindex: "0",
                 role: "group",
-                "aria-label": I18N.t("unit.queen.name")
+                "aria-label": toText(entry.name)
             })
             : card;
         nodes.button = create("button", "iae-card-action", mainActionParent, { type: "button", id: `buy-${entry.id}-btn` });
-        if (entry.id === "queen") { nodes.mainActionWrap = mainActionParent; }
+        if (mainActionParent !== card) { nodes.mainActionWrap = mainActionParent; }
         nodes.buttonProgress = create("div", "iae-card-action-progress", nodes.button, { "aria-hidden": "true" });
         nodes.buttonLabel = create("span", "iae-card-action-label", nodes.button);
         create("span", "iae-card-action-glyph", nodes.button, { "aria-hidden": "true" });
@@ -436,7 +436,7 @@ const CardBuilder = (function ()
             create("span", "iae-card-action-glyph", nodes.toggleButton, { "aria-hidden": "true" });
             nodes.toggleButton.addEventListener("click", () => entry.toggleAction.run());
             // Brut-Expertin: An/Aus-Schalter oberhalb des Ausbildungsbuttons platzieren.
-            card.insertBefore(nodes.toggleButton, nodes.button);
+            card.insertBefore(nodes.toggleButton, nodes.mainActionWrap || nodes.button);
         }
         if (entry.action && entry.action.preview)
         {
@@ -631,12 +631,24 @@ const CardBuilder = (function ()
             let canUse = false;
             try
             {
-                    // Dieselbe gemeinsame Batch-Prüfung für Ameisen, Königinnen
-                // und alle anderen Einheiten: Status plus bezahlbare Menge.
-                options = entry.action.batchOptions();
-                // Während einer laufenden Ausbildung sind weitere Aufträge erlaubt,
-                // sofern Economy.getTrainingBatchOptions sie tatsächlich freigibt.
+                    options = entry.action.batchOptions();
                 canUse = state === "available" || state === "training";
+
+                if (entry.action.preview && entry.action.preview.kind === "unit")
+                {
+                    const unitId = entry.action.preview.id;
+                    const unitDef = UnitRegistry.get(unitId);
+                    const hasHousing = !unitDef.housing || Economy.getHousingFree().gte(unitDef.housing);
+                    const canAffordNext = Economy.canAfford(Economy.getRecruitCost(unitId));
+                    const activeTraining = GameState.economy.trainings
+                        && GameState.economy.trainings[unitId]
+                        && Number(GameState.economy.trainings[unitId].remaining) > 0;
+
+                    const batchMax = Math.max(0, Math.floor(Number(options.max) || 0));
+                    const canStart = state === "available" && hasHousing && canAffordNext;
+                    const canQueue = state === "training" && Boolean(activeTraining) && batchMax > 0;
+                    canUse = (canStart || canQueue) && batchMax > 0;
+                }
             }
             catch (error)
             {
@@ -648,9 +660,10 @@ const CardBuilder = (function ()
             nodes.batchButtons["10"].hidden = limitReached;
             nodes.batchButtons["25"].hidden = limitReached;
             nodes.batchButtons.MAX.hidden = limitReached;
-            nodes.batchButtons["10"].disabled = !canUse || options.ten !== true;
-            nodes.batchButtons["25"].disabled = !canUse || options.twentyFive !== true;
-            nodes.batchButtons.MAX.disabled = !canUse || !(Number(options.max) >= 1);
+            const availableBatchCount = Math.max(0, Math.floor(Number(options.max) || 0));
+            nodes.batchButtons["10"].disabled = !canUse || availableBatchCount < 10 || options.ten !== true;
+            nodes.batchButtons["25"].disabled = !canUse || availableBatchCount < 25 || options.twentyFive !== true;
+            nodes.batchButtons.MAX.disabled = !canUse || availableBatchCount < 1;
             ["10", "25", "MAX"].forEach(key =>
             {
                 const button = nodes.batchButtons[key];
