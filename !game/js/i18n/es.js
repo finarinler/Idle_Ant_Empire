@@ -22,8 +22,8 @@ I18N.register("es", {
     "expedition.eyebrow": "EXPLORACIÓN Y BOTÍN",
     "expedition.intro": "Envía a tus hormigas, reúne recursos y descubre nuevas posibilidades para tu colonia.",
     "expedition.cardTitle": "Iniciar expedición de comida",
-    "expedition.woodTitle": "Expedición de madera",
-    "expedition.researchTitle": "Expedición de investigación",
+    "expedition.woodTitle": "Iniciar expedición de madera",
+    "expedition.researchTitle": "Iniciar expedición de investigación",
     "expedition.comingSoon": "Esta expedición estará disponible pronto."
     "expedition.cardText": "Tus hormigas exploran los alrededores y, con algo de suerte, traen comida valiosa.",
     "expedition.woodText": "Tus hormigas exploran los alrededores y, con algo de suerte, traen madera valiosa.",
@@ -149,7 +149,7 @@ I18N.register("es", {
     "category.basisStructures": "Estructuras básicas",
 
     /* ---------- Expedición ---------- */
-    "expedition.start": "Salir de expedición ({seconds} s)",
+    "expedition.start": "SALIR DE EXPEDICIÓN ({seconds} s)",
     "expedition.running": "De expedición",
     "expedition.scoutLockedTitle": "La exploradora realiza las expediciones automáticamente.",
 
@@ -925,5 +925,9 @@ I18N.register("es", {
     "changelog.entry.achievementLogGold": "Los avisos de logros del registro ahora se muestran en el color dorado de los logros.",
     "changelog.entry.achievementLogDetails": "Al hacer clic en un logro del registro, se muestran su descripción y recompensa.",
     "changelog.entry.queenCostHousingRebalance": "Costes de las reinas reajustados: la primera reina cuesta 1 hormiga y 250 de comida; la segunda, 3 hormigas y 500 de comida. A partir de la tercera, el coste aumenta en 2 hormigas y un 2,5 % de comida por reina. Las reinas ocupan ahora 5 espacios de vivienda y los recolectores 3.",
+    "changelog.entry.queenBatchDisabled": "Los botones de compra múltiple se desactivan si faltan recursos o espacio de alojamiento.",
+    "changelog.entry.achievementCardsGold": "Los logros desbloqueados aparecen como tarjetas oscuras completas con bordes dorados.",
+    "changelog.entry.cardHintIcons": "Los avisos de las tarjetas ahora incluyen un signo de exclamación dorado.",
+    "changelog.entry.expeditionCards": "Se añadieron descripciones propias para las expediciones de madera e investigación y el aviso «¡Próximamente!»; ambas siguen desactivadas.",
     "changelog.entry.newResources": "Se añaden madera (W) y puntos de investigación (SP) como nuevos recursos guardables.",
 });
