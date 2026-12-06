@@ -226,3 +226,14 @@
     font-weight: 900;
     line-height: 1;
 }
+
+/* Deaktivierte Mehrkauf-Buttons klar als nicht verfügbar kennzeichnen. */
+.iae-card-batch-btn:disabled {
+    opacity: .72;
+    filter: grayscale(1);
+    border-color: #3a3834;
+    background: linear-gradient(135deg, #343330, #242321);
+    color: #88847c;
+    box-shadow: none;
+    cursor: not-allowed;
+}
