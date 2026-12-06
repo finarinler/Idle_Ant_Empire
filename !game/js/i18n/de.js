@@ -932,5 +932,6 @@ I18N.register("de", {
     "changelog.entry.achievementCardsGold": "Freigeschaltete Erfolge erscheinen als vollständige dunkle Karten mit goldenem Rahmen.",
     "changelog.entry.cardHintIcons": "Hinweise unter Karten erhalten ein goldenes Ausrufezeichen.",
     "changelog.entry.expeditionCards": "Holz- und Forschungsexpeditionen mit eigenen Beschreibungen und „Kommt bald!“-Hinweis ergänzt; beide bleiben deaktiviert.",
+    "changelog.entry.expeditionButtonLabels": "Alle Expeditionsbuttons verwenden dieselbe Aktionsbeschriftung mit Zeitangabe; das Sekundenkürzel ist kleiner dargestellt.",
     "changelog.entry.newResources": "Holz (W) und Forschungspunkte (SP) als neue, speicherbare Ressourcen ergänzt.",
 });
