@@ -503,6 +503,7 @@ I18N.register("tr", {
     "changelog.release": "Mevcut sürüm",
     "changelog.group.unitsTraining": "Birimler ve eğitim",
     "changelog.group.achievements": "Başarımlar ve ödüller",
+    "changelog.group.new": "YENİ",
     "changelog.group.balance": "Oyun dengesi ve ekonomi",
     "changelog.group.navigation": "Gezinme",
     "changelog.group.community": "Topluluk",
@@ -935,6 +936,6 @@ I18N.register("tr", {
     "changelog.entry.achievementCardsGold": "Açılan başarımlar artık altın kenarlıklı, tam boyutlu koyu kartlarda gösterilir.",
     "changelog.entry.cardHintIcons": "Kart ipuçlarına artık küçük altın bir ünlem işareti eklendi.",
     "changelog.entry.newResources": "YENİ KAYNAKLAR! Odun (W) ve araştırma puanları (SP) hazırlık amacıyla uygulandı.",
-    "changelog.entry.researchPreparation": "Araştırma hazırlığı uygulandı.",
+    "changelog.entry.researchPreparation": "YENİ ÖZELLİK! Araştırma hazırlıkları uygulandı.",
     "changelog.entry.expeditionPreparation": "YENİ KEŞİFLER! Odun keşfi ve araştırma keşfi hazırlık amacıyla uygulandı.",
 });
