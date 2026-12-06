@@ -106,32 +106,39 @@ const CardBuilder = (function ()
         I18N.renderInto(node, text);
     }
 
-    function getQueenCostTooltip(quantity = 1)
+    function getQueenCostTooltip(requestedAmount = 1)
     {
-        const requested = Math.max(1, Math.min(1000, Math.floor(Number(quantity) || 1)));
-        let costs = null;
-        let actualQuantity = requested;
+        let quantity = requestedAmount === "max"
+            ? Math.max(1, Number(Economy.getTrainingBatchOptions("queen").max) || 0)
+            : Math.max(1, Math.min(1000, Math.floor(Number(requestedAmount) || 1)));
 
+        const totals = {
+            ants: Big(0),
+            food: Big(0),
+            larvae: Big(0),
+            queens: Big(0)
+        };
+
+        // Die Königinnenpreise hängen von der bereits vorhandenen Königinnenzahl ab.
+        // Deshalb jede Preisstufe einzeln berechnen und ausschließlich BigNum-Methoden
+        // zum Addieren verwenden. Der Spielstand wird danach exakt wiederhergestellt.
+        const originalQueens = GameState.resources.queens;
+        let calculated = 0;
         try
         {
-            const preview = Economy.getActionPreview("unit", "queen", requested);
-            if (preview && preview.costs)
+            for (; calculated < quantity; calculated++)
             {
-                costs = preview.costs;
-                actualQuantity = Number(preview.quantity) || requested;
+                const cost = Economy.getRecruitCost("queen") || {};
+                ["ants", "food", "larvae", "queens"].forEach(key =>
+                {
+                    totals[key] = totals[key].add(Big(cost[key] || 0));
+                });
+                GameState.resources.queens = originalQueens.add(calculated + 1);
             }
         }
-        catch (error)
+        finally
         {
-            console.warn("[CardBuilder] Königinnen-Kostenvorschau nicht verfügbar:", error);
-        }
-
-        if (!costs)
-        {
-            const nextCost = Economy.getRecruitCost("queen") || {};
-            costs = Object.fromEntries(["ants", "food", "larvae", "queens"].map(key =>
-                [key, Big(nextCost[key] || 0)]));
-            actualQuantity = 1;
+            GameState.resources.queens = originalQueens;
         }
 
         const names = {
@@ -142,14 +149,14 @@ const CardBuilder = (function ()
         };
         const parts = Object.keys(names).map(key =>
         {
-            const value = costs[key];
-            return value && Big(value).isPositive()
+            const value = totals[key];
+            return value.isPositive()
                 ? formatCostNumber(value) + " " + names[key]
                 : "";
         }).filter(Boolean);
 
-        const quantityLabel = actualQuantity > 1
-            ? " (" + formatGameNumber(actualQuantity) + " Königinnen)"
+        const quantityLabel = quantity > 1
+            ? " (" + formatGameNumber(quantity) + " Königinnen)"
             : " (1 Königin)";
         return I18N.t("tooltip.preview.expectedCosts") + quantityLabel + ": "
             + (parts.length ? parts.join(" + ") : "–");
@@ -505,7 +512,7 @@ const CardBuilder = (function ()
                 buttonLabel.textContent = label;
                 if (entry.id === "queen")
                 {
-                    button.title = getQueenCostTooltip(label === "10" ? 10 : label === "25" ? 25 : 1);
+                    button.title = getQueenCostTooltip(label === "10" ? 10 : label === "25" ? 25 : "max");
                     button.setAttribute("aria-label", label + ": " + button.title);
                 }
                 create("span", "iae-card-action-glyph", button, { "aria-hidden": "true" });
