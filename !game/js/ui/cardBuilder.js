@@ -626,12 +626,21 @@ const CardBuilder = (function ()
             canUse = state === "available" || state === "training";
             if (entry.id === "queen")
             {
+                // Sicherheitskopplung an den Einzelkauf: Ist der Königinnen-
+                // Einzelkauf gesperrt, dürfen 10/25/MAX nicht freigegeben werden.
+                // Ausnahme nur bei tatsächlich laufender Königinnen-Ausbildung,
+                // weil dann weitere Aufträge in die Warteschlange dürfen.
+                const queenTrainingActive = Boolean(
+                    GameState.economy.trainings && GameState.economy.trainings.queen
+                );
+                const queenSinglePurchaseAllowed = state === "available" && !nodes.button.disabled;
+                const queenQueuePurchaseAllowed = state === "training" && queenTrainingActive;
                 options = {
                     ten: options.ten === true,
                     twentyFive: options.twentyFive === true,
                     max: Math.max(0, Math.floor(Number(options.max) || 0))
                 };
-                canUse = canUse && options.max > 0;
+                canUse = (queenSinglePurchaseAllowed || queenQueuePurchaseAllowed) && options.max > 0;
             }
             }
             catch (error)
