@@ -933,5 +933,6 @@ I18N.register("de", {
     "changelog.entry.cardHintIcons": "Hinweise unter Karten erhalten ein goldenes Ausrufezeichen.",
     "changelog.entry.expeditionCards": "Holz- und Forschungsexpeditionen mit eigenen Beschreibungen und „Kommt bald!“-Hinweis ergänzt; beide bleiben deaktiviert.",
     "changelog.entry.expeditionButtonLabels": "Alle Expeditionsbuttons verwenden dieselbe Aktionsbeschriftung mit Zeitangabe; das Sekundenkürzel ist kleiner dargestellt.",
+    "changelog.entry.queenBatchAffordability": "Königinnen-Mehrkaufbuttons prüfen Ressourcen und Wohnraum zusätzlich direkt und sind bei fehlender Bezahlbarkeit eindeutig deaktiviert.",
     "changelog.entry.newResources": "Holz (W) und Forschungspunkte (SP) als speicherbare Ressourcen mit eigenen Bestands- und Produktionsanzeigen ergänzt.",
 });
