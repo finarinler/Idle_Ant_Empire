@@ -25,7 +25,9 @@ I18N.register("es", {
     "expedition.woodTitle": "Expedición de madera",
     "expedition.researchTitle": "Expedición de investigación",
     "expedition.comingSoon": "Esta expedición estará disponible pronto."
-    "expedition.cardText": "Tus hormigas exploran los alrededores y, con algo de suerte, traen valiosos hallazgos.",
+    "expedition.cardText": "Tus hormigas exploran los alrededores y, con algo de suerte, traen comida valiosa.",
+    "expedition.woodText": "Tus hormigas exploran los alrededores y, con algo de suerte, traen madera valiosa.",
+    "expedition.researchText": "Tus hormigas exploran los alrededores y, con algo de suerte, traen valiosos puntos de investigación.",
     "military.eyebrow": "DEFENSA DE LA COLONIA",
     "military.intro": "Organiza tu defensa y prepara a tu colonia para los peligros venideros.",
     "military.eliteSoldiers": "Soldados de élite",
