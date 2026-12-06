@@ -19,5 +19,5 @@
    perfekte Synchronisierung aller Browser ist bei einer statischen Seite nicht möglich.
 */
 window.IDLE_ANT_MAINTENANCE_STATE = "OFF";
-window.IDLE_ANT_MAINTENANCE_END_AT = "2026-12-06T19:45:00Z"; // nur bei COUNTDOWN relevant (UTC)
+window.IDLE_ANT_MAINTENANCE_END_AT = "2026-12-06T18:45:00Z"; // nur bei COUNTDOWN relevant (UTC)
 window.IDLE_ANT_MAINTENANCE_MODE = false; // Legacy: true = sofortige Wartung (nur ohne STATE)
