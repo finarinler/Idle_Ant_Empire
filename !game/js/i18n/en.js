@@ -913,3 +913,9 @@ I18N.register("en", {
     "status.unit.batchCompleted": "{count}× {unit} have finished training.",
     "status.build.batchCompleted": "{count}× {structure} have been constructed."
 });
+
+/* ---------- alpha-v0.00.007e ---------- */
+I18N.register("en", {
+    "tooltip.preview.quantity": "Quantity: {quantity}×",
+    "changelog.entry.maxPreviewQuantity": "MAX previews now always show how many units will be trained or buildings constructed, even when production does not change."
+});
