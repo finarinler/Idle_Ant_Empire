@@ -16,6 +16,7 @@ const DOM_IDS = {
     larvaeMax: "larvae-max",
     larvaeRate: "larvae-rate",
     woodCount: "wood-count",
+    woodMax: "wood-max",
     researchPointsCount: "research-points-count",
 
     // Expedition
