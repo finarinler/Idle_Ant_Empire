@@ -921,15 +921,15 @@ I18N.register("tr", {
 /* ---------- alpha-v0.00.007e ---------- */
 I18N.register("tr", {
     "tooltip.preview.quantity": "Miktar: {quantity}×",
-    "changelog.entry.maxPreviewQuantity": "MAX önizlemeleri, üretim değişmese bile kaç birimin eğitileceğini veya kaç binanın inşa edileceğini artık her zaman gösterir.",
+    "changelog.entry.maxPreviewQuantity": "Çeşitli görüntüleme hataları giderildi.",
     "changelog.entry.achievementLogGold": "Günlükteki başarı bildirimleri artık altın başarı renginde gösteriliyor.",
     "changelog.entry.achievementLogDetails": "Günlükte bir başarıya tıklandığında açıklaması ve ödülü ortalanmış bir pencerede açılır.",
     "changelog.entry.queenCostHousingRebalance": "Kraliçe maliyetleri yeniden dengelendi: İlk kraliçe 1 karınca ve 250 yiyecek, ikinci kraliçe 3 karınca ve 500 yiyecek tutar. Üçüncü kraliçeden itibaren maliyet her kraliçede 2 karınca ve %2,5 yiyecek artar. Kraliçeler artık 5, toplayıcılar 3 barınma alanı kullanır.",
-    "changelog.entry.queenBatchDisabled": "Kaynak veya barınma alanı yetersizse toplu satın alma düğmeleri devre dışı bırakılır.",
+    "changelog.entry.queenBatchDisabled": "Birimler ve binalar için denge değişiklikleri yapıldı.",
     "changelog.entry.achievementCardsGold": "Açılan başarımlar artık altın kenarlıklı, tam boyutlu koyu kartlarda gösterilir.",
     "changelog.entry.cardHintIcons": "Kart ipuçlarına artık küçük altın bir ünlem işareti eklendi.",
     "changelog.entry.expeditionCards": "Odun ve araştırma keşifleri için özel açıklamalar ve “Yakında!” ipucu eklendi; ikisi de devre dışı kalır.",
     "changelog.entry.expeditionButtonLabels": "Tüm keşif düğmeleri süre içeren aynı eylem etiketini kullanır; saniye birimi daha küçük gösterilir.",
     "changelog.entry.queenBatchAffordability": "Kraliçe toplu satın alma düğmeleri kaynakları ve barınma alanını doğrudan yeniden denetler; satın alma mümkün değilse belirgin şekilde devre dışı kalır.",
-    "changelog.entry.newResources": "Odun (W) ve araştırma puanları (SP), kendi stok ve üretim göstergeleriyle kaydedilebilir kaynaklar olarak eklendi.",
+    "changelog.entry.newResources": "Odun (W) ve araştırma puanları (SP) hazırlık amacıyla eklendi.",
 });
