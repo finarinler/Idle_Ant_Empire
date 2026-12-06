@@ -553,7 +553,7 @@ const CardBuilder = (function ()
         if (nodes.batchButtons)
         {
             const options = entry.action.batchOptions();
-            const canUse = state !== "locked" && state !== "max" && state !== "built" && state !== "soon" && state !== "training";
+            const canUse = state === "available";
             // Alle Mehrkauf-Buttons bleiben sichtbar; jede Menge ist nur aktiv,
             // wenn sie vollständig finanzierbar und verfügbar ist.
             // Bei erreichtem Einheiten-/Gebäudemaximum sind Mehrkauf-Optionen nicht mehr relevant.
