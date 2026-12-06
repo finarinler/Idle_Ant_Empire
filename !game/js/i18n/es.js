@@ -21,7 +21,10 @@ I18N.register("es", {
     "nav.options": "Opciones",
     "expedition.eyebrow": "EXPLORACIÓN Y BOTÍN",
     "expedition.intro": "Envía a tus hormigas, reúne recursos y descubre nuevas posibilidades para tu colonia.",
-    "expedition.cardTitle": "Iniciar una nueva expedición",
+    "expedition.cardTitle": "Iniciar expedición de comida",
+    "expedition.woodTitle": "Expedición de madera",
+    "expedition.researchTitle": "Expedición de investigación",
+    "expedition.comingSoon": "Esta expedición estará disponible pronto."
     "expedition.cardText": "Tus hormigas exploran los alrededores y, con algo de suerte, traen valiosos hallazgos.",
     "military.eyebrow": "DEFENSA DE LA COLONIA",
     "military.intro": "Organiza tu defensa y prepara a tu colonia para los peligros venideros.",
