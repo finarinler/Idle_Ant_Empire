@@ -730,3 +730,55 @@
         min-height: 56px;
     }
 }
+
+
+/* Disabled future expeditions: tooltip is hosted by a wrapper, not the disabled button. */
+.expedition-page-view .expedition-button-wrap {
+    position: relative;
+    flex: 0 0 min(320px, 42%);
+    width: min(320px, 42%);
+    min-width: 0;
+}
+.expedition-page-view .expedition-button-wrap > .btn-progress {
+    width: 100%;
+    min-height: 56px;
+    pointer-events: none;
+    filter: grayscale(.55);
+    opacity: .68;
+}
+.expedition-page-view .expedition-button-wrap::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    z-index: 150;
+    right: 0;
+    bottom: calc(100% + 9px);
+    width: max-content;
+    max-width: min(240px, calc(100vw - 40px));
+    padding: 8px 12px;
+    border: 1px solid #80602f;
+    border-radius: 8px;
+    background: linear-gradient(145deg, #211b12, #100f0d);
+    box-shadow: 0 8px 22px rgba(0,0,0,.45);
+    color: #e5c58c;
+    font-size: .78rem;
+    font-weight: 700;
+    line-height: 1.35;
+    white-space: normal;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(3px);
+    transition: opacity .16s ease, transform .16s ease, visibility .16s ease;
+}
+.expedition-page-view .expedition-button-wrap:hover::after,
+.expedition-page-view .expedition-button-wrap:focus-within::after {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+@media (max-width: 800px) {
+    .expedition-page-view .expedition-button-wrap {
+        flex: 0 0 auto;
+        width: 100%;
+    }
+}
