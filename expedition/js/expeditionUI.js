@@ -38,6 +38,7 @@ function updateExpeditionButtonState()
     const renderExpeditionStartLabel = (element, seconds = durationSeconds) =>
     {
         if (!element) return;
+        element.style.textTransform = "none";
         const label = I18N.tPlain("expedition.start", { seconds });
         const match = label.match(/^(.*?)\s*\((.*?)\)$/);
         if (!match)
