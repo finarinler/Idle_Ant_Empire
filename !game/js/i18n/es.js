@@ -24,7 +24,7 @@ I18N.register("es", {
     "expedition.cardTitle": "Iniciar expedición de comida",
     "expedition.woodTitle": "Iniciar expedición de madera",
     "expedition.researchTitle": "Iniciar expedición de investigación",
-    "expedition.comingSoon": "Esta expedición estará disponible pronto."
+    "expedition.comingSoon": "Esta expedición estará disponible pronto.",
     "expedition.cardText": "Tus hormigas exploran los alrededores y, con algo de suerte, traen comida valiosa.",
     "expedition.woodText": "Tus hormigas exploran los alrededores y, con algo de suerte, traen madera valiosa.",
     "expedition.researchText": "Tus hormigas exploran los alrededores y, con algo de suerte, traen valiosos puntos de investigación.",
