@@ -35,25 +35,42 @@ function updateExpeditionButtonState()
     }
 
     const durationSeconds = getExpeditionDurationMs() / 1000;
-    const renderExpeditionStartLabel = element =>
+    const renderExpeditionStartLabel = (element, seconds = durationSeconds) =>
     {
         if (!element) return;
-        const label = I18N.tPlain("expedition.start", { seconds: durationSeconds });
-        const match = label.match(/^(.*?)(\d+(?:[.,]\d+)?)(\s*(?:s|sn))(\s*\))$/i);
+        const label = I18N.tPlain("expedition.start", { seconds });
+        const match = label.match(/^(.*?)\\s*\\((.*?)\\)$/);
         if (!match)
         {
             element.textContent = label;
             return;
         }
-        element.replaceChildren(document.createTextNode(match[1] + match[2]));
-        const unit = document.createElement("small");
-        unit.className = "expedition-time-unit";
-        unit.textContent = match[3].trim();
-        element.append(unit, document.createTextNode(match[4]));
+
+        const actionLine = document.createElement("span");
+        actionLine.className = "expedition-action-line";
+        actionLine.textContent = match[1].trim();
+
+        const timeLine = document.createElement("span");
+        timeLine.className = "expedition-time-line";
+        const timeMatch = match[2].match(/^(.*?)(s|sn)$/i);
+        if (timeMatch)
+        {
+            timeLine.append(document.createTextNode("(" + timeMatch[1]));
+            const unit = document.createElement("small");
+            unit.className = "expedition-time-unit";
+            unit.textContent = timeMatch[2];
+            timeLine.append(unit, document.createTextNode(")"));
+        }
+        else
+        {
+            timeLine.textContent = "(" + match[2] + ")";
+        }
+
+        element.replaceChildren(actionLine, timeLine);
     };
 
-    renderExpeditionStartLabel(document.getElementById("wood-expedition-text"));
-    renderExpeditionStartLabel(document.getElementById("research-expedition-text"));
+    renderExpeditionStartLabel(document.getElementById("wood-expedition-text"), "???");
+    renderExpeditionStartLabel(document.getElementById("research-expedition-text"), "???");
 
     if (DOM.expeditionText)
     {
