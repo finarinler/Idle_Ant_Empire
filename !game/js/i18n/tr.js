@@ -24,7 +24,7 @@ I18N.register("tr", {
     "expedition.cardTitle": "Yiyecek seferini başlat",
     "expedition.woodTitle": "Odun keşfini başlat",
     "expedition.researchTitle": "Araştırma keşfini başlat",
-    "expedition.comingSoon": "Bu sefer yakında kullanılabilir olacak."
+    "expedition.comingSoon": "Bu sefer yakında kullanılabilir olacak.",
     "expedition.cardText": "Karıncaların çevreyi keşfeder ve biraz şansla değerli yiyecekler getirir.",
     "expedition.woodText": "Karıncaların çevreyi keşfeder ve biraz şansla değerli odun getirir.",
     "expedition.researchText": "Karıncaların çevreyi keşfeder ve biraz şansla değerli araştırma puanları getirir.",
