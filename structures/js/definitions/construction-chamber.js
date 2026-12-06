@@ -8,7 +8,7 @@ StructureRegistry.register({
     id: "construction-chamber",
     nameKey: "structure.construction.name",
     store: { section: "structures", key: "constructionLevel" },
-    // Die nächste Baukammer wird erst nach ihrer jeweiligen Forschung freigeschaltet.
+    // Alle zehn Stufen sind von Spielbeginn an verfügbar.
     maxCount: BALANCE.builder.maxBuilders,
 
     build: {
