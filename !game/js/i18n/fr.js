@@ -910,3 +910,9 @@ I18N.register("fr", {
     "status.unit.batchCompleted": "{count}× {unit} ont terminé leur formation.",
     "status.build.batchCompleted": "{count}× {structure} ont été construits."
 });
+
+/* ---------- alpha-v0.00.007e ---------- */
+I18N.register("fr", {
+    "tooltip.preview.quantity": "Quantité : {quantity}×",
+    "changelog.entry.maxPreviewQuantity": "Les aperçus MAX indiquent désormais toujours combien d’unités seront entraînées ou de bâtiments construits, même si la production ne change pas."
+});
