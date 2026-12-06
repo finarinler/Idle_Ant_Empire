@@ -624,6 +624,8 @@ I18N.register("it", {
     "status.build.queued": "{count}× {structure} aggiunto/i alla coda di costruzione.",
     "category.eliteStructures": "Strutture élite",
     "category.structureUpgrades": "Miglioramenti delle strutture",
+    "category.researchStructures": "Strutture di ricerca",
+    "category.researchUnits": "Unità di ricerca",
     "card.type.structureUpgrade": "Miglioramento struttura",
     "changelog.entry.batchTraining": "Aggiunte code di addestramento multiplo per tutti i tipi di unità.",
     "changelog.entry.batchConstruction": "Aggiunte code di costruzione multipla per gli edifici.",
