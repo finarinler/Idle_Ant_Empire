@@ -928,8 +928,5 @@ I18N.register("es", {
     "changelog.entry.queenBatchDisabled": "Se realizaron ajustes de equilibrio en unidades y edificios.",
     "changelog.entry.achievementCardsGold": "Los logros desbloqueados aparecen como tarjetas oscuras completas con bordes dorados.",
     "changelog.entry.cardHintIcons": "Los avisos de las tarjetas ahora incluyen un signo de exclamación dorado.",
-    "changelog.entry.expeditionCards": "Se añadieron descripciones propias para las expediciones de madera e investigación y el aviso «¡Próximamente!»; ambas siguen desactivadas.",
-    "changelog.entry.expeditionButtonLabels": "Todos los botones de expedición usan la misma etiqueta de acción con duración; la unidad de segundos aparece en un tamaño menor.",
-    "changelog.entry.queenBatchAffordability": "Los botones de compra múltiple de reinas comprueban directamente los recursos y el alojamiento, y se desactivan claramente cuando no se puede pagar.",
     "changelog.entry.newResources": "La madera (W) y los puntos de investigación (SP) se incorporaron de forma preliminar.",
 });
