@@ -25,7 +25,9 @@ I18N.register("en", {
     "expedition.woodTitle": "Wood expedition",
     "expedition.researchTitle": "Research expedition",
     "expedition.comingSoon": "This expedition will be available soon."
-    "expedition.cardText": "Your ants explore the surroundings and, with a little luck, bring back valuable finds.",
+    "expedition.cardText": "Your ants explore the surroundings and, with a little luck, bring back valuable food.",
+    "expedition.woodText": "Your ants explore the surroundings and, with a little luck, bring back valuable wood.",
+    "expedition.researchText": "Your ants explore the surroundings and, with a little luck, bring back valuable research points.",
     "military.eyebrow": "DEFENCE OF THE COLONY",
     "military.intro": "Assemble your defences and prepare your colony for the dangers ahead.",
     "military.eliteSoldiers": "Elite soldiers",
