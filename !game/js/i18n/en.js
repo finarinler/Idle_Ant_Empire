@@ -22,8 +22,8 @@ I18N.register("en", {
     "expedition.eyebrow": "EXPLORATION & LOOT",
     "expedition.intro": "Send your ants out, gather resources and discover new opportunities for your colony.",
     "expedition.cardTitle": "Start food expedition",
-    "expedition.woodTitle": "Wood expedition",
-    "expedition.researchTitle": "Research expedition",
+    "expedition.woodTitle": "Start wood expedition",
+    "expedition.researchTitle": "Start research expedition",
     "expedition.comingSoon": "This expedition will be available soon."
     "expedition.cardText": "Your ants explore the surroundings and, with a little luck, bring back valuable food.",
     "expedition.woodText": "Your ants explore the surroundings and, with a little luck, bring back valuable wood.",
@@ -149,7 +149,7 @@ I18N.register("en", {
     "category.basisStructures": "Basic Structures",
 
     /* ---------- Expedition ---------- */
-    "expedition.start": "Go on expedition ({seconds}s)",
+    "expedition.start": "GO ON EXPEDITION ({seconds}s)",
     "expedition.running": "On expedition",
     "expedition.scoutLockedTitle": "The scout runs expeditions automatically.",
 
@@ -928,5 +928,9 @@ I18N.register("en", {
     "changelog.entry.achievementLogGold": "Achievement notifications in the logbook now use the gold achievement color.",
     "changelog.entry.achievementLogDetails": "Clicking an achievement in the logbook opens its description and reward.",
     "changelog.entry.queenCostHousingRebalance": "Queen costs rebalanced: the first queen costs 1 ant and 250 food; the second costs 3 ants and 500 food. From the third queen onward, costs increase by 2 ants and 2.5% food per queen. Queens now use 5 housing spaces and collectors use 3.",
+    "changelog.entry.queenBatchDisabled": "Bulk purchase buttons are disabled when resources or housing are insufficient.",
+    "changelog.entry.achievementCardsGold": "Unlocked achievements now appear as full-size dark cards with gold borders.",
+    "changelog.entry.cardHintIcons": "Card hints now feature a small gold exclamation mark.",
+    "changelog.entry.expeditionCards": "Wood and research expeditions now have their own descriptions and a “Coming soon!” hint; both remain disabled.",
     "changelog.entry.newResources": "Wood (W) and Research Points (SP) added as new, saveable resources.",
 });
