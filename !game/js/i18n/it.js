@@ -22,8 +22,8 @@ I18N.register("it", {
     "expedition.eyebrow": "ESPLORAZIONE E BOTTINO",
     "expedition.intro": "Manda fuori le tue formiche, raccogli risorse e scopri nuove possibilità per la tua colonia.",
     "expedition.cardTitle": "Avvia spedizione di cibo",
-    "expedition.woodTitle": "Spedizione per il legno",
-    "expedition.researchTitle": "Spedizione di ricerca",
+    "expedition.woodTitle": "Avvia spedizione di legno",
+    "expedition.researchTitle": "Avvia spedizione di ricerca",
     "expedition.comingSoon": "Questa spedizione sarà disponibile a breve."
     "expedition.cardText": "Le tue formiche esplorano i dintorni e, con un po’ di fortuna, riportano cibo prezioso.",
     "expedition.woodText": "Le tue formiche esplorano i dintorni e, con un po’ di fortuna, riportano legno prezioso.",
@@ -149,7 +149,7 @@ I18N.register("it", {
     "category.basisStructures": "Strutture di base",
 
     /* ---------- Spedizione ---------- */
-    "expedition.start": "Parti in spedizione ({seconds} s)",
+    "expedition.start": "PARTI IN SPEDIZIONE ({seconds} s)",
     "expedition.running": "In spedizione",
     "expedition.scoutLockedTitle": "L’esploratrice conduce le spedizioni automaticamente.",
 
@@ -925,5 +925,9 @@ I18N.register("it", {
     "changelog.entry.achievementLogGold": "Le notifiche degli obiettivi nel registro ora usano il colore dorato degli obiettivi.",
     "changelog.entry.achievementLogDetails": "Facendo clic su un obiettivo nel registro si aprono la descrizione e la ricompensa.",
     "changelog.entry.queenCostHousingRebalance": "Costi delle regine riequilibrati: la prima regina costa 1 formica e 250 cibo; la seconda 3 formiche e 500 cibo. Dalla terza regina in poi, il costo aumenta di 2 formiche e del 2,5% di cibo per regina. Le regine ora occupano 5 posti abitativi e i raccoglitori 3.",
+    "changelog.entry.queenBatchDisabled": "I pulsanti per gli acquisti multipli sono disattivati se mancano risorse o spazio abitativo.",
+    "changelog.entry.achievementCardsGold": "Gli obiettivi sbloccati ora appaiono come schede scure complete con bordi dorati.",
+    "changelog.entry.cardHintIcons": "Gli avvisi sulle schede ora includono un punto esclamativo dorato.",
+    "changelog.entry.expeditionCards": "Aggiunte descrizioni dedicate alle spedizioni di legno e ricerca e l’avviso «In arrivo!»; entrambe restano disattivate.",
     "changelog.entry.newResources": "Legno (W) e punti ricerca (SP) aggiunti come nuove risorse salvabili.",
 });
