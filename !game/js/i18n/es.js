@@ -935,4 +935,5 @@ I18N.register("es", {
     "changelog.entry.achievementCardsGold": "Los logros desbloqueados aparecen como tarjetas oscuras completas con bordes dorados.",
     "changelog.entry.cardHintIcons": "Los avisos de las tarjetas ahora incluyen un signo de exclamación dorado.",
     "changelog.entry.newResources": "La madera (W) y los puntos de investigación (SP) se incorporaron de forma preliminar.",
+    "changelog.entry.researchPreparation": "Preparación de la investigación implementada.",
 });
