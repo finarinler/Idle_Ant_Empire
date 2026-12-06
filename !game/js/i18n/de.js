@@ -913,3 +913,9 @@ I18N.register("de", {
     "status.unit.batchCompleted": "{count}× {unit} wurden ausgebildet.",
     "status.build.batchCompleted": "{count}× {structure} wurden errichtet."
 });
+
+/* ---------- alpha-v0.00.007e ---------- */
+I18N.register("de", {
+    "tooltip.preview.quantity": "Menge: {quantity}×",
+    "changelog.entry.maxPreviewQuantity": "MAX-Vorschauen zeigen jetzt immer, wie viele Einheiten ausgebildet oder Gebäude errichtet werden – auch ohne Produktionsänderung."
+});
