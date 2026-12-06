@@ -506,6 +506,7 @@ I18N.register("de", {
     "changelog.release": "Aktuelle Version",
     "changelog.group.unitsTraining": "Einheiten & Ausbildung",
     "changelog.group.achievements": "Erfolge & Belohnungen",
+    "changelog.group.new": "NEU",
     "changelog.group.balance": "Spielbalance & Wirtschaft",
     "changelog.group.navigation": "Navigation",
     "changelog.group.community": "Community",
@@ -938,6 +939,6 @@ I18N.register("de", {
     "changelog.entry.achievementCardsGold": "Freigeschaltete Erfolge erscheinen als vollständige dunkle Karten mit goldenem Rahmen.",
     "changelog.entry.cardHintIcons": "Hinweise unter Karten erhalten ein goldenes Ausrufezeichen.",
     "changelog.entry.newResources": "NEUE RESSOURCEN! Holz (W) und Forschungspunkte (SP) vorbereitend implementiert.",
-    "changelog.entry.researchPreparation": "Erste Forschungsvorbereitungen implementiert.",
+    "changelog.entry.researchPreparation": "NEUE FUNKTION! Forschungsvorbereitungen implementiert.",
     "changelog.entry.expeditionPreparation": "NEUE EXPEDITIONEN! Holzexpedition und Forschungsexpedition vorbereitend implementiert.",
 });
