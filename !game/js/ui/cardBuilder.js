@@ -400,16 +400,23 @@ const CardBuilder = (function ()
             nodes.batchButtons = {};
             [["10", 10], ["25", 25], ["MAX", "max"]].forEach(([label, amount]) =>
             {
-                const button = create("button", "iae-card-action iae-card-batch-btn", nodes.batch, { type: "button" });
+                // Ein Wrapper übernimmt Hover/Fokus, da deaktivierte Buttons selbst
+                // keine zuverlässigen Mouse-/Focus-Events für die Vorschau auslösen.
+                const wrapper = create("span", "iae-card-batch-wrap", nodes.batch, {
+                    tabindex: "0",
+                    role: "group",
+                    "aria-label": label
+                });
+                const button = create("button", "iae-card-action iae-card-batch-btn", wrapper, { type: "button" });
                 const buttonLabel = create("span", "iae-card-action-label", button);
                 buttonLabel.textContent = label;
                 create("span", "iae-card-action-glyph", button, { "aria-hidden": "true" });
                 button.addEventListener("click", () => entry.action.batchRun(amount));
                 if (entry.action.preview)
                 {
-                    button.addEventListener("mouseenter", event => showPreview(entry, nodes, amount, event));
-                    button.addEventListener("focus", () => showPreview(entry, nodes, amount));
-                    button.addEventListener("blur", () => hidePreview(nodes));
+                    wrapper.addEventListener("mouseenter", event => showPreview(entry, nodes, amount, event));
+                    wrapper.addEventListener("focus", () => showPreview(entry, nodes, amount));
+                    wrapper.addEventListener("blur", () => hidePreview(nodes));
                 }
                 nodes.batchButtons[label] = button;
             });
