@@ -103,6 +103,8 @@ I18N.register("es", {
     "resource.food": "Comida ([[F]])",
     "resource.maxRate": "Máx.",
     "resource.larvae": "Larvas ([[L]])",
+    "resource.wood": "Madera ([[W]])",
+    "resource.researchPoints": "Puntos de investigación ([[SP]])",
 
     /* ---------- Interfaz general ---------- */
     "card.type.unitBasic": "Unidad · Básica",
@@ -918,4 +920,5 @@ I18N.register("es", {
     "changelog.entry.achievementLogGold": "Los avisos de logros del registro ahora se muestran en el color dorado de los logros.",
     "changelog.entry.achievementLogDetails": "Al hacer clic en un logro del registro, se muestran su descripción y recompensa.",
     "changelog.entry.queenCostHousingRebalance": "Costes de las reinas reajustados: la primera reina cuesta 1 hormiga y 250 de comida; la segunda, 3 hormigas y 500 de comida. A partir de la tercera, el coste aumenta en 2 hormigas y un 2,5 % de comida por reina. Las reinas ocupan ahora 5 espacios de vivienda y los recolectores 3.",
+    "changelog.entry.newResources": "Se añaden madera (W) y puntos de investigación (SP) como nuevos recursos guardables.",
 });
