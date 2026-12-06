@@ -103,6 +103,8 @@ I18N.register("en", {
     "resource.food": "Food ([[F]])",
     "resource.maxRate": "Max.",
     "resource.larvae": "Larvae ([[L]])",
+    "resource.wood": "Wood ([[W]])",
+    "resource.researchPoints": "Research Points ([[SP]])",
 
     /* ---------- General UI ---------- */
     "card.type.unitBasic": "Unit · Basic",
@@ -921,4 +923,5 @@ I18N.register("en", {
     "changelog.entry.achievementLogGold": "Achievement notifications in the logbook now use the gold achievement color.",
     "changelog.entry.achievementLogDetails": "Clicking an achievement in the logbook opens its description and reward.",
     "changelog.entry.queenCostHousingRebalance": "Queen costs rebalanced: the first queen costs 1 ant and 250 food; the second costs 3 ants and 500 food. From the third queen onward, costs increase by 2 ants and 2.5% food per queen. Queens now use 5 housing spaces and collectors use 3.",
+    "changelog.entry.newResources": "Wood (W) and Research Points (SP) added as new, saveable resources.",
 });
