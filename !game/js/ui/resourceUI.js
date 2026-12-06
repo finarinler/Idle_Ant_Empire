@@ -49,6 +49,9 @@ function updateResources(options = {})
         DOM.larvaeMax.textContent = `/ ${formatGameNumber(currentLarvaeMax)}`;
     }
 
+    if (DOM.woodCount) DOM.woodCount.textContent = formatGameNumber(resources.wood);
+    if (DOM.researchPointsCount) DOM.researchPointsCount.textContent = formatGameNumber(resources.researchPoints);
+
     /* 2. Nahrungsrate (eine Nachkommastelle) plus theoretisches Maximum */
     if (DOM.foodRate)
     {
