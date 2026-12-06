@@ -34,6 +34,27 @@ function updateExpeditionButtonState()
         DOM.expeditionBtn.removeAttribute("title");
     }
 
+    const durationSeconds = getExpeditionDurationMs() / 1000;
+    const renderExpeditionStartLabel = element =>
+    {
+        if (!element) return;
+        const label = I18N.tPlain("expedition.start", { seconds: durationSeconds });
+        const match = label.match(/^(.*?)(\\d+(?:[.,]\\d+)?)(\\s*s)(\\s*\\))$/i);
+        if (!match)
+        {
+            element.textContent = label;
+            return;
+        }
+        element.replaceChildren(document.createTextNode(match[1] + match[2]));
+        const unit = document.createElement("small");
+        unit.className = "expedition-time-unit";
+        unit.textContent = match[3].trim();
+        element.append(unit, document.createTextNode(match[4]));
+    };
+
+    renderExpeditionStartLabel(document.getElementById("wood-expedition-text"));
+    renderExpeditionStartLabel(document.getElementById("research-expedition-text"));
+
     if (DOM.expeditionText)
     {
         if (running)
@@ -42,9 +63,7 @@ function updateExpeditionButtonState()
         }
         else
         {
-            I18N.setText(DOM.expeditionText, "expedition.start", {
-                seconds: getExpeditionDurationMs() / 1000
-            });
+            renderExpeditionStartLabel(DOM.expeditionText);
         }
 
         DOM.expeditionText.classList.toggle("dot-animation", running);
