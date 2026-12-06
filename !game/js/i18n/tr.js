@@ -910,3 +910,9 @@ I18N.register("tr", {
     "status.unit.batchCompleted": "{count}× {unit} eğitildi.",
     "status.build.batchCompleted": "{count}× {structure} inşa edildi."
 });
+
+/* ---------- alpha-v0.00.007e ---------- */
+I18N.register("tr", {
+    "tooltip.preview.quantity": "Miktar: {quantity}×",
+    "changelog.entry.maxPreviewQuantity": "MAX önizlemeleri, üretim değişmese bile kaç birimin eğitileceğini veya kaç binanın inşa edileceğini artık her zaman gösterir."
+});
