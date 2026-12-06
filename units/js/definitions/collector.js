@@ -116,7 +116,7 @@ UnitRegistry.register({
     id: "collector",
     nameKey: "unit.collector.name",
     store: { kind: "resource", key: "collectors" },
-    housing: 1,
+    housing: 3,
 
     // Vereinbarter Überlebensverbrauch.
     consumption: [{ resource: "food", rate: BALANCE.upkeep["collector"], kind: "survival" }],
