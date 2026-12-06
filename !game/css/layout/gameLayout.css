@@ -55,7 +55,7 @@ body {
 
 .resource-bar {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 12px;
     padding: 12px;
     background: transparent;
@@ -66,6 +66,7 @@ body {
 .res-item {
     align-items: flex-start;
     min-width: 0;
+    min-height: 115px;
     padding: 14px 17px;
     border: 1px solid var(--game-border);
     border-radius: 12px;
@@ -198,6 +199,10 @@ body {
 #status-bar { border-color: var(--game-border); background: rgba(15, 15, 15, .97); }
 
 @media (min-width: 900px) {
+    .resource-bar { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+@media (max-width: 899px) {
     .resource-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
@@ -216,4 +221,96 @@ body {
     .military-overview-grid { grid-template-columns: 1fr; }
     .military-feature-card { flex-direction: column; }
     .military-feature-emblem { width: 58px; height: 58px; flex-basis: 58px; font-size: 1.8rem; }
+}
+
+
+/* Klickbare Erfolgsmeldungen im Logbuch */
+.log-achievement-link { cursor: pointer; text-decoration: underline; text-decoration-color: rgba(197, 163, 110, .45); text-underline-offset: 3px; }
+.log-achievement-link:hover, .log-achievement-link:focus-visible { color: var(--game-gold-bright); outline: none; text-decoration-color: currentColor; }
+.achievement-log-dialog {
+    position: fixed !important;
+    inset: 0 !important;
+    margin: auto !important;
+    transform: none !important;
+    width: min(480px, calc(100vw - 32px));
+    max-width: 480px;
+    max-height: min(80vh, 560px);
+    overflow: auto;
+    padding: 0;
+    border: 1px solid #80643a;
+    border-radius: 16px;
+    color: var(--game-text);
+    background:
+        radial-gradient(ellipse at 50% 0%, rgba(197, 163, 110, .13), transparent 65%),
+        linear-gradient(145deg, #1b1a17, #111111 72%);
+    box-shadow: 0 28px 90px rgba(0,0,0,.78), 0 0 0 1px rgba(197,163,110,.12), inset 0 1px rgba(255,230,180,.08);
+}
+.achievement-log-dialog::backdrop {
+    background: rgba(0,0,0,.78);
+    backdrop-filter: blur(5px);
+}
+.achievement-log-dialog-content {
+    position: relative;
+    padding: 30px 30px 26px;
+    text-align: center;
+}
+.achievement-log-dialog-content::before {
+    content: "🏆";
+    display: grid;
+    place-items: center;
+    width: 54px;
+    height: 54px;
+    margin: 0 auto 15px;
+    border: 1px solid rgba(197,163,110,.48);
+    border-radius: 16px;
+    background: linear-gradient(145deg, #332717, #211a12);
+    font-size: 1.65rem;
+    box-shadow: inset 0 1px rgba(255,230,180,.08), 0 8px 22px rgba(0,0,0,.28);
+}
+.achievement-log-dialog-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border: 1px solid var(--game-border);
+    border-radius: 9px;
+    color: var(--game-muted);
+    background: rgba(255,255,255,.04);
+    font-size: 1.35rem;
+    cursor: pointer;
+    transition: color .18s ease, border-color .18s ease, background .18s ease;
+}
+.achievement-log-dialog-close:hover {
+    color: var(--game-gold-bright);
+    border-color: #80643a;
+    background: rgba(197,163,110,.1);
+}
+.achievement-log-dialog-title {
+    margin: 0 28px 13px;
+    color: var(--game-gold-bright);
+    font-size: 1.3rem;
+    line-height: 1.3;
+    letter-spacing: .01em;
+}
+.achievement-log-dialog-description {
+    margin: 0 0 20px;
+    color: var(--game-text);
+    line-height: 1.65;
+}
+.achievement-log-dialog-reward {
+    margin: 0;
+    padding: 15px 14px;
+    border: 1px solid rgba(197,163,110,.2);
+    border-radius: 10px;
+    background: rgba(197,163,110,.055);
+    color: var(--game-gold-bright);
+    font-weight: 650;
+    line-height: 1.55;
+}
+@media (max-width: 520px) {
+    .achievement-log-dialog-content { padding: 26px 20px 20px; }
+    .achievement-log-dialog-title { font-size: 1.15rem; }
 }

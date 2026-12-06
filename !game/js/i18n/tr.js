@@ -19,10 +19,19 @@ I18N.register("tr", {
     "nav.prestige": "Prestij",
     "nav.statistics": "İstatistikler",
     "nav.options": "Seçenekler",
+    "units.eyebrow": "KOLONİNİN YAŞAMI",
+    "units.intro": "Yeni karıncalar yetiştir, kolonini büyüt ve her görev için uygun işçileri hazırla.",
+    "structures.eyebrow": "İNŞA VE GELİŞİM",
+    "structures.intro": "Önemli binalar inşa et, karıncaların için yer aç ve koloninin kaynaklarını geliştir.",
     "expedition.eyebrow": "KEŞİF VE GANİMET",
     "expedition.intro": "Karıncalarını dışarı gönder, kaynak topla ve kolonin için yeni olanaklar keşfet.",
-    "expedition.cardTitle": "Yeni keşif başlat",
-    "expedition.cardText": "Karıncaların çevreyi keşfeder ve biraz şansla değerli buluntular getirir.",
+    "expedition.cardTitle": "Yiyecek seferini başlat",
+    "expedition.woodTitle": "Odun keşfini başlat",
+    "expedition.researchTitle": "Araştırma keşfini başlat",
+    "expedition.comingSoon": "Bu sefer yakında kullanılabilir olacak.",
+    "expedition.cardText": "Karıncaların çevreyi keşfeder ve biraz şansla değerli yiyecekler getirir.",
+    "expedition.woodText": "Karıncaların çevreyi keşfeder ve biraz şansla değerli odun getirir.",
+    "expedition.researchText": "Karıncaların çevreyi keşfeder ve biraz şansla değerli araştırma puanları getirir.",
     "military.eyebrow": "KOLONİNİN SAVUNMASI",
     "military.intro": "Savunmanı kur ve kolonini gelecek tehlikelere hazırla.",
     "military.eliteSoldiers": "Elit askerler",
@@ -103,6 +112,8 @@ I18N.register("tr", {
     "resource.food": "Yiyecek ([[F]])",
     "resource.maxRate": "Maks.",
     "resource.larvae": "Larva ([[L]])",
+    "resource.wood": "Odun ([[W]])",
+    "resource.researchPoints": "Araştırma Puanları ([[SP]])",
 
     /* ---------- Genel arayüz ---------- */
     "card.type.unitBasic": "Birim · Temel",
@@ -142,7 +153,7 @@ I18N.register("tr", {
     "category.basisStructures": "Temel Yapılar",
 
     /* ---------- Keşif ---------- */
-    "expedition.start": "Keşfe çık ({seconds} sn)",
+    "expedition.start": "KEŞFE ÇIK ({seconds} sn)",
     "expedition.running": "Keşifte",
     "expedition.scoutLockedTitle": "Kaşif, keşifleri otomatik olarak yapar.",
 
@@ -492,6 +503,7 @@ I18N.register("tr", {
     "changelog.release": "Mevcut sürüm",
     "changelog.group.unitsTraining": "Birimler ve eğitim",
     "changelog.group.achievements": "Başarımlar ve ödüller",
+    "changelog.group.new": "YENİ",
     "changelog.group.balance": "Oyun dengesi ve ekonomi",
     "changelog.group.navigation": "Gezinme",
     "changelog.group.community": "Topluluk",
@@ -617,6 +629,8 @@ I18N.register("tr", {
     "status.build.queued": "{count}× {structure} inşaat kuyruğuna eklendi.",
     "category.eliteStructures": "Seçkin Yapılar",
     "category.structureUpgrades": "Yapı Yükseltmeleri",
+    "category.researchStructures": "Araştırma Yapıları",
+    "category.researchUnits": "Araştırma Birimleri",
     "card.type.structureUpgrade": "Yapı Yükseltmesi",
     "changelog.entry.batchTraining": "Tüm birim türleri için toplu eğitim kuyrukları eklendi.",
     "changelog.entry.batchConstruction": "Binalar için toplu inşaat kuyrukları eklendi.",
@@ -909,4 +923,27 @@ I18N.register("tr", {
 I18N.register("tr", {
     "status.unit.batchCompleted": "{count}× {unit} eğitildi.",
     "status.build.batchCompleted": "{count}× {structure} inşa edildi."
+});
+
+/* ---------- alpha-v0.00.007e ---------- */
+I18N.register("tr", {
+    "tooltip.preview.quantity": "Miktar: {quantity}×",
+    "changelog.entry.maxPreviewQuantity": "Çeşitli görüntüleme hataları giderildi.",
+    "changelog.entry.achievementLogGold": "Günlükteki başarı bildirimleri artık altın başarı renginde gösteriliyor.",
+    "changelog.entry.achievementLogDetails": "Günlükte bir başarıya tıklandığında açıklaması ve ödülü ortalanmış bir pencerede açılır.",
+    "changelog.entry.queenCostHousingRebalance": "Kraliçe maliyetleri yeniden dengelendi: İlk kraliçe 1 karınca ve 250 yiyecek, ikinci kraliçe 3 karınca ve 500 yiyecek tutar. Üçüncü kraliçeden itibaren maliyet her kraliçede 2 karınca ve %2,5 yiyecek artar. Kraliçeler artık 5, toplayıcılar 3 barınma alanı kullanır.",
+    "changelog.entry.queenBatchDisabled": "Birimler ve binalar için denge değişiklikleri yapıldı.",
+    "changelog.entry.achievementCardsGold": "Açılan başarımlar artık altın kenarlıklı, tam boyutlu koyu kartlarda gösterilir.",
+    "changelog.entry.cardHintIcons": "Kart ipuçlarına artık küçük altın bir ünlem işareti eklendi.",
+    "changelog.entry.newResources": "YENİ KAYNAKLAR! Odun (W) ve araştırma puanları (SP) hazırlık amacıyla uygulandı.",
+    "changelog.entry.researchPreparation": "YENİ ÖZELLİK! Araştırma hazırlıkları uygulandı.",
+    "changelog.entry.expeditionPreparation": "YENİ KEŞİFLER! Odun keşfi ve araştırma keşfi hazırlık amacıyla uygulandı.",
+});
+
+
+/* ---------- Research action button ---------- */
+I18N.register("tr", {
+    "research.startButton": "Araştırmayı başlat",
+    "research.startTooltip": "Çok yakında!",
+    "research.startAriaLabel": "Araştırmayı başlat – Çok yakında!"
 });

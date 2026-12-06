@@ -1,7 +1,7 @@
 /* =========================================================
    Idle Ant Empire — Forschungszentrum
-   Karten-Daten der Wissenschaftskette (Schule → Universität → Labor).
-   Alle sichtbaren Texte werden über I18N aus den sechs Sprachdateien geladen.
+   Die sechs vorhandenen Karten sind in Strukturen und Einheiten
+   getrennt. Die Kartenlogik bleibt unverändert.
 ========================================================= */
 
 (() =>
@@ -54,32 +54,15 @@
         };
     }
 
-    CardBuilder.register("research-science", [
+    CardBuilder.register("research-structures", [
         building("school", "⌂", "I", "school", "20", "research.science.production.fp"),
         building("university", "⌂", "II", "university", "10", "research.science.production.building"),
-        building("lab", "⚗", "III", "lab", "5", "research.science.production.building"),
+        building("lab", "⚗", "III", "lab", "5", "research.science.production.building")
+    ]);
+
+    CardBuilder.register("research-units", [
         scientist("pupil", "♙", "I", "pupil"),
         scientist("student", "♟", "II", "student"),
         scientist("professor", "♜", "III", "professor")
     ]);
-
-    // Die Bereichsnavigation innerhalb der Forschungsseite scrollt nur, ohne die URL zu ändern.
-    document.addEventListener("click", event =>
-    {
-        const link = event.target.closest(".research-view .research-nav-item");
-
-        if (!link)
-        {
-            return;
-        }
-
-        event.preventDefault();
-
-        const target = document.getElementById((link.getAttribute("href") || "").slice(1));
-
-        if (target)
-        {
-            target.scrollIntoView({ behavior: "smooth", block: "start" });
-        }
-    });
 })();

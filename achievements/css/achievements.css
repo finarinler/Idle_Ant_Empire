@@ -141,3 +141,36 @@
  .achievement-points-count,.achievement-category-count { font-size:.68rem; }
  .achievement-points-balance { gap:5px; font-size:.74rem; }
 }
+
+
+/* Erreichte Erfolge behalten dieselbe Kartenform wie zuvor:
+   keine grüne Vollflaeche, keine verkürzten Karten und keine versteckten Beschreibungen. */
+.achievement-series .achievement-card.unlocked
+{
+    padding: 15px;
+    border: 1px solid var(--gold-brown);
+    background: linear-gradient(145deg, #1a1a1a, #221c15);
+    box-shadow: inset 0 0 0 1px rgba(197, 163, 110, 0.08);
+}
+
+.achievement-series .achievement-card.unlocked .ach-title
+{
+    color: var(--gold-brown);
+    text-shadow: 0 0 5px rgba(176, 141, 87, 0.4);
+}
+
+.achievement-series .achievement-card.unlocked .ach-desc
+{
+    display: block;
+}
+
+.achievement-series .achievement-card.unlocked .ach-reward
+{
+    display: block;
+    margin: 0;
+}
+
+.achievement-series .achievement-card.unlocked .ach-title::after
+{
+    content: none;
+}

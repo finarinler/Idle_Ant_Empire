@@ -23,7 +23,7 @@
     // Kosten der nächsten Wohnkammer: Zinseszins auf die Kosten der vorherigen
     function getChamberCost()
     {
-        const factor = Big(BALANCE.housing.costGrowth).pow(Math.max(0, GameState.structures.housingCount - 1));
+        const factor = Big(BALANCE.provisional.mushroomFarm.costGrowth).pow(Math.max(0, GameState.structures.housingCount - 1));
 
         return { food: Big(config.baseCost.food).mul(factor) };
     }

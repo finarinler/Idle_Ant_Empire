@@ -16,6 +16,34 @@ const LOG_STYLES = {
 const logEntries = [];
 const HUNGER_LOG_MERGE_WINDOW_MS = 60 * 1000;
 
+function showAchievementLogPopup(achievementId)
+{
+    const definition = typeof getAchievementDefinition === "function"
+        ? getAchievementDefinition(achievementId)
+        : ACHIEVEMENTS.find(item => item.id === achievementId);
+    if (!definition) return;
+
+    let dialog = document.getElementById("achievement-log-dialog");
+    if (!dialog)
+    {
+        dialog = document.createElement("dialog");
+        dialog.id = "achievement-log-dialog";
+        dialog.className = "achievement-log-dialog";
+        dialog.innerHTML = '<div class="achievement-log-dialog-content"><button type="button" class="achievement-log-dialog-close" aria-label="Schließen">×</button><h2 class="achievement-log-dialog-title"></h2><p class="achievement-log-dialog-description"></p><p class="achievement-log-dialog-reward"></p></div>';
+        dialog.querySelector(".achievement-log-dialog-close").addEventListener("click", () => dialog.close());
+        dialog.addEventListener("click", event => { if (event.target === dialog) dialog.close(); });
+        document.body.appendChild(dialog);
+    }
+
+    dialog.querySelector(".achievement-log-dialog-title").textContent = I18N.t(getAchievementTitleKey(achievementId));
+    dialog.querySelector(".achievement-log-dialog-description").textContent = I18N.t("achievement." + achievementId + ".unlocked", { goal: Big(definition.getProgress().goal) });
+    const reward = I18N.t("achievement." + achievementId + ".reward");
+    const points = definition.epReward > 0 ? " · " + I18N.t("achievementPoints.reward", { points: definition.epReward }) : "";
+    dialog.querySelector(".achievement-log-dialog-reward").textContent = reward + points;
+
+    if (typeof dialog.showModal === "function") dialog.showModal();
+}
+
 function buildLogEntryElement(entry)
 {
     const style = LOG_STYLES[entry.type] || LOG_STYLES.status;
@@ -38,6 +66,23 @@ function buildLogEntryElement(entry)
 
     const text = document.createElement("span");
     text.className = `log-text ${style.text}`;
+    if (entry.type === "achievement" && entry.params?.achievementId)
+    {
+        text.classList.add("log-achievement-link");
+        text.tabIndex = 0;
+        text.setAttribute("role", "button");
+        text.setAttribute("aria-haspopup", "dialog");
+        const openAchievement = () => showAchievementLogPopup(entry.params.achievementId);
+        text.addEventListener("click", openAchievement);
+        text.addEventListener("keydown", event =>
+        {
+            if (event.key === "Enter" || event.key === " ")
+            {
+                event.preventDefault();
+                openAchievement();
+            }
+        });
+    }
     if (entry.maintenanceRaw) text.style.fontWeight = "800";
 
     let messageParams = entry.params;

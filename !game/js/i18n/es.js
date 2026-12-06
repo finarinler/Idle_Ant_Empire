@@ -19,10 +19,19 @@ I18N.register("es", {
     "nav.prestige": "Prestigio",
     "nav.statistics": "Estadísticas",
     "nav.options": "Opciones",
+    "units.eyebrow": "LA VIDA DE TU COLONIA",
+    "units.intro": "Entrena nuevas hormigas, amplía tu colonia y prepara a las trabajadoras adecuadas para cada tarea.",
+    "structures.eyebrow": "CONSTRUIR Y EXPANDIR",
+    "structures.intro": "Construye edificios importantes, crea espacio para tus hormigas y mejora el suministro de tu colonia.",
     "expedition.eyebrow": "EXPLORACIÓN Y BOTÍN",
     "expedition.intro": "Envía a tus hormigas, reúne recursos y descubre nuevas posibilidades para tu colonia.",
-    "expedition.cardTitle": "Iniciar una nueva expedición",
-    "expedition.cardText": "Tus hormigas exploran los alrededores y, con algo de suerte, traen valiosos hallazgos.",
+    "expedition.cardTitle": "Iniciar expedición de comida",
+    "expedition.woodTitle": "Iniciar expedición de madera",
+    "expedition.researchTitle": "Iniciar expedición de investigación",
+    "expedition.comingSoon": "Esta expedición estará disponible pronto.",
+    "expedition.cardText": "Tus hormigas exploran los alrededores y, con algo de suerte, traen comida valiosa.",
+    "expedition.woodText": "Tus hormigas exploran los alrededores y, con algo de suerte, traen madera valiosa.",
+    "expedition.researchText": "Tus hormigas exploran los alrededores y, con algo de suerte, traen valiosos puntos de investigación.",
     "military.eyebrow": "DEFENSA DE LA COLONIA",
     "military.intro": "Organiza tu defensa y prepara a tu colonia para los peligros venideros.",
     "military.eliteSoldiers": "Soldados de élite",
@@ -103,6 +112,8 @@ I18N.register("es", {
     "resource.food": "Comida ([[F]])",
     "resource.maxRate": "Máx.",
     "resource.larvae": "Larvas ([[L]])",
+    "resource.wood": "Madera ([[W]])",
+    "resource.researchPoints": "Puntos de investigación ([[SP]])",
 
     /* ---------- Interfaz general ---------- */
     "card.type.unitBasic": "Unidad · Básica",
@@ -142,7 +153,7 @@ I18N.register("es", {
     "category.basisStructures": "Estructuras básicas",
 
     /* ---------- Expedición ---------- */
-    "expedition.start": "Salir de expedición ({seconds} s)",
+    "expedition.start": "SALIR DE EXPEDICIÓN ({seconds} s)",
     "expedition.running": "De expedición",
     "expedition.scoutLockedTitle": "La exploradora realiza las expediciones automáticamente.",
 
@@ -492,6 +503,7 @@ I18N.register("es", {
     "changelog.release": "Versión actual",
     "changelog.group.unitsTraining": "Unidades y entrenamiento",
     "changelog.group.achievements": "Logros y recompensas",
+    "changelog.group.new": "NOVEDADES",
     "changelog.group.balance": "Equilibrio y economía",
     "changelog.group.navigation": "Navegación",
     "changelog.group.community": "Comunidad",
@@ -617,6 +629,8 @@ I18N.register("es", {
     "status.build.queued": "{count}× {structure} añadido(s) a la cola de construcción.",
     "category.eliteStructures": "Estructuras de élite",
     "category.structureUpgrades": "Mejoras de estructuras",
+    "category.researchStructures": "Estructuras de investigación",
+    "category.researchUnits": "Unidades de investigación",
     "card.type.structureUpgrade": "Mejora de estructura",
     "changelog.entry.batchTraining": "Se añadieron colas de entrenamiento por lotes para todos los tipos de unidad.",
     "changelog.entry.batchConstruction": "Se añadieron colas de construcción por lotes para los edificios.",
@@ -909,4 +923,27 @@ I18N.register("es", {
 I18N.register("es", {
     "status.unit.batchCompleted": "Se han entrenado {count}× {unit}.",
     "status.build.batchCompleted": "Se han construido {count}× {structure}."
+});
+
+/* ---------- alpha-v0.00.007e ---------- */
+I18N.register("es", {
+    "tooltip.preview.quantity": "Cantidad: {quantity}×",
+    "changelog.entry.maxPreviewQuantity": "Se corrigieron varios errores de visualización.",
+    "changelog.entry.achievementLogGold": "Los avisos de logros del registro ahora se muestran en el color dorado de los logros.",
+    "changelog.entry.achievementLogDetails": "Al hacer clic en un logro del registro, se abre una ventana centrada con su descripción y recompensa.",
+    "changelog.entry.queenCostHousingRebalance": "Costes de las reinas reajustados: la primera reina cuesta 1 hormiga y 250 de comida; la segunda, 3 hormigas y 500 de comida. A partir de la tercera, el coste aumenta en 2 hormigas y un 2,5 % de comida por reina. Las reinas ocupan ahora 5 espacios de vivienda y los recolectores 3.",
+    "changelog.entry.queenBatchDisabled": "Se realizaron ajustes de equilibrio en unidades y edificios.",
+    "changelog.entry.achievementCardsGold": "Los logros desbloqueados aparecen como tarjetas oscuras completas con bordes dorados.",
+    "changelog.entry.cardHintIcons": "Los avisos de las tarjetas ahora incluyen un signo de exclamación dorado.",
+    "changelog.entry.newResources": "¡NUEVOS RECURSOS! La madera (W) y los puntos de investigación (SP) se han implementado de forma preliminar.",
+    "changelog.entry.researchPreparation": "¡NUEVA FUNCIÓN! Se han implementado los preparativos de investigación.",
+    "changelog.entry.expeditionPreparation": "¡NUEVAS EXPEDICIONES! La expedición de madera y la expedición de investigación se han implementado de forma preliminar.",
+});
+
+
+/* ---------- Research action button ---------- */
+I18N.register("es", {
+    "research.startButton": "Iniciar investigación",
+    "research.startTooltip": "¡Próximamente!",
+    "research.startAriaLabel": "Iniciar investigación – ¡Próximamente!"
 });

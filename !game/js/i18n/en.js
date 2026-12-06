@@ -19,10 +19,19 @@ I18N.register("en", {
     "nav.prestige": "Prestige",
     "nav.statistics": "Statistics",
     "nav.options": "Options",
+    "units.eyebrow": "LIFE IN YOUR COLONY",
+    "units.intro": "Train new ants, grow your colony and prepare the right workers for every task.",
+    "structures.eyebrow": "BUILD & EXPAND",
+    "structures.intro": "Construct essential buildings, make room for your ants and improve the resources available to your colony.",
     "expedition.eyebrow": "EXPLORATION & LOOT",
     "expedition.intro": "Send your ants out, gather resources and discover new opportunities for your colony.",
-    "expedition.cardTitle": "Start a new expedition",
-    "expedition.cardText": "Your ants explore the surroundings and, with a little luck, bring back valuable finds.",
+    "expedition.cardTitle": "Start food expedition",
+    "expedition.woodTitle": "Start wood expedition",
+    "expedition.researchTitle": "Start research expedition",
+    "expedition.comingSoon": "This expedition will be available soon.",
+    "expedition.cardText": "Your ants explore the surroundings and, with a little luck, bring back valuable food.",
+    "expedition.woodText": "Your ants explore the surroundings and, with a little luck, bring back valuable wood.",
+    "expedition.researchText": "Your ants explore the surroundings and, with a little luck, bring back valuable research points.",
     "military.eyebrow": "DEFENCE OF THE COLONY",
     "military.intro": "Assemble your defences and prepare your colony for the dangers ahead.",
     "military.eliteSoldiers": "Elite soldiers",
@@ -103,6 +112,8 @@ I18N.register("en", {
     "resource.food": "Food ([[F]])",
     "resource.maxRate": "Max.",
     "resource.larvae": "Larvae ([[L]])",
+    "resource.wood": "Wood ([[W]])",
+    "resource.researchPoints": "Research Points ([[SP]])",
 
     /* ---------- General UI ---------- */
     "card.type.unitBasic": "Unit · Basic",
@@ -142,7 +153,7 @@ I18N.register("en", {
     "category.basisStructures": "Basic Structures",
 
     /* ---------- Expedition ---------- */
-    "expedition.start": "Go on expedition ({seconds}s)",
+    "expedition.start": "GO ON EXPEDITION ({seconds}s)",
     "expedition.running": "On expedition",
     "expedition.scoutLockedTitle": "The scout runs expeditions automatically.",
 
@@ -495,6 +506,7 @@ I18N.register("en", {
     "changelog.release": "Current version",
     "changelog.group.unitsTraining": "Units & Training",
     "changelog.group.achievements": "Achievements & Rewards",
+    "changelog.group.new": "NEW",
     "changelog.group.balance": "Game balance & economy",
     "changelog.group.navigation": "Navigation",
     "changelog.group.community": "Community",
@@ -620,6 +632,8 @@ I18N.register("en", {
     "status.build.queued": "{count}× {structure} added to the construction queue.",
     "category.eliteStructures": "Elite Structures",
     "category.structureUpgrades": "Structure Upgrades",
+    "category.researchStructures": "Research Structures",
+    "category.researchUnits": "Research Units",
     "card.type.structureUpgrade": "Structure Upgrade",
     "changelog.entry.batchTraining": "Added batch training queues for all unit types.",
     "changelog.entry.batchConstruction": "Added batch construction queues for buildings.",
@@ -912,4 +926,27 @@ I18N.register("en", {
 I18N.register("en", {
     "status.unit.batchCompleted": "{count}× {unit} have finished training.",
     "status.build.batchCompleted": "{count}× {structure} have been constructed."
+});
+
+/* ---------- alpha-v0.00.007e ---------- */
+I18N.register("en", {
+    "tooltip.preview.quantity": "Quantity: {quantity}×",
+    "changelog.entry.maxPreviewQuantity": "Various display errors fixed.",
+    "changelog.entry.achievementLogGold": "Achievement notifications in the logbook now use the gold achievement color.",
+    "changelog.entry.achievementLogDetails": "Clicking an achievement in the logbook opens its description and reward in a centered popup.",
+    "changelog.entry.queenCostHousingRebalance": "Queen costs rebalanced: the first queen costs 1 ant and 250 food; the second costs 3 ants and 500 food. From the third queen onward, costs increase by 2 ants and 2.5% food per queen. Queens now use 5 housing spaces and collectors use 3.",
+    "changelog.entry.queenBatchDisabled": "Balance changes to units and buildings.",
+    "changelog.entry.achievementCardsGold": "Unlocked achievements now appear as full-size dark cards with gold borders.",
+    "changelog.entry.cardHintIcons": "Card hints now feature a small gold exclamation mark.",
+    "changelog.entry.newResources": "NEW RESOURCES! Wood (W) and Research Points (SP) implemented as preliminary features.",
+    "changelog.entry.researchPreparation": "NEW FEATURE! Research preparations implemented.",
+    "changelog.entry.expeditionPreparation": "NEW EXPEDITIONS! Wood Expedition and Research Expedition implemented as preliminary features.",
+});
+
+
+/* ---------- Research action button ---------- */
+I18N.register("en", {
+    "research.startButton": "Start research",
+    "research.startTooltip": "Coming soon!",
+    "research.startAriaLabel": "Start research – Coming soon!"
 });

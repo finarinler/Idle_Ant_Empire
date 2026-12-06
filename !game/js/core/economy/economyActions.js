@@ -206,14 +206,18 @@
         }
 
         const count = Economy.getUnitCount(id);
+        const maxCount = Economy.getUnitMaxCount(def);
+        const unlockedCount = Economy.getUnitUnlockedCount(def);
 
-        if (count.gte(Economy.getUnitMaxCount(def)))
+        // BigNum kann keine unendliche Grenze vergleichen. Unbegrenzte Einheiten
+        // (z. B. Königinnen) überspringen deshalb diese beiden Grenzprüfungen.
+        if (Number.isFinite(maxCount) && count.gte(maxCount))
         {
             const info = { key: id === "builder" ? "status.basic.maxReached" : "status.elite.maxReached" };
             return { state: "max", hint: info, reason: info };
         }
 
-        if (count.gte(Economy.getUnitUnlockedCount(def)))
+        if (Number.isFinite(unlockedCount) && count.gte(unlockedCount))
         {
             const info = { key: "status.requires.research" };
             return { state: "locked", hint: info, reason: info };

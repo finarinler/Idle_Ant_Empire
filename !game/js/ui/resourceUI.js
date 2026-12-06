@@ -49,6 +49,24 @@ function updateResources(options = {})
         DOM.larvaeMax.textContent = `/ ${formatGameNumber(currentLarvaeMax)}`;
     }
 
+    if (DOM.woodCount) DOM.woodCount.textContent = formatGameNumber(resources.wood);
+    if (DOM.woodMax) DOM.woodMax.textContent = `/ ${formatGameNumber(flows.capacity.wood)}`;
+    if (DOM.researchPointsCount) DOM.researchPointsCount.textContent = formatGameNumber(resources.researchPoints);
+    [
+        { element: DOM.woodRate, resource: "wood", abbreviation: "W", currentClass: "wood-rate-current", maxClass: "wood-rate-max" },
+        { element: DOM.researchPointsRate, resource: "researchPoints", abbreviation: "SP", currentClass: "research-points-rate-current", maxClass: "research-points-rate-max" }
+    ].forEach(item => {
+        if (!item.element) return;
+        const current = flows.net[item.resource].roundTo(1);
+        const currentNode = item.element.querySelector("." + item.currentClass);
+        const maxNode = item.element.querySelector("." + item.maxClass);
+        if (currentNode) setRateDisplay(currentNode, current, (current.isPositive() ? "+" : "") + formatRate(current) + " [[" + item.abbreviation + "]]/s");
+        if (maxNode) {
+            const maximum = flows.maxNet[item.resource].roundTo(1);
+            I18N.renderInto(maxNode, I18N.t("resource.maxRate") + ": " + (maximum.isPositive() ? "+" : "") + formatRate(maximum) + " [[" + item.abbreviation + "]]/s");
+        }
+    });
+
     /* 2. Nahrungsrate (eine Nachkommastelle) plus theoretisches Maximum */
     if (DOM.foodRate)
     {

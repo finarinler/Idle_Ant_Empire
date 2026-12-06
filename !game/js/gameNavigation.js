@@ -179,8 +179,8 @@
             const achievements = state.achievements || {};
             const gates = {
                 research: {
-                    // Forschungsbereich bleibt bis zur vollständigen Implementierung dauerhaft gesperrt.
-                    unlocked: false,
+                    // Forschung wird über den Erfolg „Wissen ist Macht“ freigeschaltet.
+                    unlocked: Boolean(achievements.knowledgeIsPower),
                     hint: I18N.t("nav.hint.comingSoon")
                 },
                 military: {

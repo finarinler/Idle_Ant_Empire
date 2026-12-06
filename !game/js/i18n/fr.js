@@ -19,10 +19,19 @@ I18N.register("fr", {
     "nav.prestige": "Prestige",
     "nav.statistics": "Statistiques",
     "nav.options": "Options",
+    "units.eyebrow": "LA VIE DE TA COLONIE",
+    "units.intro": "Forme de nouvelles fourmis, agrandis ta colonie et prépare les ouvrières adaptées à chaque tâche.",
+    "structures.eyebrow": "CONSTRUCTION & DÉVELOPPEMENT",
+    "structures.intro": "Construis des bâtiments essentiels, fais de la place pour tes fourmis et améliore les ressources de ta colonie.",
     "expedition.eyebrow": "EXPLORATION & BUTIN",
     "expedition.intro": "Envoie tes fourmis dehors, récolte des ressources et découvre de nouvelles possibilités pour ta colonie.",
-    "expedition.cardTitle": "Lancer une nouvelle expédition",
-    "expedition.cardText": "Tes fourmis explorent les environs et rapportent, avec un peu de chance, de précieuses trouvailles.",
+    "expedition.cardTitle": "Lancer une expédition alimentaire",
+    "expedition.woodTitle": "Lancer l’expédition de bois",
+    "expedition.researchTitle": "Lancer l’expédition de recherche",
+    "expedition.comingSoon": "Cette expédition sera bientôt disponible.",
+    "expedition.cardText": "Tes fourmis explorent les environs et rapportent, avec un peu de chance, de la nourriture précieuse.",
+    "expedition.woodText": "Tes fourmis explorent les environs et rapportent, avec un peu de chance, du bois précieux.",
+    "expedition.researchText": "Tes fourmis explorent les environs et rapportent, avec un peu de chance, de précieux points de recherche.",
     "military.eyebrow": "DÉFENSE DE LA COLONIE",
     "military.intro": "Organise ta défense et prépare ta colonie aux dangers à venir.",
     "military.eliteSoldiers": "Soldats d’élite",
@@ -103,6 +112,8 @@ I18N.register("fr", {
     "resource.food": "Nourriture ([[F]])",
     "resource.maxRate": "Max.",
     "resource.larvae": "Larves ([[L]])",
+    "resource.wood": "Bois ([[W]])",
+    "resource.researchPoints": "Points de recherche ([[SP]])",
 
     /* ---------- Interface générale ---------- */
     "card.type.unitBasic": "Unité · Basique",
@@ -142,7 +153,7 @@ I18N.register("fr", {
     "category.basisStructures": "Structures de base",
 
     /* ---------- Expédition ---------- */
-    "expedition.start": "Partir en expédition ({seconds} s)",
+    "expedition.start": "PARTIR EN EXPÉDITION ({seconds} s)",
     "expedition.running": "En expédition",
     "expedition.scoutLockedTitle": "L’éclaireuse mène les expéditions automatiquement.",
 
@@ -492,6 +503,7 @@ I18N.register("fr", {
     "changelog.release": "Version actuelle",
     "changelog.group.unitsTraining": "Unités et entraînement",
     "changelog.group.achievements": "Succès et récompenses",
+    "changelog.group.new": "NOUVEAU",
     "changelog.group.balance": "Équilibrage et économie",
     "changelog.group.navigation": "Navigation",
     "changelog.group.community": "Communauté",
@@ -617,6 +629,8 @@ I18N.register("fr", {
     "status.build.queued": "{count}× {structure} ajouté(s) à la file de construction.",
     "category.eliteStructures": "Structures d’élite",
     "category.structureUpgrades": "Améliorations des structures",
+    "category.researchStructures": "Structures de recherche",
+    "category.researchUnits": "Unités de recherche",
     "card.type.structureUpgrade": "Amélioration de structure",
     "changelog.entry.batchTraining": "Ajout de files de formation par lots pour tous les types d’unités.",
     "changelog.entry.batchConstruction": "Ajout de files de construction par lots pour les bâtiments.",
@@ -909,4 +923,27 @@ I18N.register("fr", {
 I18N.register("fr", {
     "status.unit.batchCompleted": "{count}× {unit} ont terminé leur formation.",
     "status.build.batchCompleted": "{count}× {structure} ont été construits."
+});
+
+/* ---------- alpha-v0.00.007e ---------- */
+I18N.register("fr", {
+    "tooltip.preview.quantity": "Quantité : {quantity}×",
+    "changelog.entry.maxPreviewQuantity": "Correction de diverses erreurs d’affichage.",
+    "changelog.entry.achievementLogGold": "Les notifications de succès du journal utilisent désormais la couleur dorée des succès.",
+    "changelog.entry.achievementLogDetails": "Un clic sur un succès du journal ouvre sa description et sa récompense dans une fenêtre centrée.",
+    "changelog.entry.queenCostHousingRebalance": "Coûts des reines rééquilibrés : la première reine coûte 1 fourmi et 250 nourriture ; la deuxième, 3 fourmis et 500 nourriture. À partir de la troisième reine, le coût augmente de 2 fourmis et de 2,5 % de nourriture par reine. Les reines occupent désormais 5 places de logement et les collecteurs 3.",
+    "changelog.entry.queenBatchDisabled": "Ajustements de l’équilibrage des unités et des bâtiments.",
+    "changelog.entry.achievementCardsGold": "Les succès débloqués apparaissent désormais dans des cartes sombres complètes bordées d’or.",
+    "changelog.entry.cardHintIcons": "Les conseils des cartes affichent désormais un point d’exclamation doré.",
+    "changelog.entry.newResources": "NOUVELLES RESSOURCES ! Le bois (W) et les points de recherche (SP) sont intégrés à titre préparatoire.",
+    "changelog.entry.researchPreparation": "NOUVELLE FONCTIONNALITÉ ! Les préparatifs de recherche sont implémentés.",
+    "changelog.entry.expeditionPreparation": "NOUVELLES EXPÉDITIONS ! L’expédition de bois et l’expédition de recherche sont intégrées à titre préparatoire.",
+});
+
+
+/* ---------- Research action button ---------- */
+I18N.register("fr", {
+    "research.startButton": "Lancer la recherche",
+    "research.startTooltip": "Bientôt disponible !",
+    "research.startAriaLabel": "Lancer la recherche – Bientôt disponible !"
 });

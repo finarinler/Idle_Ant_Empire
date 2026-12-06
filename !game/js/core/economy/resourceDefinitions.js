@@ -7,7 +7,9 @@
 
 const RESOURCE_DEFINITIONS = {
     food:   { id: "food",   baseCapacity: 1500 },
-    larvae: { id: "larvae", baseCapacity: 150 }
+    larvae: { id: "larvae", baseCapacity: 150 },
+    wood: { id: "wood", baseCapacity: 250 },
+    researchPoints: { id: "researchPoints", baseCapacity: 0 }
 };
 
 const RESOURCE_IDS = Object.keys(RESOURCE_DEFINITIONS);

@@ -203,3 +203,96 @@
     background: rgba(224, 177, 99, .32);
     box-shadow: inset -2px 0 5px rgba(0, 0, 0, .28);
 }
+
+
+/* Hinweise auf Karten deutlicher kennzeichnen. */
+.iae-card-hint:not(:empty) {
+    display: flex;
+    align-items: flex-start;
+    gap: 7px;
+}
+.iae-card-hint:not(:empty)::before {
+    content: "!";
+    display: inline-grid;
+    flex: 0 0 15px;
+    width: 15px;
+    height: 15px;
+    place-items: center;
+    margin-top: 1px;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    color: var(--research-gold-bright);
+    font-size: .65rem;
+    font-weight: 900;
+    line-height: 1;
+}
+
+/* Deaktivierte Mehrkauf-Buttons klar als nicht verfügbar kennzeichnen. */
+.iae-card-batch-btn:disabled {
+    opacity: .72;
+    filter: grayscale(1);
+    border-color: #3a3834;
+    background: linear-gradient(135deg, #343330, #242321);
+    color: #88847c;
+    box-shadow: none;
+    cursor: not-allowed;
+}
+
+
+/* Mehrkauf-Wrapper hält Vorschau-Tooltips auch bei deaktivierten Buttons erreichbar. */
+.iae-card-batch-wrap {
+    display: flex;
+    flex: 1 1 0;
+    min-width: 0;
+    cursor: help;
+}
+.iae-card-batch-wrap.is-disabled { cursor: not-allowed; }
+.iae-card-batch-wrap.is-disabled .iae-card-batch-btn { pointer-events: none; }
+.iae-card-batch-wrap .iae-card-batch-btn { width: 100%; }
+.iae-card-batch-wrap:focus-visible {
+    outline: 2px solid var(--research-gold-bright);
+    outline-offset: 3px;
+    border-radius: 10px;
+}
+
+/* Deaktivierte Mehrkauf-Optionen müssen eindeutig als gesperrt erkennbar sein. */
+.iae-card-batch-btn:disabled {
+    opacity: .38;
+    filter: grayscale(1) brightness(.72);
+    border-color: #34312c;
+    background: linear-gradient(135deg, #302f2c, #1d1d1b);
+    color: #77736c;
+    box-shadow: none;
+    cursor: not-allowed;
+}
+
+
+/* Königinnen-Mehrkauf: explizite Sperr-Optik unabhängig vom Browser-Button-Theme. */
+.iae-card-batch-btn:disabled,
+.iae-card-batch-btn.is-disabled,
+.iae-card-batch-wrap.is-disabled > .iae-card-batch-btn {
+    background: #292825 !important;
+    background-image: none !important;
+    border-color: #49453d !important;
+    color: #77736c !important;
+    opacity: .42 !important;
+    filter: grayscale(1) !important;
+    box-shadow: none !important;
+    cursor: not-allowed !important;
+}
+.iae-card-batch-wrap.is-disabled { cursor: not-allowed !important; }
+
+
+/* Gemeinsamer Hauptbutton-Wrapper: Vorschau und Verbot-Cursor bleiben auch bei disabled erreichbar. */
+.iae-card-main-action-wrap {
+    display: block;
+    width: 100%;
+    min-width: 0;
+}
+.iae-card-main-action-wrap.is-disabled {
+    cursor: not-allowed;
+}
+.iae-card-main-action-wrap.is-disabled > .iae-card-action {
+    pointer-events: none;
+    cursor: not-allowed;
+}

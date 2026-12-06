@@ -19,10 +19,19 @@ I18N.register("de", {
     "nav.prestige": "Prestige",
     "nav.statistics": "Statistik",
     "nav.options": "Optionen",
+    "units.eyebrow": "DAS LEBEN DEINER KOLONIE",
+    "units.intro": "Bilde neue Ameisen aus, erweitere deine Kolonie und stelle die passenden Helfer für jede Aufgabe bereit.",
+    "structures.eyebrow": "BAU & AUSBAU",
+    "structures.intro": "Errichte wichtige Gebäude, schaffe Platz für deine Ameisen und verbessere die Versorgung deiner Kolonie.",
     "expedition.eyebrow": "ERKUNDUNG & BEUTE",
     "expedition.intro": "Schicke deine Ameisen hinaus, sammle Ressourcen und entdecke neue Möglichkeiten für deine Kolonie.",
-    "expedition.cardTitle": "Neue Expedition starten",
-    "expedition.cardText": "Deine Ameisen erkunden die Umgebung und bringen mit etwas Glück wertvolle Funde zurück.",
+    "expedition.cardTitle": "Nahrungsexpedition starten",
+    "expedition.woodTitle": "Holzexpedition starten",
+    "expedition.researchTitle": "Forschungsexpedition starten",
+    "expedition.comingSoon": "Diese Expedition wird bald verfügbar sein.",
+    "expedition.cardText": "Deine Ameisen erkunden die Umgebung und bringen mit etwas Glück wertvolle Nahrung zurück.",
+    "expedition.woodText": "Deine Ameisen erkunden die Umgebung und bringen mit etwas Glück wertvolles Holz zurück.",
+    "expedition.researchText": "Deine Ameisen erkunden die Umgebung und bringen mit etwas Glück wertvolle Forschungspunkte zurück.",
     "military.eyebrow": "VERTEIDIGUNG DER KOLONIE",
     "military.intro": "Stelle deine Verteidigung zusammen und bereite deine Kolonie auf kommende Gefahren vor.",
     "military.eliteSoldiers": "Elite-Soldaten",
@@ -103,6 +112,8 @@ I18N.register("de", {
     "resource.food": "Nahrung ([[F]])",
     "resource.maxRate": "Max.",
     "resource.larvae": "Larven ([[L]])",
+    "resource.wood": "Holz ([[W]])",
+    "resource.researchPoints": "Forschungspunkte ([[SP]])",
 
     /* ---------- Allgemeine UI ---------- */
     "card.type.unitBasic": "Einheit · Basis",
@@ -142,7 +153,7 @@ I18N.register("de", {
     "category.basisStructures": "Basis-Strukturen",
 
     /* ---------- Expedition ---------- */
-    "expedition.start": "Auf Expedition gehen ({seconds}s)",
+    "expedition.start": "AUF EXPEDITION GEHEN ({seconds}s)",
     "expedition.running": "Auf Expedition",
     "expedition.scoutLockedTitle": "Die Kundschafterin führt Expeditionen automatisch durch.",
 
@@ -495,6 +506,7 @@ I18N.register("de", {
     "changelog.release": "Aktuelle Version",
     "changelog.group.unitsTraining": "Einheiten & Ausbildung",
     "changelog.group.achievements": "Erfolge & Belohnungen",
+    "changelog.group.new": "NEU",
     "changelog.group.balance": "Spielbalance & Wirtschaft",
     "changelog.group.navigation": "Navigation",
     "changelog.group.community": "Community",
@@ -620,6 +632,8 @@ I18N.register("de", {
     "status.build.queued": "{count}× {structure} zur Bauwarteschlange hinzugefügt.",
     "category.eliteStructures": "Elite-Strukturen",
     "category.structureUpgrades": "Struktur Upgrades",
+    "category.researchStructures": "Forschungs-Strukturen",
+    "category.researchUnits": "Forschungs-Einheiten",
     "card.type.structureUpgrade": "Struktur-Upgrade",
     "changelog.entry.batchTraining": "Mehrfachausbildung mit Warteschlange für alle Einheitentypen ergänzt.",
     "changelog.entry.batchConstruction": "Mehrfachbau mit Warteschlange für Gebäude ergänzt.",
@@ -912,4 +926,27 @@ I18N.register("de", {
 I18N.register("de", {
     "status.unit.batchCompleted": "{count}× {unit} wurden ausgebildet.",
     "status.build.batchCompleted": "{count}× {structure} wurden errichtet."
+});
+
+/* ---------- alpha-v0.00.007e ---------- */
+I18N.register("de", {
+    "tooltip.preview.quantity": "Menge: {quantity}×",
+    "changelog.entry.maxPreviewQuantity": "Verschiedene Anzeigefehler behoben.",
+    "changelog.entry.achievementLogGold": "Erfolgsmeldungen im Logbuch werden jetzt in der goldenen Erfolgsfarbe angezeigt.",
+    "changelog.entry.achievementLogDetails": "Ein Klick auf einen Erfolg im Logbuch öffnet seine Beschreibung und Belohnung in einem zentrierten Popup.",
+    "changelog.entry.queenCostHousingRebalance": "Königinnenkosten überarbeitet: Die erste Königin kostet 1 Ameise und 250 Nahrung, die zweite 3 Ameisen und 500 Nahrung. Ab der dritten Königin steigen die Kosten jeweils um 2 Ameisen und 2,5 % Nahrung. Königinnen benötigen jetzt 5 Wohnplätze, Pilzsammler 3.",
+    "changelog.entry.queenBatchDisabled": "Balanceänderungen an Einheiten und Gebäuden.",
+    "changelog.entry.achievementCardsGold": "Freigeschaltete Erfolge erscheinen als vollständige dunkle Karten mit goldenem Rahmen.",
+    "changelog.entry.cardHintIcons": "Hinweise unter Karten erhalten ein goldenes Ausrufezeichen.",
+    "changelog.entry.newResources": "NEUE RESSOURCEN! Holz (W) und Forschungspunkte (SP) vorbereitend implementiert.",
+    "changelog.entry.researchPreparation": "NEUE FUNKTION! Forschungsvorbereitungen implementiert.",
+    "changelog.entry.expeditionPreparation": "NEUE EXPEDITIONEN! Holzexpedition und Forschungsexpedition vorbereitend implementiert.",
+});
+
+
+/* ---------- Research action button ---------- */
+I18N.register("de", {
+    "research.startButton": "Forschung starten",
+    "research.startTooltip": "Kommt bald!",
+    "research.startAriaLabel": "Forschung starten – Kommt bald!"
 });

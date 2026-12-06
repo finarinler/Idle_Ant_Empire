@@ -106,6 +106,7 @@ const CardBuilder = (function ()
         I18N.renderInto(node, text);
     }
 
+
     // Aktionslabels enthalten nur Klartext/Übersetzungen. Direktes textContent
     // verhindert, dass die Labels durch die allgemeine Rich-Text-Auflösung leer bleiben.
     function setActionLabel(node, spec)
@@ -159,17 +160,59 @@ const CardBuilder = (function ()
 
     function showPreview(entry, nodes, requested, event)
     {
-        if (!previewsEnabled || !nodes.preview || !entry.action.preview || (entry.id === "scout" && hasScout())) { return; }
-        let quantity = requested === "max" ? entry.action.batchOptions().max : Number(requested);
-        if (!Number.isFinite(quantity) || quantity < 1) { hidePreview(nodes); return; }
-        const preview = Economy.getActionPreview(entry.action.preview.kind, entry.action.preview.id, quantity);
-        if (!preview.quantity) { hidePreview(nodes); return; }
+        if (!nodes.preview || !entry.action.preview || (entry.id === "scout" && hasScout())) { return; }
+        if (!previewsEnabled) { return; }
+
+        let quantity = 1;
+        let preview;
+        try
+        {
+            const options = typeof entry.action.batchOptions === "function"
+                ? entry.action.batchOptions()
+                : { max: 1 };
+            // MAX muss auch dann eine Vorschau zeigen, wenn aktuell noch keine
+            // Einheit bezahlbar ist: dann wird wenigstens der nächste Kauf erklärt.
+            quantity = requested === "max"
+                ? Math.max(1, Number(options.max) || 0)
+                : Math.max(1, Number(requested) || 1);
+            preview = Economy.getActionPreview(entry.action.preview.kind, entry.action.preview.id, quantity);
+            if (!preview || !preview.quantity) { throw new Error("Keine Vorschau-Menge berechnet."); }
+        }
+        catch (error)
+        {
+            console.error('[CardBuilder] Vorschau für "' + entry.id + '" fehlgeschlagen:', error);
+            // Robuster Fallback: mindestens die Kosten der nächsten Einheit anzeigen.
+            nodes.preview.textContent = "";
+            const heading = document.createElement("div");
+            heading.className = "iae-card-preview-heading";
+            heading.textContent = I18N.t("tooltip.preview.expectedCosts");
+            nodes.preview.appendChild(heading);
+            const costs = Economy.getRecruitCost(entry.action.preview.id) || {};
+            const names = { ants: I18N.t("tooltip.preview.ants"), food: I18N.t("resource.food"), larvae: I18N.t("resource.larvae"), queens: I18N.t("tooltip.preview.queens") };
+            Object.keys(names).forEach(key =>
+            {
+                const value = costs[key];
+                if (!value || !Big(value).isPositive()) { return; }
+                const line = document.createElement("div");
+                line.textContent = formatCostNumber(value) + " " + names[key];
+                nodes.preview.appendChild(line);
+            });
+            const unit = UnitRegistry.get(entry.action.preview.id);
+            if (unit && unit.housing > 0)
+            {
+                const line = document.createElement("div");
+                line.textContent = I18N.t("tooltip.preview.housingUsed") + ": " + formatGameNumber(unit.housing);
+                nodes.preview.appendChild(line);
+            }
+            nodes.preview.hidden = false;
+            if (event) { positionPreview(nodes, event); }
+            return;
+        }
 
         const productionLines = [];
         const consumptionLines = [];
         const otherLines = [];
         const timeLines = [];
-        const unit = preview.quantity === 1 ? "" : ` · ${preview.quantity}×`;
         const resourceNames = { food: "F", larvae: "L", ants: "A", queens: "Q" };
 
         RESOURCE_IDS.forEach(resource =>
@@ -219,9 +262,13 @@ const CardBuilder = (function ()
         });
 
         const lines = [];
+        if (requested === "max" || Number(requested) > 1)
+        {
+            lines.push({ text: I18N.t("tooltip.preview.quantity", { quantity: preview.quantity }), heading: true });
+        }
         if (productionLines.length)
         {
-            lines.push({ text: `${I18N.t("tooltip.preview.expectedProduction")}${unit}`, heading: true });
+            lines.push({ text: I18N.t("tooltip.preview.expectedProduction"), heading: true });
             lines.push(...productionLines);
         }
         if (consumptionLines.length)
@@ -364,7 +411,15 @@ const CardBuilder = (function ()
             nodes.stepperInc.addEventListener("click", () => entry.stepper.inc());
         }
 
-        nodes.button = create("button", "iae-card-action", card, { type: "button", id: `buy-${entry.id}-btn` });
+        const mainActionParent = entry.action && entry.action.preview
+            ? create("span", "iae-card-main-action-wrap", card, {
+                tabindex: "0",
+                role: "group",
+                "aria-label": toText(entry.name)
+            })
+            : card;
+        nodes.button = create("button", "iae-card-action", mainActionParent, { type: "button", id: `buy-${entry.id}-btn` });
+        if (mainActionParent !== card) { nodes.mainActionWrap = mainActionParent; }
         nodes.buttonProgress = create("div", "iae-card-action-progress", nodes.button, { "aria-hidden": "true" });
         nodes.buttonLabel = create("span", "iae-card-action-label", nodes.button);
         create("span", "iae-card-action-glyph", nodes.button, { "aria-hidden": "true" });
@@ -381,14 +436,19 @@ const CardBuilder = (function ()
             create("span", "iae-card-action-glyph", nodes.toggleButton, { "aria-hidden": "true" });
             nodes.toggleButton.addEventListener("click", () => entry.toggleAction.run());
             // Brut-Expertin: An/Aus-Schalter oberhalb des Ausbildungsbuttons platzieren.
-            card.insertBefore(nodes.toggleButton, nodes.button);
+            card.insertBefore(nodes.toggleButton, nodes.mainActionWrap || nodes.button);
         }
         if (entry.action && entry.action.preview)
         {
             nodes.button.dataset.previewQuantity = "1";
-            nodes.button.addEventListener("mouseenter", event => showPreview(entry, nodes, 1, event));
-            nodes.button.addEventListener("focus", () => showPreview(entry, nodes, 1));
-            nodes.button.addEventListener("blur", () => hidePreview(nodes));
+            const previewTarget = nodes.mainActionWrap || nodes.button;
+            previewTarget.addEventListener("pointerenter", event => showPreview(entry, nodes, 1, event));
+            previewTarget.addEventListener("pointermove", event => {
+                if (nodes.preview && !nodes.preview.hidden) { positionPreview(nodes, event); }
+            });
+            previewTarget.addEventListener("mouseenter", event => showPreview(entry, nodes, 1, event));
+            previewTarget.addEventListener("focus", () => showPreview(entry, nodes, 1));
+            previewTarget.addEventListener("blur", () => hidePreview(nodes));
         }
 
         if (entry.action && typeof entry.action.batchOptions === "function" && typeof entry.action.batchRun === "function")
@@ -397,16 +457,29 @@ const CardBuilder = (function ()
             nodes.batchButtons = {};
             [["10", 10], ["25", 25], ["MAX", "max"]].forEach(([label, amount]) =>
             {
-                const button = create("button", "iae-card-action iae-card-batch-btn", nodes.batch, { type: "button" });
+                // Ein Wrapper übernimmt Hover/Fokus, da deaktivierte Buttons selbst
+                // keine zuverlässigen Mouse-/Focus-Events für die Vorschau auslösen.
+                const wrapper = create("span", "iae-card-batch-wrap", nodes.batch, {
+                    tabindex: "0",
+                    role: "group",
+                    "aria-label": label
+                });
+                const button = create("button", "iae-card-action iae-card-batch-btn", wrapper, { type: "button" });
                 const buttonLabel = create("span", "iae-card-action-label", button);
                 buttonLabel.textContent = label;
                 create("span", "iae-card-action-glyph", button, { "aria-hidden": "true" });
                 button.addEventListener("click", () => entry.action.batchRun(amount));
                 if (entry.action.preview)
                 {
-                    button.addEventListener("mouseenter", event => showPreview(entry, nodes, amount, event));
-                    button.addEventListener("focus", () => showPreview(entry, nodes, amount));
-                    button.addEventListener("blur", () => hidePreview(nodes));
+                    // Pointer-Events am deaktivierten Button sind abgeschaltet;
+                    // deshalb liegen Hover und Tooltip ausschließlich auf dem Wrapper.
+                    wrapper.addEventListener("pointerenter", event => showPreview(entry, nodes, amount, event));
+                    wrapper.addEventListener("pointermove", event => {
+                        if (nodes.preview && !nodes.preview.hidden) { positionPreview(nodes, event); }
+                    });
+                    wrapper.addEventListener("mouseenter", event => showPreview(entry, nodes, amount, event));
+                    wrapper.addEventListener("focus", () => showPreview(entry, nodes, amount));
+                    wrapper.addEventListener("blur", () => hidePreview(nodes));
                 }
                 nodes.batchButtons[label] = button;
             });
@@ -428,56 +501,26 @@ const CardBuilder = (function ()
 
     function updateCard(entry, nodes)
     {
-        const status = entry.status ? entry.status() : { state: "available" };
+        // Render labels before dynamic status calculation so a status error cannot blank the card.
+        setText(nodes.type, entry.type);
+        setText(nodes.name, entry.name);
+        setText(nodes.desc, entry.desc);
+
+        let status = { state: "missing", hint: { key: "status.elite.cannotAfford" } };
+        try
+        {
+            status = entry.status ? entry.status() : { state: "available" };
+        }
+        catch (error)
+        {
+            console.error('[CardBuilder] Status of card ' + entry.id + ' could not be calculated:', error);
+        }
         const state = status.state || "available";
 
         if (typeof entry.visible === "function")
         {
             nodes.card.style.display = entry.visible() ? "" : "none";
         }
-
-        setText(nodes.type, entry.type);
-        setText(nodes.name, entry.name);
-        setText(nodes.desc, entry.desc);
-
-        if (nodes.count)
-        {
-            setText(nodes.count, entry.count.value);
-
-            const max = entry.count.max === undefined ? "" : toText(entry.count.max);
-            setText(nodes.countMax, max === "" ? "" : ` / ${max}`);
-        }
-
-        orderedStats(entry.stats).forEach((stat, index) =>
-        {
-            setText(nodes.stats[index].label, stat.label);
-            setText(nodes.stats[index].value, stat.value);
-
-            // Positive Effekte bleiben grün; negative Werte werden als Warnung markiert.
-            // Explizit positive Boni (z. B. Zeitersparnis mit Minuszeichen) behalten Vorrang.
-            const valueText = nodes.stats[index].value.textContent.trim();
-            const isNegative = !stat.tone && /^[−-]/.test(valueText);
-            nodes.stats[index].row.classList.toggle("tone-positive", stat.tone === "positive");
-            nodes.stats[index].row.classList.toggle("tone-negative", isNegative);
-        });
-
-        setText(nodes.costLabel, entry.costLabel || { key: "card.label.cost" });
-
-        const cost = resolve(entry.cost);
-
-        if (cost && cost.values)
-        {
-            renderCostLine(nodes.cost, cost.values, cost.order);
-        }
-        else
-        {
-            nodes.cost.removeAttribute("data-cost-signature");
-            setText(nodes.cost, cost);
-        }
-
-        // Bei dauerhaft ausgeschöpften Karten sind Kosten und Fortschritt nicht mehr relevant.
-        const limitReached = state === "max" || state === "built" || (typeof entry.limitReached === "function" && entry.limitReached());
-        nodes.costBlock.hidden = limitReached;
 
         const action = entry.action || {};
         let label = action.label;
@@ -523,6 +566,50 @@ const CardBuilder = (function ()
             setActionLabel(nodes.buttonLabel, label);
         }
         nodes.button.disabled = state !== "available";
+        if (nodes.mainActionWrap)
+        {
+            nodes.mainActionWrap.classList.toggle("is-disabled", nodes.button.disabled);
+            nodes.mainActionWrap.setAttribute("aria-disabled", String(nodes.button.disabled));
+        }
+
+        if (nodes.count)
+        {
+            setText(nodes.count, entry.count.value);
+
+            const max = entry.count.max === undefined ? "" : toText(entry.count.max);
+            setText(nodes.countMax, max === "" ? "" : ` / ${max}`);
+        }
+
+        orderedStats(entry.stats).forEach((stat, index) =>
+        {
+            setText(nodes.stats[index].label, stat.label);
+            setText(nodes.stats[index].value, stat.value);
+
+            // Positive Effekte bleiben grün; negative Werte werden als Warnung markiert.
+            // Explizit positive Boni (z. B. Zeitersparnis mit Minuszeichen) behalten Vorrang.
+            const valueText = nodes.stats[index].value.textContent.trim();
+            const isNegative = !stat.tone && /^[−-]/.test(valueText);
+            nodes.stats[index].row.classList.toggle("tone-positive", stat.tone === "positive");
+            nodes.stats[index].row.classList.toggle("tone-negative", isNegative);
+        });
+
+        setText(nodes.costLabel, entry.costLabel || { key: "card.label.cost" });
+
+        const cost = resolve(entry.cost);
+
+        if (cost && cost.values)
+        {
+            renderCostLine(nodes.cost, cost.values, cost.order);
+        }
+        else
+        {
+            nodes.cost.removeAttribute("data-cost-signature");
+            setText(nodes.cost, cost);
+        }
+
+        // Bei dauerhaft ausgeschöpften Karten sind Kosten und Fortschritt nicht mehr relevant.
+        const limitReached = state === "max" || state === "built" || (typeof entry.limitReached === "function" && entry.limitReached());
+        nodes.costBlock.hidden = limitReached;
 
         if (nodes.toggleButton)
         {
@@ -540,18 +627,58 @@ const CardBuilder = (function ()
         setText(nodes.hint, status.hint || "");
         if (nodes.batchButtons)
         {
-            const options = entry.action.batchOptions();
-            const canUse = state !== "locked" && state !== "max" && state !== "built" && state !== "soon" && state !== "training";
-            // Alle Mehrkauf-Buttons bleiben sichtbar; jede Menge ist nur aktiv,
-            // wenn sie vollständig finanzierbar und verfügbar ist.
-            // Bei erreichtem Einheiten-/Gebäudemaximum sind Mehrkauf-Optionen nicht mehr relevant.
+            let options = { ten: false, twentyFive: false, max: 0 };
+            let canUse = false;
+            try
+            {
+                    options = entry.action.batchOptions();
+                canUse = state === "available" || state === "training";
+
+                if (entry.action.preview && entry.action.preview.kind === "unit")
+                {
+                    const unitId = entry.action.preview.id;
+                    const unitDef = UnitRegistry.get(unitId);
+                    const hasHousing = !unitDef.housing || Economy.getHousingFree().gte(unitDef.housing);
+                    const canAffordNext = Economy.canAfford(Economy.getRecruitCost(unitId));
+                    const activeTraining = GameState.economy.trainings
+                        && GameState.economy.trainings[unitId]
+                        && Number(GameState.economy.trainings[unitId].remaining) > 0;
+
+                    const batchMax = Math.max(0, Math.floor(Number(options.max) || 0));
+                    const canStart = state === "available" && hasHousing && canAffordNext;
+                    const canQueue = state === "training" && Boolean(activeTraining) && batchMax > 0;
+                    canUse = (canStart || canQueue) && batchMax > 0;
+                }
+            }
+            catch (error)
+            {
+                console.error('[CardBuilder] Mehrkauf für "' + entry.id + '" konnte nicht geprüft werden:', error);
+                canUse = false;
+            }
+
             nodes.batch.hidden = limitReached;
             nodes.batchButtons["10"].hidden = limitReached;
             nodes.batchButtons["25"].hidden = limitReached;
             nodes.batchButtons.MAX.hidden = limitReached;
-            nodes.batchButtons["10"].disabled = !canUse || !options.ten;
-            nodes.batchButtons["25"].disabled = !canUse || !options.twentyFive;
-            nodes.batchButtons.MAX.disabled = !canUse || options.max < 1;
+            const availableBatchCount = Math.max(0, Math.floor(Number(options.max) || 0));
+            nodes.batchButtons["10"].disabled = !canUse || availableBatchCount < 10 || options.ten !== true;
+            nodes.batchButtons["25"].disabled = !canUse || availableBatchCount < 25 || options.twentyFive !== true;
+            nodes.batchButtons.MAX.disabled = !canUse || availableBatchCount < 1;
+            ["10", "25", "MAX"].forEach(key =>
+            {
+                const button = nodes.batchButtons[key];
+                const disabled = button.disabled;
+                button.disabled = disabled;
+                button.setAttribute("aria-disabled", String(disabled));
+                button.classList.toggle("is-disabled", disabled);
+                const wrapper = button.parentElement;
+                if (wrapper)
+                {
+                    wrapper.classList.toggle("is-disabled", disabled);
+                    wrapper.setAttribute("aria-disabled", String(disabled));
+
+                }
+            });
         }
 
         if (entry.stepper)

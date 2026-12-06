@@ -1,19 +1,15 @@
 /* =========================
     Baukammer (Definition)
-    Voraussetzung für Baumeister. Stufe 1 erlaubt 1 Baumeister, jede weitere Stufe einen weiteren
-    (maximal Stufe 10). Höhere Stufen werden später über Forschung freigeschaltet; bis dahin
-    ist nur Stufe 1 verfügbar (BALANCE.provisional.unlockedConstructionLevel).
-    Kosten und Bauzeit: VORLÄUFIG.
+    Von Spielbeginn an verfügbar. Stufe 1 erlaubt 1 Baumeister, jede weitere Stufe
+    einen weiteren (maximal Stufe 10). Kosten und Bauzeiten bleiben unverändert.
 ========================= */
 
 StructureRegistry.register({
     id: "construction-chamber",
     nameKey: "structure.construction.name",
     store: { section: "structures", key: "constructionLevel" },
-    // Die nächste Baukammer wird erst nach ihrer jeweiligen Forschung freigeschaltet.
+    // Stufe 1 ist sofort verfügbar; weitere Stufen werden später über Forschung freigeschaltet.
     maxCount: () => Math.min(BALANCE.builder.maxBuilders, Math.max(1, Number(GameState.research.constructionChamberLevel) || 1)),
-
-    requirement: () => GameState.achievements.smallColony ? null : { key: null },
 
     build: {
         requiresBuilder: BALANCE.provisional.requiresBuilder.constructionChamber,

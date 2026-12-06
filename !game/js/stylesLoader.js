@@ -19,7 +19,6 @@ const STYLE_MODULES = [
     "achievements/css/achievements.css",
     "statistics/css/statistics.css",
     "!game/css/layout/footer.css",
-    "research/css/research.css",
     "!game/css/components/musicPlayer.css",
     "!game/css/core/effects.css",
     "!game/css/core/responsive.css"

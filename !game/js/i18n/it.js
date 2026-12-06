@@ -19,10 +19,19 @@ I18N.register("it", {
     "nav.prestige": "Prestigio",
     "nav.statistics": "Statistiche",
     "nav.options": "Opzioni",
+    "units.eyebrow": "LA VITA DELLA COLONIA",
+    "units.intro": "Addestra nuove formiche, amplia la colonia e prepara le operaie più adatte a ogni compito.",
+    "structures.eyebrow": "COSTRUZIONE ED ESPANSIONE",
+    "structures.intro": "Costruisci edifici importanti, crea spazio per le tue formiche e migliora le risorse della colonia.",
     "expedition.eyebrow": "ESPLORAZIONE E BOTTINO",
     "expedition.intro": "Manda fuori le tue formiche, raccogli risorse e scopri nuove possibilità per la tua colonia.",
-    "expedition.cardTitle": "Avvia una nuova spedizione",
-    "expedition.cardText": "Le tue formiche esplorano i dintorni e, con un po’ di fortuna, riportano preziosi ritrovamenti.",
+    "expedition.cardTitle": "Avvia spedizione di cibo",
+    "expedition.woodTitle": "Avvia spedizione di legno",
+    "expedition.researchTitle": "Avvia spedizione di ricerca",
+    "expedition.comingSoon": "Questa spedizione sarà disponibile a breve.",
+    "expedition.cardText": "Le tue formiche esplorano i dintorni e, con un po’ di fortuna, riportano cibo prezioso.",
+    "expedition.woodText": "Le tue formiche esplorano i dintorni e, con un po’ di fortuna, riportano legno prezioso.",
+    "expedition.researchText": "Le tue formiche esplorano i dintorni e, con un po’ di fortuna, riportano preziosi punti ricerca.",
     "military.eyebrow": "DIFESA DELLA COLONIA",
     "military.intro": "Organizza la tua difesa e prepara la colonia ai pericoli futuri.",
     "military.eliteSoldiers": "Soldati d’élite",
@@ -103,6 +112,8 @@ I18N.register("it", {
     "resource.food": "Cibo ([[F]])",
     "resource.maxRate": "Max.",
     "resource.larvae": "Larve ([[L]])",
+    "resource.wood": "Legno ([[W]])",
+    "resource.researchPoints": "Punti ricerca ([[SP]])",
 
     /* ---------- Interfaccia generale ---------- */
     "card.type.unitBasic": "Unità · Base",
@@ -142,7 +153,7 @@ I18N.register("it", {
     "category.basisStructures": "Strutture di base",
 
     /* ---------- Spedizione ---------- */
-    "expedition.start": "Parti in spedizione ({seconds} s)",
+    "expedition.start": "PARTI IN SPEDIZIONE ({seconds} s)",
     "expedition.running": "In spedizione",
     "expedition.scoutLockedTitle": "L’esploratrice conduce le spedizioni automaticamente.",
 
@@ -492,6 +503,7 @@ I18N.register("it", {
     "changelog.release": "Versione attuale",
     "changelog.group.unitsTraining": "Unità e addestramento",
     "changelog.group.achievements": "Obiettivi e ricompense",
+    "changelog.group.new": "NOVITÀ",
     "changelog.group.balance": "Bilanciamento ed economia",
     "changelog.group.navigation": "Navigazione",
     "changelog.group.community": "Comunità",
@@ -617,6 +629,8 @@ I18N.register("it", {
     "status.build.queued": "{count}× {structure} aggiunto/i alla coda di costruzione.",
     "category.eliteStructures": "Strutture élite",
     "category.structureUpgrades": "Miglioramenti delle strutture",
+    "category.researchStructures": "Strutture di ricerca",
+    "category.researchUnits": "Unità di ricerca",
     "card.type.structureUpgrade": "Miglioramento struttura",
     "changelog.entry.batchTraining": "Aggiunte code di addestramento multiplo per tutti i tipi di unità.",
     "changelog.entry.batchConstruction": "Aggiunte code di costruzione multipla per gli edifici.",
@@ -909,4 +923,27 @@ I18N.register("it", {
 I18N.register("it", {
     "status.unit.batchCompleted": "Sono stati addestrati {count}× {unit}.",
     "status.build.batchCompleted": "Sono stati costruiti {count}× {structure}."
+});
+
+/* ---------- alpha-v0.00.007e ---------- */
+I18N.register("it", {
+    "tooltip.preview.quantity": "Quantità: {quantity}×",
+    "changelog.entry.maxPreviewQuantity": "Corretti diversi errori di visualizzazione.",
+    "changelog.entry.achievementLogGold": "Le notifiche degli obiettivi nel registro ora usano il colore dorato degli obiettivi.",
+    "changelog.entry.achievementLogDetails": "Facendo clic su un obiettivo nel registro si apre una finestra centrata con descrizione e ricompensa.",
+    "changelog.entry.queenCostHousingRebalance": "Costi delle regine riequilibrati: la prima regina costa 1 formica e 250 cibo; la seconda 3 formiche e 500 cibo. Dalla terza regina in poi, il costo aumenta di 2 formiche e del 2,5% di cibo per regina. Le regine ora occupano 5 posti abitativi e i raccoglitori 3.",
+    "changelog.entry.queenBatchDisabled": "Modifiche al bilanciamento di unità ed edifici.",
+    "changelog.entry.achievementCardsGold": "Gli obiettivi sbloccati ora appaiono come schede scure complete con bordi dorati.",
+    "changelog.entry.cardHintIcons": "Gli avvisi sulle schede ora includono un punto esclamativo dorato.",
+    "changelog.entry.newResources": "NUOVE RISORSE! Il legno (W) e i punti ricerca (SP) sono stati implementati in via preliminare.",
+    "changelog.entry.researchPreparation": "NUOVA FUNZIONALITÀ! Preparativi per la ricerca implementati.",
+    "changelog.entry.expeditionPreparation": "NUOVE SPEDIZIONI! La spedizione di legno e la spedizione di ricerca sono state implementate in via preliminare.",
+});
+
+
+/* ---------- Research action button ---------- */
+I18N.register("it", {
+    "research.startButton": "Avvia ricerca",
+    "research.startTooltip": "Prossimamente!",
+    "research.startAriaLabel": "Avvia ricerca – Prossimamente!"
 });

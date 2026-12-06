@@ -691,3 +691,114 @@
     .game-shell { --mobile-nav-width: 240px; gap: 8px; }
     .game-navigation { border-radius: 10px; }
 }
+
+
+/* Zusätzliche Expeditionsarten: gleicher Kartenstil, vorerst deaktiviert */
+.expedition-page-view .expedition-action-card { width: 100%; }
+.expedition-page-view .expedition-coming-soon .btn-progress { cursor: not-allowed; }
+.expedition-page-view .expedition-coming-soon .btn-progress:disabled { pointer-events: none; }
+@media (max-width: 760px) {
+    .expedition-page-view .expedition-action-card { align-items: stretch; flex-direction: column; gap: 16px; }
+    .expedition-page-view #expedition-btn,
+    .expedition-page-view .expedition-coming-soon .btn-progress { flex: 1 1 auto; width: 100%; }
+}
+
+
+/* Alle drei Expeditionsbuttons erhalten identische Abmessungen und Typografie. */
+.expedition-page-view .expedition-action-card > .btn-progress {
+    box-sizing: border-box;
+    display: inline-flex;
+    flex: 0 0 min(320px, 42%);
+    align-items: center;
+    justify-content: center;
+    width: min(320px, 42%);
+    min-width: 0;
+    min-height: 56px;
+    padding: 12px 16px;
+    text-align: center;
+}
+.expedition-page-view .expedition-action-card > .btn-progress .btn-text {
+    display: block;
+    width: 100%;
+    text-align: center;
+    line-height: 1.25;
+}
+@media (max-width: 800px) {
+    .expedition-page-view .expedition-action-card > .btn-progress {
+        flex: 0 0 auto;
+        width: 100%;
+        min-height: 56px;
+    }
+}
+
+
+/* Tooltips für deaktivierte Expeditionen: eigener Tooltip-Knoten, unabhängig vom Button. */
+.expedition-page-view .expedition-button-wrap {
+    cursor: not-allowed;
+    position: relative;
+    display: block;
+    flex: 0 0 min(320px, 42%);
+    width: min(320px, 42%);
+    min-width: 0;
+    outline: none;
+}
+.expedition-page-view .expedition-button-wrap > .btn-progress {
+    width: 100%;
+    min-height: 56px;
+    pointer-events: none;
+    filter: grayscale(.55);
+    opacity: .68;
+}
+.expedition-page-view .expedition-tooltip {
+    position: absolute;
+    z-index: 9999;
+    right: 0;
+    bottom: calc(100% + 9px);
+    display: block;
+    width: max-content;
+    max-width: min(240px, calc(100vw - 40px));
+    padding: 8px 12px;
+    border: 1px solid #80602f;
+    border-radius: 8px;
+    background: linear-gradient(145deg, #211b12, #100f0d);
+    box-shadow: 0 8px 22px rgba(0,0,0,.45);
+    color: #e5c58c;
+    font-size: .78rem;
+    font-weight: 700;
+    line-height: 1.35;
+    white-space: normal;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(3px);
+    transition: opacity .16s ease, transform .16s ease, visibility .16s ease;
+}
+.expedition-page-view .expedition-button-wrap:hover .expedition-tooltip,
+.expedition-page-view .expedition-button-wrap:focus .expedition-tooltip,
+.expedition-page-view .expedition-button-wrap:focus-within .expedition-tooltip {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+@media (max-width: 800px) {
+    .expedition-page-view .expedition-button-wrap {
+        flex: 0 0 auto;
+        width: 100%;
+    }
+}
+
+/* Expeditionsbutton: Aktionsname und Zeitangabe immer in getrennten Zeilen. */
+.expedition-page-view .btn-progress .btn-text .expedition-action-line,
+.expedition-page-view .btn-progress .btn-text .expedition-time-line {
+    display: block;
+    width: 100%;
+    text-align: center;
+    line-height: 1.2;
+}
+.expedition-page-view .btn-progress .btn-text .expedition-time-line {
+    margin-top: 2px;
+}
+.expedition-page-view .btn-progress .btn-text .expedition-time-unit {
+    font-size: .72em;
+    vertical-align: baseline;
+}
