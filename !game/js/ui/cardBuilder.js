@@ -431,17 +431,26 @@ const CardBuilder = (function ()
 
     function updateCard(entry, nodes)
     {
-        const status = entry.status ? entry.status() : { state: "available" };
+        // Render labels before dynamic status calculation so a status error cannot blank the card.
+        setText(nodes.type, entry.type);
+        setText(nodes.name, entry.name);
+        setText(nodes.desc, entry.desc);
+
+        let status = { state: "missing", hint: { key: "status.elite.cannotAfford" } };
+        try
+        {
+            status = entry.status ? entry.status() : { state: "available" };
+        }
+        catch (error)
+        {
+            console.error('[CardBuilder] Status of card ' + entry.id + ' could not be calculated:', error);
+        }
         const state = status.state || "available";
 
         if (typeof entry.visible === "function")
         {
             nodes.card.style.display = entry.visible() ? "" : "none";
         }
-
-        setText(nodes.type, entry.type);
-        setText(nodes.name, entry.name);
-        setText(nodes.desc, entry.desc);
 
         if (nodes.count)
         {
