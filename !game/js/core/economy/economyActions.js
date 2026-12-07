@@ -239,6 +239,12 @@
 
     Economy.getTrainingBatchOptions = function (id)
     {
+        // Keine neuen Batch-Aufträge annehmen, solange diese Einheit ausgebildet wird.
+        if (GameState.economy.trainings && GameState.economy.trainings[id])
+        {
+            return { ten: false, twentyFive: false, max: 0 };
+        }
+
         const def = UnitRegistry.get(id);
         const current = Economy.getUnitCount(id).toNumber();
         const queue = GameState.economy.trainingQueues[id] || [];
@@ -592,6 +598,8 @@
         const slot = info.requiresBuilder ? "builder" : "free";
         const buildingSlotBusy = Boolean(GameState.construction[slot]);
         const active = ["free", "builder"].filter(slot => GameState.construction[slot] && GameState.construction[slot].structureId === id && GameState.construction[slot].kind === "build").length;
+        // Während dieses Gebäudes bereits gebaut wird, sind alle weiteren Batch-Buttons gesperrt.
+        if (active > 0) { return { ten: false, twentyFive: false, max: 0 }; }
         const pending = active + queue.reduce((n, job) => n + (Number(job.count) || 0), 0);
         const limit = Math.max(0, Math.min(1000, Math.floor(getStructureMaxCount(def) - current - pending)));
         const stock = { ants: getTotalAnts(), food: GameState.resources.food, larvae: GameState.resources.larvae, queens: GameState.resources.queens };
@@ -615,6 +623,8 @@
         updateEconomyWithEvents();
         const quantity = Math.floor(Number(amount)), factor = BALANCE.getBatchFactor(quantity);
         if (!Number.isFinite(quantity) || quantity < 1 || quantity > 1000 || (factor === 0.80 && quantity < 26)) return { ok: false, reason: { key: "status.elite.cannotAfford" } };
+        // Zusätzliche serverseitige Sperre: kein neuer Bau-Batch während desselben Gebäudes.
+        if (findProject(id, "build")) return { ok: false, reason: { key: "status.build.inProgress" } };
         const options = Economy.getProjectBatchOptions(id);
         if (quantity > options.max) return { ok: false, reason: { key: "status.elite.cannotAfford" } };
         GameState.construction.queues = GameState.construction.queues || {};
