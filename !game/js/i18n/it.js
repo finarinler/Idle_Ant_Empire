@@ -935,6 +935,7 @@ I18N.register("it", {
     "changelog.entry.queenBatchDisabled": "Modifiche al bilanciamento di unità ed edifici.",
     "changelog.entry.achievementCardsGold": "Gli obiettivi sbloccati ora appaiono come schede scure complete con bordi dorati.",
     "changelog.entry.cardHintIcons": "Gli avvisi sulle schede ora includono un punto esclamativo dorato.",
+    "changelog.entry.basicStructureBalance": "Le camere abitative e le fattorie di funghi condividono la stessa curva dei costi: costi iniziali 0/100 F, poi 150 F e 200 F, quindi un aumento del 7,5% dall'edificio 4. Dal n. 51 si aggiungono 250 W con un aumento del 7,5%. I costruttori sono richiesti dal n. 26, 76 e 151.",
     "changelog.entry.newResources": "NUOVE RISORSE! Il legno (W) e i punti ricerca (SP) sono stati implementati in via preliminare.",
     "changelog.entry.researchPreparation": "NUOVA FUNZIONALITÀ! Preparativi per la ricerca implementati.",
     "changelog.entry.expeditionPreparation": "NUOVE SPEDIZIONI! La spedizione di legno e la spedizione di ricerca sono state implementate in via preliminare.",
