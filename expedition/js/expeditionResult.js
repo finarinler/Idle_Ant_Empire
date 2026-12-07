@@ -152,7 +152,7 @@ function addFoundAnt(messageKey)
 {
     if (!Economy.addFoundAnt(1))
     {
-        // Ohne freien Schlafplatz bleibt die Warnung eine eigene Meldung.
+        // Ohne freien Schlafplatz wird die Warnung an die Expeditionsmeldung angehängt.
         return "status.ant.noHousing";
     }
 
