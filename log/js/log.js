@@ -101,7 +101,7 @@ function buildLogEntryElement(entry)
     if (entry.key.endsWith("WithAnt") && entry.params?.ant?.key === "status.ant.noHousing")
     {
         const fullMessage = I18N.t(entry.key, { ...messageParams, ant: "" });
-        const mainMessage = fullMessage.replace(/\\s*[–—-]\\s*$/, "");
+        const mainMessage = fullMessage.replace(/\s*[–—-]\s*$/, "");
         I18N.renderInto(text, mainMessage);
 
         const separator = document.createTextNode(" – ");
