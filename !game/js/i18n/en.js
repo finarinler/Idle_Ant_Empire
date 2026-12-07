@@ -938,11 +938,9 @@ I18N.register("en", {
     "changelog.entry.queenBatchDisabled": "Balance changes to units and buildings.",
     "changelog.entry.achievementCardsGold": "Unlocked achievements now appear as full-size dark cards with gold borders.",
     "changelog.entry.cardHintIcons": "Card hints now feature a small gold exclamation mark.",
-    "changelog.entry.basicStructureBalance": "Housing chambers and mushroom farms share one cost curve: initial costs 0/100 F, then 150 F and 200 F, followed by +7.5% from building 4 onward. From no. 51, add 250 W with +7.5% growth. Builder requirements begin at no. 26, 76 and 151.",
     "changelog.entry.newResources": "NEW RESOURCES! Wood (W) and Research Points (RP) implemented as preliminary features.",
     "changelog.entry.researchPreparation": "NEW FEATURE! Research preparations implemented.",
-    "changelog.entry.researchCardsRp": "Research cards standardized: research structures now consistently show building production and capacity; research points use the RP abbreviation throughout.",
-    "changelog.entry.expeditionNoHousingLog": "Expedition log improved: stray ants without an available sleeping place are now included in the expedition result and highlighted in yellow.",
+    "changelog.entry.expeditionNoHousingLog": "Expedition log improved.",
     "changelog.entry.expeditionButtonDots": "The animated dots on the expedition button now use the proven CSS animation again.",
     "changelog.entry.expeditionPreparation": "NEW EXPEDITIONS! Wood Expedition and Research Expedition implemented as preliminary features.",
 });
