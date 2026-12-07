@@ -940,6 +940,7 @@ I18N.register("fr", {
     "changelog.entry.researchPreparation": "NOUVELLE FONCTIONNALITÉ ! Les préparatifs de recherche sont implémentés.",
     "changelog.entry.researchCardsRp": "Cartes de recherche harmonisées : les structures affichent la production du bâtiment et la capacité ; les points de recherche utilisent l’abréviation RP.",
     "changelog.entry.expeditionNoHousingLog": "Journal des expéditions amélioré : les fourmis égarées sans place disponible sont intégrées au résultat et mises en évidence en jaune.",
+    "changelog.entry.expeditionButtonDots": "Les points animés du bouton d’expédition utilisent à nouveau l’animation CSS éprouvée.",
     "changelog.entry.expeditionPreparation": "NOUVELLES EXPÉDITIONS ! L’expédition de bois et l’expédition de recherche sont intégrées à titre préparatoire.",
 });
 
