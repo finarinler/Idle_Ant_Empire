@@ -935,11 +935,9 @@ I18N.register("tr", {
     "changelog.entry.queenBatchDisabled": "Birimler ve binalar için denge değişiklikleri yapıldı.",
     "changelog.entry.achievementCardsGold": "Açılan başarımlar artık altın kenarlıklı, tam boyutlu koyu kartlarda gösterilir.",
     "changelog.entry.cardHintIcons": "Kart ipuçlarına artık küçük altın bir ünlem işareti eklendi.",
-    "changelog.entry.basicStructureBalance": "Konut odaları ve mantar çiftlikleri aynı maliyet eğrisini kullanır: başlangıç maliyetleri 0/100 F, ardından 150 F ve 200 F; 4. binadan itibaren %7,5 artış. 51. binadan itibaren %7,5 artışla 250 W eklenir. 26, 76 ve 151. binalardan itibaren inşaatçı gerekir.",
     "changelog.entry.newResources": "YENİ KAYNAKLAR! Odun (W) ve araştırma puanları (RP) hazırlık amacıyla uygulandı.",
     "changelog.entry.researchPreparation": "YENİ ÖZELLİK! Araştırma hazırlıkları uygulandı.",
-    "changelog.entry.researchCardsRp": "Araştırma kartları birleştirildi: araştırma yapıları bina üretimi ve kapasiteyi tutarlı biçimde gösterir; araştırma puanları her yerde RP kısaltmasını kullanır.",
-    "changelog.entry.expeditionNoHousingLog": "Keşif günlüğü iyileştirildi: boş yatak yeri olmayan kayıp karıncalar artık keşif sonucuna ekleniyor ve sarı renkle vurgulanıyor.",
+    "changelog.entry.expeditionNoHousingLog": "Keşif günlüğü iyileştirildi.",
     "changelog.entry.expeditionButtonDots": "Keşif düğmesindeki animasyonlu noktalar yeniden kanıtlanmış CSS animasyonunu kullanıyor.",
     "changelog.entry.expeditionPreparation": "YENİ KEŞİFLER! Odun keşfi ve araştırma keşfi hazırlık amacıyla uygulandı.",
 });
