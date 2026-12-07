@@ -939,6 +939,7 @@ I18N.register("es", {
     "changelog.entry.researchPreparation": "¡NUEVA FUNCIÓN! Se han implementado los preparativos de investigación.",
     "changelog.entry.expeditionNoHousingLog": "Registro de expediciones mejorado.",
     "changelog.entry.expeditionButtonDots": "Los puntos animados del botón de expedición vuelven a utilizar la animación CSS probada.",
+    "changelog.entry.manualExpeditionNoScoutRest": "Las expediciones manuales comienzan sin la pausa de recuperación de la exploradora.",
     "changelog.entry.expeditionPreparation": "¡NUEVAS EXPEDICIONES! La expedición de madera y la expedición de investigación se han implementado de forma preliminar.",
 });
 
