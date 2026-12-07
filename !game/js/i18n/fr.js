@@ -935,11 +935,9 @@ I18N.register("fr", {
     "changelog.entry.queenBatchDisabled": "Ajustements de l’équilibrage des unités et des bâtiments.",
     "changelog.entry.achievementCardsGold": "Les succès débloqués apparaissent désormais dans des cartes sombres complètes bordées d’or.",
     "changelog.entry.cardHintIcons": "Les conseils des cartes affichent désormais un point d’exclamation doré.",
-    "changelog.entry.basicStructureBalance": "Les chambres d’habitation et les fermes à champignons partagent la même courbe de coûts : coûts initiaux de 0/100 F, puis 150 F et 200 F, suivis d’une hausse de 7,5 % à partir du bâtiment 4. Dès le n° 51, ajoutez 250 W avec une hausse de 7,5 %. Des bâtisseurs sont requis à partir des n° 26, 76 et 151.",
     "changelog.entry.newResources": "NOUVELLES RESSOURCES ! Le bois (W) et les points de recherche (RP) sont intégrés à titre préparatoire.",
     "changelog.entry.researchPreparation": "NOUVELLE FONCTIONNALITÉ ! Les préparatifs de recherche sont implémentés.",
-    "changelog.entry.researchCardsRp": "Cartes de recherche harmonisées : les structures affichent la production du bâtiment et la capacité ; les points de recherche utilisent l’abréviation RP.",
-    "changelog.entry.expeditionNoHousingLog": "Journal des expéditions amélioré : les fourmis égarées sans place disponible sont intégrées au résultat et mises en évidence en jaune.",
+    "changelog.entry.expeditionNoHousingLog": "Journal des expéditions amélioré.",
     "changelog.entry.expeditionButtonDots": "Les points animés du bouton d’expédition utilisent à nouveau l’animation CSS éprouvée.",
     "changelog.entry.expeditionPreparation": "NOUVELLES EXPÉDITIONS ! L’expédition de bois et l’expédition de recherche sont intégrées à titre préparatoire.",
 });
