@@ -938,7 +938,6 @@ I18N.register("it", {
     "changelog.entry.newResources": "NUOVE RISORSE! Il legno (W) e i punti ricerca (RP) sono stati implementati in via preliminare.",
     "changelog.entry.researchPreparation": "NUOVA FUNZIONALITÀ! Preparativi per la ricerca implementati.",
     "changelog.entry.expeditionNoHousingLog": "Registro spedizioni migliorato.",
-    "changelog.entry.manualExpeditionNoScoutRest": "Le spedizioni manuali iniziano senza la pausa di recupero dell’esploratrice.",
     "changelog.entry.expeditionPreparation": "NUOVE SPEDIZIONI! La spedizione di legno e la spedizione di ricerca sono state implementate in via preliminare.",
 });
 
