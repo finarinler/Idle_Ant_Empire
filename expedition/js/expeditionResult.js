@@ -34,11 +34,12 @@ function completeExpedition()
     // Verirrte und garantierte Ameisenfunde behalten ihre jeweils passende Bezeichnung.
     const antStatusKeys = {
         "status.ant.foundStray": "status.expedition.antFound",
-        "status.ant.foundCritical": "status.expedition.antFoundCritical"
+        "status.ant.foundCritical": "status.expedition.antFoundCritical",
+        "status.ant.noHousing": "status.ant.noHousing"
     };
     updateStatus(statusKey, result.tone, false, {
         ...result.params,
-        ant: antMessageKey ? I18N.t(antStatusKeys[antMessageKey] || "status.expedition.antFound") : ""
+        ant: antMessageKey ? { key: antStatusKeys[antMessageKey] || "status.expedition.antFound" } : ""
     });
 
     setExpeditionIdleUI();
@@ -151,9 +152,8 @@ function addFoundAnt(messageKey)
 {
     if (!Economy.addFoundAnt(1))
     {
-        // Ohne freien Schlafplatz bleibt die Warnung eine eigene Meldung.
-        updateStatus("status.ant.noHousing", "warning");
-        return null;
+        // Ohne freien Schlafplatz wird die Warnung an die Expeditionsmeldung angehängt.
+        return "status.ant.noHousing";
     }
 
     GameState.stats.expeditionAntsFound++;

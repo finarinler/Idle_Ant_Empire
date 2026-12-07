@@ -55,7 +55,7 @@
     }
 
     CardBuilder.register("research-structures", [
-        building("school", "⌂", "I", "school", "20", "research.science.production.fp"),
+        building("school", "⌂", "I", "school", "20", "research.science.production.building"),
         building("university", "⌂", "II", "university", "10", "research.science.production.building"),
         building("lab", "⚗", "III", "lab", "5", "research.science.production.building")
     ]);

@@ -17,12 +17,9 @@ StructureRegistry.register({
         requiresBuilder: BALANCE.provisional.requiresBuilder.mushroomFarm,
         getInfo: () =>
         {
-            const config = BALANCE.provisional.mushroomFarm;
-            const factor = Big(config.costGrowth).pow(GameState.structures.mushroomFarmCount);
-
             const nextFarm = GameState.structures.mushroomFarmCount + 1;
             const seconds = BALANCE.getCountBasedSeconds(nextFarm, BALANCE.provisional.structureBuildSecondsByCount);
-            return { cost: { food: Big(config.baseCost.food).mul(factor) }, seconds };
+            return { cost: BALANCE.getBasicStructureBuildCost("mushroom-farm", nextFarm), seconds };
         }
     }
 });

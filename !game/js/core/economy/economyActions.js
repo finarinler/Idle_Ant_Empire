@@ -10,7 +10,7 @@
 {
     "use strict";
 
-    const COST_KEYS = ["ants", "food", "larvae", "queens"];
+    const COST_KEYS = ["ants", "food", "larvae", "queens", "wood"];
 
     /* ---------- Kosten ---------- */
 
@@ -26,7 +26,8 @@
         return getTotalAnts().gte(amountOf(cost, "ants"))
             && resources.food.gte(amountOf(cost, "food"))
             && resources.larvae.gte(amountOf(cost, "larvae"))
-            && resources.queens.gte(amountOf(cost, "queens"));
+            && resources.queens.gte(amountOf(cost, "queens"))
+            && resources.wood.gte(amountOf(cost, "wood"));
     };
 
     // Intern (nur Wirtschaft): Kosten abziehen. Gibt false zurück und ändert NICHTS, wenn nicht bezahlbar.
@@ -43,6 +44,7 @@
         resources.food = resources.food.sub(amountOf(cost, "food"));
         resources.larvae = resources.larvae.sub(amountOf(cost, "larvae"));
         resources.queens = resources.queens.sub(amountOf(cost, "queens"));
+        resources.wood = resources.wood.sub(amountOf(cost, "wood"));
 
         return true;
     };
@@ -92,7 +94,7 @@
     Economy.getActionPreview = function (kind, id, quantity = 1)
     {
         const amount = Math.max(1, Math.min(1000, Math.floor(Number(quantity) || 1)));
-        const costs = { ants: Big(0), food: Big(0), larvae: Big(0), queens: Big(0) };
+        const costs = { ants: Big(0), food: Big(0), larvae: Big(0), queens: Big(0), wood: Big(0) };
         const before = Economy.computeFlows();
         let seconds = 0;
         let factor = BALANCE.getBatchFactor(amount);
@@ -239,6 +241,12 @@
 
     Economy.getTrainingBatchOptions = function (id)
     {
+        // Keine neuen Batch-Aufträge annehmen, solange diese Einheit ausgebildet wird.
+        if (GameState.economy.trainings && GameState.economy.trainings[id])
+        {
+            return { ten: false, twentyFive: false, max: 0 };
+        }
+
         const def = UnitRegistry.get(id);
         const current = Economy.getUnitCount(id).toNumber();
         const queue = GameState.economy.trainingQueues[id] || [];
@@ -267,7 +275,8 @@
             ants: getTotalAnts(),
             food: GameState.resources.food,
             larvae: GameState.resources.larvae,
-            queens: GameState.resources.queens
+            queens: GameState.resources.queens,
+            wood: GameState.resources.wood
         };
         let affordable = 0;
         try
@@ -458,15 +467,12 @@
 
         let requiresBuilder = requiredBuilders > 0;
 
-        // Ab der 16. Wohnkammer bzw. der 26. Pilzfarm wird ein Baumeister benötigt.
-        // Die Nummer bezieht sich auf das als Nächstes gestartete Bauprojekt.
-        if (kind === "build" && structureId === "housing-chamber")
+        // Wohnkammern und Pilzfarmen verwenden dieselbe Baumeisterstaffel.
+        if (kind === "build" && (structureId === "housing-chamber" || structureId === "mushroom-farm"))
         {
-            requiresBuilder = requiresBuilder || Economy.getStructureNumber(structureId) + 1 >= 16;
-        }
-        else if (kind === "build" && structureId === "mushroom-farm")
-        {
-            requiresBuilder = requiresBuilder || Economy.getStructureNumber(structureId) + 1 >= 26;
+            const nextNumber = Economy.getStructureNumber(structureId) + 1;
+            requiredBuilders = Math.max(requiredBuilders, BALANCE.getBasicStructureRequiredBuilders(nextNumber));
+            requiresBuilder = requiredBuilders > 0;
         }
 
         // Auch ältere Bauprojekte mit einfachem Baumeisterbedarf reservieren mindestens einen.
@@ -592,15 +598,19 @@
         const slot = info.requiresBuilder ? "builder" : "free";
         const buildingSlotBusy = Boolean(GameState.construction[slot]);
         const active = ["free", "builder"].filter(slot => GameState.construction[slot] && GameState.construction[slot].structureId === id && GameState.construction[slot].kind === "build").length;
+        // Während dieses Gebäudes bereits gebaut wird, sind alle weiteren Batch-Buttons gesperrt.
+        if (active > 0) { return { ten: false, twentyFive: false, max: 0 }; }
         const pending = active + queue.reduce((n, job) => n + (Number(job.count) || 0), 0);
         const limit = Math.max(0, Math.min(1000, Math.floor(getStructureMaxCount(def) - current - pending)));
-        const stock = { ants: getTotalAnts(), food: GameState.resources.food, larvae: GameState.resources.larvae, queens: GameState.resources.queens };
+        const stock = { ants: getTotalAnts(), food: GameState.resources.food, larvae: GameState.resources.larvae, queens: GameState.resources.queens, wood: GameState.resources.wood };
         let affordable = 0;
         // Aktive und bereits vorgemerkte Bauaufträge bei dynamischen Folgekosten berücksichtigen.
         GameState[store.section][store.key] += pending;
         try {
             for (; affordable < limit; affordable++) {
-                const cost = Economy.getProjectInfo(id, "build").cost;
+                const info = Economy.getProjectInfo(id, "build");
+                if (info.requiredBuilders > Economy.getUnitNumber("builder")) { break; }
+                const cost = info.cost;
                 if (COST_KEYS.some(key => stock[key].lt(amountOf(cost, key)))) { break; }
                 COST_KEYS.forEach(key => { stock[key] = stock[key].sub(amountOf(cost, key)); });
                 GameState[store.section][store.key]++;
@@ -615,6 +625,8 @@
         updateEconomyWithEvents();
         const quantity = Math.floor(Number(amount)), factor = BALANCE.getBatchFactor(quantity);
         if (!Number.isFinite(quantity) || quantity < 1 || quantity > 1000 || (factor === 0.80 && quantity < 26)) return { ok: false, reason: { key: "status.elite.cannotAfford" } };
+        // Zusätzliche serverseitige Sperre: kein neuer Bau-Batch während desselben Gebäudes.
+        if (findProject(id, "build")) return { ok: false, reason: { key: "status.build.inProgress" } };
         const options = Economy.getProjectBatchOptions(id);
         if (quantity > options.max) return { ok: false, reason: { key: "status.elite.cannotAfford" } };
         GameState.construction.queues = GameState.construction.queues || {};
@@ -649,7 +661,7 @@
         const def = StructureRegistry.get(id);
         if ((def.requirement && def.requirement()) || Economy.getStructureNumber(id) >= getStructureMaxCount(def)) return false;
         const job = queue[0], info = Economy.getProjectInfo(id, "build"), slot = info.requiresBuilder ? "builder" : "free";
-        if (GameState.construction[slot] || (info.requiresBuilder && Economy.getUnitNumber("builder") < 1) || !Economy._spend(info.cost)) return false;
+        if (GameState.construction[slot] || (info.requiresBuilder && Economy.getUnitNumber("builder") < info.requiredBuilders) || !Economy._spend(info.cost)) return false;
         const duration = info.seconds * job.factor;
         GameState.construction[slot] = { structureId: id, kind: "build", targetLevel: 0, duration, remaining: duration, batchFactor: job.factor, queueBatch: true };
         if (--job.count <= 0) queue.shift();

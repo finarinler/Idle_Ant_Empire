@@ -414,7 +414,7 @@
 .logbook-page-view .log-text { min-width:0; margin:0; overflow-wrap:anywhere; color:var(--game-muted); }
 .logbook-page-view .log-success { color:#a7d39d; }
 .logbook-page-view .log-critical { color:var(--game-gold-bright); font-weight:750; }
-.logbook-page-view .log-warning { color:#e8a36e; }
+.logbook-page-view .log-warning { color:var(--warning-orange); }
 .logbook-page-view .log-system { color:#d88c83; }
 .logbook-empty-state { display:grid; place-items:center; min-height:120px; padding:24px; border:1px dashed #3a3022; border-radius:10px; color:var(--game-muted); text-align:center; }
 .logbook-footer { display:flex; align-items:center; gap:8px; padding:12px 24px; border-top:1px solid #29231b; color:var(--game-muted); font-size:.74rem; }

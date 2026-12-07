@@ -52,10 +52,11 @@
         return { state: state.state, hint: state.hint };
     }
 
-    const buildCost = (structureId, order) => () => ({
-        values: Economy.getProjectInfo(structureId, "build").cost,
-        order: order || COST_ORDER
-    });
+    const buildCost = (structureId, order) => () => {
+        const values = Economy.getProjectInfo(structureId, "build").cost;
+        const requestedOrder = order || COST_ORDER;
+        return { values, order: requestedOrder.filter(resource => values[resource] && Big(values[resource]).isPositive()) };
+    };
 
     const buildTimeStat = (structureId, kind, target) => ({
         label: { key: "card.stat.buildTime" },
@@ -103,7 +104,7 @@
                 { label: { key: "card.stat.perChamber" }, value: () => formatGameNumber(Economy.getHousingPerChamber()) },
                 buildTimeStat("housing-chamber", "build")
             ],
-            cost: buildCost("housing-chamber", ["food"]),
+            cost: buildCost("housing-chamber", ["food", "wood"]),
             action: buildAction("housing-chamber"),
             status: () => projectStatus("housing-chamber", "build")
         },
@@ -120,7 +121,7 @@
                 totalProductionStat("mushroom-farm", "food"),
                 buildTimeStat("mushroom-farm", "build")
             ],
-            cost: buildCost("mushroom-farm", ["food"]),
+            cost: buildCost("mushroom-farm", ["food", "wood"]),
             action: buildAction("mushroom-farm"),
             status: () => projectStatus("mushroom-farm", "build")
         },

@@ -96,7 +96,24 @@ function buildLogEntryElement(entry)
         }).filter(Boolean).join(" · ");
         messageParams = { ...entry.params, units: breakdown };
     }
-    I18N.renderInto(text, I18N.t(entry.key, messageParams));
+    // Eine abgewiesene verirrte Ameise bleibt Teil der grünen Expeditionsmeldung,
+    // wird innerhalb dieser Meldung aber gelb hervorgehoben.
+    if (entry.key.endsWith("WithAnt") && entry.params?.ant?.key === "status.ant.noHousing")
+    {
+        const fullMessage = I18N.t(entry.key, { ...messageParams, ant: "" });
+        const mainMessage = fullMessage.replace(/\s*[–—-]\s*$/, "");
+        I18N.renderInto(text, mainMessage);
+
+        const separator = document.createTextNode(" – ");
+        const warning = document.createElement("span");
+        warning.className = "log-warning";
+        I18N.renderInto(warning, I18N.t("status.ant.noHousing"));
+        text.append(separator, warning);
+    }
+    else
+    {
+        I18N.renderInto(text, I18N.t(entry.key, messageParams));
+    }
 
     element.append(timeSpan, dot, text);
 
