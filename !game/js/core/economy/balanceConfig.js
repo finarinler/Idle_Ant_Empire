@@ -21,6 +21,36 @@ const BALANCE = {
         return quantity >= 26 ? 0.80 : quantity >= 25 ? 0.85 : quantity >= 10 ? 0.90 : 1;
     },
 
+    getBasicStructureBuildCost(structureId, count) {
+        const config = BALANCE.provisional.basicStructureBuild;
+        const number = Math.max(1, Math.floor(Number(count) || 1));
+        let food = 0;
+
+        if (number === 1) {
+            food = structureId === "mushroom-farm" ? config.firstMushroomFarmFood : 0;
+        } else if (number === 2) {
+            food = config.secondFood;
+        } else if (number === 3) {
+            food = config.thirdFood;
+        } else {
+            food = Big(config.thirdFood).mul(Big(config.foodGrowth).pow(number - 3));
+        }
+
+        const wood = number >= config.woodStartCount
+            ? Big(config.woodBaseCost).mul(Big(config.woodGrowth).pow(number - config.woodStartCount))
+            : Big(0);
+
+        return { food: Big(food), wood };
+    },
+
+    getBasicStructureRequiredBuilders(count) {
+        const number = Math.max(1, Math.floor(Number(count) || 1));
+        const tier = BALANCE.provisional.basicStructureBuild.builderRequirements
+            .filter(item => number >= item.from)
+            .pop();
+        return tier ? tier.builders : 0;
+    },
+
     /* ---------- VERBINDLICH ---------- */
 
     // Feste Ausbildungszeiten für alle rekrutierbaren Einheitentypen (Sekunden)
@@ -152,14 +182,31 @@ const BALANCE = {
         hatchCost: { larvae: 1 },
 
         housing: {
-            baseCost: { food: 150 },
+            baseCost: { food: 0 },
             buildSeconds: 10,
             capacityBonusPerLevel: 5,                 // +5 Wohnraum je Ausbaustufe; internes Level 1 = sichtbare Stufe 0
             // Nahrungskosten je sichtbarer Ausbaustufe 0→1 ... 9→10
             upgradeFood: [500, 1000, 5000, 10000, 15000, 50000, 100000, 250000, 500000, 1000000]
         },
 
-        mushroomFarm: { baseCost: { food: 150 }, costGrowth: 1.10, buildSeconds: 10 },
+        mushroomFarm: { baseCost: { food: 100 }, costGrowth: 1.075, buildSeconds: 10 },
+
+        // Gemeinsame Kostenkurve für Wohnkammern und Pilzfarmen.
+        basicStructureBuild: {
+            firstMushroomFarmFood: 100,
+            secondFood: 150,
+            thirdFood: 200,
+            foodGrowth: 1.075,
+            woodStartCount: 51,
+            woodBaseCost: 250,
+            woodGrowth: 1.075,
+            builderRequirements: [
+                { from: 26, builders: 1 },
+                { from: 76, builders: 2 },
+                { from: 151, builders: 3 }
+            ]
+        },
+
         structureBuildSecondsByCount: [
             { max: 10, seconds: 10 },
             { max: 20, seconds: 15 },
