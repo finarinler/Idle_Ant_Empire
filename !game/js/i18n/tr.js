@@ -113,7 +113,7 @@ I18N.register("tr", {
     "resource.maxRate": "Maks.",
     "resource.larvae": "Larva ([[L]])",
     "resource.wood": "Odun ([[W]])",
-    "resource.researchPoints": "Araştırma Puanları ([[SP]])",
+    "resource.researchPoints": "Araştırma Puanları ([[RP]])",
 
     /* ---------- Genel arayüz ---------- */
     "card.type.unitBasic": "Birim · Temel",
@@ -936,7 +936,7 @@ I18N.register("tr", {
     "changelog.entry.achievementCardsGold": "Açılan başarımlar artık altın kenarlıklı, tam boyutlu koyu kartlarda gösterilir.",
     "changelog.entry.cardHintIcons": "Kart ipuçlarına artık küçük altın bir ünlem işareti eklendi.",
     "changelog.entry.basicStructureBalance": "Konut odaları ve mantar çiftlikleri aynı maliyet eğrisini kullanır: başlangıç maliyetleri 0/100 F, ardından 150 F ve 200 F; 4. binadan itibaren %7,5 artış. 51. binadan itibaren %7,5 artışla 250 W eklenir. 26, 76 ve 151. binalardan itibaren inşaatçı gerekir.",
-    "changelog.entry.newResources": "YENİ KAYNAKLAR! Odun (W) ve araştırma puanları (SP) hazırlık amacıyla uygulandı.",
+    "changelog.entry.newResources": "YENİ KAYNAKLAR! Odun (W) ve araştırma puanları (RP) hazırlık amacıyla uygulandı.",
     "changelog.entry.researchPreparation": "YENİ ÖZELLİK! Araştırma hazırlıkları uygulandı.",
     "changelog.entry.expeditionPreparation": "YENİ KEŞİFLER! Odun keşfi ve araştırma keşfi hazırlık amacıyla uygulandı.",
 });
