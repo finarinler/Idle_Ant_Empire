@@ -10,7 +10,7 @@
     "use strict";
 
     const SECOND = () => I18N.t("statistics.unit.second");
-    const COST_ORDER = ["larvae", "ants", "queens", "food"];
+    const COST_ORDER = ["larvae", "ants", "queens", "food", "wood"];
 
     const totalProductionStat = (structureId, resource) => ({
         label: { key: "card.stat.totalProduction" },
