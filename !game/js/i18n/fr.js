@@ -938,6 +938,7 @@ I18N.register("fr", {
     "changelog.entry.basicStructureBalance": "Les chambres d’habitation et les fermes à champignons partagent la même courbe de coûts : coûts initiaux de 0/100 F, puis 150 F et 200 F, suivis d’une hausse de 7,5 % à partir du bâtiment 4. Dès le n° 51, ajoutez 250 W avec une hausse de 7,5 %. Des bâtisseurs sont requis à partir des n° 26, 76 et 151.",
     "changelog.entry.newResources": "NOUVELLES RESSOURCES ! Le bois (W) et les points de recherche (RP) sont intégrés à titre préparatoire.",
     "changelog.entry.researchPreparation": "NOUVELLE FONCTIONNALITÉ ! Les préparatifs de recherche sont implémentés.",
+    "changelog.entry.researchCardsRp": "Cartes de recherche harmonisées : les structures affichent la production du bâtiment et la capacité ; les points de recherche utilisent l’abréviation RP.",
     "changelog.entry.expeditionPreparation": "NOUVELLES EXPÉDITIONS ! L’expédition de bois et l’expédition de recherche sont intégrées à titre préparatoire.",
 });
 
