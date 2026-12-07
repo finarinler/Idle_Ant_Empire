@@ -940,6 +940,7 @@ I18N.register("it", {
     "changelog.entry.researchPreparation": "NUOVA FUNZIONALITÀ! Preparativi per la ricerca implementati.",
     "changelog.entry.researchCardsRp": "Carte di ricerca uniformate: le strutture mostrano produzione dell’edificio e capacità; i punti ricerca usano ovunque l’abbreviazione RP.",
     "changelog.entry.expeditionNoHousingLog": "Registro spedizioni migliorato: le formiche smarrite senza posto disponibile vengono incluse nel risultato e evidenziate in giallo.",
+    "changelog.entry.expeditionButtonDots": "I punti animati del pulsante spedizione utilizzano nuovamente la collaudata animazione CSS.",
     "changelog.entry.expeditionPreparation": "NUOVE SPEDIZIONI! La spedizione di legno e la spedizione di ricerca sono state implementate in via preliminare.",
 });
 
