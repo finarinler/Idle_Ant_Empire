@@ -938,6 +938,7 @@ I18N.register("de", {
     "changelog.entry.queenBatchDisabled": "Balanceänderungen an Einheiten und Gebäuden.",
     "changelog.entry.achievementCardsGold": "Freigeschaltete Erfolge erscheinen als vollständige dunkle Karten mit goldenem Rahmen.",
     "changelog.entry.cardHintIcons": "Hinweise unter Karten erhalten ein goldenes Ausrufezeichen.",
+    "changelog.entry.basicStructureBalance": "Wohnkammern und Pilzfarmen teilen eine Kostenkurve: Startkosten 0/100 F, danach 150 F und 200 F, ab Gebäude 4 +7,5 %. Ab Nr. 51 zusätzlich 250 W mit +7,5 %. Baumeisterbedarf ab Nr. 26, 76 und 151.",
     "changelog.entry.newResources": "NEUE RESSOURCEN! Holz (W) und Forschungspunkte (SP) vorbereitend implementiert.",
     "changelog.entry.researchPreparation": "NEUE FUNKTION! Forschungsvorbereitungen implementiert.",
     "changelog.entry.expeditionPreparation": "NEUE EXPEDITIONEN! Holzexpedition und Forschungsexpedition vorbereitend implementiert.",
