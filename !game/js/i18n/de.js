@@ -943,6 +943,7 @@ I18N.register("de", {
     "changelog.entry.researchPreparation": "NEUE FUNKTION! Forschungsvorbereitungen implementiert.",
     "changelog.entry.researchCardsRp": "Forschungskarten vereinheitlicht: Forschungsstrukturen zeigen jetzt einheitlich Gebäudeproduktion und Kapazität; Forschungspunkte werden überall mit RP abgekürzt.",
     "changelog.entry.expeditionNoHousingLog": "Expeditionslog verbessert: Meldungen über verirrte Ameisen ohne freien Schlafplatz werden direkt an den Expeditionserfolg angehängt und gelb hervorgehoben.",
+    "changelog.entry.expeditionButtonDots": "Die animierten Punkte auf dem Expeditionsbutton verwenden wieder die bewährte CSS-Animation.",
     "changelog.entry.expeditionPreparation": "NEUE EXPEDITIONEN! Holzexpedition und Forschungsexpedition vorbereitend implementiert.",
 });
 
