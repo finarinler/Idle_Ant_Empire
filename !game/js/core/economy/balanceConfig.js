@@ -81,7 +81,7 @@ const BALANCE = {
 
     housing: {
         baseCapacityPerChamber: 10,
-        costGrowth: 1.10,                                             // +10 % je weiterer Wohnkammer
+        costGrowth: 1.075,                                            // gemeinsame Steigerung der Gebäudekosten: +7,5 %
         // Internes Level 1 entspricht der sichtbaren Ausbaustufe 0.
         maxLevel: 11,
         // Bauzeit je sichtbarer Ausbaustufe: 0→1 ... 9→10 (Sekunden)
