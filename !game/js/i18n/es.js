@@ -935,6 +935,7 @@ I18N.register("es", {
     "changelog.entry.queenBatchDisabled": "Se realizaron ajustes de equilibrio en unidades y edificios.",
     "changelog.entry.achievementCardsGold": "Los logros desbloqueados aparecen como tarjetas oscuras completas con bordes dorados.",
     "changelog.entry.cardHintIcons": "Los avisos de las tarjetas ahora incluyen un signo de exclamación dorado.",
+    "changelog.entry.basicStructureBalance": "Las cámaras de vivienda y las granjas de hongos comparten una curva de costes: costes iniciales de 0/100 F, después 150 F y 200 F, y un aumento del 7,5 % desde el edificio 4. Desde el n.º 51 se añaden 250 W con un aumento del 7,5 %. Se requieren constructores desde los números 26, 76 y 151.",
     "changelog.entry.newResources": "¡NUEVOS RECURSOS! La madera (W) y los puntos de investigación (SP) se han implementado de forma preliminar.",
     "changelog.entry.researchPreparation": "¡NUEVA FUNCIÓN! Se han implementado los preparativos de investigación.",
     "changelog.entry.expeditionPreparation": "¡NUEVAS EXPEDICIONES! La expedición de madera y la expedición de investigación se han implementado de forma preliminar.",
