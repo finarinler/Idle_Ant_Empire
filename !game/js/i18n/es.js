@@ -938,7 +938,6 @@ I18N.register("es", {
     "changelog.entry.newResources": "¡NUEVOS RECURSOS! La madera (W) y los puntos de investigación (RP) se han implementado de forma preliminar.",
     "changelog.entry.researchPreparation": "¡NUEVA FUNCIÓN! Se han implementado los preparativos de investigación.",
     "changelog.entry.expeditionNoHousingLog": "Registro de expediciones mejorado.",
-    "changelog.entry.manualExpeditionNoScoutRest": "Las expediciones manuales comienzan sin la pausa de recuperación de la exploradora.",
     "changelog.entry.expeditionPreparation": "¡NUEVAS EXPEDICIONES! La expedición de madera y la expedición de investigación se han implementado de forma preliminar.",
 });
 
