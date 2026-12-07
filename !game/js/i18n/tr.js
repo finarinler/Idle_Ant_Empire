@@ -938,6 +938,7 @@ I18N.register("tr", {
     "changelog.entry.basicStructureBalance": "Konut odaları ve mantar çiftlikleri aynı maliyet eğrisini kullanır: başlangıç maliyetleri 0/100 F, ardından 150 F ve 200 F; 4. binadan itibaren %7,5 artış. 51. binadan itibaren %7,5 artışla 250 W eklenir. 26, 76 ve 151. binalardan itibaren inşaatçı gerekir.",
     "changelog.entry.newResources": "YENİ KAYNAKLAR! Odun (W) ve araştırma puanları (RP) hazırlık amacıyla uygulandı.",
     "changelog.entry.researchPreparation": "YENİ ÖZELLİK! Araştırma hazırlıkları uygulandı.",
+    "changelog.entry.researchCardsRp": "Araştırma kartları birleştirildi: araştırma yapıları bina üretimi ve kapasiteyi tutarlı biçimde gösterir; araştırma puanları her yerde RP kısaltmasını kullanır.",
     "changelog.entry.expeditionPreparation": "YENİ KEŞİFLER! Odun keşfi ve araştırma keşfi hazırlık amacıyla uygulandı.",
 });
 
