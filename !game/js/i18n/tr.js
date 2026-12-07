@@ -939,6 +939,7 @@ I18N.register("tr", {
     "changelog.entry.newResources": "YENİ KAYNAKLAR! Odun (W) ve araştırma puanları (RP) hazırlık amacıyla uygulandı.",
     "changelog.entry.researchPreparation": "YENİ ÖZELLİK! Araştırma hazırlıkları uygulandı.",
     "changelog.entry.researchCardsRp": "Araştırma kartları birleştirildi: araştırma yapıları bina üretimi ve kapasiteyi tutarlı biçimde gösterir; araştırma puanları her yerde RP kısaltmasını kullanır.",
+    "changelog.entry.expeditionNoHousingLog": "Keşif günlüğü iyileştirildi: boş yatak yeri olmayan kayıp karıncalar artık keşif sonucuna ekleniyor ve sarı renkle vurgulanıyor.",
     "changelog.entry.expeditionPreparation": "YENİ KEŞİFLER! Odun keşfi ve araştırma keşfi hazırlık amacıyla uygulandı.",
 });
 
