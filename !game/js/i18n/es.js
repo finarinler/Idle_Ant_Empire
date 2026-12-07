@@ -940,6 +940,7 @@ I18N.register("es", {
     "changelog.entry.researchPreparation": "¡NUEVA FUNCIÓN! Se han implementado los preparativos de investigación.",
     "changelog.entry.researchCardsRp": "Tarjetas de investigación unificadas: las estructuras muestran producción del edificio y capacidad; los puntos de investigación usan la abreviatura RP.",
     "changelog.entry.expeditionNoHousingLog": "Registro de expediciones mejorado: las hormigas extraviadas sin espacio disponible se incluyen en el resultado y se resaltan en amarillo.",
+    "changelog.entry.expeditionButtonDots": "Los puntos animados del botón de expedición vuelven a utilizar la animación CSS probada.",
     "changelog.entry.expeditionPreparation": "¡NUEVAS EXPEDICIONES! La expedición de madera y la expedición de investigación se han implementado de forma preliminar.",
 });
 
