@@ -113,7 +113,7 @@ I18N.register("en", {
     "resource.maxRate": "Max.",
     "resource.larvae": "Larvae ([[L]])",
     "resource.wood": "Wood ([[W]])",
-    "resource.researchPoints": "Research Points ([[SP]])",
+    "resource.researchPoints": "Research Points ([[RP]])",
 
     /* ---------- General UI ---------- */
     "card.type.unitBasic": "Unit · Basic",
@@ -939,7 +939,7 @@ I18N.register("en", {
     "changelog.entry.achievementCardsGold": "Unlocked achievements now appear as full-size dark cards with gold borders.",
     "changelog.entry.cardHintIcons": "Card hints now feature a small gold exclamation mark.",
     "changelog.entry.basicStructureBalance": "Housing chambers and mushroom farms share one cost curve: initial costs 0/100 F, then 150 F and 200 F, followed by +7.5% from building 4 onward. From no. 51, add 250 W with +7.5% growth. Builder requirements begin at no. 26, 76 and 151.",
-    "changelog.entry.newResources": "NEW RESOURCES! Wood (W) and Research Points (SP) implemented as preliminary features.",
+    "changelog.entry.newResources": "NEW RESOURCES! Wood (W) and Research Points (RP) implemented as preliminary features.",
     "changelog.entry.researchPreparation": "NEW FEATURE! Research preparations implemented.",
     "changelog.entry.expeditionPreparation": "NEW EXPEDITIONS! Wood Expedition and Research Expedition implemented as preliminary features.",
 });
