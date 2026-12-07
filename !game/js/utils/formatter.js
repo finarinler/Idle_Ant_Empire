@@ -266,7 +266,8 @@ const RESOURCE_ABBREVIATIONS = {
     ants: "A",
     food: "F",
     larvae: "L",
-    queens: "Q"
+    queens: "Q",
+    wood: "W"
 };
 
 /**
