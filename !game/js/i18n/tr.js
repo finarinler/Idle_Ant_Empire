@@ -938,7 +938,6 @@ I18N.register("tr", {
     "changelog.entry.newResources": "YENİ KAYNAKLAR! Odun (W) ve araştırma puanları (RP) hazırlık amacıyla uygulandı.",
     "changelog.entry.researchPreparation": "YENİ ÖZELLİK! Araştırma hazırlıkları uygulandı.",
     "changelog.entry.expeditionNoHousingLog": "Keşif günlüğü iyileştirildi.",
-    "changelog.entry.manualExpeditionNoScoutRest": "Manuel keşifler, izcinin dinlenme molası olmadan başlar.",
     "changelog.entry.expeditionPreparation": "YENİ KEŞİFLER! Odun keşfi ve araştırma keşfi hazırlık amacıyla uygulandı.",
 });
 
