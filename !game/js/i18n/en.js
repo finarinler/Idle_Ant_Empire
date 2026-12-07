@@ -942,6 +942,7 @@ I18N.register("en", {
     "changelog.entry.researchPreparation": "NEW FEATURE! Research preparations implemented.",
     "changelog.entry.expeditionNoHousingLog": "Expedition log improved.",
     "changelog.entry.expeditionButtonDots": "The animated dots on the expedition button now use the proven CSS animation again.",
+    "changelog.entry.manualExpeditionNoScoutRest": "Manual expeditions start without the scout's recovery pause.",
     "changelog.entry.expeditionPreparation": "NEW EXPEDITIONS! Wood Expedition and Research Expedition implemented as preliminary features.",
 });
 
