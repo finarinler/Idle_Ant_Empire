@@ -1,6 +1,6 @@
 /* =========================
     Wohnkammer (Definition)
-    Start: 1 Wohnkammer mit 10 Wohnraum. Weitere Kammern kosten je +0,5 % mehr (Zinseszins).
+    Start: 1 Wohnkammer mit 10 Wohnraum, kostenlos. Wohnkammern und Pilzfarmen teilen eine Kostenkurve.
     Dauerhaft (kein Abriss). Globale Upgrades gelten für alle Kammern; neue Kammern starten
     auf dem aktuellen Level. Upgrades benötigen Baumeister und dürfen Stufen überspringen:
     Kosten aller Stufen + 20 %, Zeiten aller Stufen ×2 (danach Baumeister-Reduktion).
@@ -20,12 +20,10 @@
         return BALANCE.housing.baseCapacityPerChamber + config.capacityBonusPerLevel * (Math.max(1, level) - 1);
     }
 
-    // Kosten der nächsten Wohnkammer: Zinseszins auf die Kosten der vorherigen
+    // Gemeinsame Kostenkurve für Wohnkammern und Pilzfarmen.
     function getChamberCost()
     {
-        const factor = Big(BALANCE.provisional.mushroomFarm.costGrowth).pow(Math.max(0, GameState.structures.housingCount - 1));
-
-        return { food: Big(config.baseCost.food).mul(factor) };
+        return BALANCE.getBasicStructureBuildCost("housing-chamber", GameState.structures.housingCount + 1);
     }
 
     // Kosten und Zeit für ein Upgrade von der aktuellen Stufe auf targetLevel
