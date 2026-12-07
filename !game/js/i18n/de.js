@@ -941,7 +941,6 @@ I18N.register("de", {
     "changelog.entry.newResources": "NEUE RESSOURCEN! Holz (W) und Forschungspunkte (RP) vorbereitend implementiert.",
     "changelog.entry.researchPreparation": "NEUE FUNKTION! Forschungsvorbereitungen implementiert.",
     "changelog.entry.expeditionNoHousingLog": "Expeditionslog verbessert.",
-    "changelog.entry.expeditionButtonDots": "Die animierten Punkte auf dem Expeditionsbutton verwenden wieder die bewährte CSS-Animation.",
     "changelog.entry.manualExpeditionNoScoutRest": "Manuelle Expeditionen starten ohne Kundschafterinnen-Erholungspause.",
     "changelog.entry.expeditionPreparation": "NEUE EXPEDITIONEN! Holzexpedition und Forschungsexpedition vorbereitend implementiert.",
 });
