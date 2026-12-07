@@ -943,6 +943,7 @@ I18N.register("en", {
     "changelog.entry.researchPreparation": "NEW FEATURE! Research preparations implemented.",
     "changelog.entry.researchCardsRp": "Research cards standardized: research structures now consistently show building production and capacity; research points use the RP abbreviation throughout.",
     "changelog.entry.expeditionNoHousingLog": "Expedition log improved: stray ants without an available sleeping place are now included in the expedition result and highlighted in yellow.",
+    "changelog.entry.expeditionButtonDots": "The animated dots on the expedition button now use the proven CSS animation again.",
     "changelog.entry.expeditionPreparation": "NEW EXPEDITIONS! Wood Expedition and Research Expedition implemented as preliminary features.",
 });
 
