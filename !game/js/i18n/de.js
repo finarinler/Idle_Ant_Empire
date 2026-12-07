@@ -938,11 +938,9 @@ I18N.register("de", {
     "changelog.entry.queenBatchDisabled": "Balanceänderungen an Einheiten und Gebäuden.",
     "changelog.entry.achievementCardsGold": "Freigeschaltete Erfolge erscheinen als vollständige dunkle Karten mit goldenem Rahmen.",
     "changelog.entry.cardHintIcons": "Hinweise unter Karten erhalten ein goldenes Ausrufezeichen.",
-    "changelog.entry.basicStructureBalance": "Wohnkammern und Pilzfarmen teilen eine Kostenkurve: Startkosten 0/100 F, danach 150 F und 200 F, ab Gebäude 4 +7,5 %. Ab Nr. 51 zusätzlich 250 W mit +7,5 %. Baumeisterbedarf ab Nr. 26, 76 und 151.",
     "changelog.entry.newResources": "NEUE RESSOURCEN! Holz (W) und Forschungspunkte (RP) vorbereitend implementiert.",
     "changelog.entry.researchPreparation": "NEUE FUNKTION! Forschungsvorbereitungen implementiert.",
-    "changelog.entry.researchCardsRp": "Forschungskarten vereinheitlicht: Forschungsstrukturen zeigen jetzt einheitlich Gebäudeproduktion und Kapazität; Forschungspunkte werden überall mit RP abgekürzt.",
-    "changelog.entry.expeditionNoHousingLog": "Expeditionslog verbessert: Meldungen über verirrte Ameisen ohne freien Schlafplatz werden direkt an den Expeditionserfolg angehängt und gelb hervorgehoben.",
+    "changelog.entry.expeditionNoHousingLog": "Expeditionslog verbessert.",
     "changelog.entry.expeditionButtonDots": "Die animierten Punkte auf dem Expeditionsbutton verwenden wieder die bewährte CSS-Animation.",
     "changelog.entry.expeditionPreparation": "NEUE EXPEDITIONEN! Holzexpedition und Forschungsexpedition vorbereitend implementiert.",
 });
