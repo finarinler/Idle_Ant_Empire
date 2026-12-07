@@ -939,6 +939,7 @@ I18N.register("fr", {
     "changelog.entry.newResources": "NOUVELLES RESSOURCES ! Le bois (W) et les points de recherche (RP) sont intégrés à titre préparatoire.",
     "changelog.entry.researchPreparation": "NOUVELLE FONCTIONNALITÉ ! Les préparatifs de recherche sont implémentés.",
     "changelog.entry.researchCardsRp": "Cartes de recherche harmonisées : les structures affichent la production du bâtiment et la capacité ; les points de recherche utilisent l’abréviation RP.",
+    "changelog.entry.expeditionNoHousingLog": "Journal des expéditions amélioré : les fourmis égarées sans place disponible sont intégrées au résultat et mises en évidence en jaune.",
     "changelog.entry.expeditionPreparation": "NOUVELLES EXPÉDITIONS ! L’expédition de bois et l’expédition de recherche sont intégrées à titre préparatoire.",
 });
 
