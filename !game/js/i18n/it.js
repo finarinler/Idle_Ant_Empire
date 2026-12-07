@@ -939,6 +939,7 @@ I18N.register("it", {
     "changelog.entry.researchPreparation": "NUOVA FUNZIONALITÀ! Preparativi per la ricerca implementati.",
     "changelog.entry.expeditionNoHousingLog": "Registro spedizioni migliorato.",
     "changelog.entry.expeditionButtonDots": "I punti animati del pulsante spedizione utilizzano nuovamente la collaudata animazione CSS.",
+    "changelog.entry.manualExpeditionNoScoutRest": "Le spedizioni manuali iniziano senza la pausa di recupero dell’esploratrice.",
     "changelog.entry.expeditionPreparation": "NUOVE SPEDIZIONI! La spedizione di legno e la spedizione di ricerca sono state implementate in via preliminare.",
 });
 
