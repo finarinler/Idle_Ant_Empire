@@ -939,6 +939,7 @@ I18N.register("it", {
     "changelog.entry.newResources": "NUOVE RISORSE! Il legno (W) e i punti ricerca (RP) sono stati implementati in via preliminare.",
     "changelog.entry.researchPreparation": "NUOVA FUNZIONALITÀ! Preparativi per la ricerca implementati.",
     "changelog.entry.researchCardsRp": "Carte di ricerca uniformate: le strutture mostrano produzione dell’edificio e capacità; i punti ricerca usano ovunque l’abbreviazione RP.",
+    "changelog.entry.expeditionNoHousingLog": "Registro spedizioni migliorato: le formiche smarrite senza posto disponibile vengono incluse nel risultato e evidenziate in giallo.",
     "changelog.entry.expeditionPreparation": "NUOVE SPEDIZIONI! La spedizione di legno e la spedizione di ricerca sono state implementate in via preliminare.",
 });
 
