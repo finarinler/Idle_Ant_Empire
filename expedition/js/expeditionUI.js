@@ -77,26 +77,14 @@ function updateExpeditionButtonState()
     {
         if (running)
         {
-            const actionLine = document.createElement("span");
-            actionLine.className = "expedition-action-line dot-animation";
-            actionLine.textContent = I18N.tPlain("expedition.running");
-            actionLine.style.textTransform = "none";
-            for (let i = 1; i <= 3; i++)
-            {
-                const dot = document.createElement("span");
-                dot.className = "expedition-animated-dot";
-                dot.setAttribute("aria-hidden", "true");
-                dot.textContent = ".";
-                actionLine.appendChild(dot);
-            }
-            DOM.expeditionText.replaceChildren(actionLine);
+            I18N.setText(DOM.expeditionText, "expedition.running");
         }
         else
         {
             renderExpeditionStartLabel(DOM.expeditionText);
         }
 
-        DOM.expeditionText.classList.remove("dot-animation");
+        DOM.expeditionText.classList.toggle("dot-animation", running);
     }
 }
 
