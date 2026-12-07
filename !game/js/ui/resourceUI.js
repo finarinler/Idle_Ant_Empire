@@ -54,7 +54,7 @@ function updateResources(options = {})
     if (DOM.researchPointsCount) DOM.researchPointsCount.textContent = formatGameNumber(resources.researchPoints);
     [
         { element: DOM.woodRate, resource: "wood", abbreviation: "W", currentClass: "wood-rate-current", maxClass: "wood-rate-max" },
-        { element: DOM.researchPointsRate, resource: "researchPoints", abbreviation: "SP", currentClass: "research-points-rate-current", maxClass: "research-points-rate-max" }
+        { element: DOM.researchPointsRate, resource: "researchPoints", abbreviation: "RP", currentClass: "research-points-rate-current", maxClass: "research-points-rate-max" }
     ].forEach(item => {
         if (!item.element) return;
         const current = flows.net[item.resource].roundTo(1);
