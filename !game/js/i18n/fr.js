@@ -938,7 +938,6 @@ I18N.register("fr", {
     "changelog.entry.newResources": "NOUVELLES RESSOURCES ! Le bois (W) et les points de recherche (RP) sont intégrés à titre préparatoire.",
     "changelog.entry.researchPreparation": "NOUVELLE FONCTIONNALITÉ ! Les préparatifs de recherche sont implémentés.",
     "changelog.entry.expeditionNoHousingLog": "Journal des expéditions amélioré.",
-    "changelog.entry.manualExpeditionNoScoutRest": "Les expéditions manuelles démarrent sans la pause de récupération de l’éclaireuse.",
     "changelog.entry.expeditionPreparation": "NOUVELLES EXPÉDITIONS ! L’expédition de bois et l’expédition de recherche sont intégrées à titre préparatoire.",
 });
 
