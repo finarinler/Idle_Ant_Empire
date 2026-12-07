@@ -66,6 +66,10 @@ function startExpedition()
         return false;
     }
 
+    // Die Erholungspause gilt ausschließlich für automatische Starts.
+    // Ein manueller Klick startet sofort und verwirft einen eventuell alten Rest-Timer.
+    GameState.expedition.scoutRestUntil = 0;
+
     return beginExpedition();
 }
 
