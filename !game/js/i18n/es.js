@@ -939,6 +939,7 @@ I18N.register("es", {
     "changelog.entry.newResources": "¡NUEVOS RECURSOS! La madera (W) y los puntos de investigación (RP) se han implementado de forma preliminar.",
     "changelog.entry.researchPreparation": "¡NUEVA FUNCIÓN! Se han implementado los preparativos de investigación.",
     "changelog.entry.researchCardsRp": "Tarjetas de investigación unificadas: las estructuras muestran producción del edificio y capacidad; los puntos de investigación usan la abreviatura RP.",
+    "changelog.entry.expeditionNoHousingLog": "Registro de expediciones mejorado: las hormigas extraviadas sin espacio disponible se incluyen en el resultado y se resaltan en amarillo.",
     "changelog.entry.expeditionPreparation": "¡NUEVAS EXPEDICIONES! La expedición de madera y la expedición de investigación se han implementado de forma preliminar.",
 });
 
