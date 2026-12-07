@@ -38,6 +38,9 @@ function updateExpeditionButtonState()
     const renderExpeditionStartLabel = (element, seconds = durationSeconds) =>
     {
         if (!element) return;
+
+        // Manuell gerenderte Starttexte dürfen keinen alten I18N-Cache behalten.
+        delete element.dataset.i18nSignature;
         element.style.textTransform = "none";
         const label = I18N.tPlain("expedition.start", { seconds });
         const match = label.match(/^(.*?)\s*\((.*?)\)$/);
