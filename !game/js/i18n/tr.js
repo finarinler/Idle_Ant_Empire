@@ -940,6 +940,7 @@ I18N.register("tr", {
     "changelog.entry.researchPreparation": "YENİ ÖZELLİK! Araştırma hazırlıkları uygulandı.",
     "changelog.entry.researchCardsRp": "Araştırma kartları birleştirildi: araştırma yapıları bina üretimi ve kapasiteyi tutarlı biçimde gösterir; araştırma puanları her yerde RP kısaltmasını kullanır.",
     "changelog.entry.expeditionNoHousingLog": "Keşif günlüğü iyileştirildi: boş yatak yeri olmayan kayıp karıncalar artık keşif sonucuna ekleniyor ve sarı renkle vurgulanıyor.",
+    "changelog.entry.expeditionButtonDots": "Keşif düğmesindeki animasyonlu noktalar yeniden kanıtlanmış CSS animasyonunu kullanıyor.",
     "changelog.entry.expeditionPreparation": "YENİ KEŞİFLER! Odun keşfi ve araştırma keşfi hazırlık amacıyla uygulandı.",
 });
 
