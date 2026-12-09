@@ -448,7 +448,7 @@ I18N.register("tr", {
     "unit.scout.switchOff": "Otomasyonu kapat",
     "structure.nursery.desc": "Larva sınırını artırır\nKuluçka uzmanlarını açar",
     "structure.woodChamber.name": "Odun Odası",
-    "structure.woodChamber.desc": "Odun sınırını artırır\\nEk depo geliştirmelerini sağlar",
+    "structure.woodChamber.desc": "Odun sınırını artırır\nEk depo geliştirmelerini sağlar",
     "structure.woodChamberUpgrade.name": "Odun Odası Geliştirmesi",
     "structure.woodChamberUpgrade.desc": "Odun deposunu her seviyede 7.500 artırır. Her seviye araştırılmalıdır.",
     "structure.housing.name": "Barınak Odası",
