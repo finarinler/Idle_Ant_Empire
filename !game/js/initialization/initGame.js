@@ -28,10 +28,10 @@ function showVersionUpdateNotice()
 {
     const rolloutKey = "idleAntEmpireVersionNoticeRollout";
     const duration = 5 * 60 * 1000;
-    const now = Date.now();
     let shownVersion = null;
 
-    try { shownVersion = localStorage.getItem(rolloutKey); } catch (_) {}
+    try { shownVersion = localStorage.getItem(rolloutKey); }
+    catch (_) { /* Ohne Local Storage wird die Versionsmeldung bei jedem Start erneut gezeigt. */ }
 
     // Jede neue Spielversion wird einmalig angekündigt. Der separate Rollout-Schlüssel
     // macht die Anzeige unabhängig von älteren, fehlerhaften Notice-Einträgen und Spielständen.
@@ -60,7 +60,8 @@ function showVersionUpdateNotice()
     else
         header.appendChild(notice);
 
-    try { localStorage.setItem(rolloutKey, GAME_VERSION); } catch (_) {}
+    try { localStorage.setItem(rolloutKey, GAME_VERSION); }
+    catch (_) { /* Die Versionsmeldung darf auch ohne Local Storage erscheinen. */ }
     window.setTimeout(() => notice.remove(), duration);
 }
 

@@ -765,7 +765,8 @@ const CardBuilder = (function ()
     function setPreviewsEnabled(enabled)
     {
         previewsEnabled = Boolean(enabled);
-        try { localStorage.setItem(PREVIEW_ENABLED_KEY, String(previewsEnabled)); } catch (_) {}
+        try { localStorage.setItem(PREVIEW_ENABLED_KEY, String(previewsEnabled)); }
+        catch (_) { /* Die Einstellung bleibt bis zum Neuladen im Arbeitsspeicher erhalten. */ }
         if (!previewsEnabled) { mounted.forEach(({ nodes }) => hidePreview(nodes)); }
     }
 
