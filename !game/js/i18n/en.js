@@ -957,3 +957,17 @@ I18N.register("en", {
     "research.startTooltip": "Coming soon!",
     "research.startAriaLabel": "Start research – Coming soon!"
 });
+
+
+/* ---------- Shared structure-upgrade category research ---------- */
+I18N.register("en", {
+    "research.structureUpgrades.type": "Research · Colony",
+    "research.structureUpgrades.name": "Structural Planning",
+    "research.structureUpgrades.desc": "Unlocks the entire Structure Upgrades category. Individual upgrade levels still require their respective research.",
+    "research.structureUpgrades.effectLabel": "Unlocks",
+    "research.structureUpgrades.effect": "All structure upgrades",
+    "research.structureUpgrades.action": "Research Structural Planning",
+    "research.structureUpgrades.status": "The research function is not available yet.",
+    "status.structureUpgrades.unlocked": "Structure upgrades unlocked!",
+    "changelog.entry.structureUpgradeResearch": "Prepared new research to unlock the entire Structure Upgrades category."
+});
