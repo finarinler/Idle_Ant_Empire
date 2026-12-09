@@ -706,7 +706,7 @@
 
 /* Alle Expeditionsbuttons und ihre Tooltip-Wrapper erhalten identische Abmessungen. */
 .expedition-page-view .expedition-action-card > .btn-progress,
-.expedition-page-view .expedition-action-card > .wood-expedition-tooltip,
+.expedition-page-view .expedition-action-card > .wood-expedition-button-wrap,
 .expedition-page-view .expedition-action-card > .expedition-button-wrap {
     box-sizing: border-box;
     flex: 0 0 min(320px, 42%);
@@ -714,7 +714,7 @@
     min-width: 0;
 }
 .expedition-page-view .expedition-action-card > .btn-progress,
-.expedition-page-view .expedition-action-card > .wood-expedition-tooltip > .btn-progress,
+.expedition-page-view .expedition-action-card > .wood-expedition-button-wrap > .btn-progress,
 .expedition-page-view .expedition-action-card > .expedition-button-wrap > .btn-progress {
     box-sizing: border-box;
     display: inline-flex;
@@ -735,7 +735,7 @@
 }
 @media (max-width: 800px) {
     .expedition-page-view .expedition-action-card > .btn-progress,
-    .expedition-page-view .expedition-action-card > .wood-expedition-tooltip,
+    .expedition-page-view .expedition-action-card > .wood-expedition-button-wrap,
     .expedition-page-view .expedition-action-card > .expedition-button-wrap {
         flex: 0 0 auto;
         width: 100%;
