@@ -190,7 +190,13 @@ const CardBuilder = (function ()
             heading.className = "iae-card-preview-heading";
             heading.textContent = I18N.t("tooltip.preview.expectedCosts");
             nodes.preview.appendChild(heading);
-            const costs = Economy.getRecruitCost(entry.action.preview.id) || {};
+            const descriptor = entry.action.preview;
+            const targetLevel = typeof descriptor.targetLevel === "function" ? descriptor.targetLevel() : descriptor.targetLevel;
+            const costs = descriptor.kind === "unit"
+                ? Economy.getRecruitCost(descriptor.id) || {}
+                : descriptor.kind === "upgrade"
+                    ? Economy.getProjectInfo(descriptor.id, "upgrade", targetLevel).cost
+                    : Economy.getProjectInfo(descriptor.id, "build").cost;
             const names = { researchPoints: "RP", larvae: I18N.t("resource.larvae"), ants: I18N.t("tooltip.preview.ants"), queens: I18N.t("tooltip.preview.queens"), food: I18N.t("resource.food"), wood: I18N.t("resource.wood") };
             Object.keys(names).forEach(key =>
             {
@@ -200,7 +206,7 @@ const CardBuilder = (function ()
                 line.textContent = formatCostNumber(value) + " " + names[key];
                 nodes.preview.appendChild(line);
             });
-            const unit = UnitRegistry.get(entry.action.preview.id);
+            const unit = descriptor.kind === "unit" ? UnitRegistry.get(descriptor.id) : null;
             if (unit && unit.housing > 0)
             {
                 const line = document.createElement("div");
