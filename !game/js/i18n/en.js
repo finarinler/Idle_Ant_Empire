@@ -510,6 +510,7 @@ I18N.register("en", {
 /* ---------- Navigation tooltips & changelog (all releases) ---------- */
 I18N.register("en", {
     "nav.hint.comingSoon": "Coming soon!",
+    "nav.hint.knowledgeIsPower": "Achievement: Knowledge Is Power",
     "nav.hint.underRevision": "Under revision",
     "nav.hint.firstSteps": "Achievement: First Steps — complete 5 expeditions.",
     "changelog.eyebrow": "CHANGELOG",
