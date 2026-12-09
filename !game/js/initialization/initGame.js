@@ -90,6 +90,7 @@ function initGame()
 
     // Laufende Expedition fortsetzen bzw. Button-Text setzen
     resumeExpedition();
+    resumeWoodExpedition();
 
     attachEventListeners();
     if (typeof initStatistics === "function") initStatistics();
