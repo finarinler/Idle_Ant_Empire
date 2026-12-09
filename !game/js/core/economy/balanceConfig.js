@@ -76,9 +76,10 @@ const BALANCE = {
             throw new Error("Unbekanntes Forschungsgebäude: " + id);
         }
 
-        // Die vereinbarte Bauzeit für Gebäude Nr. 1 enthält bereits einen Baumeister.
+        // Die vereinbarte Bauzeit enthält bereits einen Baumeister. Weitere Baumeister
+        // reduzieren diese Zeit später in Economy.getProjectInfo jeweils um 5 %.
         const firstBuilderSeconds = config.firstBuildSeconds + steps * config.additionalSecondsPerBuilding;
-        return { cost, seconds: firstBuilderSeconds / (1 - BALANCE.builder.reductionPerBuilder) };
+        return { cost, seconds: firstBuilderSeconds };
     },
 
     getConstructionChamberBuildCost(count) {
@@ -272,6 +273,9 @@ const BALANCE = {
     },
 
     researchBuildings: {
+        // Zukunftsplanung: Schule 1 ist frei; Schulen 2–20 benötigen später je eine eigene
+        // Forschungsstufe (19 Forschungen). Forschungsstufe 20 verdoppelt später die Schülerplätze.
+        // Die Freischaltungen selbst werden bewusst noch nicht implementiert.
         school: { maxCount: 20, slotsPerBuilding: 10, researchPointsPerSecond: 0, firstBuildSeconds: 600, additionalSecondsPerBuilding: 300 },
         university: { maxCount: 10, slotsPerBuilding: 15, researchPointsPerSecond: 0.1, firstBuildSeconds: 1800, additionalSecondsPerBuilding: 600 },
         laboratory: { maxCount: 5, slotsPerBuilding: 20, researchPointsPerSecond: 0.3, firstBuildSeconds: 3600, additionalSecondsPerBuilding: 900 }
