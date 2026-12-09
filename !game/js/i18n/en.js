@@ -468,6 +468,7 @@ I18N.register("en", {
     "card.stat.housing": "Housing",
     "card.stat.collectorFarmAchievementBonus": "Mushroom farm production bonus",
     "card.stat.mushroomFarmTotalBonus": "Total mushroom farm bonus",
+    "card.stat.woodcuttersHutTotalBonus": "Total woodcutters' hut bonus",
     "card.stat.hatchTime": "Hatch time",
     "card.stat.hatchCost": "Hatch cost",
     "card.stat.buildSpeed": "Build time per builder",
