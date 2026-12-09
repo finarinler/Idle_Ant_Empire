@@ -145,6 +145,7 @@ function gameTick()
 
     updateExpedition();
     updateScoutAutomation();
+    updateWoodExpedition();
 
     // Die Wirtschaft läuft mit 100 ms, Ressourcenanzeigen mit 300 ms und Karten mit 1 s.
     if (GameState.time.ticks % 3 === 0)
