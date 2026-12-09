@@ -170,6 +170,8 @@ I18N.register("de", {
     "unit.storageGuardian.desc": "Verdoppelt das Nahrungslager.",
     "unit.grandNurse.name": "Groß-Amme",
     "unit.grandNurse.desc": "Verdoppelt das Larvenlager.",
+    "unit.woodWarden.name": "Holzwart",
+    "unit.woodWarden.desc": "Verdoppelt das Holzlager.",
     "unit.broodExpert.name": "Brut-Expertin",
     "unit.broodExpert.on": "An",
     "unit.broodExpert.off": "Aus",
@@ -225,11 +227,12 @@ I18N.register("de", {
     "status.scout.cannotAfford": "Ressourcen für die Kundschafterin reichen nicht aus.",
     "status.scout.trained": "Kundschafterin ausgebildet!",
     "status.scout.unlocked": "Kundschafterin freigeschaltet!",
-    "status.elite.requirements": "Du benötigst zuerst Vorratskammer und Brutkammer.",
+    "status.elite.requirements": "Du benötigst zuerst Vorratskammer, Brutkammer und Holzkammer.",
     "status.elite.maxReached": "Du hast bereits die maximale Anzahl dieser Elite-Einheit ausgebildet.",
     "status.elite.cannotAfford": "Ressourcen für diese Elite-Einheit reichen nicht aus.",
     "status.broodExpert.trained": "Brut-Expertin ausgebildet!",
     "status.grandNurse.trained": "Groß-Amme ausgebildet! Deine Larvenlagerkapazität wird erhöht.",
+    "status.woodWarden.trained": "Holzwart ausgebildet! Deine Holzlagerkapazität wird erhöht.",
     "status.storageGuardian.trained": "Vorrats-Hüterin ausgebildet! Deine Nahrungslagerkapazität wird erhöht.",
     "status.storage.built": "Vorratskammer gebaut!",
     "status.storage.effect": "Maximale Nahrungskapazität deutlich erhöht!",
@@ -971,4 +974,10 @@ I18N.register("de", {
     "research.structureUpgrades.completed": "Strukturplanung abgeschlossen. Die gesamte Kategorie „Strukturupgrades“ ist freigeschaltet.",
     "status.structureUpgrades.unlocked": "Strukturupgrades freigeschaltet!",
     "changelog.entry.structureUpgradeResearch": "Neue Forschung zur Freischaltung der gesamten Kategorie „Strukturupgrades“ vorbereitet."
+});
+
+
+/* ---------- alpha-v0.00.007f ---------- */
+I18N.register("de", {
+    "changelog.entry.woodWarden": "Holzwart hinzugefügt. Vorratshüterin, Groß-Amme und Holzwart benötigen jetzt alle drei Lagerkammern."
 });
