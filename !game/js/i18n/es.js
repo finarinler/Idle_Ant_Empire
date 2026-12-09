@@ -1004,7 +1004,7 @@ I18N.register("es", {
 /* ---------- Wood expedition ---------- */
 I18N.register("es", {
     "expedition.woodTitle": "Expedición de madera",
-    "expedition.woodText": "El explorador forestal explora el bosque durante cinco minutos y regresa con madera. Solo inicio manual.",
+    "expedition.woodText": "El explorador forestal explora el bosque durante cinco minutos y regresa con madera.",
     "expedition.woodRequirement": "Requiere el logro de 10 cabañas de leñadores y un explorador forestal.",
     "expedition.woodStart": "Iniciar expedición de madera (5 min)",
     "expedition.woodLocked": "Aún no desbloqueada",
