@@ -432,6 +432,7 @@ I18N.register("tr", {
     "status.build.inProgress": "İnşa ediliyor … {time} kaldı",
     "status.build.slotBusy": "İnşaat alanı dolu.",
     "status.build.needBuilder": "Bir inşaatçı gerekir.",
+    "status.build.cannotAfford": "Bu yapıyı inşa etmek için yeterli kaynak yok.",
     "status.housing.full": "Yeterli barınak yok.",
     "status.requires.research": "Araştırmayla açılır.",
     "status.requires.broodChamber": "Kuluçka odası gerekir.",
