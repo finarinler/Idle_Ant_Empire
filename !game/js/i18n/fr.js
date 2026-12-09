@@ -986,7 +986,7 @@ I18N.register("fr", {
 /* ---------- Waldläufer und Holzfäller-Erfolge ---------- */
 I18N.register("fr", {
     "unit.woodRanger.name": "Éclaireur forestier",
-    "unit.woodRanger.desc": "Nécessaire aux futures expéditions de bois, qui devront être lancées manuellement.",
+    "unit.woodRanger.desc": "Unité d’élite unique, nécessaire pour lancer manuellement les expéditions de bois.",
     "status.woodRanger.trained": "L’éclaireur forestier est en formation.",
     "achievement.woodcuttersHutOne.title": "Premier bûcheron",
     "achievement.woodcuttersHutOne.locked": "Construis ta première cabane de bûcheron.",
