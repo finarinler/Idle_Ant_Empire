@@ -93,7 +93,8 @@ const BALANCE = {
         "wood-warden": 150,
         "builder": 300, // Basiswert; die tatsächliche Ausbildungszeit steht in BALANCE.builder.trainingSecondsByCount
         "brood-expert": 300,
-        "scout": 600
+        "scout": 600,
+        "wood-ranger": 600
     },
 
     // Ausbildungszeit je Nummer für Vorrats-Hüterin, Groß-Amme und Holzwart.
@@ -171,6 +172,7 @@ const BALANCE = {
         "queen": 10,
         "collector": 2,
         "scout": 3,
+        "wood-ranger": 3,
         "brood-expert": 15,
         "builder": 5,
         "storage-keeper": 8,
@@ -185,7 +187,8 @@ const BALANCE = {
         "collector": 0.25,
         "storage-keeper": 5,
         "grand-nurse": 5,
-        "wood-warden": 5
+        "wood-warden": 5,
+        "wood-ranger": 0.1
     },
 
     larvaeProductionPerQueen: 0.1,       // ÜBERNOMMEN
