@@ -170,6 +170,8 @@ I18N.register("fr", {
     "unit.storageGuardian.desc": "Double le stock de nourriture.",
     "unit.grandNurse.name": "Grande nourrice",
     "unit.grandNurse.desc": "Double le stock de larves.",
+    "unit.woodWarden.name": "Gardien du bois",
+    "unit.woodWarden.desc": "Double le stockage de bois.",
     "unit.broodExpert.name": "Experte du couvain",
     "unit.broodExpert.on": "Activées",
     "unit.broodExpert.off": "Désactivées",
@@ -225,11 +227,12 @@ I18N.register("fr", {
     "status.scout.cannotAfford": "Les ressources ne suffisent pas pour l’éclaireuse.",
     "status.scout.trained": "Éclaireuse entraînée\u00a0!",
     "status.scout.unlocked": "Éclaireuse débloquée\u00a0!",
-    "status.elite.requirements": "Tu as d’abord besoin d’un garde-manger et d’une nurserie.",
+    "status.elite.requirements": "Tu as d’abord besoin d’un garde-manger, d’une nurserie et d’une chambre à bois.",
     "status.elite.maxReached": "Tu as déjà entraîné le nombre maximal de cette unité d’élite.",
     "status.elite.cannotAfford": "Les ressources ne suffisent pas pour cette unité d’élite.",
     "status.broodExpert.trained": "Experte du couvain entraînée\u00a0!",
     "status.grandNurse.trained": "Grande nourrice entraînée\u00a0! La capacité de ton stock de larves augmente.",
+    "status.woodWarden.trained": "Gardien du bois formé ! La capacité de stockage du bois augmente.",
     "status.storageGuardian.trained": "Gardienne des réserves entraînée\u00a0! La capacité de ton stock de nourriture augmente.",
     "status.storage.built": "Garde-manger construit\u00a0!",
     "status.storage.effect": "La capacité maximale de nourriture a nettement augmenté\u00a0!",
@@ -968,4 +971,10 @@ I18N.register("fr", {
     "research.structureUpgrades.completed": "Planification structurelle terminée. Toute la catégorie des améliorations de structures est débloquée.",
     "status.structureUpgrades.unlocked": "Améliorations de structures débloquées !",
     "changelog.entry.structureUpgradeResearch": "Nouvelle recherche préparée pour débloquer toute la catégorie des améliorations de structures."
+});
+
+
+/* ---------- alpha-v0.00.007f ---------- */
+I18N.register("fr", {
+    "changelog.entry.woodWarden": "Gardien du bois ajouté. Les trois unités de stockage nécessitent désormais les trois chambres."
 });
