@@ -274,8 +274,8 @@ I18N.register("es", {
 
 
     "achievement.buildColony.title": "Construcción de la colonia",
-    "achievement.buildColony.locked": "Despensa y sala de cría construidas",
-    "achievement.buildColony.unlocked": "Despensa y sala de cría construidas",
+    "achievement.buildColony.locked": "Despensa, sala de cría y cámara de madera construidas",
+    "achievement.buildColony.unlocked": "Despensa, sala de cría y cámara de madera construidas",
     "achievement.buildColony.reward": "Recompensa: unidades especiales desbloqueadas",
 
     "achievement.mushroomFarmTen.title": "Pionero de las granjas de hongos",
@@ -304,10 +304,10 @@ I18N.register("es", {
     "achievement.mushroomFarmTwoFifty.reward": "Bonificación total: +25% de producción",
 
     "achievement.knowledgeIsPower.title": "El saber es poder",
-    "achievement.knowledgeIsPower.locked": "Entrenar una guardiana de la despensa y una gran nodriza",
-    "achievement.knowledgeIsPower.unlocked": "Has entrenado una guardiana de la despensa y una gran nodriza",
+    "achievement.knowledgeIsPower.locked": "Entrenar una guardiana de la despensa, una gran nodriza y un guardián de la madera",
+    "achievement.knowledgeIsPower.unlocked": "Has entrenado una guardiana de la despensa, una gran nodriza y un guardián de la madera",
     "achievement.knowledgeIsPower.reward": "Recompensa: investigación desbloqueada",
-    "achievement.knowledgeIsPower.progress": "{guardians}/1 guardiana · {nurses}/1 nodriza",
+    "achievement.knowledgeIsPower.progress": "{guardians}/1 guardiana · {nurses}/1 nodriza · {woodWardens}/1 guardián de la madera",
 
     "achievement.foundTenAnts.title": "Rescatador de hormigas",
     "achievement.foundTenAnts.locked": "Encontrar {goal} hormigas extraviadas en las expediciones",
