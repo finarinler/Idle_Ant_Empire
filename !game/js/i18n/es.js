@@ -998,3 +998,25 @@ I18N.register("es", {
     "achievement.woodcuttersHutTen.reward": "Recompensa: explorador forestal desbloqueado.",
     "achievements.series.woodcuttersHuts": "Cabañas de leñadores"
 });
+
+
+/* ---------- Wood expedition ---------- */
+I18N.register("es", {
+    "expedition.woodTitle": "Expedición de madera",
+    "expedition.woodText": "El explorador forestal explora el bosque durante cinco minutos y regresa con madera. Solo inicio manual.",
+    "expedition.woodRequirement": "Requiere el logro de 10 cabañas de leñadores y un explorador forestal.",
+    "expedition.woodStart": "Iniciar expedición de madera (5 min)",
+    "expedition.woodLocked": "Aún no desbloqueada",
+    "expedition.woodNeedAchievement": "Requiere el logro por construir 10 cabañas de leñadores.",
+    "expedition.woodNeedRanger": "Requiere un explorador forestal.",
+    "expedition.woodUnlockedHint": "El explorador permanece en tu colonia y consume comida y larvas durante la expedición.",
+    "status.woodExpedition.running": "El explorador está fuera",
+    "status.woodExpedition.started": "El explorador forestal ha partido para una expedición de madera de cinco minutos.",
+    "status.woodExpedition.needAchievement": "La expedición de madera se desbloquea al conseguir el logro de 10 cabañas de leñadores.",
+    "status.woodExpedition.needRanger": "Necesitas un explorador forestal para iniciar una expedición de madera.",
+    "status.woodExpedition.success": "¡Expedición de madera exitosa! Recibes {amount} de madera.{finds}",
+    "status.woodExpedition.verySuccess": "¡Expedición de madera extraordinariamente exitosa! Recibes {amount} de madera.{finds}",
+    "status.woodExpedition.misfortune": "¡Mala suerte en la expedición de madera! Solo pudiste salvar {amount} de madera. No hubo hallazgos adicionales.",
+    "status.woodExpedition.hiddenWood": "¡Encontraste una reserva oculta: {amount} de madera adicional!",
+    "status.woodExpedition.rareMushroom": "¡Encontraste un hongo raro! {count} hongos en total: +{bonus}% a la producción de comida de las granjas de hongos."
+});
