@@ -170,6 +170,8 @@ I18N.register("it", {
     "unit.storageGuardian.desc": "Raddoppia la scorta di cibo.",
     "unit.grandNurse.name": "Grande balia",
     "unit.grandNurse.desc": "Raddoppia la scorta di larve.",
+    "unit.woodWarden.name": "Guardiano del legno",
+    "unit.woodWarden.desc": "Raddoppia il deposito di legno.",
     "unit.broodExpert.name": "Esperta della covata",
     "unit.broodExpert.on": "Attiva",
     "unit.broodExpert.off": "Disattiva",
@@ -225,11 +227,12 @@ I18N.register("it", {
     "status.scout.cannotAfford": "Le risorse non bastano per l’esploratrice.",
     "status.scout.trained": "Esploratrice addestrata!",
     "status.scout.unlocked": "Esploratrice sbloccata!",
-    "status.elite.requirements": "Prima ti servono una dispensa e una camera della covata.",
+    "status.elite.requirements": "Prima ti servono una dispensa, una camera della covata e una camera del legno.",
     "status.elite.maxReached": "Hai già addestrato il numero massimo di questa unità d’élite.",
     "status.elite.cannotAfford": "Le risorse non bastano per questa unità d’élite.",
     "status.broodExpert.trained": "Esperta della covata addestrata!",
     "status.grandNurse.trained": "Grande balia addestrata! La capacità della tua scorta di larve aumenta.",
+    "status.woodWarden.trained": "Guardiano del legno addestrato! La capacità di deposito del legno aumenta.",
     "status.storageGuardian.trained": "Guardiana delle scorte addestrata! La capacità della tua scorta di cibo aumenta.",
     "status.storage.built": "Dispensa costruita!",
     "status.storage.effect": "La capacità massima di cibo è aumentata notevolmente!",
@@ -968,4 +971,10 @@ I18N.register("it", {
     "research.structureUpgrades.completed": "Pianificazione strutturale completata. L’intera categoria dei potenziamenti delle strutture è sbloccata.",
     "status.structureUpgrades.unlocked": "Potenziamenti delle strutture sbloccati!",
     "changelog.entry.structureUpgradeResearch": "Preparata una nuova ricerca per sbloccare l’intera categoria dei potenziamenti delle strutture."
+});
+
+
+/* ---------- alpha-v0.00.007f ---------- */
+I18N.register("it", {
+    "changelog.entry.woodWarden": "Aggiunto il guardiano del legno. Le tre unità di deposito richiedono ora tutte e tre le camere."
 });
