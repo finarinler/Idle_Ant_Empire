@@ -42,6 +42,10 @@ StructureRegistry.register({
         levelKey: "woodChamberLevel",
         maxLevel: WOOD_CHAMBER_UPGRADE_MAX_LEVEL,
         getUnlockedLevel: () => GameState.research.woodChamberUpgradeLevel || 1,
-        getInfo: () => ({ cost: {}, seconds: 1 })
+        getInfo: targetLevel => {
+            const from = GameState.structures.woodChamberLevel;
+            const to = Math.max(from + 1, Math.min(WOOD_CHAMBER_UPGRADE_MAX_LEVEL, targetLevel || from + 1));
+            return BALANCE.getCapacityUpgradeInfo(from, to);
+        }
     }
 });
