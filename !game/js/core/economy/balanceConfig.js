@@ -38,6 +38,19 @@ const BALANCE = {
         return { cost, seconds };
     },
 
+    getConstructionChamberBuildCost(count) {
+        const config = BALANCE.provisional.constructionChamber;
+        const number = Math.max(1, Math.min(BALANCE.builder.maxBuilders, Math.floor(Number(count) || 1)));
+        const factor = Big(config.costGrowth).pow(number - 1);
+        return {
+            larvae: Big(config.baseCost.larvae).mul(factor),
+            ants: Big(config.baseCost.ants).mul(factor),
+            food: Big(config.baseCost.food).mul(factor),
+            wood: Big(config.baseCost.wood).mul(factor),
+            queens: Big(number)
+        };
+    },
+
     getBasicStructureBuildCost(structureId, count) {
         const config = BALANCE.provisional.basicStructureBuild;
         const number = Math.max(1, Math.floor(Number(count) || 1));
@@ -252,7 +265,9 @@ const BALANCE = {
         ],
 
         constructionChamber: {
-            cost: { food: 1000, larvae: 75, ants: 50, queens: 1 },
+            baseCost: { food: 1000, larvae: 75, ants: 50, wood: 100 },
+            costGrowth: 1.5,
+            // Königinnenkosten entsprechen immer exakt der Baukammer-Nummer.
             // Bauzeit je Baukammer Nr. 1 bis 10 (Sekunden).
             buildSecondsByCount: [600, 900, 1200, 1500, 1800, 2100, 2400, 2700, 3000, 3600]
         },
