@@ -965,6 +965,7 @@ I18N.register("fr", {
     "research.structureUpgrades.effect": "Toutes les améliorations de structures",
     "research.structureUpgrades.action": "Rechercher la planification structurelle",
     "research.structureUpgrades.status": "La fonction de recherche n’est pas encore disponible.",
+    "research.structureUpgrades.completed": "Planification structurelle terminée. Toute la catégorie des améliorations de structures est débloquée.",
     "status.structureUpgrades.unlocked": "Améliorations de structures débloquées !",
     "changelog.entry.structureUpgradeResearch": "Nouvelle recherche préparée pour débloquer toute la catégorie des améliorations de structures."
 });
