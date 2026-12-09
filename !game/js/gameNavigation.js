@@ -181,7 +181,7 @@
                 research: {
                     // Forschung wird über den Erfolg „Wissen ist Macht“ freigeschaltet.
                     unlocked: Boolean(achievements.knowledgeIsPower),
-                    hint: I18N.t("nav.hint.comingSoon")
+                    hint: I18N.t("achievement.knowledgeIsPower.title")
                 },
                 military: {
                     unlocked: Boolean(
