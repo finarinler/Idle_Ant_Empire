@@ -18,7 +18,7 @@ UnitRegistry.register({
     capacityEffects: [{ resource: "larvae", type: "doubling" }],
     refund: { food: BALANCE.refunds["grand-nurse"] },
 
-    requirement: () => (GameState.structures.storageCount > 0 && GameState.structures.nurseryCount > 0)
+    requirement: () => (GameState.structures.storageCount > 0 && GameState.structures.nurseryCount > 0 && GameState.structures.woodChamberCount > 0)
         ? null
         : { key: "status.elite.requirements" },
 
