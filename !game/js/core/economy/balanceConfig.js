@@ -188,10 +188,11 @@ const BALANCE = {
         "storage-keeper": 5,
         "grand-nurse": 5,
         "wood-warden": 5,
-        "wood-ranger": 0.1
+        "wood-ranger": 5
     },
 
     larvaeProductionPerQueen: 0.1,       // ÜBERNOMMEN
+    woodRangerLarvaeUpkeepPerSecond: 0.5,
 
     /* ---------- ÜBERNOMMEN (bisheriger Code) ---------- */
 
