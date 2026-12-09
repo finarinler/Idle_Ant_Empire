@@ -493,10 +493,16 @@
         // Auch ältere Bauprojekte mit einfachem Baumeisterbedarf reservieren mindestens einen.
         if (requiresBuilder) { requiredBuilders = Math.max(1, requiredBuilders); }
 
+        const isResearchBuilding = kind === "build"
+            && ["research-school", "research-university", "research-laboratory"].includes(structureId);
+        const buildTimeFactor = isResearchBuilding
+            ? 1 - BALANCE.builder.reductionPerBuilder * requiredBuilders
+            : Economy.getBuildTimeFactor(requiresBuilder ? requiredBuilders : 0);
+
         return {
             cost: info.cost,
             baseSeconds: info.seconds,
-            seconds: info.seconds * Economy.getBuildTimeFactor(requiresBuilder ? requiredBuilders : 0),
+            seconds: info.seconds * buildTimeFactor,
             requiresBuilder,
             requiredBuilders
         };
