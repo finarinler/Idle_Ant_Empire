@@ -17,7 +17,6 @@ function updateWoodExpeditionButtonState()
 {
     const button = document.getElementById("wood-expedition-btn");
     const text = document.getElementById("wood-expedition-text");
-    const tooltip = document.getElementById("wood-expedition-tooltip");
     const running = GameState.woodExpedition.isActive;
     const unlocked = isWoodExpeditionUnlocked();
 
@@ -39,15 +38,6 @@ function updateWoodExpeditionButtonState()
         text.classList.toggle("dot-animation", running);
     }
 
-    if (tooltip)
-    {
-        const key = !GameState.achievements.woodcuttersHutTen
-            ? "expedition.woodNeedAchievement"
-            : !hasWoodRanger()
-                ? "expedition.woodNeedRanger"
-                : "expedition.woodUnlockedHint";
-        tooltip.dataset.tooltip = I18N.tPlain(key);
-    }
 }
 
 function updateWoodExpeditionProgressUI(progress)
