@@ -6,6 +6,7 @@
 ========================= */
 
 UnitRegistry.register({
+    deathImmune: true,
     id: "scout",
     nameKey: "unit.scout.name",
     store: { kind: "number", section: "eliteUnits", key: "scoutCount" },
