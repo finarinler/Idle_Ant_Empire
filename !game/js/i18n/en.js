@@ -170,6 +170,8 @@ I18N.register("en", {
     "unit.storageGuardian.desc": "Doubles the food storage.",
     "unit.grandNurse.name": "Grand Nurse",
     "unit.grandNurse.desc": "Doubles the larvae storage.",
+    "unit.woodWarden.name": "Wood Warden",
+    "unit.woodWarden.desc": "Doubles the wood storage.",
     "unit.broodExpert.name": "Brood Expert",
     "unit.broodExpert.on": "On",
     "unit.broodExpert.off": "Off",
@@ -225,11 +227,12 @@ I18N.register("en", {
     "status.scout.cannotAfford": "Not enough resources for the scout.",
     "status.scout.trained": "Scout trained!",
     "status.scout.unlocked": "Scout unlocked!",
-    "status.elite.requirements": "You first need a Storage Chamber and a Nursery.",
+    "status.elite.requirements": "You first need a Storage Chamber, Nursery and Wood Chamber.",
     "status.elite.maxReached": "You have already trained the maximum number of this elite unit.",
     "status.elite.cannotAfford": "Not enough resources for this elite unit.",
     "status.broodExpert.trained": "Brood Expert trained!",
     "status.grandNurse.trained": "Grand Nurse trained! Your larvae storage capacity is increased.",
+    "status.woodWarden.trained": "Wood Warden trained! Your wood storage capacity is increased.",
     "status.storageGuardian.trained": "Storage Guardian trained! Your food storage capacity is increased.",
     "status.storage.built": "Storage Chamber built!",
     "status.storage.effect": "Maximum food capacity greatly increased!",
@@ -971,4 +974,10 @@ I18N.register("en", {
     "research.structureUpgrades.completed": "Structural Planning completed. The entire Structure Upgrades category is unlocked.",
     "status.structureUpgrades.unlocked": "Structure upgrades unlocked!",
     "changelog.entry.structureUpgradeResearch": "Prepared new research to unlock the entire Structure Upgrades category."
+});
+
+
+/* ---------- alpha-v0.00.007f ---------- */
+I18N.register("en", {
+    "changelog.entry.woodWarden": "Wood Warden added. Storage Guardian, Grand Nurse and Wood Warden now require all three storage chambers."
 });
