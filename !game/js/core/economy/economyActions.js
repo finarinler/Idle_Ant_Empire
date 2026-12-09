@@ -228,7 +228,7 @@
 
         if (blocked)
         {
-            return { state: "locked", hint: blocked.key ? blocked : undefined, reason: blocked };
+            return { state: "locked", hint: blocked.key || blocked.text ? blocked : undefined, reason: blocked };
         }
 
         if (GameState.economy.trainings && GameState.economy.trainings[id])
