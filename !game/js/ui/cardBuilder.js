@@ -648,7 +648,7 @@ const CardBuilder = (function ()
                 "status.housing.full"
             ].includes(hintKey);
         const visibleHint = isPrerequisiteHint
-            ? hint && (typeof hint !== "object" || hintKey) ? hint : { key: "status.requires.research" }
+            ? hint && (typeof hint !== "object" || hintKey || typeof hint.text === "string") ? hint : { key: "status.requires.research" }
             : "";
         setText(nodes.hint, visibleHint);
         if (nodes.batchButtons)
