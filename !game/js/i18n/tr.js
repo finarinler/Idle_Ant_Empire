@@ -469,6 +469,7 @@ I18N.register("tr", {
     "card.stat.housing": "Barınak",
     "card.stat.collectorFarmAchievementBonus": "Mantar çiftliği üretim bonusu",
     "card.stat.mushroomFarmTotalBonus": "Mantar çiftliği toplam bonusu",
+    "card.stat.woodcuttersHutTotalBonus": "Oduncu kulübesi üretim bonusu",
     "card.stat.hatchTime": "Çıkma süresi",
     "card.stat.hatchCost": "Çıkma maliyeti",
     "card.stat.buildSpeed": "İnşaatçı başına süre",
