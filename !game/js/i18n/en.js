@@ -1026,3 +1026,14 @@ I18N.register("en", {
     "status.woodExpedition.hiddenWood": "Hidden wood stash discovered: {amount} additional wood!",
     "status.woodExpedition.rareMushroom": "Rare mushroom found! {count} mushrooms in total: +{bonus}% to mushroom farm food production."
 });
+
+
+/* ---------- Dynamic prerequisite labels and research-point tooltip ---------- */
+I18N.register("en", {
+    "status.build.needBuilder": "{count} builder(s) required!",
+    "status.requires.research": "Research required!",
+    "status.requires.broodChamber": "Brood chamber required!",
+    "status.requires.constructionChamber": "Construction chamber required!",
+    "status.requires.structure": "{structure} required!",
+    "tooltip.preview.production.researchPoints": "Research points"
+});
