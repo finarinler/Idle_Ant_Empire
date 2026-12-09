@@ -30,7 +30,7 @@ I18N.register("de", {
     "expedition.researchTitle": "Forschungsexpedition starten",
     "expedition.comingSoon": "Diese Expedition wird bald verfügbar sein.",
     "expedition.cardText": "Deine Ameisen erkunden die Umgebung und bringen mit etwas Glück wertvolle Nahrung zurück.",
-    "expedition.woodText": "Deine Ameisen erkunden die Umgebung und bringen mit etwas Glück wertvolles Holz zurück.",
+    "expedition.woodText": "Deine Ameisen erkunden die Umgebung und bringen mit etwas Glück\nwertvolles Holz zurück.",
     "expedition.researchText": "Deine Ameisen erkunden die Umgebung und bringen mit etwas Glück wertvolle Forschungspunkte zurück.",
     "military.eyebrow": "VERTEIDIGUNG DER KOLONIE",
     "military.intro": "Stelle deine Verteidigung zusammen und bereite deine Kolonie auf kommende Gefahren vor.",
@@ -1007,7 +1007,7 @@ I18N.register("de", {
 /* ---------- Wood expedition ---------- */
 I18N.register("de", {
     "expedition.woodTitle": "Holzexpedition",
-    "expedition.woodText": "Deine Ameisen erkunden die Umgebung und bringen mit etwas Glück wertvolles Holz zurück.",
+    "expedition.woodText": "Deine Ameisen erkunden die Umgebung und bringen mit etwas Glück\nwertvolles Holz zurück.",
     "expedition.woodRequirement": "Benötigt den Erfolg für 10 Holzfällerhütten und einen Waldläufer.",
     "expedition.woodStart": "Holzexpedition starten (5 Min.)",
     "expedition.woodLocked": "Noch nicht freigeschaltet",
