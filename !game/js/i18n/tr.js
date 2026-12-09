@@ -954,3 +954,17 @@ I18N.register("tr", {
     "research.startTooltip": "Çok yakında!",
     "research.startAriaLabel": "Araştırmayı başlat – Çok yakında!"
 });
+
+
+/* ---------- Shared structure-upgrade category research ---------- */
+I18N.register("tr", {
+    "research.structureUpgrades.type": "Araştırma · Koloni",
+    "research.structureUpgrades.name": "Yapı planlaması",
+    "research.structureUpgrades.desc": "Yapı Yükseltmeleri kategorisinin tamamını açar. Her yükseltme seviyesi yine kendi araştırmasını gerektirir.",
+    "research.structureUpgrades.effectLabel": "Açılanlar",
+    "research.structureUpgrades.effect": "Tüm yapı yükseltmeleri",
+    "research.structureUpgrades.action": "Yapı planlamasını araştır",
+    "research.structureUpgrades.status": "Araştırma işlevi henüz kullanılamıyor.",
+    "status.structureUpgrades.unlocked": "Yapı yükseltmeleri açıldı!",
+    "changelog.entry.structureUpgradeResearch": "Yapı Yükseltmeleri kategorisinin tamamını açacak yeni araştırma hazırlandı."
+});
