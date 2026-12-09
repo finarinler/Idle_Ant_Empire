@@ -1007,7 +1007,7 @@ I18N.register("en", {
 /* ---------- Wood expedition ---------- */
 I18N.register("en", {
     "expedition.woodTitle": "Wood Expedition",
-    "expedition.woodText": "The Wood Ranger explores the forest for five minutes and returns with wood. Manual start only.",
+    "expedition.woodText": "The Wood Ranger explores the forest for five minutes and returns with wood.",
     "expedition.woodRequirement": "Requires the 10 Woodcutter Huts achievement and one Wood Ranger.",
     "expedition.woodStart": "Start Wood Expedition (5 min)",
     "expedition.woodLocked": "Not yet unlocked",
