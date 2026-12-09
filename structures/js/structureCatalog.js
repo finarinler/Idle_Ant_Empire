@@ -134,6 +134,7 @@
             count: { value: () => GameState.structures.woodcuttersHutCount },
             stats: [
                 { label: { key: "card.stat.woodProduction" }, value: () => `+${formatDecimal(BALANCE.woodcuttersHut.woodPerSecond, 1)} [[W]]/s`, tone: "positive" },
+                { label: { key: "card.stat.woodcuttersHutTotalBonus" }, value: () => `+${formatDecimal(Economy.modifiers.getProductionBonus("woodcutters-hut", "wood") * 100, 2)} %`, tone: "positive" },
                 totalProductionStat("woodcutters-hut", "wood"),
                 buildTimeStat("woodcutters-hut", "build")
             ],
