@@ -1023,3 +1023,14 @@ I18N.register("fr", {
     "status.woodExpedition.hiddenWood": "Réserve de bois cachée découverte : {amount} bois supplémentaires !",
     "status.woodExpedition.rareMushroom": "Champignon rare trouvé ! {count} champignons au total : +{bonus}% à la production de nourriture des fermes à champignons."
 });
+
+
+/* ---------- Dynamic prerequisite labels and research-point tooltip ---------- */
+I18N.register("fr", {
+    "status.build.needBuilder": "{count} bâtisseur(s) requis !",
+    "status.requires.research": "Recherche requise !",
+    "status.requires.broodChamber": "Chambre à couvain requise !",
+    "status.requires.constructionChamber": "Chambre de construction requise !",
+    "status.requires.structure": "{structure} requis !",
+    "tooltip.preview.production.researchPoints": "Points de recherche"
+});
