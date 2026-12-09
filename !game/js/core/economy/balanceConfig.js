@@ -256,7 +256,7 @@ const BALANCE = {
 
         // Forschungs-Freischaltung der 2.-5. Vorratshüterin / Groß-Amme ist noch nicht
         // implementiert: bis dahin ist nur die erste verfügbar.
-        unlockedByResearch: { storageKeeper: 1, grandNurse: 1 },
+        unlockedByResearch: { storageKeeper: 1, grandNurse: 1, woodWarden: 1 },
         // Stufe der Baukammer, bis zu der ohne Forschung ausgebaut werden kann
         unlockedConstructionLevel: 1
     }
