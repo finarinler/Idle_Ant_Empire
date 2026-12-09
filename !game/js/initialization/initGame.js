@@ -15,6 +15,12 @@ function injectVersion()
         changelogNavVersion.textContent = GAME_VERSION;
     }
 
+    const changelogCurrentVersion = document.getElementById("changelog-current-version");
+    if (changelogCurrentVersion)
+    {
+        changelogCurrentVersion.textContent = GAME_VERSION;
+    }
+
     document.title = `Idle Ant Empire - ${GAME_VERSION}`;
 }
 
