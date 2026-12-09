@@ -200,7 +200,7 @@
 }
 .expedition-action-copy { display: flex; align-items: center; gap: 18px; min-width: 0; }
 .expedition-action-copy h3 { margin: 0 0 7px; color: var(--game-gold-bright); }
-.expedition-action-copy p { margin: 0; color: var(--game-muted); line-height: 1.55; }
+.expedition-action-copy p { margin: 0; color: var(--game-muted); line-height: 1.55;  white-space: pre-line; }
 .expedition-card-icon { font-size: 2.2rem; flex: 0 0 auto; }
 .expedition-page-view #expedition-btn { flex: 0 0 min(320px, 42%); min-height: 56px; }
 .logbook-page-view #log-container {
