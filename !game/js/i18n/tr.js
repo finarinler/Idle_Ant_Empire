@@ -981,3 +981,20 @@ I18N.register("tr", {
 I18N.register("tr", {
     "changelog.entry.woodWarden": "Odun Bekçisi eklendi. Üç depo birimi artık üç odanın da inşa edilmesini gerektiriyor."
 });
+
+
+/* ---------- Waldläufer und Holzfäller-Erfolge ---------- */
+I18N.register("tr", {
+    "unit.woodRanger.name": "Orman İzci",
+    "unit.woodRanger.desc": "Daha sonra eklenecek ve elle başlatılacak odun keşifleri için gereklidir.",
+    "status.woodRanger.trained": "Orman izci eğitiliyor.",
+    "achievement.woodcuttersHutOne.title": "İlk Oduncu",
+    "achievement.woodcuttersHutOne.locked": "İlk oduncu kulübeni inşa et.",
+    "achievement.woodcuttersHutOne.unlocked": "İlk oduncu kulüben inşa edildi.",
+    "achievement.woodcuttersHutOne.reward": "Odun üretimine atılan ilk adım.",
+    "achievement.woodcuttersHutTen.title": "Oduncu Yerleşimi",
+    "achievement.woodcuttersHutTen.locked": "10 oduncu kulübesi inşa et.",
+    "achievement.woodcuttersHutTen.unlocked": "10 oduncu kulübesi inşa edildi.",
+    "achievement.woodcuttersHutTen.reward": "Ödül: Orman izci açıldı.",
+    "achievements.series.woodcuttersHuts": "Oduncu Kulübeleri"
+});
