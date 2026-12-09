@@ -989,7 +989,7 @@ I18N.register("en", {
 /* ---------- Waldläufer und Holzfäller-Erfolge ---------- */
 I18N.register("en", {
     "unit.woodRanger.name": "Wood Ranger",
-    "unit.woodRanger.desc": "Required for future wood expeditions, which must be started manually.",
+    "unit.woodRanger.desc": "A unique elite unit required for manually started wood expeditions.",
     "status.woodRanger.trained": "The Wood Ranger is being trained.",
     "achievement.woodcuttersHutOne.title": "First Lumberjack",
     "achievement.woodcuttersHutOne.locked": "Build your first woodcutter's hut.",
