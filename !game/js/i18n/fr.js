@@ -954,3 +954,17 @@ I18N.register("fr", {
     "research.startTooltip": "Bientôt disponible !",
     "research.startAriaLabel": "Lancer la recherche – Bientôt disponible !"
 });
+
+
+/* ---------- Shared structure-upgrade category research ---------- */
+I18N.register("fr", {
+    "research.structureUpgrades.type": "Recherche · Colonie",
+    "research.structureUpgrades.name": "Planification structurelle",
+    "research.structureUpgrades.desc": "Débloque toute la catégorie des améliorations de structures. Chaque niveau d’amélioration nécessite toujours sa propre recherche.",
+    "research.structureUpgrades.effectLabel": "Débloque",
+    "research.structureUpgrades.effect": "Toutes les améliorations de structures",
+    "research.structureUpgrades.action": "Rechercher la planification structurelle",
+    "research.structureUpgrades.status": "La fonction de recherche n’est pas encore disponible.",
+    "status.structureUpgrades.unlocked": "Améliorations de structures débloquées !",
+    "changelog.entry.structureUpgradeResearch": "Nouvelle recherche préparée pour débloquer toute la catégorie des améliorations de structures."
+});
