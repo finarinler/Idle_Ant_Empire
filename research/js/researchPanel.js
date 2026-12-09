@@ -58,23 +58,7 @@
         building("school", "⌂", "I", "school", "20", "research.science.production.building"),
         building("university", "⌂", "II", "university", "10", "research.science.production.building"),
         building("lab", "⚗", "III", "lab", "5", "research.science.production.building"),
-        {
-            id: "science-structure-planning",
-            icon: "⌂",
-            type: t("research.structureUpgrades.type"),
-            name: t("research.structureUpgrades.name"),
-            desc: t("research.structureUpgrades.desc"),
-            count: { value: () => GameState.research.structureUpgradesUnlocked ? "1" : "0", max: "1" },
-            stats: [
-                { label: t("research.structureUpgrades.effectLabel"), value: t("research.structureUpgrades.effect") }
-            ],
-            costLabel: t("research.science.cost.build"),
-            cost: t("research.science.unavailable"),
-            action: { label: t("research.structureUpgrades.action"), keepLabel: true },
-            status: () => GameState.research.structureUpgradesUnlocked
-                ? ({ state: "built", hint: t("research.structureUpgrades.completed") })
-                : ({ state: SOON, hint: t("research.structureUpgrades.status") })
-        }
+
     ]);
 
     CardBuilder.register("research-units", [
