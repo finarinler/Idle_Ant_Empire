@@ -1013,7 +1013,7 @@ I18N.register("es", {
     "expedition.woodNeedRanger": "Requiere un explorador forestal.",
     "expedition.woodUnlockedHint": "El explorador permanece en tu colonia y consume comida y larvas durante la expedición.",
     "status.woodExpedition.running": "El explorador está fuera",
-    "status.woodExpedition.started": "El explorador forestal ha partido para una expedición de madera de cinco minutos.",
+    "status.woodExpedition.started": "El explorador forestal está de expedición por madera.",
     "status.woodExpedition.needAchievement": "La expedición de madera se desbloquea al conseguir el logro de 10 cabañas de leñadores.",
     "status.woodExpedition.needRanger": "Necesitas un explorador forestal para iniciar una expedición de madera.",
     "status.woodExpedition.success": "¡Expedición de madera exitosa! Recibes {amount} de madera.{finds}",
