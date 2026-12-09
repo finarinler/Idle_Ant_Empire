@@ -113,8 +113,8 @@ UnitRegistry.register({
     store: { kind: "resource", key: "collectors" },
     housing: 3,
 
-    // Vereinbarter Überlebensverbrauch.
-    consumption: [{ resource: "food", rate: BALANCE.upkeep["collector"], kind: "survival" }],
+    // Jeder Pilzsammler verbraucht 0,1 Larven pro Sekunde.
+    consumption: [{ resource: "larvae", rate: 0.1, kind: "survival" }],
     production: [{ resource: "food", rate: BALANCE.collector.foodPerSecond }],
     abilities: [{ type: "structureBonus", structure: "mushroom-farm", perUnit: BALANCE.collector.bonusPerCollector }],
     refund: { food: BALANCE.refunds["collector"] },
