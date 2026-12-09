@@ -984,3 +984,20 @@ I18N.register("en", {
 I18N.register("en", {
     "changelog.entry.woodWarden": "Wood Warden added. Storage Guardian, Grand Nurse and Wood Warden now require all three storage chambers."
 });
+
+
+/* ---------- Waldläufer und Holzfäller-Erfolge ---------- */
+I18N.register("en", {
+    "unit.woodRanger.name": "Wood Ranger",
+    "unit.woodRanger.desc": "Required for future wood expeditions, which must be started manually.",
+    "status.woodRanger.trained": "The Wood Ranger is being trained.",
+    "achievement.woodcuttersHutOne.title": "First Lumberjack",
+    "achievement.woodcuttersHutOne.locked": "Build your first woodcutter's hut.",
+    "achievement.woodcuttersHutOne.unlocked": "Your first woodcutter's hut has been built.",
+    "achievement.woodcuttersHutOne.reward": "The first step toward wood production.",
+    "achievement.woodcuttersHutTen.title": "Woodcutter Settlement",
+    "achievement.woodcuttersHutTen.locked": "Build 10 woodcutter's huts.",
+    "achievement.woodcuttersHutTen.unlocked": "10 woodcutter's huts have been built.",
+    "achievement.woodcuttersHutTen.reward": "Reward: Wood Ranger unlocked.",
+    "achievements.series.woodcuttersHuts": "Woodcutter Huts"
+});
