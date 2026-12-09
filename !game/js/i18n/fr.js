@@ -981,3 +981,20 @@ I18N.register("fr", {
 I18N.register("fr", {
     "changelog.entry.woodWarden": "Gardien du bois ajouté. Les trois unités de stockage nécessitent désormais les trois chambres."
 });
+
+
+/* ---------- Waldläufer und Holzfäller-Erfolge ---------- */
+I18N.register("fr", {
+    "unit.woodRanger.name": "Éclaireur forestier",
+    "unit.woodRanger.desc": "Nécessaire aux futures expéditions de bois, qui devront être lancées manuellement.",
+    "status.woodRanger.trained": "L’éclaireur forestier est en formation.",
+    "achievement.woodcuttersHutOne.title": "Premier bûcheron",
+    "achievement.woodcuttersHutOne.locked": "Construis ta première cabane de bûcheron.",
+    "achievement.woodcuttersHutOne.unlocked": "Ta première cabane de bûcheron a été construite.",
+    "achievement.woodcuttersHutOne.reward": "Un premier pas vers la production de bois.",
+    "achievement.woodcuttersHutTen.title": "Colonie forestière",
+    "achievement.woodcuttersHutTen.locked": "Construis 10 cabanes de bûcheron.",
+    "achievement.woodcuttersHutTen.unlocked": "10 cabanes de bûcheron ont été construites.",
+    "achievement.woodcuttersHutTen.reward": "Récompense : éclaireur forestier débloqué.",
+    "achievements.series.woodcuttersHuts": "Cabanes de bûcheron"
+});
