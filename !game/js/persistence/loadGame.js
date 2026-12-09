@@ -222,6 +222,7 @@ function sanitizeLoadedState()
     research.storageRoomUpgradeLevel = Math.max(1, Math.min(STORAGE_ROOM_UPGRADE_MAX_LEVEL, integerOr(research.storageRoomUpgradeLevel, 1)));
     research.broodChamberUpgradeLevel = Math.max(1, Math.min(BROOD_CHAMBER_UPGRADE_MAX_LEVEL, integerOr(research.broodChamberUpgradeLevel, 1)));
     research.woodChamberUpgradeLevel = Math.max(1, Math.min(WOOD_CHAMBER_UPGRADE_MAX_LEVEL, integerOr(research.woodChamberUpgradeLevel, 1)));
+    research.structureUpgradesUnlocked = research.structureUpgradesUnlocked === true;
     research.constructionChamberLevel = Math.max(1, Math.min(BALANCE.builder.maxBuilders, integerOr(research.constructionChamberLevel, 1)));
 
     Object.keys(state.eliteUnits).forEach(key => { state.eliteUnits[key] = Math.floor(state.eliteUnits[key]); });
