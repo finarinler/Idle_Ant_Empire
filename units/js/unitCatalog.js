@@ -47,7 +47,7 @@
     const statusOf = id => () =>
     {
         const state = Economy.getRecruitState(id);
-        return { state: state.state, hint: state.hint };
+        return { state: state.state, hint: state.hint || state.reason, reason: state.reason };
     };
 
     const housingStat = id => ({
@@ -246,7 +246,7 @@
             {
                 if (hasScout()) { return { state: "available" }; }
                 const state = Economy.getRecruitState("scout");
-                return { state: state.state, hint: state.hint };
+                return { state: state.state, hint: state.hint || state.reason, reason: state.reason };
             }
         },
         {
