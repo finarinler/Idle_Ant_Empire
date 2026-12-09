@@ -4,8 +4,8 @@ StructureRegistry.register({
     nameKey: "research.science.lab.name",
     store: { section: "structures", key: "researchLaboratoryCount" },
     maxCount: BALANCE.researchBuildings.laboratory.maxCount,
-    // Das erste Labor ist verfügbar; weitere benötigen ihre jeweilige Forschungsfreigabe.
-    unlockedCount: () => Math.min(BALANCE.researchBuildings.laboratory.maxCount, Math.max(1, Number(GameState.research.researchLaboratoryLevel) || 1)),
+    // Das erste Labor benötigt bereits eine Forschungsfreigabe.
+    unlockedCount: () => Math.min(BALANCE.researchBuildings.laboratory.maxCount, Math.max(0, Number(GameState.research.researchLaboratoryLevel) || 0)),
     production: [{ resource: "researchPoints", rate: BALANCE.researchBuildings.laboratory.researchPointsPerSecond }],
     build: {
         requiresBuilder: true,
