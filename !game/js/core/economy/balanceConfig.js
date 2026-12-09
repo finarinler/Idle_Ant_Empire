@@ -196,6 +196,7 @@ const BALANCE = {
 
     larvaeProductionPerQueen: 0.1,       // ÜBERNOMMEN
     woodRangerLarvaeUpkeepPerSecond: 0.5,
+    eliteLarvaeUpkeepPerSecond: 0.1,
 
     /* ---------- ÜBERNOMMEN (bisheriger Code) ---------- */
 
