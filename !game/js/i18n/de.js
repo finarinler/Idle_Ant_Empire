@@ -1007,7 +1007,7 @@ I18N.register("de", {
 /* ---------- Wood expedition ---------- */
 I18N.register("de", {
     "expedition.woodTitle": "Holzexpedition",
-    "expedition.woodText": "Der Waldläufer erkundet fünf Minuten lang den Wald und bringt Holz zurück.",
+    "expedition.woodText": "Deine Ameisen erkunden die Umgebung und bringen mit etwas Glück wertvolles Holz zurück.",
     "expedition.woodRequirement": "Benötigt den Erfolg für 10 Holzfällerhütten und einen Waldläufer.",
     "expedition.woodStart": "Holzexpedition starten (5 Min.)",
     "expedition.woodLocked": "Noch nicht freigeschaltet",
