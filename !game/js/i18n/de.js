@@ -1026,3 +1026,14 @@ I18N.register("de", {
     "status.woodExpedition.hiddenWood": "Versteckter Holzvorrat entdeckt: zusätzlich {amount} Holz!",
     "status.woodExpedition.rareMushroom": "Seltener Pilz gefunden! Insgesamt {count} Pilze: +{bonus} % auf die F-Produktion der Pilzfarmen."
 });
+
+
+/* ---------- Dynamic prerequisite labels and research-point tooltip ---------- */
+I18N.register("de", {
+    "status.build.needBuilder": "{count} Baumeister benötigt!",
+    "status.requires.research": "Forschung benötigt!",
+    "status.requires.broodChamber": "Brutkammer benötigt!",
+    "status.requires.constructionChamber": "Baukammer benötigt!",
+    "status.requires.structure": "{structure} benötigt!",
+    "tooltip.preview.production.researchPoints": "Forschungspunkte"
+});
