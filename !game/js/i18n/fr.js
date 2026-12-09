@@ -998,3 +998,25 @@ I18N.register("fr", {
     "achievement.woodcuttersHutTen.reward": "Récompense : éclaireur forestier débloqué.",
     "achievements.series.woodcuttersHuts": "Cabanes de bûcheron"
 });
+
+
+/* ---------- Wood expedition ---------- */
+I18N.register("fr", {
+    "expedition.woodTitle": "Expédition de bois",
+    "expedition.woodText": "L’éclaireur forestier explore la forêt pendant cinq minutes et rapporte du bois. Départ manuel uniquement.",
+    "expedition.woodRequirement": "Nécessite le succès des 10 cabanes de bûcheron et un éclaireur forestier.",
+    "expedition.woodStart": "Lancer l’expédition de bois (5 min)",
+    "expedition.woodLocked": "Pas encore débloquée",
+    "expedition.woodNeedAchievement": "Nécessite le succès pour la construction de 10 cabanes de bûcheron.",
+    "expedition.woodNeedRanger": "Nécessite un éclaireur forestier.",
+    "expedition.woodUnlockedHint": "L’éclaireur reste dans votre colonie et consomme de la nourriture et des larves pendant l’expédition.",
+    "status.woodExpedition.running": "L’éclaireur est en expédition",
+    "status.woodExpedition.started": "L’éclaireur forestier est parti pour une expédition de bois de cinq minutes.",
+    "status.woodExpedition.needAchievement": "L’expédition de bois est débloquée après le succès des 10 cabanes de bûcheron.",
+    "status.woodExpedition.needRanger": "Vous avez besoin d’un éclaireur forestier pour lancer une expédition de bois.",
+    "status.woodExpedition.success": "Expédition de bois réussie ! Vous recevez {amount} bois.{finds}",
+    "status.woodExpedition.verySuccess": "Expédition de bois très réussie ! Vous recevez {amount} bois.{finds}",
+    "status.woodExpedition.misfortune": "Malchance lors de l’expédition ! Vous n’avez pu sauver que {amount} bois. Aucune découverte supplémentaire.",
+    "status.woodExpedition.hiddenWood": "Réserve de bois cachée découverte : {amount} bois supplémentaires !",
+    "status.woodExpedition.rareMushroom": "Champignon rare trouvé ! {count} champignons au total : +{bonus}% à la production de nourriture des fermes à champignons."
+});
