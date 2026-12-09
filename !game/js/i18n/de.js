@@ -989,7 +989,7 @@ I18N.register("de", {
 /* ---------- Waldläufer und Holzfäller-Erfolge ---------- */
 I18N.register("de", {
     "unit.woodRanger.name": "Waldläufer",
-    "unit.woodRanger.desc": "Wird für später verfügbare, manuell gestartete Holzexpeditionen benötigt.",
+    "unit.woodRanger.desc": "Einmalige Eliteeinheit. Erforderlich für manuell gestartete Holzexpeditionen.",
     "status.woodRanger.trained": "Der Waldläufer wird ausgebildet.",
     "achievement.woodcuttersHutOne.title": "Der erste Holzfäller",
     "achievement.woodcuttersHutOne.locked": "Baue deine erste Holzfällerhütte.",
