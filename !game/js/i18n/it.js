@@ -448,7 +448,7 @@ I18N.register("it", {
     "unit.scout.switchOff": "Disattiva automazione",
     "structure.nursery.desc": "Aumenta il limite di larve\nSblocca le esperte della covata",
     "structure.woodChamber.name": "Camera del legno",
-    "structure.woodChamber.desc": "Aumenta il limite del legno\\nPermette ulteriori potenziamenti del deposito",
+    "structure.woodChamber.desc": "Aumenta il limite del legno\nPermette ulteriori potenziamenti del deposito",
     "structure.woodChamberUpgrade.name": "Potenziamento della camera del legno",
     "structure.woodChamberUpgrade.desc": "Aumenta il deposito di legno di 7.500 per livello. Ogni livello deve essere ricercato.",
     "structure.housing.name": "Camera abitativa",
