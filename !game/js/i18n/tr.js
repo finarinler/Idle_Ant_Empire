@@ -274,8 +274,8 @@ I18N.register("tr", {
 
 
     "achievement.buildColony.title": "Kolonin İnşası",
-    "achievement.buildColony.locked": "Erzak Odası ve Kuluçka Odası inşa edildi",
-    "achievement.buildColony.unlocked": "Erzak Odası ve Kuluçka Odası inşa edildi",
+    "achievement.buildColony.locked": "Erzak Odası, Kuluçka Odası ve Odun Odası inşa edildi",
+    "achievement.buildColony.unlocked": "Erzak Odası, Kuluçka Odası ve Odun Odası inşa edildi",
     "achievement.buildColony.reward": "Ödül: Özel birimler açıldı",
 
     "achievement.mushroomFarmTen.title": "Mantar Çiftliği Öncüsü",
@@ -304,10 +304,10 @@ I18N.register("tr", {
     "achievement.mushroomFarmTwoFifty.reward": "Toplam bonus: Mantar çiftliği üretimine +%25",
 
     "achievement.knowledgeIsPower.title": "Bilgi Güçtür",
-    "achievement.knowledgeIsPower.locked": "Bir Depo Bekçisi ve bir Baş Dadı eğit",
-    "achievement.knowledgeIsPower.unlocked": "Bir Depo Bekçisi ve bir Baş Dadı eğitildi",
+    "achievement.knowledgeIsPower.locked": "Bir Depo Bekçisi, bir Baş Dadı ve bir Odun Bekçisi eğit",
+    "achievement.knowledgeIsPower.unlocked": "Bir Depo Bekçisi, bir Baş Dadı ve bir Odun Bekçisi eğitildi",
     "achievement.knowledgeIsPower.reward": "Ödül: Araştırma açıldı",
-    "achievement.knowledgeIsPower.progress": "{guardians}/1 Bekçi · {nurses}/1 Dadı",
+    "achievement.knowledgeIsPower.progress": "{guardians}/1 Bekçi · {nurses}/1 Dadı · {woodWardens}/1 Odun Bekçisi",
 
     "achievement.foundTenAnts.title": "Karınca Kurtarıcı",
     "achievement.foundTenAnts.locked": "Keşiflerde yolunu kaybetmiş {goal} karınca bul",
