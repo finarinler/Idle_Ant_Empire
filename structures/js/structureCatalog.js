@@ -10,7 +10,7 @@
     "use strict";
 
     const SECOND = () => I18N.t("statistics.unit.second");
-    const COST_ORDER = ["larvae", "ants", "queens", "food"];
+    const COST_ORDER = ["larvae", "ants", "queens", "food", "wood"];
 
     const totalProductionStat = (structureId, resource) => ({
         label: { key: "card.stat.totalProduction" },
@@ -206,6 +206,22 @@
             cost: buildCost("brood-chamber", ["larvae", "ants", "food"]),
             action: buildAction("brood-chamber"),
             status: () => projectStatus("brood-chamber", "build")
+        },
+        {
+            id: "wood-chamber",
+            icon: "▤",
+            type: { key: "card.type.structureElite" },
+            name: { key: "structure.woodChamber.name" },
+            desc: { key: "structure.woodChamber.desc" },
+            count: { value: () => GameState.structures.woodChamberCount, max: 1 },
+            stats: [
+                { label: { key: "card.stat.woodLimit" }, value: () => formatGameNumber(WOOD_CHAMBER_BASE_CAPACITY), tone: "positive" },
+                buildTimeStat("wood-chamber", "build")
+            ],
+            progressId: "progress-wood-chamber",
+            cost: buildCost("wood-chamber", ["wood"]),
+            action: buildAction("wood-chamber"),
+            status: () => projectStatus("wood-chamber", "build")
         }
     ]);
 
@@ -244,6 +260,7 @@
                 : projectStatus("housing-chamber", "upgrade", getNextHousingUpgradeTarget())
         },
         createCapacityUpgradeCard({ id: "storage-room-upgrade", structureId: "storage-room", levelKey: "storageRoomLevel", maxLevel: 10, nameKey: "structure.storageUpgrade.name", descKey: "structure.storageUpgrade.desc", capacityLabel: "card.stat.foodLimit", resource: "food" }),
-        createCapacityUpgradeCard({ id: "brood-chamber-upgrade", structureId: "brood-chamber", levelKey: "broodChamberLevel", maxLevel: 10, nameKey: "structure.broodUpgrade.name", descKey: "structure.broodUpgrade.desc", capacityLabel: "card.stat.larvaeLimit", resource: "larvae" })
+        createCapacityUpgradeCard({ id: "brood-chamber-upgrade", structureId: "brood-chamber", levelKey: "broodChamberLevel", maxLevel: 10, nameKey: "structure.broodUpgrade.name", descKey: "structure.broodUpgrade.desc", capacityLabel: "card.stat.larvaeLimit", resource: "larvae" }),
+        createCapacityUpgradeCard({ id: "wood-chamber-upgrade", structureId: "wood-chamber", levelKey: "woodChamberLevel", maxLevel: 10, nameKey: "structure.woodChamberUpgrade.name", descKey: "structure.woodChamberUpgrade.desc", capacityLabel: "card.stat.woodLimit", resource: "wood" })
     ]);
 })();
