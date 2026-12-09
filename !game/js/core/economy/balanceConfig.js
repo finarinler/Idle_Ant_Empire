@@ -60,6 +60,7 @@ const BALANCE = {
         "collector": 30,
         "storage-keeper": 150,
         "grand-nurse": 150,
+        "wood-warden": 150,
         "builder": 300, // Basiswert; die tatsächliche Ausbildungszeit steht in BALANCE.builder.trainingSecondsByCount
         "brood-expert": 300,
         "scout": 600
