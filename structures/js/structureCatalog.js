@@ -86,7 +86,7 @@
                 { label: { key: "card.stat.buildTime" }, value: () => formatDuration(Economy.getProjectInfo(config.structureId, "upgrade", getTarget()).seconds) },
                 { label: { key: "card.stat.needsBuilder" }, value: { key: "card.value.yes" } }
             ],
-            cost: () => ({ values: Economy.getProjectInfo(config.structureId, "upgrade", getTarget()).cost, order: [config.resource] }),
+            cost: () => { const values = Economy.getProjectInfo(config.structureId, "upgrade", getTarget()).cost; return { values, order: COST_ORDER.filter(resource => values[resource] && Big(values[resource]).isPositive()) }; },
             action: {
                 label: { key: "button.upgrade" },
                 missingLabel: { key: "button.upgrade" },
@@ -209,7 +209,7 @@
                 buildTimeStat("storage-room", "build")
             ],
             progressId: "progress-storage",
-            cost: buildCost("storage-room", ["larvae", "ants", "food"]),
+            cost: buildCost("storage-room"),
             action: buildAction("storage-room"),
             status: () => projectStatus("storage-room", "build")
         },
@@ -225,7 +225,7 @@
                 buildTimeStat("brood-chamber", "build")
             ],
             progressId: "progress-nursery",
-            cost: buildCost("brood-chamber", ["larvae", "ants", "food"]),
+            cost: buildCost("brood-chamber"),
             action: buildAction("brood-chamber"),
             status: () => projectStatus("brood-chamber", "build")
         },
@@ -241,7 +241,7 @@
                 buildTimeStat("wood-chamber", "build")
             ],
             progressId: "progress-wood-chamber",
-            cost: buildCost("wood-chamber", ["wood"]),
+            cost: buildCost("wood-chamber"),
             action: buildAction("wood-chamber"),
             status: () => projectStatus("wood-chamber", "build")
         }
