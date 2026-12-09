@@ -227,6 +227,7 @@ function sanitizeLoadedState()
 
     Object.keys(state.eliteUnits).forEach(key => { state.eliteUnits[key] = Math.floor(state.eliteUnits[key]); });
     state.eliteUnits.scoutCount = Math.min(state.eliteUnits.scoutCount, BALANCE.carriedOver.scout.maxCount);
+    state.eliteUnits.woodRangerCount = Math.min(state.eliteUnits.woodRangerCount, BALANCE.carriedOver.scout.maxCount);
 
     const expedition = state.expedition;
 
