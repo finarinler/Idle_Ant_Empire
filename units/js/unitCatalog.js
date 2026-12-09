@@ -74,6 +74,16 @@
         max
     });
 
+    const larvaeUpkeep = (id, decimals) => ({
+        label: { key: "card.stat.upkeep" },
+        value: () =>
+        {
+            const consumption = UnitRegistry.get(id).consumption.find(entry => entry.resource === "larvae");
+            const currentRate = consumption ? (typeof consumption.rate === "function" ? consumption.rate() : consumption.rate) : 0;
+            return rate("−", currentRate, decimals, "L");
+        }
+    });
+
     const survivalUpkeep = (id, decimals) => ({
         label: { key: "card.stat.upkeep" },
         value: () =>
@@ -232,6 +242,7 @@
             count: countOf("wood-ranger", BALANCE.woodRanger.maxCount),
             stats: [
                 survivalUpkeep("wood-ranger", 1),
+                larvaeUpkeep("wood-ranger", 1),
                 housingStat("wood-ranger"),
                 trainingStat("wood-ranger")
             ],
@@ -251,6 +262,7 @@
             stats: [
                 { label: { key: "card.stat.foodLimit" }, value: "×2", tone: "positive" },
                 survivalUpkeep("storage-keeper", 0),
+                larvaeUpkeep("storage-keeper", 1),
                 trainingStat("storage-keeper")
             ],
             cost: () => ({ values: Economy.getRecruitCost("storage-keeper") }),
@@ -268,6 +280,7 @@
             stats: [
                 { label: { key: "card.stat.larvaeLimit" }, value: "×2", tone: "positive" },
                 survivalUpkeep("grand-nurse", 0),
+                larvaeUpkeep("grand-nurse", 1),
                 trainingStat("grand-nurse")
             ],
             cost: () => ({ values: Economy.getRecruitCost("grand-nurse") }),
@@ -285,6 +298,7 @@
             stats: [
                 { label: { key: "card.stat.woodLimit" }, value: "×2", tone: "positive" },
                 survivalUpkeep("wood-warden", 0),
+                larvaeUpkeep("wood-warden", 1),
                 trainingStat("wood-warden")
             ],
             cost: () => ({ values: Economy.getRecruitCost("wood-warden") }),
