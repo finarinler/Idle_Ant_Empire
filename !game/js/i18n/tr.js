@@ -461,7 +461,7 @@ I18N.register("tr", {
     "structure.housingUpgrade.target": "Hedef: seviye {level}",
     "structure.mushroomFarm.name": "Mantar Çiftliği",
     "structure.woodcuttersHut.name": "Oduncu Kulübesi",
-    "structure.woodcuttersHut.desc": "Odun üretir.\\nAraştırmalar üretimini artırabilir.",
+    "structure.woodcuttersHut.desc": "Odun üretir.\nAraştırmalar üretimini artırabilir.",
     "card.stat.woodProduction": "Odun üretimi",
     "structure.mushroomFarm.desc": "Yiyecek üretir.\nToplayıcılar toplam üretimi artırır.",
     "structure.construction.name": "İnşaat Odası",
