@@ -1013,7 +1013,7 @@ I18N.register("fr", {
     "expedition.woodNeedRanger": "Nécessite un éclaireur forestier.",
     "expedition.woodUnlockedHint": "L’éclaireur reste dans votre colonie et consomme de la nourriture et des larves pendant l’expédition.",
     "status.woodExpedition.running": "L’éclaireur est en expédition",
-    "status.woodExpedition.started": "L’éclaireur forestier est parti pour une expédition de bois de cinq minutes.",
+    "status.woodExpedition.started": "L’éclaireur forestier est en expédition pour le bois.",
     "status.woodExpedition.needAchievement": "L’expédition de bois est débloquée après le succès des 10 cabanes de bûcheron.",
     "status.woodExpedition.needRanger": "Vous avez besoin d’un éclaireur forestier pour lancer une expédition de bois.",
     "status.woodExpedition.success": "Expédition de bois réussie ! Vous recevez {amount} bois.{finds}",
