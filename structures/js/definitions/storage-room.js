@@ -44,12 +44,7 @@ StructureRegistry.register({
         getInfo: targetLevel => {
             const from = GameState.structures.storageRoomLevel;
             const to = Math.max(from + 1, Math.min(STORAGE_ROOM_UPGRADE_MAX_LEVEL, targetLevel || from + 1));
-            let food = 0, seconds = 0;
-            for (let level = from; level < to; level++) {
-                food += BALANCE.provisional.capacityUpgrade.upgradeFood[level - 1];
-                seconds += BALANCE.provisional.capacityUpgrade.upgradeSeconds[level - 1];
-            }
-            return { cost: { food: Big(food) }, seconds };
+            return BALANCE.getCapacityUpgradeInfo(from, to);
         }
     }
 });
