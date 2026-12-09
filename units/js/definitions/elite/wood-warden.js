@@ -1,8 +1,7 @@
 /* =========================
     Holzwart (Definition)
     Verdoppelt die Holzlagerkapazität.
-    Werte für Kosten, Unterhalt, Wohnraum, maximale Anzahl und Ausbildungszeit
-    sind vorläufige Platzhalter und werden später gemeinsam festgelegt.
+    Kosten und Steigerung entsprechen der Vorrats-Hüterin; Ausbildungszeiten sind zentral konfiguriert.
 ========================= */
 
 UnitRegistry.register({
