@@ -507,6 +507,7 @@ I18N.register("es", {
 /* ---------- Navigation tooltips & changelog (all releases) ---------- */
 I18N.register("es", {
     "nav.hint.comingSoon": "¡Próximamente!",
+    "nav.hint.knowledgeIsPower": "Logro: El saber es poder",
     "nav.hint.underRevision": "En revisión",
     "nav.hint.firstSteps": "Logro: Primeros pasos — completa 5 expediciones.",
     "changelog.eyebrow": "HISTORIAL DE CAMBIOS",
