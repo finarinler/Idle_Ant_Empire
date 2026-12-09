@@ -49,6 +49,7 @@ function beginExpedition(source = "manual")
     }
 
     // Der Starttyp gehört zur laufenden Expedition und bleibt auch beim Laden erhalten.
+    GameState.expedition.progress = 0;
     GameState.expedition.startedByScout = source === "scout";
     GameState.expedition.isActive = true;
     GameState.expedition.startTime =
@@ -72,10 +73,7 @@ function startExpedition()
     // Ein manueller Klick startet sofort und verwirft einen eventuell alten Rest-Timer.
     GameState.expedition.scoutRestUntil = 0;
 
-    GameState.expedition.progress = 0;
-    const started = beginExpedition("manual");
-    if (started) saveGame();
-    return started;
+    return beginExpedition("manual");
 }
 
 // Automatischer Start durch die Kundschafterin (jeder Tick, siehe scout.js)
