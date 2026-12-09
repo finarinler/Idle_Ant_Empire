@@ -188,7 +188,7 @@ const CardBuilder = (function ()
             heading.textContent = I18N.t("tooltip.preview.expectedCosts");
             nodes.preview.appendChild(heading);
             const costs = Economy.getRecruitCost(entry.action.preview.id) || {};
-            const names = { ants: I18N.t("tooltip.preview.ants"), food: I18N.t("resource.food"), larvae: I18N.t("resource.larvae"), queens: I18N.t("tooltip.preview.queens"), wood: I18N.t("resource.wood") };
+            const names = { researchPoints: "RP", larvae: I18N.t("resource.larvae"), ants: I18N.t("tooltip.preview.ants"), queens: I18N.t("tooltip.preview.queens"), food: I18N.t("resource.food"), wood: I18N.t("resource.wood") };
             Object.keys(names).forEach(key =>
             {
                 const value = costs[key];
@@ -213,7 +213,7 @@ const CardBuilder = (function ()
         const consumptionLines = [];
         const otherLines = [];
         const timeLines = [];
-        const resourceNames = { food: "F", larvae: "L", ants: "A", queens: "Q", wood: "W" };
+        const resourceNames = { researchPoints: "RP", larvae: "L", ants: "A", queens: "Q", food: "F", wood: "W" };
 
         RESOURCE_IDS.forEach(resource =>
         {
@@ -258,6 +258,7 @@ const CardBuilder = (function ()
                 : resource === "larvae" ? I18N.t("resource.larvae")
                 : resource === "ants" ? I18N.t("tooltip.preview.ants")
                 : resource === "wood" ? I18N.t("resource.wood")
+                : resource === "researchPoints" ? "RP"
                 : I18N.t("tooltip.preview.queens");
             costLines.push({ cost: value, label, abbreviation: resourceNames[resource] });
         });
