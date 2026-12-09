@@ -28,7 +28,10 @@ StructureRegistry.register({
     },
     capacityAtLevel: storageRoomCapacityAtLevel,
 
-    requirement: () => GameState.achievements.smallColony ? null : { key: null },
+    requirement: () => GameState.achievements.smallColony ? null : {
+        key: "status.scout.needAchievement",
+        params: { achievement: { key: "achievement.smallColony.title" } }
+    },
 
     build: {
         requiresBuilder: BALANCE.provisional.requiresBuilder.storageRoom,
