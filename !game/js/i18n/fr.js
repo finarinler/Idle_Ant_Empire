@@ -469,6 +469,7 @@ I18N.register("fr", {
     "card.stat.housing": "Logement",
     "card.stat.collectorFarmAchievementBonus": "Bonus de production de la champignonnière",
     "card.stat.mushroomFarmTotalBonus": "Bonus total des champignonnières",
+    "card.stat.woodcuttersHutTotalBonus": "Bonus total des huttes de bûcherons",
     "card.stat.hatchTime": "Temps d'éclosion",
     "card.stat.hatchCost": "Coût d'éclosion",
     "card.stat.buildSpeed": "Temps par bâtisseur",
