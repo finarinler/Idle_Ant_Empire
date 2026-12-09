@@ -94,6 +94,23 @@
         }
     });
 
+    const combinedUpkeep = (id, decimalsByResource) => ({
+        label: { key: "card.stat.upkeep" },
+        value: () => UnitRegistry.get(id).consumption
+            .map(entry =>
+            {
+                const currentRate = typeof entry.rate === "function" ? entry.rate() : entry.rate;
+                const abbreviation = entry.resource === "food" ? "F"
+                    : entry.resource === "larvae" ? "L"
+                    : entry.resource === "wood" ? "W"
+                    : entry.resource === "researchPoints" ? "RP"
+                    : entry.resource;
+                const decimals = decimalsByResource[entry.resource] ?? 1;
+                return rate("−", currentRate, decimals, abbreviation);
+            })
+            .join(" + ")
+    });
+
     /* ---------- Basis-Einheiten ---------- */
 
     CardBuilder.register("units-basic", [
@@ -240,8 +257,7 @@
             desc: { key: "unit.woodRanger.desc" },
             count: countOf("wood-ranger", BALANCE.woodRanger.maxCount),
             stats: [
-                survivalUpkeep("wood-ranger", 1),
-                larvaeUpkeep("wood-ranger", 1),
+                combinedUpkeep("wood-ranger", { food: 1, larvae: 1 }),
                 housingStat("wood-ranger"),
                 trainingStat("wood-ranger")
             ],
@@ -260,8 +276,7 @@
             count: countOf("storage-keeper", BALANCE.carriedOver.storageKeeper.maxCount),
             stats: [
                 { label: { key: "card.stat.foodLimit" }, value: "×2", tone: "positive" },
-                survivalUpkeep("storage-keeper", 0),
-                larvaeUpkeep("storage-keeper", 1),
+                combinedUpkeep("storage-keeper", { food: 0, larvae: 1 }),
                 trainingStat("storage-keeper")
             ],
             cost: () => ({ values: Economy.getRecruitCost("storage-keeper") }),
@@ -278,8 +293,7 @@
             count: countOf("grand-nurse", BALANCE.carriedOver.grandNurse.maxCount),
             stats: [
                 { label: { key: "card.stat.larvaeLimit" }, value: "×2", tone: "positive" },
-                survivalUpkeep("grand-nurse", 0),
-                larvaeUpkeep("grand-nurse", 1),
+                combinedUpkeep("grand-nurse", { food: 0, larvae: 1 }),
                 trainingStat("grand-nurse")
             ],
             cost: () => ({ values: Economy.getRecruitCost("grand-nurse") }),
@@ -296,8 +310,7 @@
             count: countOf("wood-warden", BALANCE.carriedOver.woodWarden.maxCount),
             stats: [
                 { label: { key: "card.stat.woodLimit" }, value: "×2", tone: "positive" },
-                survivalUpkeep("wood-warden", 0),
-                larvaeUpkeep("wood-warden", 1),
+                combinedUpkeep("wood-warden", { food: 0, larvae: 1 }),
                 trainingStat("wood-warden")
             ],
             cost: () => ({ values: Economy.getRecruitCost("wood-warden") }),
