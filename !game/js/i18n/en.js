@@ -1001,3 +1001,25 @@ I18N.register("en", {
     "achievement.woodcuttersHutTen.reward": "Reward: Wood Ranger unlocked.",
     "achievements.series.woodcuttersHuts": "Woodcutter Huts"
 });
+
+
+/* ---------- Wood expedition ---------- */
+I18N.register("en", {
+    "expedition.woodTitle": "Wood Expedition",
+    "expedition.woodText": "The Wood Ranger explores the forest for five minutes and returns with wood. Manual start only.",
+    "expedition.woodRequirement": "Requires the 10 Woodcutter Huts achievement and one Wood Ranger.",
+    "expedition.woodStart": "Start Wood Expedition (5 min)",
+    "expedition.woodLocked": "Not yet unlocked",
+    "expedition.woodNeedAchievement": "Requires the achievement for building 10 Woodcutter Huts.",
+    "expedition.woodNeedRanger": "Requires one Wood Ranger.",
+    "expedition.woodUnlockedHint": "The Wood Ranger remains in your colony and consumes food and larvae during the expedition.",
+    "status.woodExpedition.running": "Wood Ranger is away",
+    "status.woodExpedition.started": "The Wood Ranger has set off on a five-minute wood expedition.",
+    "status.woodExpedition.needAchievement": "The Wood Expedition unlocks after the 10 Woodcutter Huts achievement.",
+    "status.woodExpedition.needRanger": "You need a Wood Ranger to start a Wood Expedition.",
+    "status.woodExpedition.success": "Wood expedition successful! You receive {amount} wood.{finds}",
+    "status.woodExpedition.verySuccess": "Wood expedition extremely successful! You receive {amount} wood.{finds}",
+    "status.woodExpedition.misfortune": "Misfortune on the wood expedition! You managed to save only {amount} wood. No random finds were possible.",
+    "status.woodExpedition.hiddenWood": "Hidden wood stash discovered: {amount} additional wood!",
+    "status.woodExpedition.rareMushroom": "Rare mushroom found! {count} mushrooms in total: +{bonus}% to mushroom farm food production."
+});
