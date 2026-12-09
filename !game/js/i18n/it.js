@@ -954,3 +954,17 @@ I18N.register("it", {
     "research.startTooltip": "Prossimamente!",
     "research.startAriaLabel": "Avvia ricerca – Prossimamente!"
 });
+
+
+/* ---------- Shared structure-upgrade category research ---------- */
+I18N.register("it", {
+    "research.structureUpgrades.type": "Ricerca · Colonia",
+    "research.structureUpgrades.name": "Pianificazione strutturale",
+    "research.structureUpgrades.desc": "Sblocca l’intera categoria dei potenziamenti delle strutture. Ogni livello di potenziamento richiede comunque la propria ricerca.",
+    "research.structureUpgrades.effectLabel": "Sblocca",
+    "research.structureUpgrades.effect": "Tutti i potenziamenti delle strutture",
+    "research.structureUpgrades.action": "Ricerca pianificazione strutturale",
+    "research.structureUpgrades.status": "La funzione di ricerca non è ancora disponibile.",
+    "status.structureUpgrades.unlocked": "Potenziamenti delle strutture sbloccati!",
+    "changelog.entry.structureUpgradeResearch": "Preparata una nuova ricerca per sbloccare l’intera categoria dei potenziamenti delle strutture."
+});
