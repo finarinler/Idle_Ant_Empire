@@ -29,7 +29,7 @@
             // als Tooltip angezeigt.
             return {
                 state: state.state,
-                hint: state.hint || (state.state === "missing" ? state.reason : undefined)
+                hint: state.hint || (state.state === "missing" && state.reason && state.reason.key === "status.elite.cannotAfford" ? { key: "status.build.cannotAfford" } : state.state === "missing" ? state.reason : undefined)
             };
         };
         return {
