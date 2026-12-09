@@ -957,3 +957,17 @@ I18N.register("de", {
     "research.startTooltip": "Kommt bald!",
     "research.startAriaLabel": "Forschung starten – Kommt bald!"
 });
+
+
+/* ---------- Shared structure-upgrade category research ---------- */
+I18N.register("de", {
+    "research.structureUpgrades.type": "Forschung · Kolonie",
+    "research.structureUpgrades.name": "Strukturplanung",
+    "research.structureUpgrades.desc": "Schaltet die gesamte Kategorie „Strukturupgrades“ frei. Einzelne Ausbaustufen benötigen weiterhin ihre jeweilige Forschung.",
+    "research.structureUpgrades.effectLabel": "Freischaltung",
+    "research.structureUpgrades.effect": "Alle Strukturupgrades",
+    "research.structureUpgrades.action": "Strukturplanung erforschen",
+    "research.structureUpgrades.status": "Die Forschungsfunktion ist noch nicht verfügbar.",
+    "status.structureUpgrades.unlocked": "Strukturupgrades freigeschaltet!",
+    "changelog.entry.structureUpgradeResearch": "Neue Forschung zur Freischaltung der gesamten Kategorie „Strukturupgrades“ vorbereitet."
+});
