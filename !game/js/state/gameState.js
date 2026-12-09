@@ -172,6 +172,7 @@ const GameState = {
         startTime: 0,
         progress: 0,
         scoutRestUntil: 0,
+        startedByScout: false,
         scoutEnabled: true
     },
 
