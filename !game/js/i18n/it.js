@@ -469,6 +469,7 @@ I18N.register("it", {
     "card.stat.housing": "Alloggio",
     "card.stat.collectorFarmAchievementBonus": "Bonus produzione della fungaia",
     "card.stat.mushroomFarmTotalBonus": "Bonus totale delle fungaie",
+    "card.stat.woodcuttersHutTotalBonus": "Bonus totale delle capanne dei taglialegna",
     "card.stat.hatchTime": "Tempo di schiusa",
     "card.stat.hatchCost": "Costo di schiusa",
     "card.stat.buildSpeed": "Tempo per costruttore",
