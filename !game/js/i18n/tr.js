@@ -986,7 +986,7 @@ I18N.register("tr", {
 /* ---------- Waldläufer und Holzfäller-Erfolge ---------- */
 I18N.register("tr", {
     "unit.woodRanger.name": "Orman İzci",
-    "unit.woodRanger.desc": "Daha sonra eklenecek ve elle başlatılacak odun keşifleri için gereklidir.",
+    "unit.woodRanger.desc": "Elle başlatılan odun keşifleri için gereken eşsiz bir elit birimdir.",
     "status.woodRanger.trained": "Orman izci eğitiliyor.",
     "achievement.woodcuttersHutOne.title": "İlk Oduncu",
     "achievement.woodcuttersHutOne.locked": "İlk oduncu kulübeni inşa et.",
