@@ -1004,7 +1004,7 @@ I18N.register("it", {
 /* ---------- Wood expedition ---------- */
 I18N.register("it", {
     "expedition.woodTitle": "Spedizione del legno",
-    "expedition.woodText": "L’esploratore forestale esplora il bosco per cinque minuti e torna con del legno. Solo avvio manuale.",
+    "expedition.woodText": "L’esploratore forestale esplora il bosco per cinque minuti e torna con del legno.",
     "expedition.woodRequirement": "Richiede l’obiettivo delle 10 capanne del taglialegna e un esploratore forestale.",
     "expedition.woodStart": "Avvia spedizione del legno (5 min)",
     "expedition.woodLocked": "Non ancora sbloccata",
