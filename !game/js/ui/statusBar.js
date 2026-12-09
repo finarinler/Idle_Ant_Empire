@@ -53,7 +53,8 @@ function updateStatus(key, type = "status", preventReset = false, params = null)
     const transientStatusKeys = [
         "status.expeditionStarted",
         "status.build.started",
-        "status.unit.trainingStarted"
+        "status.unit.trainingStarted",
+        "status.woodExpedition.started"
     ];
     const isTransientStatus = transientStatusKeys.includes(key);
 
