@@ -4,6 +4,7 @@ StructureRegistry.register({
     nameKey: "research.science.university.name",
     store: { section: "structures", key: "researchUniversityCount" },
     maxCount: BALANCE.researchBuildings.university.maxCount,
+    unlockedCount: () => Math.min(BALANCE.researchBuildings.university.maxCount, Math.max(1, Number(GameState.research.researchUniversityLevel) || 1)),
     requirement: () => ({ key: "status.requires.research" }),
     production: [{ resource: "researchPoints", rate: BALANCE.researchBuildings.university.researchPointsPerSecond }],
     build: {
