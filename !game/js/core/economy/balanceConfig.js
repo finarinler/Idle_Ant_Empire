@@ -149,7 +149,8 @@ const BALANCE = {
         "queen": 1.0,                    // vereinbart
         "collector": 0.25,
         "storage-keeper": 5,
-        "grand-nurse": 5
+        "grand-nurse": 5,
+        "wood-warden": 5
     },
 
     larvaeProductionPerQueen: 0.1,       // ÜBERNOMMEN
