@@ -1013,7 +1013,7 @@ I18N.register("tr", {
     "expedition.woodNeedRanger": "Bir Orman İzci gerekir.",
     "expedition.woodUnlockedHint": "Orman izcisi koloninde kalır ve keşif sırasında da yiyecek ve larva tüketir.",
     "status.woodExpedition.running": "Orman izcisi keşifte",
-    "status.woodExpedition.started": "Orman izcisi beş dakikalık odun keşfine çıktı.",
+    "status.woodExpedition.started": "Orman izcisi odun keşfinde.",
     "status.woodExpedition.needAchievement": "Odun Keşfi, 10 Oduncu Kulübesi başarısından sonra açılır.",
     "status.woodExpedition.needRanger": "Odun Keşfi başlatmak için bir Orman İzci gerekir.",
     "status.woodExpedition.success": "Odun keşfi başarılı! {amount} odun kazandın.{finds}",
