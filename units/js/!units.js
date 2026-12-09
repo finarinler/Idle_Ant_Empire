@@ -13,6 +13,7 @@ const UNIT_MODULES = [
     "units/js/definitions/builder.js",
     "units/js/definitions/elite/storage-keeper.js",
     "units/js/definitions/elite/grand-nurse.js",
+    "units/js/definitions/elite/wood-warden.js",
     "units/js/unitActions.js",
     "units/js/unitCatalog.js"
 ];
