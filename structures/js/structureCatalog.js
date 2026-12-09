@@ -49,7 +49,7 @@
             return { state: state.state, hint: { key: state.hint.key, params: { time: formatDuration(project ? project.remaining : 0) } } };
         }
 
-        return { state: state.state, hint: state.hint };
+        return { state: state.state, hint: state.hint || state.reason, reason: state.reason };
     }
 
     const buildCost = (structureId, order) => () => {
@@ -191,7 +191,8 @@
                 // Weitere Stufen werden einzeln durch Forschung freigeschaltet.
                 if (level >= unlockedLevel)
                 {
-                    return { state: "locked", hint: { key: "status.requires.research" } };
+                    const info = { key: "status.requires.research" };
+                    return { state: "locked", hint: info, reason: info };
                 }
 
                 return projectStatus("construction-chamber", "build");
