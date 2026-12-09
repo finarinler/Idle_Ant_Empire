@@ -29,12 +29,15 @@ const GameState = {
     structures: {
         storageCount: 0,
         nurseryCount: 0,
+        woodChamberCount: 0,
         hasStorage: false,
         hasNursery: false,
+        hasWoodChamber: false,
         housingCount: 1,
         housingLevel: 1,
         storageRoomLevel: 1,
         broodChamberLevel: 1,
+        woodChamberLevel: 1,
         mushroomFarmCount: 0,
         constructionLevel: 0
     },
@@ -90,6 +93,7 @@ const GameState = {
         // Stufe 1 = Grundgebäude; spätere Forschung schaltet die Ausbaustufen 2–10 frei.
         storageRoomUpgradeLevel: 1,
         broodChamberUpgradeLevel: 1,
+        woodChamberUpgradeLevel: 1,
         // Höchste freigeschaltete Baukammer; Forschung erhöht diesen Wert später stufenweise.
         constructionChamberLevel: 1
     },
