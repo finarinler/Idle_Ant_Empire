@@ -41,13 +41,15 @@ function canBeginExpedition()
 
 /* ---------- Start ---------- */
 
-function beginExpedition()
+function beginExpedition(source = "manual")
 {
     if (!canBeginExpedition())
     {
         return false;
     }
 
+    // Der Starttyp gehört zur laufenden Expedition und bleibt auch beim Laden erhalten.
+    GameState.expedition.startedByScout = source === "scout";
     GameState.expedition.isActive = true;
     GameState.expedition.startTime =
         Date.now() - (GameState.expedition.progress / 100) * getExpeditionDurationMs();
@@ -70,7 +72,7 @@ function startExpedition()
     // Ein manueller Klick startet sofort und verwirft einen eventuell alten Rest-Timer.
     GameState.expedition.scoutRestUntil = 0;
 
-    return beginExpedition();
+    return beginExpedition("manual");
 }
 
 // Automatischer Start durch die Kundschafterin (jeder Tick, siehe scout.js)
@@ -86,7 +88,7 @@ function startScoutExpedition()
         return false;
     }
 
-    return beginExpedition();
+    return beginExpedition("scout");
 }
 
 // Klick auf den Expeditionsbutton
