@@ -274,8 +274,8 @@ I18N.register("it", {
 
 
     "achievement.buildColony.title": "Costruzione della colonia",
-    "achievement.buildColony.locked": "Dispensa e camera della covata costruite",
-    "achievement.buildColony.unlocked": "Dispensa e camera della covata costruite",
+    "achievement.buildColony.locked": "Dispensa, camera della covata e camera del legno costruite",
+    "achievement.buildColony.unlocked": "Dispensa, camera della covata e camera del legno costruite",
     "achievement.buildColony.reward": "Ricompensa: unità speciali sbloccate",
 
     "achievement.mushroomFarmTen.title": "Pioniere delle fungaie",
@@ -304,10 +304,10 @@ I18N.register("it", {
     "achievement.mushroomFarmTwoFifty.reward": "Bonus totale: +25% alla produzione",
 
     "achievement.knowledgeIsPower.title": "Sapere è potere",
-    "achievement.knowledgeIsPower.locked": "Addestrare una guardiana delle scorte e una grande balia",
-    "achievement.knowledgeIsPower.unlocked": "Una guardiana delle scorte e una grande balia addestrate",
+    "achievement.knowledgeIsPower.locked": "Addestrare una guardiana delle scorte, una grande balia e un guardiano del legno",
+    "achievement.knowledgeIsPower.unlocked": "Una guardiana delle scorte, una grande balia e un guardiano del legno addestrati",
     "achievement.knowledgeIsPower.reward": "Ricompensa: ricerca sbloccata",
-    "achievement.knowledgeIsPower.progress": "{guardians}/1 guardiana · {nurses}/1 balia",
+    "achievement.knowledgeIsPower.progress": "{guardians}/1 guardiana · {nurses}/1 balia · {woodWardens}/1 guardiano del legno",
 
     "achievement.foundTenAnts.title": "Salvatore di formiche",
     "achievement.foundTenAnts.locked": "Trovare {goal} formiche smarrite durante le spedizioni",
