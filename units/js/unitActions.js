@@ -67,6 +67,7 @@ function buyBuilder()         { return recruitUnit("builder"); }
 function buyStorageGuardian() { return recruitUnit("storage-keeper"); }
 function buyGrandNurse()      { return recruitUnit("grand-nurse"); }
 function buyWoodWarden()      { return recruitUnit("wood-warden"); }
+function buyWoodWarden()      { return recruitUnit("wood-warden"); }
 
 function buyScout()
 {
