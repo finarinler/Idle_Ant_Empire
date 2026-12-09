@@ -4,8 +4,8 @@ StructureRegistry.register({
     nameKey: "research.science.university.name",
     store: { section: "structures", key: "researchUniversityCount" },
     maxCount: BALANCE.researchBuildings.university.maxCount,
-    // Die erste Universität ist verfügbar; weitere benötigen ihre jeweilige Forschungsfreigabe.
-    unlockedCount: () => Math.min(BALANCE.researchBuildings.university.maxCount, Math.max(1, Number(GameState.research.researchUniversityLevel) || 1)),
+    // Die erste Universität benötigt bereits eine Forschungsfreigabe.
+    unlockedCount: () => Math.min(BALANCE.researchBuildings.university.maxCount, Math.max(0, Number(GameState.research.researchUniversityLevel) || 0)),
     production: [{ resource: "researchPoints", rate: BALANCE.researchBuildings.university.researchPointsPerSecond }],
     build: {
         requiresBuilder: true,
