@@ -229,7 +229,7 @@
             type: { key: "card.type.unitElite" },
             name: { key: "unit.woodRanger.name" },
             desc: { key: "unit.woodRanger.desc" },
-            count: countOf("wood-ranger", 1),
+            count: countOf("wood-ranger", BALANCE.woodRanger.maxCount),
             stats: [
                 survivalUpkeep("wood-ranger", 1),
                 housingStat("wood-ranger"),
