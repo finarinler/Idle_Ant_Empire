@@ -8,6 +8,7 @@
 ========================= */
 
 UnitRegistry.register({
+    deathImmune: true,
     id: "storage-keeper",
     nameKey: "unit.storageGuardian.name",
     store: { kind: "number", section: "eliteUnits", key: "storageGuardianCount" },
@@ -15,7 +16,10 @@ UnitRegistry.register({
     maxCount: BALANCE.carriedOver.storageKeeper.maxCount,
     unlockedCount: () => BALANCE.provisional.unlockedByResearch.storageKeeper,
 
-    consumption: [{ resource: "food", rate: BALANCE.upkeep["storage-keeper"], kind: "survival" }],
+    consumption: [
+        { resource: "food", rate: BALANCE.upkeep["storage-keeper"], kind: "survival" },
+        { resource: "larvae", rate: BALANCE.eliteLarvaeUpkeepPerSecond, kind: "survival" }
+    ],
     production: [],
     capacityEffects: [{ resource: "food", type: "doubling" }],
     refund: { food: BALANCE.refunds["storage-keeper"] },
