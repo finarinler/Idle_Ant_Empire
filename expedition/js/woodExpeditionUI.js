@@ -34,7 +34,8 @@ function updateWoodExpeditionButtonState()
             : unlocked
                 ? "expedition.woodStart"
                 : "expedition.woodLocked";
-        text.textContent = I18N.tPlain(key, { seconds: CORE_CONFIG.WOOD_EXPEDITION_DURATION_MS / 1000 });
+        const label = I18N.tPlain(key, { seconds: CORE_CONFIG.WOOD_EXPEDITION_DURATION_MS / 1000 });
+        if (text.textContent !== label) text.textContent = label;
         text.classList.toggle("dot-animation", running);
     }
 
@@ -45,7 +46,8 @@ function updateWoodExpeditionButtonState()
             : !hasWoodRanger()
                 ? "expedition.woodNeedRanger"
                 : "expedition.woodUnlockedHint";
-        hint.textContent = I18N.tPlain(key);
+        const hintText = I18N.tPlain(key);
+        if (hint.textContent !== hintText) hint.textContent = hintText;
     }
 }
 
