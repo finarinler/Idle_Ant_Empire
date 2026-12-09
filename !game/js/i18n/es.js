@@ -1023,3 +1023,14 @@ I18N.register("es", {
     "status.woodExpedition.hiddenWood": "¡Encontraste una reserva oculta: {amount} de madera adicional!",
     "status.woodExpedition.rareMushroom": "¡Encontraste un hongo raro! {count} hongos en total: +{bonus}% a la producción de comida de las granjas de hongos."
 });
+
+
+/* ---------- Dynamic prerequisite labels and research-point tooltip ---------- */
+I18N.register("es", {
+    "status.build.needBuilder": "¡Se necesitan {count} constructores!",
+    "status.requires.research": "¡Se necesita investigación!",
+    "status.requires.broodChamber": "¡Se necesita la cámara de cría!",
+    "status.requires.constructionChamber": "¡Se necesita la cámara de construcción!",
+    "status.requires.structure": "¡Se necesita {structure}!",
+    "tooltip.preview.production.researchPoints": "Puntos de investigación"
+});
