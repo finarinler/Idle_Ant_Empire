@@ -24,7 +24,13 @@
                 const project = Economy.getProject(structureId, "build");
                 return { state: state.state, hint: { key: state.hint.key, params: { time: formatDuration(project ? project.remaining : 0) } } };
             }
-            return { state: state.state, hint: state.hint };
+            // Bei fehlenden Ressourcen liefert die Wirtschaft den Grund unter
+            // "reason", nicht unter "hint". Für die Forschungskarten wird er
+            // als Tooltip angezeigt.
+            return {
+                state: state.state,
+                hint: state.hint || (state.state === "missing" ? state.reason : undefined)
+            };
         };
         return {
             id: `science-${id}`,
@@ -46,7 +52,7 @@
             },
             action: {
                 label: t(`${base}.action`),
-                missingLabel: t(`${base}.action`),
+                missingLabel: t("button.missingResources"),
                 keepLabel: true,
                 run: () => startStructureProject(structureId, "build"),
                 queueProgress: () => {
