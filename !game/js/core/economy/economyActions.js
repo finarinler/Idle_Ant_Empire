@@ -586,8 +586,8 @@
         }
         else
         {
-            // Wohnkammer-Ausbau bleibt bis zum Erfolg „Wissen ist Macht“ gesperrt.
-            if (structureId === "housing-chamber" && kind === "upgrade" && !GameState.achievements.knowledgeIsPower)
+            // Wohnkammer-Ausbau bleibt vollständig deaktiviert, bis das Forschungssystem umgesetzt ist.
+            if (structureId === "housing-chamber" && kind === "upgrade")
             {
                 const info = { key: "status.requires.research" };
                 return { state: "locked", hint: info, reason: info };
