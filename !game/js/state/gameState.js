@@ -180,6 +180,14 @@ const GameState = {
         scoutEnabled: true
     },
 
+    // Eigenständiger Zustand der manuell gestarteten Holzexpedition.
+    woodExpedition: {
+        isActive: false,
+        startTime: 0,
+        progress: 0,
+        rareMushroomsFound: 0
+    },
+
     ui: {
         statusTimeout: null,
         // Aktuelle Statusmeldung als { key, params }, damit sie bei einem Sprachwechsel neu übersetzt werden kann
