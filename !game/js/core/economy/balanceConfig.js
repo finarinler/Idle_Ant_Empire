@@ -213,8 +213,8 @@ const BALANCE = {
             multiplier: { ants: 2, food: 1.75, larvae: 1.5, queens: 2 },
             maxCount: 5
         },
-        storageRoom: { cost: { larvae: 50, ants: 75, queens: 0, food: 1000 }, totalFoodCapacity: 10000 },
-        broodChamber: { cost: { food: 1500, larvae: 75, ants: 100, queens: 0 }, totalLarvaeCapacity: 2500 },
+        storageRoom: { cost: { larvae: 50, ants: 75, queens: 0, food: 1000, wood: 200 }, totalFoodCapacity: 10000 },
+        broodChamber: { cost: { food: 1500, larvae: 75, ants: 100, queens: 0, wood: 200 }, totalLarvaeCapacity: 2500 },
         woodChamber: { cost: { food: 2000, larvae: 100, ants: 125, wood: 200, queens: 0 } }
     },
 
