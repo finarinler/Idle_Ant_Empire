@@ -87,7 +87,12 @@
                 { label: { key: "card.stat.needsBuilder" }, value: { key: "card.value.yes" } }
             ],
             cost: () => ({ values: Economy.getProjectInfo(config.structureId, "upgrade", getTarget()).cost, order: [config.resource] }),
-            action: { label: { key: "button.upgrade" }, missingLabel: { key: "button.upgrade" }, run: () => startStructureProject(config.structureId, "upgrade", getTarget()) },
+            action: {
+                label: { key: "button.upgrade" },
+                missingLabel: { key: "button.upgrade" },
+                preview: { kind: "upgrade", id: config.structureId, targetLevel: getTarget },
+                run: () => startStructureProject(config.structureId, "upgrade", getTarget())
+            },
             status: () => projectStatus(config.structureId, "upgrade", getTarget())
         };
     }
@@ -270,6 +275,7 @@
             action: {
                 label: { key: "button.upgrade" },
                 missingLabel: { key: "button.upgrade" },
+                preview: { kind: "upgrade", id: "housing-chamber", targetLevel: getNextHousingUpgradeTarget },
                 run: () => startStructureProject("housing-chamber", "upgrade", getNextHousingUpgradeTarget())
             },
             status: () => GameState.structures.housingLevel >= BALANCE.housing.maxLevel
