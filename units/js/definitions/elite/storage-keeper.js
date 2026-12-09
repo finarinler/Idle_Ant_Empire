@@ -4,7 +4,7 @@
     Verbraucht 5 Nahrung/s (Überlebensressource) und 10 Wohnraum. Maximal 5.
     Die Freischaltung der 2.-5. Vorratshüterin erfolgt später über Forschung
     (bis dahin: BALANCE.provisional.unlockedByResearch).
-    Kosten: bisherige Kosten aus dem Code (Kosten-Neuordnung steht aus).
+    Kosten und Steigerung sind zentral in BALANCE.carriedOver.storageKeeper festgelegt.
 ========================= */
 
 UnitRegistry.register({
