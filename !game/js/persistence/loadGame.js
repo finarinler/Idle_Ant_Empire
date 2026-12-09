@@ -230,12 +230,15 @@ function sanitizeLoadedState()
 
     const expedition = state.expedition;
 
+    // Alte Spielstände ohne Starttyp gelten als manuell gestartete Expedition.
+    expedition.startedByScout = expedition.startedByScout === true;
     expedition.progress = Math.min(expedition.progress, 100);
 
     if (!expedition.isActive)
     {
         expedition.progress = 0;
         expedition.startTime = 0;
+        expedition.startedByScout = false;
     }
 
     // Eine manipulierte / in der Zukunft liegende Erholungszeit darf den Späher nie dauerhaft blockieren
