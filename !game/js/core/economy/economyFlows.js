@@ -237,7 +237,7 @@
         {
             deathCondition[unit.id] = false;
 
-            if (counts[unit.id].isZero()) { return; }
+            if (counts[unit.id].isZero() || unit.deathImmune === true) { return; }
 
             (unit.consumption || []).forEach(entry =>
             {
