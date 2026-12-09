@@ -5,6 +5,7 @@
 ========================= */
 
 UnitRegistry.register({
+    deathImmune: true,
     id: "wood-warden",
     nameKey: "unit.woodWarden.name",
     store: { kind: "number", section: "eliteUnits", key: "woodWardenCount" },
@@ -12,7 +13,10 @@ UnitRegistry.register({
     maxCount: BALANCE.carriedOver.woodWarden.maxCount,
     unlockedCount: () => BALANCE.provisional.unlockedByResearch.woodWarden,
 
-    consumption: [{ resource: "food", rate: BALANCE.upkeep["wood-warden"], kind: "survival" }],
+    consumption: [
+        { resource: "food", rate: BALANCE.upkeep["wood-warden"], kind: "survival" },
+        { resource: "larvae", rate: BALANCE.eliteLarvaeUpkeepPerSecond, kind: "survival" }
+    ],
     production: [],
     capacityEffects: [{ resource: "wood", type: "doubling" }],
     refund: { food: BALANCE.refunds["wood-warden"] },
