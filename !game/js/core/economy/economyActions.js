@@ -495,8 +495,10 @@
 
         const isResearchBuilding = kind === "build"
             && ["research-school", "research-university", "research-laboratory"].includes(structureId);
+        // Die Basiszeit der Forschungsgebäude enthält bereits einen Baumeister.
+        // Daher reduziert erst jeder weitere Baumeister die Zeit um zusätzliche 5 %.
         const buildTimeFactor = isResearchBuilding
-            ? 1 - BALANCE.builder.reductionPerBuilder * requiredBuilders
+            ? 1 - BALANCE.builder.reductionPerBuilder * (requiredBuilders - 1)
             : Economy.getBuildTimeFactor(requiresBuilder ? requiredBuilders : 0);
 
         return {
