@@ -981,3 +981,20 @@ I18N.register("es", {
 I18N.register("es", {
     "changelog.entry.woodWarden": "Se añadió el guardián de la madera. Las tres unidades de almacenamiento requieren ahora las tres cámaras."
 });
+
+
+/* ---------- Waldläufer und Holzfäller-Erfolge ---------- */
+I18N.register("es", {
+    "unit.woodRanger.name": "Explorador forestal",
+    "unit.woodRanger.desc": "Necesario para futuras expediciones de madera, que deberán iniciarse manualmente.",
+    "status.woodRanger.trained": "El explorador forestal está en formación.",
+    "achievement.woodcuttersHutOne.title": "El primer leñador",
+    "achievement.woodcuttersHutOne.locked": "Construye tu primera cabaña de leñadores.",
+    "achievement.woodcuttersHutOne.unlocked": "Has construido tu primera cabaña de leñadores.",
+    "achievement.woodcuttersHutOne.reward": "El primer paso hacia la producción de madera.",
+    "achievement.woodcuttersHutTen.title": "Asentamiento maderero",
+    "achievement.woodcuttersHutTen.locked": "Construye 10 cabañas de leñadores.",
+    "achievement.woodcuttersHutTen.unlocked": "Has construido 10 cabañas de leñadores.",
+    "achievement.woodcuttersHutTen.reward": "Recompensa: explorador forestal desbloqueado.",
+    "achievements.series.woodcuttersHuts": "Cabañas de leñadores"
+});
