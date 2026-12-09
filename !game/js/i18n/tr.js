@@ -507,6 +507,7 @@ I18N.register("tr", {
 /* ---------- Navigation tooltips & changelog (all releases) ---------- */
 I18N.register("tr", {
     "nav.hint.comingSoon": "Çok yakında!",
+    "nav.hint.knowledgeIsPower": "Başarım: Bilgi Güçtür",
     "nav.hint.underRevision": "Yeniden düzenleniyor",
     "nav.hint.firstSteps": "Başarım: İlk Adımlar — 5 keşif tamamla.",
     "changelog.eyebrow": "DEĞİŞİKLİK GÜNLÜĞÜ",
