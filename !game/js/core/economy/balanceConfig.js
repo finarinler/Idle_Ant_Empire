@@ -162,6 +162,9 @@ const BALANCE = {
 
     scout: { foodPerSecond: 0.3, inactiveFoodPerSecond: 0.1 },
 
+    // Der Waldläufer ist eine einmalige, dauerhaft vorhandene Eliteeinheit.
+    woodRanger: { maxCount: 1 },
+
     broodExpert: {
         // Kostenfaktor je Brutexpertin Nr. 1..5 (auf die bisherigen Grundkosten)
         costFactors: [1, 5, 10, 17.5, 35]
