@@ -128,45 +128,13 @@
 }
 
 
-/* Eigenständige Holzexpedition: Hinweis nur als gestalteter Hover-/Fokus-Tooltip. */
-.wood-expedition-tooltip {
+.wood-expedition-button-wrap {
     position: relative;
     flex: 1;
     min-width: 0;
     overflow: visible;
 }
-.wood-expedition-tooltip::after {
-    content: attr(data-tooltip);
-    position: absolute;
-    z-index: 120;
-    top: calc(100% + 10px);
-    left: 50%;
-    width: max-content;
-    max-width: min(320px, calc(100vw - 48px));
-    padding: 10px 14px;
-    border: 1px solid #80602f;
-    border-radius: 9px;
-    background: linear-gradient(145deg, #211b12, #100f0d);
-    box-shadow: 0 10px 26px rgba(0, 0, 0, .48), inset 0 1px 0 rgba(220, 180, 110, .08);
-    color: #e5c58c;
-    font-size: .82rem;
-    font-weight: 650;
-    line-height: 1.45;
-    white-space: normal;
-    text-align: left;
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-    transform: translate(-50%, -4px);
-    transition: opacity .16s ease, transform .16s ease, visibility .16s ease;
-}
-.wood-expedition-tooltip:hover::after,
-.wood-expedition-tooltip:focus-within::after {
-    opacity: 1;
-    visibility: visible;
-    transform: translate(-50%, 0);
-}
-.wood-expedition-tooltip .btn-progress {
+.wood-expedition-button-wrap .btn-progress {
     width: 100%;
 }
 .wood-expedition-card .btn-progress:disabled {
