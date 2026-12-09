@@ -1004,7 +1004,7 @@ I18N.register("fr", {
 /* ---------- Wood expedition ---------- */
 I18N.register("fr", {
     "expedition.woodTitle": "Expédition de bois",
-    "expedition.woodText": "L’éclaireur forestier explore la forêt pendant cinq minutes et rapporte du bois. Départ manuel uniquement.",
+    "expedition.woodText": "L’éclaireur forestier explore la forêt pendant cinq minutes et rapporte du bois.",
     "expedition.woodRequirement": "Nécessite le succès des 10 cabanes de bûcheron et un éclaireur forestier.",
     "expedition.woodStart": "Lancer l’expédition de bois (5 min)",
     "expedition.woodLocked": "Pas encore débloquée",
