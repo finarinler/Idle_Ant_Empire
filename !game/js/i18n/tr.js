@@ -998,3 +998,25 @@ I18N.register("tr", {
     "achievement.woodcuttersHutTen.reward": "Ödül: Orman izci açıldı.",
     "achievements.series.woodcuttersHuts": "Oduncu Kulübeleri"
 });
+
+
+/* ---------- Wood expedition ---------- */
+I18N.register("tr", {
+    "expedition.woodTitle": "Odun Keşfi",
+    "expedition.woodText": "Orman izcisi beş dakika boyunca ormanı keşfeder ve odunla geri döner. Yalnızca elle başlatılır.",
+    "expedition.woodRequirement": "10 Oduncu Kulübesi başarısını ve bir Orman İzci gerektirir.",
+    "expedition.woodStart": "Odun Keşfini Başlat (5 dk.)",
+    "expedition.woodLocked": "Henüz açılmadı",
+    "expedition.woodNeedAchievement": "10 Oduncu Kulübesi inşa etme başarısı gerekir.",
+    "expedition.woodNeedRanger": "Bir Orman İzci gerekir.",
+    "expedition.woodUnlockedHint": "Orman izcisi koloninde kalır ve keşif sırasında da yiyecek ve larva tüketir.",
+    "status.woodExpedition.running": "Orman izcisi keşifte",
+    "status.woodExpedition.started": "Orman izcisi beş dakikalık odun keşfine çıktı.",
+    "status.woodExpedition.needAchievement": "Odun Keşfi, 10 Oduncu Kulübesi başarısından sonra açılır.",
+    "status.woodExpedition.needRanger": "Odun Keşfi başlatmak için bir Orman İzci gerekir.",
+    "status.woodExpedition.success": "Odun keşfi başarılı! {amount} odun kazandın.{finds}",
+    "status.woodExpedition.verySuccess": "Odun keşfi çok başarılı! {amount} odun kazandın.{finds}",
+    "status.woodExpedition.misfortune": "Odun keşfinde talihsizlik! Yalnızca {amount} odun kurtarabildin. Ek buluntu yok.",
+    "status.woodExpedition.hiddenWood": "Gizli odun deposu bulundu: fazladan {amount} odun!",
+    "status.woodExpedition.rareMushroom": "Nadir mantar bulundu! Toplam {count} mantar: mantar çiftliklerinin yiyecek üretimine +%{bonus}."
+});
