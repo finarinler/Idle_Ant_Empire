@@ -461,7 +461,7 @@ I18N.register("es", {
     "structure.housingUpgrade.target": "Objetivo: nivel {level}",
     "structure.mushroomFarm.name": "Granja de hongos",
     "structure.woodcuttersHut.name": "Cabaña del leñador",
-    "structure.woodcuttersHut.desc": "Produce madera.\\nLa investigación puede aumentar su producción.",
+    "structure.woodcuttersHut.desc": "Produce madera.\nLa investigación puede aumentar su producción.",
     "card.stat.woodProduction": "Producción de madera",
     "structure.mushroomFarm.desc": "Produce comida.\nLos recolectores aumentan la producción total.",
     "structure.construction.name": "Cámara de construcción",
