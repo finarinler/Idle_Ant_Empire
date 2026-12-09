@@ -139,7 +139,8 @@ const BALANCE = {
         "brood-expert": 15,
         "builder": 5,
         "storage-keeper": 8,
-        "grand-nurse": 8
+        "grand-nurse": 8,
+        "wood-warden": 8
     },
 
     upkeep: {   // Nahrungsverbrauch pro Sekunde (Überlebensressource)
