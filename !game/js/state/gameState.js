@@ -94,6 +94,8 @@ const GameState = {
         storageRoomUpgradeLevel: 1,
         broodChamberUpgradeLevel: 1,
         woodChamberUpgradeLevel: 1,
+        // Schaltet die gesamte Kategorie „Strukturupgrades“ frei.
+        structureUpgradesUnlocked: false,
         // Höchste freigeschaltete Baukammer; Forschung erhöht diesen Wert später stufenweise.
         constructionChamberLevel: 1
     },
