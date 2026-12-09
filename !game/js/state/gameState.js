@@ -45,6 +45,7 @@ const GameState = {
     eliteUnits: {
         storageGuardianCount: 0,
         grandNurseCount: 0,
+        woodWardenCount: 0,
         broodExpertCount: 0,
         scoutCount: 0,
         builderCount: 0
