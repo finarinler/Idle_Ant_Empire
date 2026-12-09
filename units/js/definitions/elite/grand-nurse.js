@@ -6,6 +6,7 @@
 ========================= */
 
 UnitRegistry.register({
+    deathImmune: true,
     id: "grand-nurse",
     nameKey: "unit.grandNurse.name",
     store: { kind: "number", section: "eliteUnits", key: "grandNurseCount" },
@@ -13,7 +14,10 @@ UnitRegistry.register({
     maxCount: BALANCE.carriedOver.grandNurse.maxCount,
     unlockedCount: () => BALANCE.provisional.unlockedByResearch.grandNurse,
 
-    consumption: [{ resource: "food", rate: BALANCE.upkeep["grand-nurse"], kind: "survival" }],
+    consumption: [
+        { resource: "food", rate: BALANCE.upkeep["grand-nurse"], kind: "survival" },
+        { resource: "larvae", rate: BALANCE.eliteLarvaeUpkeepPerSecond, kind: "survival" }
+    ],
     production: [],
     capacityEffects: [{ resource: "larvae", type: "doubling" }],
     refund: { food: BALANCE.refunds["grand-nurse"] },
