@@ -11,13 +11,16 @@ function completeExpedition()
         return false;
     }
 
+    const wasStartedByScout = GameState.expedition.startedByScout === true;
+
     GameState.expedition.isActive = false;
     GameState.expedition.progress = 0;
     GameState.expedition.startTime = 0;
+    GameState.expedition.startedByScout = false;
     GameState.stats.expeditionsCount++;
 
-    // Der Späher braucht nach jeder automatischen Expedition Erholung
-    if (isScoutAutomationOn())
+    // Nur eine tatsächlich automatisch gestartete Expedition löst Erholung aus.
+    if (wasStartedByScout)
     {
         GameState.expedition.scoutRestUntil = Date.now() + CORE_CONFIG.SCOUT_REST_MS;
     }
