@@ -39,6 +39,7 @@ const GameState = {
         broodChamberLevel: 1,
         woodChamberLevel: 1,
         mushroomFarmCount: 0,
+        woodcuttersHutCount: 0,
         constructionLevel: 0
     },
 
