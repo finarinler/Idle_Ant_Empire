@@ -1,7 +1,7 @@
 /* =========================
     Baukammer (Definition)
     Von Spielbeginn an verfügbar. Stufe 1 erlaubt 1 Baumeister, jede weitere Stufe
-    einen weiteren (maximal Stufe 10). Kosten und Bauzeiten bleiben unverändert.
+    einen weiteren (maximal Stufe 10). Kosten steigen je Stufe um 50 %.
 ========================= */
 
 StructureRegistry.register({
@@ -14,7 +14,7 @@ StructureRegistry.register({
     build: {
         requiresBuilder: BALANCE.provisional.requiresBuilder.constructionChamber,
         getInfo: () => ({
-            cost: BALANCE.provisional.constructionChamber.cost,
+            cost: BALANCE.getConstructionChamberBuildCost(Economy.getStructureNumber("construction-chamber") + 1),
             seconds: BALANCE.provisional.constructionChamber.buildSecondsByCount[Math.min(BALANCE.builder.maxBuilders, Economy.getStructureNumber("construction-chamber") + 1) - 1]
         })
     }
