@@ -222,6 +222,23 @@
                 return { state: state.state, hint: state.hint };
             }
         },
+        {
+            id: "wood-ranger",
+            trainingProgressId: "training-wood-ranger-progress",
+            icon: "🌲",
+            type: { key: "card.type.unitElite" },
+            name: { key: "unit.woodRanger.name" },
+            desc: { key: "unit.woodRanger.desc" },
+            count: countOf("wood-ranger", 1),
+            stats: [
+                survivalUpkeep("wood-ranger", 1),
+                housingStat("wood-ranger"),
+                trainingStat("wood-ranger")
+            ],
+            cost: () => ({ values: Economy.getRecruitCost("wood-ranger") }),
+            action: trainAction(buyWoodRanger, "wood-ranger"),
+            status: statusOf("wood-ranger")
+        },
 
         {
             id: "guardian",
