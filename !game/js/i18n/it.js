@@ -981,3 +981,20 @@ I18N.register("it", {
 I18N.register("it", {
     "changelog.entry.woodWarden": "Aggiunto il guardiano del legno. Le tre unità di deposito richiedono ora tutte e tre le camere."
 });
+
+
+/* ---------- Waldläufer und Holzfäller-Erfolge ---------- */
+I18N.register("it", {
+    "unit.woodRanger.name": "Esploratore forestale",
+    "unit.woodRanger.desc": "Necessario per le future spedizioni di legname, che dovranno essere avviate manualmente.",
+    "status.woodRanger.trained": "L’esploratore forestale è in addestramento.",
+    "achievement.woodcuttersHutOne.title": "Il primo taglialegna",
+    "achievement.woodcuttersHutOne.locked": "Costruisci la tua prima capanna del taglialegna.",
+    "achievement.woodcuttersHutOne.unlocked": "La tua prima capanna del taglialegna è stata costruita.",
+    "achievement.woodcuttersHutOne.reward": "Il primo passo verso la produzione di legname.",
+    "achievement.woodcuttersHutTen.title": "Insediamento forestale",
+    "achievement.woodcuttersHutTen.locked": "Costruisci 10 capanne del taglialegna.",
+    "achievement.woodcuttersHutTen.unlocked": "Sono state costruite 10 capanne del taglialegna.",
+    "achievement.woodcuttersHutTen.reward": "Ricompensa: esploratore forestale sbloccato.",
+    "achievements.series.woodcuttersHuts": "Capanne del taglialegna"
+});
