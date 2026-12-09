@@ -448,7 +448,7 @@ I18N.register("fr", {
     "unit.scout.switchOff": "Désactiver l'automatisation",
     "structure.nursery.desc": "Augmente la limite de larves\nDébloque les expertes du couvain",
     "structure.woodChamber.name": "Chambre à bois",
-    "structure.woodChamber.desc": "Augmente la limite de bois\\nPermet d'autres améliorations de stockage",
+    "structure.woodChamber.desc": "Augmente la limite de bois\nPermet d'autres améliorations de stockage",
     "structure.woodChamberUpgrade.name": "Amélioration de la chambre à bois",
     "structure.woodChamberUpgrade.desc": "Augmente le stockage de bois de 7 500 par niveau. Chaque niveau doit être recherché.",
     "structure.housing.name": "Chambre d'habitation",
