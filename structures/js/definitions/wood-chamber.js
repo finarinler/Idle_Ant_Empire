@@ -29,7 +29,10 @@ StructureRegistry.register({
     },
     capacityAtLevel: woodChamberCapacityAtLevel,
 
-    requirement: () => GameState.achievements.smallColony ? null : { key: null },
+    requirement: () => GameState.achievements.smallColony ? null : {
+        key: "status.scout.needAchievement",
+        params: { achievement: { key: "achievement.smallColony.title" } }
+    },
 
     build: {
         requiresBuilder: true,
