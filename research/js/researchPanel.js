@@ -1,7 +1,7 @@
 /* =========================================================
    Idle Ant Empire — Forschungszentrum
-   Die sechs vorhandenen Karten sind in Strukturen und Einheiten
-   getrennt. Die Kartenlogik bleibt unverändert.
+   Forschungsgebäude sind echte Bauprojekte; die Personalkarten
+   bleiben vorerst vorbereitete Platzhalter.
 ========================================================= */
 
 (() =>
@@ -83,7 +83,7 @@
     CardBuilder.register("research-structures", [
         building("school", "⌂", "I", "school", "research-school"),
         building("university", "⌂", "II", "university", "research-university"),
-        building("laboratory", "⚗", "III", "lab", "research-laboratory"),
+        building("lab", "⚗", "III", "lab", "research-laboratory"),
 
     ]);
 
