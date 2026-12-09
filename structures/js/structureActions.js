@@ -4,6 +4,27 @@
     Es gibt keine Warteschlange: ein belegter Bauplatz bleibt nach Abschluss leer.
 ========================= */
 
+function updateStructureUpgradeCategoryVisibility()
+{
+    const category = document.getElementById("cat-structure-upgrades");
+    if (!category) return;
+    category.hidden = GameState.research?.structureUpgradesUnlocked !== true;
+}
+
+// Gemeinsamer Einstiegspunkt für die Forschung „Strukturplanung“.
+// Die einzelnen Ausbaulevel bleiben weiterhin durch ihre eigenen Forschungen begrenzt.
+function unlockStructureUpgradesResearch()
+{
+    if (!GameState.research) GameState.research = {};
+    if (GameState.research.structureUpgradesUnlocked === true) return false;
+    GameState.research.structureUpgradesUnlocked = true;
+    updateStructureUpgradeCategoryVisibility();
+    if (typeof saveGame === "function") saveGame();
+    if (typeof CardBuilder !== "undefined") CardBuilder.updateAll();
+    if (typeof updateStatus === "function") updateStatus("status.structureUpgrades.unlocked", "success");
+    return true;
+}
+
 function startStructureProject(structureId, kind, targetLevel)
 {
     const result = Economy.startProject(structureId, kind, targetLevel);
