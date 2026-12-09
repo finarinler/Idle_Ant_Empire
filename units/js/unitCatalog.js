@@ -235,7 +235,6 @@
         {
             id: "wood-ranger",
             trainingProgressId: "training-wood-ranger-progress",
-            icon: "🌲",
             type: { key: "card.type.unitElite" },
             name: { key: "unit.woodRanger.name" },
             desc: { key: "unit.woodRanger.desc" },
