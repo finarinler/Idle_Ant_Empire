@@ -431,6 +431,7 @@ I18N.register("de", {
     "status.build.inProgress": "Wird gebaut … noch {time}",
     "status.build.slotBusy": "Der Bauplatz ist belegt.",
     "status.build.needBuilder": "Benötigt einen Baumeister.",
+    "status.build.cannotAfford": "Die Ressourcen für dieses Gebäude reichen nicht aus.",
     "status.housing.full": "Nicht genug Wohnraum.",
     "status.requires.research": "Wird über Forschung freigeschaltet.",
     "status.requires.broodChamber": "Benötigt die Brutkammer.",
