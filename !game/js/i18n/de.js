@@ -447,7 +447,7 @@ I18N.register("de", {
     "unit.scout.switchOff": "Automatik ausschalten",
     "structure.nursery.desc": "Erhöht das Larvenlimit\nSchaltet Brutexpertinnen frei",
     "structure.woodChamber.name": "Holzkammer",
-    "structure.woodChamber.desc": "Erhöht das Holzlimit\\nErmöglicht weitere Lagerausbauten",
+    "structure.woodChamber.desc": "Erhöht das Holzlimit\nErmöglicht weitere Lagerausbauten",
     "structure.woodChamberUpgrade.name": "Holzkammer-Ausbau",
     "structure.woodChamberUpgrade.desc": "Erhöht das Holzlager um 7.500 je Stufe. Jede Stufe muss erforscht werden.",
     "structure.housing.name": "Wohnkammer",
