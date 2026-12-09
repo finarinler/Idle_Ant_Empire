@@ -175,6 +175,12 @@
     // Ausbildungszeit abhängig von der Nummer des neu ausgebildeten Sammlers.
     Economy.getTrainingSeconds = function (id)
     {
+        if (["storage-keeper", "grand-nurse", "wood-warden"].includes(id))
+        {
+            const nextElite = Economy.getUnitNumber(id) + 1;
+            return BALANCE.eliteStorageTrainingSecondsByCount[Math.min(5, nextElite) - 1];
+        }
+
         if (id === "collector")
         {
             const nextCollector = Economy.getUnitNumber(id) + 1;
