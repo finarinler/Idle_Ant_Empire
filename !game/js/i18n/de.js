@@ -968,6 +968,7 @@ I18N.register("de", {
     "research.structureUpgrades.effect": "Alle Strukturupgrades",
     "research.structureUpgrades.action": "Strukturplanung erforschen",
     "research.structureUpgrades.status": "Die Forschungsfunktion ist noch nicht verfügbar.",
+    "research.structureUpgrades.completed": "Strukturplanung abgeschlossen. Die gesamte Kategorie „Strukturupgrades“ ist freigeschaltet.",
     "status.structureUpgrades.unlocked": "Strukturupgrades freigeschaltet!",
     "changelog.entry.structureUpgradeResearch": "Neue Forschung zur Freischaltung der gesamten Kategorie „Strukturupgrades“ vorbereitet."
 });
