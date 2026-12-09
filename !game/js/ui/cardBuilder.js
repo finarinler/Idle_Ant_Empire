@@ -637,8 +637,9 @@ const CardBuilder = (function ()
 
         // Unter Kartenbuttons bleiben ausschließlich echte Freischaltvoraussetzungen sichtbar.
         // Allgemeine Zustands-, Ressourcen-, Fortschritts- und Platzhalterhinweise werden ausgeblendet.
-        const hintKey = status.hint && typeof status.hint === "object" ? status.hint.key : null;
-        const isPrerequisiteHint = state === "locked" && !!status.hint
+        const hint = status.hint || status.reason;
+        const hintKey = hint && typeof hint === "object" ? hint.key : null;
+        const isPrerequisiteHint = state === "locked"
             || [
                 "status.build.needBuilder",
                 "status.requires.structure",
@@ -646,7 +647,10 @@ const CardBuilder = (function ()
                 "status.requires.constructionChamber",
                 "status.housing.full"
             ].includes(hintKey);
-        setText(nodes.hint, isPrerequisiteHint ? status.hint : "");
+        const visibleHint = isPrerequisiteHint
+            ? hint && (typeof hint !== "object" || hintKey) ? hint : { key: "status.requires.research" }
+            : "";
+        setText(nodes.hint, visibleHint);
         if (nodes.batchButtons)
         {
             let options = { ten: false, twentyFive: false, max: 0 };
