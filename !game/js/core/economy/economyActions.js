@@ -462,6 +462,17 @@
         return max === undefined || max === null ? Infinity : max;
     }
 
+    // Forschungsfreigabe für weitere Gebäude derselben Stufe/Art.
+    // Ohne implementierte Forschung bleibt mindestens das erste Gebäude freigeschaltet.
+    function getStructureUnlockedCount(def)
+    {
+        const max = getStructureMaxCount(def);
+        const unlocked = typeof def.unlockedCount === "function" ? def.unlockedCount() : def.unlockedCount;
+        return unlocked === undefined || unlocked === null
+            ? max
+            : Math.min(max, Math.max(0, Number(unlocked) || 0));
+    }
+
     function getOperation(def, kind)
     {
         return kind === "upgrade" ? def.upgrade : def.build;
@@ -579,9 +590,16 @@
                 return { state: "missing", hint: { key: "status.build.inProgress" }, reason: { key: "status.build.inProgress" } };
             }
 
-            if (Economy.getStructureNumber(structureId) >= maxCount)
+            const currentCount = Economy.getStructureNumber(structureId);
+            if (currentCount >= maxCount)
             {
                 return { state: "built" };
+            }
+
+            if (currentCount >= getStructureUnlockedCount(def))
+            {
+                const info = { key: "status.requires.research" };
+                return { state: "locked", hint: info, reason: info };
             }
         }
         else
@@ -651,7 +669,7 @@
         // Während dieses Gebäudes bereits gebaut wird, sind alle weiteren Batch-Buttons gesperrt.
         if (active > 0) { return { ten: false, twentyFive: false, max: 0 }; }
         const pending = active + queue.reduce((n, job) => n + (Number(job.count) || 0), 0);
-        const limit = Math.max(0, Math.min(1000, Math.floor(getStructureMaxCount(def) - current - pending)));
+        const limit = Math.max(0, Math.min(1000, Math.floor(getStructureUnlockedCount(def) - current - pending)));
         const stock = { ants: getTotalAnts(), food: GameState.resources.food, larvae: GameState.resources.larvae, queens: GameState.resources.queens, wood: GameState.resources.wood, researchPoints: GameState.resources.researchPoints };
         let affordable = 0;
         // Aktive und bereits vorgemerkte Bauaufträge bei dynamischen Folgekosten berücksichtigen.
@@ -709,7 +727,9 @@
         if (!queue || !queue.length) { delete queues[id]; return false; }
         if (["free", "builder"].some(slot => GameState.construction[slot] && GameState.construction[slot].structureId === id && GameState.construction[slot].kind === "build")) return false;
         const def = StructureRegistry.get(id);
-        if ((def.requirement && def.requirement()) || Economy.getStructureNumber(id) >= getStructureMaxCount(def)) return false;
+        if ((def.requirement && def.requirement())
+            || Economy.getStructureNumber(id) >= getStructureMaxCount(def)
+            || Economy.getStructureNumber(id) >= getStructureUnlockedCount(def)) return false;
         const job = queue[0], info = Economy.getProjectInfo(id, "build"), slot = info.requiresBuilder ? "builder" : "free";
         if (GameState.construction[slot] || (info.requiresBuilder && Economy.getUnitNumber("builder") < info.requiredBuilders) || !Economy._spend(info.cost)) return false;
         const duration = info.seconds * job.factor;
