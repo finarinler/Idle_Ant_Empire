@@ -1004,7 +1004,7 @@ I18N.register("tr", {
 /* ---------- Wood expedition ---------- */
 I18N.register("tr", {
     "expedition.woodTitle": "Odun Keşfi",
-    "expedition.woodText": "Orman izcisi beş dakika boyunca ormanı keşfeder ve odunla geri döner. Yalnızca elle başlatılır.",
+    "expedition.woodText": "Orman izcisi beş dakika boyunca ormanı keşfeder ve odunla geri döner.",
     "expedition.woodRequirement": "10 Oduncu Kulübesi başarısını ve bir Orman İzci gerektirir.",
     "expedition.woodStart": "Odun Keşfini Başlat (5 dk.)",
     "expedition.woodLocked": "Henüz açılmadı",
