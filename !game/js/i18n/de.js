@@ -460,7 +460,7 @@ I18N.register("de", {
     "structure.housingUpgrade.target": "Ziel: Stufe {level}",
     "structure.mushroomFarm.name": "Pilzfarm",
     "structure.woodcuttersHut.name": "Holzfällerhütte",
-    "structure.woodcuttersHut.desc": "Produziert Holz.\\nDie Produktion kann durch Forschung gesteigert werden.",
+    "structure.woodcuttersHut.desc": "Produziert Holz.\nDie Produktion kann durch Forschung gesteigert werden.",
     "card.stat.woodProduction": "Holzproduktion",
     "structure.mushroomFarm.desc": "Produziert Nahrung.\nSammler steigern die Gesamtproduktion.",
     "structure.construction.name": "Baukammer",
