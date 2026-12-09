@@ -141,7 +141,7 @@
                     const stock = flows.stock[id];
                     const net = flows.net[id];
 
-                    if (net.isPositive() && stock.lt(flows.capacity[id]))
+                    if (net.isPositive() && !flows.capacity[id].isInfinite() && stock.lt(flows.capacity[id]))
                     {
                         candidates.push({ t: flows.capacity[id].sub(stock).div(net).toNumber(), kind: "full", id });
                     }
