@@ -10,6 +10,12 @@ function attachEventListeners()
         DOM.expeditionBtn.onclick = handleExpeditionButtonClick;
     }
 
+    const woodExpeditionButton = document.getElementById("wood-expedition-btn");
+    if (woodExpeditionButton)
+    {
+        woodExpeditionButton.onclick = handleWoodExpeditionButtonClick;
+    }
+
     if (DOM.logResetBtn)
     {
         DOM.logResetBtn.onclick = clearLog;
