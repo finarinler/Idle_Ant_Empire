@@ -968,6 +968,7 @@ I18N.register("en", {
     "research.structureUpgrades.effect": "All structure upgrades",
     "research.structureUpgrades.action": "Research Structural Planning",
     "research.structureUpgrades.status": "The research function is not available yet.",
+    "research.structureUpgrades.completed": "Structural Planning completed. The entire Structure Upgrades category is unlocked.",
     "status.structureUpgrades.unlocked": "Structure upgrades unlocked!",
     "changelog.entry.structureUpgradeResearch": "Prepared new research to unlock the entire Structure Upgrades category."
 });
