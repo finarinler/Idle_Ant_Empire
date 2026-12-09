@@ -126,3 +126,15 @@
     visibility: visible;
     transform: translate(-50%, 0);
 }
+
+
+/* Eigenständige Holzexpedition */
+.wood-expedition-card .wood-expedition-hint {
+    margin: 10px 0 0;
+    color: var(--text-muted, #b9ad98);
+    font-size: .82rem;
+    line-height: 1.4;
+}
+.wood-expedition-card .btn-progress:disabled {
+    filter: grayscale(.45);
+}
