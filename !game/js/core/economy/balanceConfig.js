@@ -57,7 +57,7 @@ const BALANCE = {
         let food = 0;
 
         if (number === 1) {
-            food = structureId === "mushroom-farm" ? config.firstMushroomFarmFood : 0;
+            food = structureId === "mushroom-farm" || structureId === "woodcutters-hut" ? config.firstMushroomFarmFood : 0;
         } else if (number === 2) {
             food = config.secondFood;
         } else if (number === 3) {
