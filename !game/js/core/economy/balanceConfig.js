@@ -21,6 +21,23 @@ const BALANCE = {
         return quantity >= 26 ? 0.80 : quantity >= 25 ? 0.85 : quantity >= 10 ? 0.90 : 1;
     },
 
+    // Gemeinsame Ausbaukosten und Bauzeiten für alle drei Lagerkammern.
+    // Internes Level 1 entspricht der sichtbaren Stufe 0.
+    getCapacityUpgradeInfo(fromLevel, toLevel) {
+        const tiers = BALANCE.provisional.capacityUpgrade.upgrades;
+        const cost = { larvae: Big(0), ants: Big(0), food: Big(0), wood: Big(0), queens: Big(0) };
+        let seconds = 0;
+        for (let level = fromLevel; level < toLevel; level++) {
+            const tier = tiers[level - 1];
+            if (!tier) continue;
+            Object.keys(cost).forEach(resource => {
+                cost[resource] = cost[resource].add(tier.cost[resource] || 0);
+            });
+            seconds += tier.seconds;
+        }
+        return { cost, seconds };
+    },
+
     getBasicStructureBuildCost(structureId, count) {
         const config = BALANCE.provisional.basicStructureBuild;
         const number = Math.max(1, Math.floor(Number(count) || 1));
@@ -243,10 +260,20 @@ const BALANCE = {
         storageRoomBuildSeconds: 900,
         broodChamberBuildSeconds: 900,
 
-        // Gemeinsame Ausbaukurve für Vorratskammer und Brutkammer.
+        // Verbindliche gemeinsame Ausbaukosten für Vorrats-, Brut- und Holzkammer.
+        // Reihenfolge: sichtbare Stufen 0→1 bis 8→9.
         capacityUpgrade: {
-            upgradeFood: [10000, 25000, 50000, 75000, 100000, 250000, 500000, 750000, 1000000],
-            upgradeSeconds: [600, 900, 1800, 2700, 3600, 5400, 7200, 9000, 10800]
+            upgrades: [
+                { cost: { larvae: 250, ants: 100, food: 5000,  wood: 1500,  queens: 0 }, seconds: 600 },
+                { cost: { larvae: 300, ants: 150, food: 10000, wood: 3000,  queens: 0 }, seconds: 900 },
+                { cost: { larvae: 500, ants: 200, food: 15000, wood: 5000,  queens: 0 }, seconds: 1800 },
+                { cost: { larvae: 750, ants: 250, food: 20000, wood: 7500,  queens: 0 }, seconds: 2700 },
+                { cost: { larvae: 1000, ants: 300, food: 25000, wood: 10000, queens: 0 }, seconds: 3600 },
+                { cost: { larvae: 2000, ants: 350, food: 33000, wood: 15000, queens: 1 }, seconds: 5400 },
+                { cost: { larvae: 5000, ants: 400, food: 50000, wood: 20000, queens: 3 }, seconds: 7200 },
+                { cost: { larvae: 10000, ants: 450, food: 66000, wood: 25000, queens: 5 }, seconds: 9000 },
+                { cost: { larvae: 15000, ants: 500, food: 75000, wood: 50000, queens: 10 }, seconds: 10800 }
+            ]
         },
 
         builder: {
