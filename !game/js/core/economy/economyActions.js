@@ -10,7 +10,7 @@
 {
     "use strict";
 
-    const COST_KEYS = ["ants", "food", "larvae", "queens", "wood"];
+    const COST_KEYS = ["ants", "food", "larvae", "queens", "wood", "researchPoints"];
 
     /* ---------- Kosten ---------- */
 
@@ -27,7 +27,8 @@
             && resources.food.gte(amountOf(cost, "food"))
             && resources.larvae.gte(amountOf(cost, "larvae"))
             && resources.queens.gte(amountOf(cost, "queens"))
-            && resources.wood.gte(amountOf(cost, "wood"));
+            && resources.wood.gte(amountOf(cost, "wood"))
+            && resources.researchPoints.gte(amountOf(cost, "researchPoints"));
     };
 
     // Intern (nur Wirtschaft): Kosten abziehen. Gibt false zurück und ändert NICHTS, wenn nicht bezahlbar.
@@ -45,6 +46,7 @@
         resources.larvae = resources.larvae.sub(amountOf(cost, "larvae"));
         resources.queens = resources.queens.sub(amountOf(cost, "queens"));
         resources.wood = resources.wood.sub(amountOf(cost, "wood"));
+        resources.researchPoints = resources.researchPoints.sub(amountOf(cost, "researchPoints"));
 
         return true;
     };
@@ -94,7 +96,7 @@
     Economy.getActionPreview = function (kind, id, quantity = 1)
     {
         const amount = Math.max(1, Math.min(1000, Math.floor(Number(quantity) || 1)));
-        const costs = { ants: Big(0), food: Big(0), larvae: Big(0), queens: Big(0), wood: Big(0) };
+        const costs = { ants: Big(0), food: Big(0), larvae: Big(0), queens: Big(0), wood: Big(0), researchPoints: Big(0) };
         const before = Economy.computeFlows();
         let seconds = 0;
         let factor = BALANCE.getBatchFactor(amount);
@@ -282,7 +284,8 @@
             food: GameState.resources.food,
             larvae: GameState.resources.larvae,
             queens: GameState.resources.queens,
-            wood: GameState.resources.wood
+            wood: GameState.resources.wood,
+            researchPoints: GameState.resources.researchPoints
         };
         let affordable = 0;
         try
@@ -461,6 +464,12 @@
             requiredBuilders = Math.min(Economy.getUnitNumber("builder"), BALANCE.builder.maxBuilders);
         }
 
+        // Forschungsgebäude binden alle verfügbaren Baumeister (mindestens einen).
+        if (kind === "build" && ["research-school", "research-university", "research-laboratory"].includes(structureId))
+        {
+            requiredBuilders = Math.max(1, Math.min(Economy.getUnitNumber("builder"), BALANCE.builder.maxBuilders));
+        }
+
         // Ausbauprojekte reservieren die für ihre sichtbare Zielstufe festgelegte Baumeisterzahl.
         if (kind === "upgrade" && structureId === "housing-chamber")
         {
@@ -608,7 +617,7 @@
         if (active > 0) { return { ten: false, twentyFive: false, max: 0 }; }
         const pending = active + queue.reduce((n, job) => n + (Number(job.count) || 0), 0);
         const limit = Math.max(0, Math.min(1000, Math.floor(getStructureMaxCount(def) - current - pending)));
-        const stock = { ants: getTotalAnts(), food: GameState.resources.food, larvae: GameState.resources.larvae, queens: GameState.resources.queens, wood: GameState.resources.wood };
+        const stock = { ants: getTotalAnts(), food: GameState.resources.food, larvae: GameState.resources.larvae, queens: GameState.resources.queens, wood: GameState.resources.wood, researchPoints: GameState.resources.researchPoints };
         let affordable = 0;
         // Aktive und bereits vorgemerkte Bauaufträge bei dynamischen Folgekosten berücksichtigen.
         GameState[store.section][store.key] += pending;
