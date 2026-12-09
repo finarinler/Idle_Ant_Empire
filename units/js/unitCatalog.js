@@ -252,6 +252,23 @@
             status: statusOf("grand-nurse")
         },
         {
+            id: "wood-warden",
+            trainingProgressId: "training-wood-warden-progress",
+            icon: "🪵",
+            type: { key: "card.type.unitElite" },
+            name: { key: "unit.woodWarden.name" },
+            desc: { key: "unit.woodWarden.desc" },
+            count: countOf("wood-warden", BALANCE.carriedOver.woodWarden.maxCount),
+            stats: [
+                { label: { key: "card.stat.woodLimit" }, value: "×2", tone: "positive" },
+                survivalUpkeep("wood-warden", 0),
+                trainingStat("wood-warden")
+            ],
+            cost: () => ({ values: Economy.getRecruitCost("wood-warden") }),
+            action: trainAction(buyWoodWarden, "wood-warden"),
+            status: statusOf("wood-warden")
+        },
+        {
             id: "brood-expert",
             trainingProgressId: "training-brood-expert-progress",
             icon: "✿",
