@@ -432,6 +432,7 @@ I18N.register("fr", {
     "status.build.inProgress": "En construction … encore {time}",
     "status.build.slotBusy": "L'emplacement de construction est occupé.",
     "status.build.needBuilder": "Nécessite un bâtisseur.",
+    "status.build.cannotAfford": "Ressources insuffisantes pour construire ce bâtiment.",
     "status.housing.full": "Pas assez de logements.",
     "status.requires.research": "Débloqué par la recherche.",
     "status.requires.broodChamber": "Nécessite la chambre à couvain.",
