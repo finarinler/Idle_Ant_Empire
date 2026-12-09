@@ -54,6 +54,7 @@
                 label: t(`${base}.action`),
                 missingLabel: t("button.missingResources"),
                 keepLabel: true,
+                preview: { kind: "structure", id: structureId },
                 run: () => startStructureProject(structureId, "build"),
                 queueProgress: () => {
                     const project = Economy.getProject(structureId, "build");
