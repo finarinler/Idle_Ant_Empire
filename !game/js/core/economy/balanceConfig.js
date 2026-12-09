@@ -209,7 +209,7 @@ const BALANCE = {
 
     provisional: {
         // Eine Larve wird zu genau einer Ameise.
-        hatchCost: { larvae: 1 },
+        hatchCost: { larvae: 5 },
 
         housing: {
             baseCost: { food: 0 },
