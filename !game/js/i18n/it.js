@@ -432,6 +432,7 @@ I18N.register("it", {
     "status.build.inProgress": "In costruzione … ancora {time}",
     "status.build.slotBusy": "Lo slot di costruzione è occupato.",
     "status.build.needBuilder": "Richiede un costruttore.",
+    "status.build.cannotAfford": "Risorse insufficienti per costruire questa struttura.",
     "status.housing.full": "Alloggi insufficienti.",
     "status.requires.research": "Si sblocca con la ricerca.",
     "status.requires.broodChamber": "Richiede la camera della covata.",
