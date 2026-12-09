@@ -965,6 +965,7 @@ I18N.register("es", {
     "research.structureUpgrades.effect": "Todas las mejoras estructurales",
     "research.structureUpgrades.action": "Investigar planificación estructural",
     "research.structureUpgrades.status": "La función de investigación aún no está disponible.",
+    "research.structureUpgrades.completed": "Planificación estructural completada. Toda la categoría de mejoras estructurales está desbloqueada.",
     "status.structureUpgrades.unlocked": "¡Mejoras estructurales desbloqueadas!",
     "changelog.entry.structureUpgradeResearch": "Se ha preparado una nueva investigación para desbloquear toda la categoría de mejoras estructurales."
 });
