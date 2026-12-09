@@ -66,6 +66,9 @@ const BALANCE = {
         "scout": 600
     },
 
+    // Ausbildungszeit je Nummer für Vorrats-Hüterin, Groß-Amme und Holzwart.
+    eliteStorageTrainingSecondsByCount: [150, 300, 450, 600, 900],
+
     // Schlupfzeit pro Ameise je Anzahl Brutexpertinnen (Sekunden)
     hatchSecondsByExperts: { 1: 10, 2: 9, 3: 7, 4: 5, 5: 3 },
 
@@ -170,7 +173,7 @@ const BALANCE = {
             maxCount: 5
         },
         grandNurse: {
-            baseCost: { ants: 200, food: 7500, larvae: 2000, queens: 1 },
+            baseCost: { ants: 150, food: 7500, larvae: 2000, queens: 1 },
             multiplier: { ants: 2, food: 1.75, larvae: 1.5, queens: 2 },
             maxCount: 5
         },
@@ -181,7 +184,8 @@ const BALANCE = {
             maxCount: 5
         },
         storageRoom: { cost: { larvae: 50, ants: 75, queens: 0, food: 1000 }, totalFoodCapacity: 10000 },
-        broodChamber: { cost: { food: 1500, larvae: 75, ants: 100, queens: 0 }, totalLarvaeCapacity: 2500 }
+        broodChamber: { cost: { food: 1500, larvae: 75, ants: 100, queens: 0 }, totalLarvaeCapacity: 2500 },
+        woodChamber: { cost: { food: 2000, larvae: 100, ants: 125, queens: 0 } }
     },
 
     /* ---------- VORLÄUFIG (wartet auf Freigabe) ---------- */
