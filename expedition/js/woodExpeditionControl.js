@@ -44,7 +44,11 @@ function handleWoodExpeditionButtonClick()
 function updateWoodExpedition()
 {
     const expedition = GameState.woodExpedition;
-    if (!expedition.isActive) return;
+    if (!expedition.isActive)
+    {
+        updateWoodExpeditionButtonState();
+        return;
+    }
 
     const duration = CORE_CONFIG.WOOD_EXPEDITION_DURATION_MS;
     const elapsed = Math.max(0, Date.now() - expedition.startTime);
