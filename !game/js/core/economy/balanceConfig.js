@@ -157,6 +157,8 @@ const BALANCE = {
 
     mushroomFarm: { foodPerSecond: 1, researchPerLevel: 0.5, maxResearchLevel: 8 },
 
+    woodcuttersHut: { woodPerSecond: 0.1 },
+
     scout: { foodPerSecond: 0.3, inactiveFoodPerSecond: 0.1 },
 
     broodExpert: {
@@ -297,7 +299,7 @@ const BALANCE = {
         },
 
         // Welche Projekte einen Baumeister benötigen (nur Wohnkammer-Upgrades sind vorgegeben)
-        requiresBuilder: { housingBuild: false, housingUpgrade: true, mushroomFarm: false,
+        requiresBuilder: { housingBuild: false, housingUpgrade: true, mushroomFarm: false, woodcuttersHut: false,
                            storageRoom: true, broodChamber: true, constructionChamber: false },
 
         // Forschungs-Freischaltung der 2.-5. Vorratshüterin / Groß-Amme ist noch nicht
