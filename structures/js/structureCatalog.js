@@ -17,7 +17,7 @@
         value: () =>
         {
             const total = Economy.computeFlows().structureProduced[structureId][resource].roundTo(1);
-            const abbreviation = resource === "food" ? "F" : "L";
+            const abbreviation = resource === "food" ? "F" : resource === "wood" ? "W" : "L";
             return `${total.isPositive() ? "+" : ""}${formatRate(total)} [[${abbreviation}]]/s`;
         },
         tone: "positive"
@@ -124,6 +124,22 @@
             cost: buildCost("mushroom-farm", ["food", "wood"]),
             action: buildAction("mushroom-farm"),
             status: () => projectStatus("mushroom-farm", "build")
+        },
+        {
+            id: "woodcutters-hut",
+            icon: "♧",
+            type: { key: "card.type.structureBasic" },
+            name: { key: "structure.woodcuttersHut.name" },
+            desc: { key: "structure.woodcuttersHut.desc" },
+            count: { value: () => GameState.structures.woodcuttersHutCount },
+            stats: [
+                { label: { key: "card.stat.woodProduction" }, value: () => `+${formatDecimal(BALANCE.woodcuttersHut.woodPerSecond, 1)} [[W]]/s`, tone: "positive" },
+                totalProductionStat("woodcutters-hut", "wood"),
+                buildTimeStat("woodcutters-hut", "build")
+            ],
+            cost: buildCost("woodcutters-hut", ["food", "wood"]),
+            action: buildAction("woodcutters-hut"),
+            status: () => projectStatus("woodcutters-hut", "build")
         },
         {
             id: "royal-chamber",
