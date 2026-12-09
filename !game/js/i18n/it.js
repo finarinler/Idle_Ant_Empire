@@ -965,6 +965,7 @@ I18N.register("it", {
     "research.structureUpgrades.effect": "Tutti i potenziamenti delle strutture",
     "research.structureUpgrades.action": "Ricerca pianificazione strutturale",
     "research.structureUpgrades.status": "La funzione di ricerca non è ancora disponibile.",
+    "research.structureUpgrades.completed": "Pianificazione strutturale completata. L’intera categoria dei potenziamenti delle strutture è sbloccata.",
     "status.structureUpgrades.unlocked": "Potenziamenti delle strutture sbloccati!",
     "changelog.entry.structureUpgradeResearch": "Preparata una nuova ricerca per sbloccare l’intera categoria dei potenziamenti delle strutture."
 });
