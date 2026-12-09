@@ -998,3 +998,25 @@ I18N.register("it", {
     "achievement.woodcuttersHutTen.reward": "Ricompensa: esploratore forestale sbloccato.",
     "achievements.series.woodcuttersHuts": "Capanne del taglialegna"
 });
+
+
+/* ---------- Wood expedition ---------- */
+I18N.register("it", {
+    "expedition.woodTitle": "Spedizione del legno",
+    "expedition.woodText": "L’esploratore forestale esplora il bosco per cinque minuti e torna con del legno. Solo avvio manuale.",
+    "expedition.woodRequirement": "Richiede l’obiettivo delle 10 capanne del taglialegna e un esploratore forestale.",
+    "expedition.woodStart": "Avvia spedizione del legno (5 min)",
+    "expedition.woodLocked": "Non ancora sbloccata",
+    "expedition.woodNeedAchievement": "Richiede l’obiettivo per la costruzione di 10 capanne del taglialegna.",
+    "expedition.woodNeedRanger": "Richiede un esploratore forestale.",
+    "expedition.woodUnlockedHint": "L’esploratore rimane nella colonia e consuma cibo e larve anche durante la spedizione.",
+    "status.woodExpedition.running": "L’esploratore è in spedizione",
+    "status.woodExpedition.started": "L’esploratore forestale è partito per una spedizione del legno di cinque minuti.",
+    "status.woodExpedition.needAchievement": "La spedizione del legno si sblocca dopo l’obiettivo delle 10 capanne del taglialegna.",
+    "status.woodExpedition.needRanger": "Serve un esploratore forestale per avviare una spedizione del legno.",
+    "status.woodExpedition.success": "Spedizione del legno riuscita! Ricevi {amount} legno.{finds}",
+    "status.woodExpedition.verySuccess": "Spedizione del legno molto riuscita! Ricevi {amount} legno.{finds}",
+    "status.woodExpedition.misfortune": "Sfortuna durante la spedizione! Sei riuscito a salvare solo {amount} legno. Nessun ritrovamento aggiuntivo.",
+    "status.woodExpedition.hiddenWood": "Trovata una riserva nascosta: altri {amount} legno!",
+    "status.woodExpedition.rareMushroom": "Trovato un fungo raro! {count} funghi in totale: +{bonus}% alla produzione di cibo delle fattorie di funghi."
+});
