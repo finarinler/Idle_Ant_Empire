@@ -469,6 +469,7 @@ I18N.register("es", {
     "card.stat.housing": "Alojamiento",
     "card.stat.collectorFarmAchievementBonus": "Bonus de producción de la granja de hongos",
     "card.stat.mushroomFarmTotalBonus": "Bonus total de las granjas de hongos",
+    "card.stat.woodcuttersHutTotalBonus": "Bonus total de las cabañas de leñadores",
     "card.stat.hatchTime": "Tiempo de eclosión",
     "card.stat.hatchCost": "Coste de eclosión",
     "card.stat.buildSpeed": "Tiempo por constructor",
