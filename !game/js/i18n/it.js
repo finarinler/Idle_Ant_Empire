@@ -986,7 +986,7 @@ I18N.register("it", {
 /* ---------- Waldläufer und Holzfäller-Erfolge ---------- */
 I18N.register("it", {
     "unit.woodRanger.name": "Esploratore forestale",
-    "unit.woodRanger.desc": "Necessario per le future spedizioni di legname, che dovranno essere avviate manualmente.",
+    "unit.woodRanger.desc": "Unità élite unica, necessaria per avviare manualmente le spedizioni del legno.",
     "status.woodRanger.trained": "L’esploratore forestale è in addestramento.",
     "achievement.woodcuttersHutOne.title": "Il primo taglialegna",
     "achievement.woodcuttersHutOne.locked": "Costruisci la tua prima capanna del taglialegna.",
