@@ -460,7 +460,7 @@
         {
             requiredBuilders = BALANCE.builder.housingUpgradeRequirements[Math.max(0, (targetLevel || GameState.structures.housingLevel + 1) - 2)] || 1;
         }
-        else if (kind === "upgrade" && (structureId === "storage-room" || structureId === "brood-chamber"))
+        else if (kind === "upgrade" && (structureId === "storage-room" || structureId === "brood-chamber" || structureId === "wood-chamber"))
         {
             requiredBuilders = BALANCE.builder.capacityUpgradeRequirements[Math.max(0, (targetLevel || GameState.structures[operation.levelKey] + 1) - 2)] || 1;
         }
