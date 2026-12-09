@@ -170,6 +170,8 @@ I18N.register("es", {
     "unit.storageGuardian.desc": "Duplica el almacén de comida.",
     "unit.grandNurse.name": "Gran nodriza",
     "unit.grandNurse.desc": "Duplica el almacén de larvas.",
+    "unit.woodWarden.name": "Guardián de la madera",
+    "unit.woodWarden.desc": "Duplica el almacén de madera.",
     "unit.broodExpert.name": "Experta en cría",
     "unit.broodExpert.on": "Activa",
     "unit.broodExpert.off": "Inactiva",
@@ -225,11 +227,12 @@ I18N.register("es", {
     "status.scout.cannotAfford": "No tienes recursos suficientes para la exploradora.",
     "status.scout.trained": "¡Exploradora entrenada!",
     "status.scout.unlocked": "¡Exploradora desbloqueada!",
-    "status.elite.requirements": "Primero necesitas una despensa y una sala de cría.",
+    "status.elite.requirements": "Primero necesitas una despensa, una sala de cría y una cámara de madera.",
     "status.elite.maxReached": "Ya has entrenado el número máximo de esta unidad de élite.",
     "status.elite.cannotAfford": "No tienes recursos suficientes para esta unidad de élite.",
     "status.broodExpert.trained": "¡Experta en cría entrenada!",
     "status.grandNurse.trained": "¡Gran nodriza entrenada! La capacidad de tu almacén de larvas aumenta.",
+    "status.woodWarden.trained": "¡Guardián de la madera entrenado! Aumenta la capacidad de almacenamiento de madera.",
     "status.storageGuardian.trained": "¡Guardiana de la despensa entrenada! La capacidad de tu almacén de comida aumenta.",
     "status.storage.built": "¡Despensa construida!",
     "status.storage.effect": "¡La capacidad máxima de comida ha aumentado notablemente!",
@@ -968,4 +971,10 @@ I18N.register("es", {
     "research.structureUpgrades.completed": "Planificación estructural completada. Toda la categoría de mejoras estructurales está desbloqueada.",
     "status.structureUpgrades.unlocked": "¡Mejoras estructurales desbloqueadas!",
     "changelog.entry.structureUpgradeResearch": "Se ha preparado una nueva investigación para desbloquear toda la categoría de mejoras estructurales."
+});
+
+
+/* ---------- alpha-v0.00.007f ---------- */
+I18N.register("es", {
+    "changelog.entry.woodWarden": "Se añadió el guardián de la madera. Las tres unidades de almacenamiento requieren ahora las tres cámaras."
 });
