@@ -1016,7 +1016,7 @@ I18N.register("de", {
     "expedition.woodNeedRanger": "Benötigt: einen Waldläufer.",
     "expedition.woodUnlockedHint": "Der Waldläufer bleibt dauerhaft in deiner Kolonie und verbraucht auch während der Expedition Nahrung und Larven.",
     "status.woodExpedition.running": "Waldläufer unterwegs",
-    "status.woodExpedition.started": "Der Waldläufer ist zu seiner fünfminütigen Holzexpedition aufgebrochen.",
+    "status.woodExpedition.started": "Der Waldläufer ist auf Holzexpedition.",
     "status.woodExpedition.needAchievement": "Die Holzexpedition wird erst nach dem Erfolg für 10 Holzfällerhütten freigeschaltet.",
     "status.woodExpedition.needRanger": "Für eine Holzexpedition benötigst du einen Waldläufer.",
     "status.woodExpedition.success": "Holzexpedition erfolgreich! Du erhältst {amount} Holz.{finds}",
