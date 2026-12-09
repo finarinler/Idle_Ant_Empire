@@ -984,3 +984,20 @@ I18N.register("de", {
 I18N.register("de", {
     "changelog.entry.woodWarden": "Holzwart hinzugefügt. Vorratshüterin, Groß-Amme und Holzwart benötigen jetzt alle drei Lagerkammern."
 });
+
+
+/* ---------- Waldläufer und Holzfäller-Erfolge ---------- */
+I18N.register("de", {
+    "unit.woodRanger.name": "Waldläufer",
+    "unit.woodRanger.desc": "Wird für später verfügbare, manuell gestartete Holzexpeditionen benötigt.",
+    "status.woodRanger.trained": "Der Waldläufer wird ausgebildet.",
+    "achievement.woodcuttersHutOne.title": "Der erste Holzfäller",
+    "achievement.woodcuttersHutOne.locked": "Baue deine erste Holzfällerhütte.",
+    "achievement.woodcuttersHutOne.unlocked": "Die erste Holzfällerhütte wurde errichtet.",
+    "achievement.woodcuttersHutOne.reward": "Ein erster Schritt in die Holzproduktion.",
+    "achievement.woodcuttersHutTen.title": "Holzfäller-Siedlung",
+    "achievement.woodcuttersHutTen.locked": "Baue 10 Holzfällerhütten.",
+    "achievement.woodcuttersHutTen.unlocked": "10 Holzfällerhütten wurden errichtet.",
+    "achievement.woodcuttersHutTen.reward": "Belohnung: Waldläufer freigeschaltet.",
+    "achievements.series.woodcuttersHuts": "Holzfällerhütten"
+});
