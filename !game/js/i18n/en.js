@@ -447,7 +447,7 @@ I18N.register("en", {
     "unit.scout.switchOff": "Switch automation off",
     "structure.nursery.desc": "Raises the larvae limit\nUnlocks brood experts",
     "structure.woodChamber.name": "Wood Chamber",
-    "structure.woodChamber.desc": "Raises the wood limit\\nEnables further storage upgrades",
+    "structure.woodChamber.desc": "Raises the wood limit\nEnables further storage upgrades",
     "structure.woodChamberUpgrade.name": "Wood Chamber Upgrade",
     "structure.woodChamberUpgrade.desc": "Increases wood storage by 7,500 per level. Each level must be researched.",
     "structure.housing.name": "Housing Chamber",
