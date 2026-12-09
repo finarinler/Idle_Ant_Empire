@@ -448,7 +448,7 @@ I18N.register("es", {
     "unit.scout.switchOff": "Desactivar automatización",
     "structure.nursery.desc": "Aumenta el límite de larvas\nDesbloquea expertas de cría",
     "structure.woodChamber.name": "Cámara de madera",
-    "structure.woodChamber.desc": "Aumenta el límite de madera\\nPermite más mejoras de almacenamiento",
+    "structure.woodChamber.desc": "Aumenta el límite de madera\nPermite más mejoras de almacenamiento",
     "structure.woodChamberUpgrade.name": "Mejora de la cámara de madera",
     "structure.woodChamberUpgrade.desc": "Aumenta el almacenamiento de madera en 7.500 por nivel. Cada nivel debe investigarse.",
     "structure.housing.name": "Cámara de alojamiento",
