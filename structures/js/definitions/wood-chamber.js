@@ -3,7 +3,7 @@
     Stufe 1 setzt die Holzkapazität auf 7.500 W.
     Neun weitere Ausbaustufen erhöhen das Lager jeweils um 7.500 W.
     Freischaltung der Ausbaustufen erfolgt wie bei Vorrats- und Brutkammer über Forschung.
-    Kosten und Bauzeiten sind vorläufige Platzhalter und werden später abgestimmt.
+    Baukosten und Bauzeit entsprechen der festgelegten Balance für die Holzkammer.
 ========================= */
 
 const WOOD_CHAMBER_BASE_CAPACITY = 7500;
@@ -33,7 +33,7 @@ StructureRegistry.register({
 
     build: {
         requiresBuilder: true,
-        getInfo: () => ({ cost: {}, seconds: 1 })
+        getInfo: () => ({ cost: BALANCE.carriedOver.woodChamber.cost, seconds: BALANCE.provisional.storageRoomBuildSeconds })
     },
 
     upgrade: {
