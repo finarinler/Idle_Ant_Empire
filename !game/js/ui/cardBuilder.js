@@ -175,7 +175,10 @@ const CardBuilder = (function ()
             quantity = requested === "max"
                 ? Math.max(1, Number(options.max) || 0)
                 : Math.max(1, Number(requested) || 1);
-            preview = Economy.getActionPreview(entry.action.preview.kind, entry.action.preview.id, quantity);
+            const targetLevel = typeof entry.action.preview.targetLevel === "function"
+                ? entry.action.preview.targetLevel()
+                : entry.action.preview.targetLevel;
+            preview = Economy.getActionPreview(entry.action.preview.kind, entry.action.preview.id, quantity, targetLevel);
             if (!preview || !preview.quantity) { throw new Error("Keine Vorschau-Menge berechnet."); }
         }
         catch (error)
@@ -221,11 +224,11 @@ const CardBuilder = (function ()
             const consumed = preview.consumed[resource];
             if (produced && produced.isPositive())
             {
-                productionLines.push({ text: `${I18N.t("tooltip.preview.production." + resource)}: +${formatRate(produced)} ${resourceNames[resource]}/s`, tone: "production" });
+                productionLines.push({ text: `${I18N.t("tooltip.preview.production." + resource)}: +${formatRate(produced)}`, tone: "production", abbreviation: resourceNames[resource], suffix: "/s" });
             }
             if (consumed && consumed.isPositive())
             {
-                consumptionLines.push({ text: `${I18N.t("tooltip.preview.consumption." + resource)}: −${formatRate(consumed)} ${resourceNames[resource]}/s`, tone: "consumption" });
+                consumptionLines.push({ text: `${I18N.t("tooltip.preview.consumption." + resource)}: −${formatRate(consumed)}`, tone: "consumption", abbreviation: resourceNames[resource], suffix: "/s" });
             }
             const capacity = preview.capacity[resource];
             if (capacity && capacity.isPositive())
@@ -629,7 +632,13 @@ const CardBuilder = (function ()
         // Unter Kartenbuttons bleiben ausschließlich echte Freischaltvoraussetzungen sichtbar.
         // Allgemeine Zustands-, Ressourcen-, Fortschritts- und Platzhalterhinweise werden ausgeblendet.
         const hintKey = status.hint && typeof status.hint === "object" ? status.hint.key : null;
-        const isPrerequisiteHint = ["status.requires.research", "status.build.needBuilder"].includes(hintKey);
+        const isPrerequisiteHint = [
+                "status.requires.research",
+                "status.build.needBuilder",
+                "status.requires.structure",
+                "status.requires.broodChamber",
+                "status.requires.constructionChamber"
+            ].includes(hintKey);
         setText(nodes.hint, isPrerequisiteHint ? status.hint : "");
         if (nodes.batchButtons)
         {
