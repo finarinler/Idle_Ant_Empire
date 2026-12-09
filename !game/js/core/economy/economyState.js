@@ -62,8 +62,12 @@ const Economy = {
 
             if (targetId !== "mushroom-farm" || resource !== "food") { return 0; }
 
-            // Beide Erfolgsketten wirken additiv; innerhalb jeder Kette zählt nur die höchste Stufe.
-            return this.getCollectorAchievementBonus() + this.getMushroomFarmAchievementBonus();
+            // Seltene Pilze aus Holzexpeditionen verbessern ausschließlich die F-Produktion der Pilzfarmen:
+            // 1 Pilz = +0,01 % (0,0001 als Faktor), dauerhaft und additiv.
+            const rareMushroomBonus = Math.max(0, Number(GameState.woodExpedition?.rareMushroomsFound) || 0) * 0.0001;
+
+            // Beide Erfolgsketten und der Expeditionsbonus wirken additiv.
+            return this.getCollectorAchievementBonus() + this.getMushroomFarmAchievementBonus() + rareMushroomBonus;
         },
         getCapacityBonus(resource) { return { absolute: 0, percent: 0 }; }
     }
