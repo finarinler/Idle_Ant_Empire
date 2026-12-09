@@ -274,8 +274,8 @@ I18N.register("de", {
 
 
     "achievement.buildColony.title": "Bau der Kolonie",
-    "achievement.buildColony.locked": "Vorratskammer und Brutkammer errichtet",
-    "achievement.buildColony.unlocked": "Vorratskammer und Brutkammer errichtet",
+    "achievement.buildColony.locked": "Vorratskammer, Brutkammer und Holzkammer errichtet",
+    "achievement.buildColony.unlocked": "Vorratskammer, Brutkammer und Holzkammer errichtet",
     "achievement.buildColony.reward": "Belohnung: Spezialeinheiten freigeschaltet",
 
     "achievement.mushroomFarmTen.title": "Pilzfarm-Pionier",
@@ -304,10 +304,10 @@ I18N.register("de", {
     "achievement.mushroomFarmTwoFifty.reward": "Belohnung: +25 % Pilzfarm-Produktion",
 
     "achievement.knowledgeIsPower.title": "Wissen ist Macht",
-    "achievement.knowledgeIsPower.locked": "Eine Vorrats-Hüterin und eine Groß-Amme ausbilden",
-    "achievement.knowledgeIsPower.unlocked": "Eine Vorrats-Hüterin und eine Groß-Amme ausgebildet",
+    "achievement.knowledgeIsPower.locked": "Eine Vorrats-Hüterin, eine Groß-Amme und einen Holzwart ausbilden",
+    "achievement.knowledgeIsPower.unlocked": "Eine Vorrats-Hüterin, eine Groß-Amme und einen Holzwart ausgebildet",
     "achievement.knowledgeIsPower.reward": "Belohnung: Forschung freigeschaltet",
-    "achievement.knowledgeIsPower.progress": "{guardians}/1 Hüterin · {nurses}/1 Amme",
+    "achievement.knowledgeIsPower.progress": "{guardians}/1 Hüterin · {nurses}/1 Amme · {woodWardens}/1 Holzwart",
 
     "achievement.foundTenAnts.title": "Ameisenretter",
     "achievement.foundTenAnts.locked": "{goal} verirrte Ameisen auf Expeditionen finden",
