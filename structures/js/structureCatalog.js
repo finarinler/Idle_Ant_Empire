@@ -117,7 +117,7 @@
             count: { value: () => GameState.structures.mushroomFarmCount },
             stats: [
                 { label: { key: "card.stat.foodProduction" }, value: () => `+${formatDecimal(BALANCE.mushroomFarm.foodPerSecond, 0)} [[F]]/s`, tone: "positive" },
-                { label: { key: "card.stat.mushroomFarmTotalBonus" }, value: () => `+${formatDecimal(Economy.modifiers.getProductionBonus("mushroom-farm", "food") * 100, 1)} %`, tone: "positive" },
+                { label: { key: "card.stat.mushroomFarmTotalBonus" }, value: () => `+${formatDecimal(Economy.modifiers.getProductionBonus("mushroom-farm", "food") * 100, 2)} %`, tone: "positive" },
                 totalProductionStat("mushroom-farm", "food"),
                 buildTimeStat("mushroom-farm", "build")
             ],
