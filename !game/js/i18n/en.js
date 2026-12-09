@@ -460,7 +460,7 @@ I18N.register("en", {
     "structure.housingUpgrade.target": "Target: level {level}",
     "structure.mushroomFarm.name": "Mushroom Farm",
     "structure.woodcuttersHut.name": "Lumberjack's Hut",
-    "structure.woodcuttersHut.desc": "Produces wood.\\nResearch can increase its production.",
+    "structure.woodcuttersHut.desc": "Produces wood.\nResearch can increase its production.",
     "card.stat.woodProduction": "Wood production",
     "structure.mushroomFarm.desc": "Produces food.\nCollectors boost total output.",
     "structure.construction.name": "Construction Chamber",
