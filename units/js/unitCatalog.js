@@ -260,7 +260,7 @@
         {
             id: "wood-warden",
             trainingProgressId: "training-wood-warden-progress",
-            icon: "🪵",
+            icon: "♜",
             type: { key: "card.type.unitElite" },
             name: { key: "unit.woodWarden.name" },
             desc: { key: "unit.woodWarden.desc" },
