@@ -40,6 +40,9 @@ const GameState = {
         woodChamberLevel: 1,
         mushroomFarmCount: 0,
         woodcuttersHutCount: 0,
+        researchSchoolCount: 0,
+        researchUniversityCount: 0,
+        researchLaboratoryCount: 0,
         constructionLevel: 0
     },
 
@@ -100,7 +103,9 @@ const GameState = {
         // Schaltet die gesamte Kategorie „Strukturupgrades“ frei.
         structureUpgradesUnlocked: false,
         // Höchste freigeschaltete Baukammer; Forschung erhöht diesen Wert später stufenweise.
-        constructionChamberLevel: 1
+        constructionChamberLevel: 1,
+        universityUnlocked: false,
+        laboratoryUnlocked: false
     },
 
     achievements: {
