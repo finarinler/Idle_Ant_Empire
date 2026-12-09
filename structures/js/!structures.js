@@ -8,6 +8,7 @@ const STRUCTURE_MODULES = [
     "structures/js/definitions/mushroom-farm.js",
     "structures/js/definitions/storage-room.js",
     "structures/js/definitions/brood-chamber.js",
+    "structures/js/definitions/wood-chamber.js",
     "structures/js/definitions/construction-chamber.js",
     "structures/js/definitions/queen-chamber.js",
     "structures/js/structureActions.js",
