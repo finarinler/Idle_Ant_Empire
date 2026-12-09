@@ -986,7 +986,7 @@ I18N.register("es", {
 /* ---------- Waldläufer und Holzfäller-Erfolge ---------- */
 I18N.register("es", {
     "unit.woodRanger.name": "Explorador forestal",
-    "unit.woodRanger.desc": "Necesario para futuras expediciones de madera, que deberán iniciarse manualmente.",
+    "unit.woodRanger.desc": "Unidad de élite única, necesaria para iniciar expediciones de madera manualmente.",
     "status.woodRanger.trained": "El explorador forestal está en formación.",
     "achievement.woodcuttersHutOne.title": "El primer leñador",
     "achievement.woodcuttersHutOne.locked": "Construye tu primera cabaña de leñadores.",
