@@ -74,6 +74,11 @@ function buyScout()
     return recruitUnit("scout");
 }
 
+function buyWoodRanger()
+{
+    return recruitUnit("wood-ranger");
+}
+
 /* ---------- Späher: Automatik ON/OFF ---------- */
 
 function toggleScoutAutomation()
