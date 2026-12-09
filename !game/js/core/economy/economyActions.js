@@ -474,7 +474,7 @@
         let requiresBuilder = requiredBuilders > 0;
 
         // Wohnkammern und Pilzfarmen verwenden dieselbe Baumeisterstaffel.
-        if (kind === "build" && (structureId === "housing-chamber" || structureId === "mushroom-farm"))
+        if (kind === "build" && (structureId === "housing-chamber" || structureId === "mushroom-farm" || structureId === "woodcutters-hut"))
         {
             const nextNumber = Economy.getStructureNumber(structureId) + 1;
             requiredBuilders = Math.max(requiredBuilders, BALANCE.getBasicStructureRequiredBuilders(nextNumber));
