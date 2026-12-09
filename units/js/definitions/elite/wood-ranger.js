@@ -6,6 +6,7 @@
 ========================= */
 
 UnitRegistry.register({
+    deathImmune: true,
     id: "wood-ranger",
     nameKey: "unit.woodRanger.name",
     store: { kind: "number", section: "eliteUnits", key: "woodRangerCount" },
