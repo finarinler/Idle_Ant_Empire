@@ -38,6 +38,49 @@ const BALANCE = {
         return { cost, seconds };
     },
 
+    getResearchBuildingBuildInfo(id, count) {
+        const configs = BALANCE.researchBuildings;
+        const config = configs[id];
+        const number = Math.max(1, Math.floor(Number(count) || 1));
+        const steps = number - 1;
+        const factor125 = Big(1.25).pow(steps);
+        let cost;
+
+        if (id === "school") {
+            cost = {
+                larvae: Big(10).mul(factor125),
+                ants: Big(10).mul(factor125),
+                queens: Big(number),
+                food: Big(250).mul(Big(1.20).pow(steps)),
+                wood: Big(300).mul(Big(1.15).pow(steps))
+            };
+        } else if (id === "university") {
+            cost = {
+                researchPoints: Big(5 + 10 * steps),
+                larvae: Big(20).mul(factor125),
+                ants: Big(20).mul(factor125),
+                queens: Big(2 * number),
+                food: Big(500).mul(Big(1.20).pow(steps)),
+                wood: Big(600).mul(Big(1.15).pow(steps))
+            };
+        } else if (id === "laboratory") {
+            cost = {
+                researchPoints: Big(50).mul(Big(2).pow(steps)),
+                larvae: Big(100).mul(factor125),
+                ants: Big(100).mul(factor125),
+                queens: Big(25 + 10 * steps),
+                food: Big(7500).mul(factor125),
+                wood: Big(10000).mul(factor125)
+            };
+        } else {
+            throw new Error("Unbekanntes Forschungsgebäude: " + id);
+        }
+
+        // Die vereinbarte Bauzeit für Gebäude Nr. 1 enthält bereits einen Baumeister.
+        const firstBuilderSeconds = config.firstBuildSeconds + steps * config.additionalSecondsPerBuilding;
+        return { cost, seconds: firstBuilderSeconds / (1 - BALANCE.builder.reductionPerBuilder) };
+    },
+
     getConstructionChamberBuildCost(count) {
         const config = BALANCE.provisional.constructionChamber;
         const number = Math.max(1, Math.min(BALANCE.builder.maxBuilders, Math.floor(Number(count) || 1)));
@@ -226,6 +269,12 @@ const BALANCE = {
         storageRoom: { cost: { larvae: 50, ants: 75, queens: 0, food: 1000, wood: 200 }, totalFoodCapacity: 10000 },
         broodChamber: { cost: { food: 1500, larvae: 75, ants: 100, queens: 0, wood: 200 }, totalLarvaeCapacity: 2500 },
         woodChamber: { cost: { food: 2000, larvae: 100, ants: 125, wood: 200, queens: 0 } }
+    },
+
+    researchBuildings: {
+        school: { maxCount: 20, slotsPerBuilding: 10, researchPointsPerSecond: 0, firstBuildSeconds: 600, additionalSecondsPerBuilding: 300 },
+        university: { maxCount: 10, slotsPerBuilding: 15, researchPointsPerSecond: 0.1, firstBuildSeconds: 1800, additionalSecondsPerBuilding: 600 },
+        laboratory: { maxCount: 5, slotsPerBuilding: 20, researchPointsPerSecond: 0.3, firstBuildSeconds: 3600, additionalSecondsPerBuilding: 900 }
     },
 
     /* ---------- VORLÄUFIG (wartet auf Freigabe) ---------- */
