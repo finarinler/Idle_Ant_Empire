@@ -43,7 +43,7 @@ UnitRegistry.register({
             const ants = getCurrentQueenAntCost();
             return {
                 ants,
-                larvae: queens === 0 ? 0 : ants + 5,
+                larvae: queens === 0 ? 0 : ants.add(5),
                 food: getCurrentQueenFoodCost()
             };
         },
