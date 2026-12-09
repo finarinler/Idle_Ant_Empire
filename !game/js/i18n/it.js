@@ -1013,7 +1013,7 @@ I18N.register("it", {
     "expedition.woodNeedRanger": "Richiede un esploratore forestale.",
     "expedition.woodUnlockedHint": "L’esploratore rimane nella colonia e consuma cibo e larve anche durante la spedizione.",
     "status.woodExpedition.running": "L’esploratore è in spedizione",
-    "status.woodExpedition.started": "L’esploratore forestale è partito per una spedizione del legno di cinque minuti.",
+    "status.woodExpedition.started": "L’esploratore forestale è in spedizione per il legno.",
     "status.woodExpedition.needAchievement": "La spedizione del legno si sblocca dopo l’obiettivo delle 10 capanne del taglialegna.",
     "status.woodExpedition.needRanger": "Serve un esploratore forestale per avviare una spedizione del legno.",
     "status.woodExpedition.success": "Spedizione del legno riuscita! Ricevi {amount} legno.{finds}",
