@@ -626,7 +626,11 @@ const CardBuilder = (function ()
             }
         }
 
-        setText(nodes.hint, status.hint || "");
+        // Unter Kartenbuttons bleiben ausschließlich echte Freischaltvoraussetzungen sichtbar.
+        // Allgemeine Zustands-, Ressourcen-, Fortschritts- und Platzhalterhinweise werden ausgeblendet.
+        const hintKey = status.hint && typeof status.hint === "object" ? status.hint.key : null;
+        const isPrerequisiteHint = ["status.requires.research", "status.build.needBuilder"].includes(hintKey);
+        setText(nodes.hint, isPrerequisiteHint ? status.hint : "");
         if (nodes.batchButtons)
         {
             let options = { ten: false, twentyFive: false, max: 0 };
