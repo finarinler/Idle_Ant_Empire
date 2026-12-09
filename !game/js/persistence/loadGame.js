@@ -227,7 +227,21 @@ function sanitizeLoadedState()
 
     Object.keys(state.eliteUnits).forEach(key => { state.eliteUnits[key] = Math.floor(state.eliteUnits[key]); });
     state.eliteUnits.scoutCount = Math.min(state.eliteUnits.scoutCount, BALANCE.carriedOver.scout.maxCount);
-    state.eliteUnits.woodRangerCount = Math.min(state.eliteUnits.woodRangerCount, BALANCE.carriedOver.scout.maxCount);
+    state.eliteUnits.woodRangerCount = Math.min(state.eliteUnits.woodRangerCount, BALANCE.woodRanger.maxCount);
+
+    const woodExpedition = state.woodExpedition;
+    woodExpedition.rareMushroomsFound = Math.max(0, integerOr(woodExpedition.rareMushroomsFound, 0));
+    woodExpedition.progress = Math.max(0, Math.min(Number(woodExpedition.progress) || 0, 100));
+    woodExpedition.isActive = woodExpedition.isActive === true;
+    if (!woodExpedition.isActive)
+    {
+        woodExpedition.progress = 0;
+        woodExpedition.startTime = 0;
+    }
+    else if (!Number.isFinite(woodExpedition.startTime) || woodExpedition.startTime <= 0)
+    {
+        woodExpedition.startTime = Date.now() - (woodExpedition.progress / 100) * CORE_CONFIG.WOOD_EXPEDITION_DURATION_MS;
+    }
 
     const expedition = state.expedition;
 
@@ -364,6 +378,7 @@ function loadGame()
         mergeSavedSection(GameState.achievements, parsed.achievements);
         mergeSavedSection(GameState.research, parsed.research);
         mergeSavedSection(GameState.expedition, parsed.expedition);
+        mergeSavedSection(GameState.woodExpedition, parsed.woodExpedition);
         mergeSavedSection(GameState.time, parsed.time);
         loadSavedEconomy(parsed.economy);
         loadSavedConstruction(parsed.construction);
