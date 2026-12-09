@@ -1001,3 +1001,25 @@ I18N.register("de", {
     "achievement.woodcuttersHutTen.reward": "Belohnung: Waldläufer freigeschaltet.",
     "achievements.series.woodcuttersHuts": "Holzfällerhütten"
 });
+
+
+/* ---------- Wood expedition ---------- */
+I18N.register("de", {
+    "expedition.woodTitle": "Holzexpedition",
+    "expedition.woodText": "Der Waldläufer erkundet fünf Minuten lang den Wald und bringt Holz zurück. Nur manuell startbar.",
+    "expedition.woodRequirement": "Benötigt den Erfolg für 10 Holzfällerhütten und einen Waldläufer.",
+    "expedition.woodStart": "Holzexpedition starten (5 Min.)",
+    "expedition.woodLocked": "Noch nicht freigeschaltet",
+    "expedition.woodNeedAchievement": "Benötigt: Erfolg für 10 Holzfällerhütten.",
+    "expedition.woodNeedRanger": "Benötigt: einen Waldläufer.",
+    "expedition.woodUnlockedHint": "Der Waldläufer bleibt dauerhaft in deiner Kolonie und verbraucht auch während der Expedition Nahrung und Larven.",
+    "status.woodExpedition.running": "Waldläufer unterwegs",
+    "status.woodExpedition.started": "Der Waldläufer ist zu seiner fünfminütigen Holzexpedition aufgebrochen.",
+    "status.woodExpedition.needAchievement": "Die Holzexpedition wird erst nach dem Erfolg für 10 Holzfällerhütten freigeschaltet.",
+    "status.woodExpedition.needRanger": "Für eine Holzexpedition benötigst du einen Waldläufer.",
+    "status.woodExpedition.success": "Holzexpedition erfolgreich! Du erhältst {amount} Holz.{finds}",
+    "status.woodExpedition.verySuccess": "Holzexpedition sehr erfolgreich! Du erhältst {amount} Holz.{finds}",
+    "status.woodExpedition.misfortune": "Unglück auf der Holzexpedition! Du konntest nur {amount} Holz retten. Es gab keine Zufallsfunde.",
+    "status.woodExpedition.hiddenWood": "Versteckter Holzvorrat entdeckt: zusätzlich {amount} Holz!",
+    "status.woodExpedition.rareMushroom": "Seltener Pilz gefunden! Insgesamt {count} Pilze: +{bonus} % auf die F-Produktion der Pilzfarmen."
+});
