@@ -15,6 +15,7 @@ const ACHIEVEMENT_SERIES = [
  {id:"queens",category:"units",titleKey:"achievements.series.queens",icon:"👑",ids:["smallColony","queenColonyTwentyFive","queenColonyHundred","queenCourt250","queenEmpire500"]},
  {id:"collectors",category:"units",titleKey:"achievements.series.collectors",icon:"🍄",ids:["collector10","collector25","collector50","collector100","collector250","collectorHarvest500","collectorHarvest1000"]},
  {id:"farms",category:"build",titleKey:"achievements.series.farms",icon:"🍄",ids:["mushroomFarmTen","mushroomFarmTwentyFive","mushroomFarmFifty","mushroomFarmHundred","mushroomFarmTwoFifty","mushroomFarmSettlement500","mushroomFarmMetropolis1000"]},
+ {id:"woodcuttersHuts",category:"build",titleKey:"achievements.series.woodcuttersHuts",icon:"🌲",ids:["woodcuttersHutOne","woodcuttersHutTen"]},
  {id:"completedExpeditions",category:"expedition",titleKey:"achievements.series.completedExpeditions",icon:"🧭",ids:["expeditionVeteran","speedExpeditions","expeditionCommander","expeditionColony2500","expeditionWorld5000"]},
  {id:"verySuccessfulExpeditions",category:"expedition",titleKey:"achievements.series.verySuccessfulExpeditions",icon:"⭐",ids:["criticalMastery","criticalFortune500","criticalFortune1000"]},
  {id:"expeditionAchievements",category:"expedition",titleKey:"achievements.series.expeditionAchievements",icon:"🏆",ids:["foundTenAnts","colonyRescuer25"]},
