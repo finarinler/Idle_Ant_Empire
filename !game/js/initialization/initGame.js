@@ -82,6 +82,7 @@ function initGame()
 
     // Gespeicherten Spielstand laden
     loadGame();
+    if (typeof updateStructureUpgradeCategoryVisibility === "function") updateStructureUpgradeCategoryVisibility();
 
     // Offline-Produktion und abgeschlossene Ausbildungen nachholen
     const offlineResult = applyOfflineProgress();
