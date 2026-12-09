@@ -142,7 +142,10 @@
             stats: [
                 { label: { key: "card.stat.foodProduction" }, value: () => rate("+", BALANCE.collector.foodPerSecond, 0, "F"), tone: "positive" },
                 totalProductionStat("collector", "food"),
-                { label: { key: "card.stat.collectorFarmAchievementBonus" }, value: () => `+${formatDecimal(Economy.modifiers.getCollectorAchievementBonus() * 100, 1)} %`, tone: "positive" },
+                {
+                    label: { key: "card.stat.upkeep" },
+                    value: () => rate("−", UnitRegistry.get("collector").consumption[0].rate, 1, "L")
+                },
                 housingStat("collector"),
                 trainingStat("collector")
             ],
