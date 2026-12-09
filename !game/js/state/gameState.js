@@ -47,6 +47,7 @@ const GameState = {
         storageGuardianCount: 0,
         grandNurseCount: 0,
         woodWardenCount: 0,
+        woodRangerCount: 0,
         broodExpertCount: 0,
         scoutCount: 0,
         builderCount: 0
@@ -127,6 +128,8 @@ const GameState = {
         mushroomFarmFifty: false,
         mushroomFarmHundred: false,
         mushroomFarmTwoFifty: false,
+        woodcuttersHutOne: false,
+        woodcuttersHutTen: false,
         knowledgeIsPower: false,
         foundTenAnts: false,
         expeditionVeteran: false,
