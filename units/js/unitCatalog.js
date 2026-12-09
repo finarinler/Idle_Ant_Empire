@@ -154,7 +154,7 @@
                 housingStat("queen"),
                 trainingStat("queen")
             ],
-            cost: () => ({ values: Economy.getRecruitCost("queen"), order: ["ants", "food"] }),
+            cost: () => ({ values: Economy.getRecruitCost("queen"), order: ["larvae", "ants", "food"] }),
             action: trainAction(buyQueen, "queen"),
             status: statusOf("queen")
         },
