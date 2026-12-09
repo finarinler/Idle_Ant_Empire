@@ -7,6 +7,7 @@
 ========================= */
 
 UnitRegistry.register({
+    deathImmune: true,
     id: "brood-expert",
     nameKey: "unit.broodExpert.name",
     store: { kind: "number", section: "eliteUnits", key: "broodExpertCount" },
