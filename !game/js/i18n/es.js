@@ -432,6 +432,7 @@ I18N.register("es", {
     "status.build.inProgress": "En construcción … quedan {time}",
     "status.build.slotBusy": "El espacio de construcción está ocupado.",
     "status.build.needBuilder": "Requiere un constructor.",
+    "status.build.cannotAfford": "No hay recursos suficientes para construir esta estructura.",
     "status.housing.full": "No hay suficiente alojamiento.",
     "status.requires.research": "Se desbloquea con investigación.",
     "status.requires.broodChamber": "Requiere la cámara de cría.",
