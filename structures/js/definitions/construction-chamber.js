@@ -8,8 +8,10 @@ StructureRegistry.register({
     id: "construction-chamber",
     nameKey: "structure.construction.name",
     store: { section: "structures", key: "constructionLevel" },
-    // Stufe 1 ist sofort verfügbar; weitere Stufen werden später über Forschung freigeschaltet.
-    maxCount: () => Math.min(BALANCE.builder.maxBuilders, Math.max(1, Number(GameState.research.constructionChamberLevel) || 1)),
+    // Das technische Maximum bleibt konstant; die Forschungsfreigabe wird separat geprüft,
+    // damit gesperrte weitere Baukammern als Forschungsvoraussetzung angezeigt werden.
+    maxCount: BALANCE.builder.maxBuilders,
+    unlockedCount: () => Math.min(BALANCE.builder.maxBuilders, Math.max(1, Number(GameState.research.constructionChamberLevel) || 1)),
 
     build: {
         requiresBuilder: BALANCE.provisional.requiresBuilder.constructionChamber,
