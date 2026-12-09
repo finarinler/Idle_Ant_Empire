@@ -431,6 +431,7 @@ I18N.register("en", {
     "status.build.inProgress": "Under construction … {time} left",
     "status.build.slotBusy": "The build slot is occupied.",
     "status.build.needBuilder": "Requires a builder.",
+    "status.build.cannotAfford": "There are not enough resources to build this structure.",
     "status.housing.full": "Not enough housing.",
     "status.requires.research": "Unlocked through research.",
     "status.requires.broodChamber": "Requires the brood chamber.",
