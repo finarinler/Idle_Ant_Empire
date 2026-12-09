@@ -115,6 +115,7 @@ function saveGame()
             achievements: GameState.achievements,
             research: GameState.research,
             expedition: GameState.expedition,
+            woodExpedition: GameState.woodExpedition,
             economy: serializeEconomy(),
             construction: GameState.construction
         };
