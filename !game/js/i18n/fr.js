@@ -274,8 +274,8 @@ I18N.register("fr", {
 
 
     "achievement.buildColony.title": "Construction de la colonie",
-    "achievement.buildColony.locked": "Garde-manger et nurserie construits",
-    "achievement.buildColony.unlocked": "Garde-manger et nurserie construits",
+    "achievement.buildColony.locked": "Garde-manger, nurserie et chambre à bois construits",
+    "achievement.buildColony.unlocked": "Garde-manger, nurserie et chambre à bois construits",
     "achievement.buildColony.reward": "Récompense\u00a0: unités spéciales débloquées",
 
     "achievement.mushroomFarmTen.title": "Pionnier des champignonnières",
@@ -304,10 +304,10 @@ I18N.register("fr", {
     "achievement.mushroomFarmTwoFifty.reward": "Bonus total : +25 % de production",
 
     "achievement.knowledgeIsPower.title": "Le savoir, c’est le pouvoir",
-    "achievement.knowledgeIsPower.locked": "Entraîner une gardienne des réserves et une grande nourrice",
-    "achievement.knowledgeIsPower.unlocked": "Une gardienne des réserves et une grande nourrice entraînées",
+    "achievement.knowledgeIsPower.locked": "Entraîner une gardienne des réserves, une grande nourrice et un gardien du bois",
+    "achievement.knowledgeIsPower.unlocked": "Une gardienne des réserves, une grande nourrice et un gardien du bois entraînés",
     "achievement.knowledgeIsPower.reward": "Récompense\u00a0: recherche débloquée",
-    "achievement.knowledgeIsPower.progress": "{guardians}/1 gardienne · {nurses}/1 nourrice",
+    "achievement.knowledgeIsPower.progress": "{guardians}/1 gardienne · {nurses}/1 nourrice · {woodWardens}/1 gardien du bois",
 
     "achievement.foundTenAnts.title": "Sauveur de fourmis",
     "achievement.foundTenAnts.locked": "Trouver {goal} fourmis égarées lors des expéditions",
