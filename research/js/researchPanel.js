@@ -14,7 +14,7 @@
     function building(id, icon, tier, key, structureId)
     {
         const base = `research.science.${key}`;
-        const config = BALANCE.researchBuildings[id];
+        const config = BALANCE.researchBuildings[id === "lab" ? "laboratory" : id];
         const projectInfo = () => Economy.getProjectInfo(structureId, "build");
         const projectStatus = () =>
         {
