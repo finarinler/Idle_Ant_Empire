@@ -170,6 +170,8 @@ I18N.register("tr", {
     "unit.storageGuardian.desc": "Yiyecek deposunu ikiye katlar.",
     "unit.grandNurse.name": "Baş Dadı",
     "unit.grandNurse.desc": "Larva deposunu ikiye katlar.",
+    "unit.woodWarden.name": "Odun Bekçisi",
+    "unit.woodWarden.desc": "Odun deposunu ikiye katlar.",
     "unit.broodExpert.name": "Kuluçka Uzmanı",
     "unit.broodExpert.on": "Açık",
     "unit.broodExpert.off": "Kapalı",
@@ -225,11 +227,12 @@ I18N.register("tr", {
     "status.scout.cannotAfford": "Kaşif için kaynaklar yetmiyor.",
     "status.scout.trained": "Kaşif eğitildi!",
     "status.scout.unlocked": "Kaşif açıldı!",
-    "status.elite.requirements": "Önce bir Erzak Odası ve bir Kuluçka Odası gerekiyor.",
+    "status.elite.requirements": "Önce bir erzak odası, kuluçka odası ve odun odası gerekiyor.",
     "status.elite.maxReached": "Bu elit birimden izin verilen en yüksek sayıda zaten eğittin.",
     "status.elite.cannotAfford": "Bu elit birim için kaynaklar yetmiyor.",
     "status.broodExpert.trained": "Kuluçka Uzmanı eğitildi!",
     "status.grandNurse.trained": "Baş Dadı eğitildi! Larva depo kapasiten artıyor.",
+    "status.woodWarden.trained": "Odun Bekçisi eğitildi! Odun depolama kapasiten artar.",
     "status.storageGuardian.trained": "Depo Bekçisi eğitildi! Yiyecek depo kapasiten artıyor.",
     "status.storage.built": "Erzak Odası inşa edildi!",
     "status.storage.effect": "Azami yiyecek kapasitesi belirgin şekilde arttı!",
@@ -968,4 +971,10 @@ I18N.register("tr", {
     "research.structureUpgrades.completed": "Yapı planlaması tamamlandı. Yapı Yükseltmeleri kategorisinin tamamı açıldı.",
     "status.structureUpgrades.unlocked": "Yapı yükseltmeleri açıldı!",
     "changelog.entry.structureUpgradeResearch": "Yapı Yükseltmeleri kategorisinin tamamını açacak yeni araştırma hazırlandı."
+});
+
+
+/* ---------- alpha-v0.00.007f ---------- */
+I18N.register("tr", {
+    "changelog.entry.woodWarden": "Odun Bekçisi eklendi. Üç depo birimi artık üç odanın da inşa edilmesini gerektiriyor."
 });
