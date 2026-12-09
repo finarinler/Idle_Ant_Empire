@@ -12,7 +12,10 @@ UnitRegistry.register({
     housing: 5,
     maxCount: BALANCE.carriedOver.scout.maxCount,
 
-    consumption: [{ resource: "food", rate: BALANCE.upkeep["wood-ranger"], kind: "survival" }],
+    consumption: [
+        { resource: "food", rate: BALANCE.upkeep["wood-ranger"], kind: "survival" },
+        { resource: "larvae", rate: BALANCE.woodRangerLarvaeUpkeepPerSecond, kind: "survival" }
+    ],
     production: [],
     refund: { food: BALANCE.refunds["wood-ranger"] },
 
