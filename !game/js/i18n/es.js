@@ -954,3 +954,17 @@ I18N.register("es", {
     "research.startTooltip": "¡Próximamente!",
     "research.startAriaLabel": "Iniciar investigación – ¡Próximamente!"
 });
+
+
+/* ---------- Shared structure-upgrade category research ---------- */
+I18N.register("es", {
+    "research.structureUpgrades.type": "Investigación · Colonia",
+    "research.structureUpgrades.name": "Planificación estructural",
+    "research.structureUpgrades.desc": "Desbloquea toda la categoría de mejoras estructurales. Cada nivel de mejora seguirá requiriendo su propia investigación.",
+    "research.structureUpgrades.effectLabel": "Desbloquea",
+    "research.structureUpgrades.effect": "Todas las mejoras estructurales",
+    "research.structureUpgrades.action": "Investigar planificación estructural",
+    "research.structureUpgrades.status": "La función de investigación aún no está disponible.",
+    "status.structureUpgrades.unlocked": "¡Mejoras estructurales desbloqueadas!",
+    "changelog.entry.structureUpgradeResearch": "Se ha preparado una nueva investigación para desbloquear toda la categoría de mejoras estructurales."
+});
