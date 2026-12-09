@@ -965,6 +965,7 @@ I18N.register("tr", {
     "research.structureUpgrades.effect": "Tüm yapı yükseltmeleri",
     "research.structureUpgrades.action": "Yapı planlamasını araştır",
     "research.structureUpgrades.status": "Araştırma işlevi henüz kullanılamıyor.",
+    "research.structureUpgrades.completed": "Yapı planlaması tamamlandı. Yapı Yükseltmeleri kategorisinin tamamı açıldı.",
     "status.structureUpgrades.unlocked": "Yapı yükseltmeleri açıldı!",
     "changelog.entry.structureUpgradeResearch": "Yapı Yükseltmeleri kategorisinin tamamını açacak yeni araştırma hazırlandı."
 });
