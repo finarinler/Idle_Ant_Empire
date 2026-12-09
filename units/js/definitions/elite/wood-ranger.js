@@ -10,7 +10,7 @@ UnitRegistry.register({
     nameKey: "unit.woodRanger.name",
     store: { kind: "number", section: "eliteUnits", key: "woodRangerCount" },
     housing: 5,
-    maxCount: BALANCE.carriedOver.scout.maxCount,
+    maxCount: BALANCE.woodRanger.maxCount,
 
     consumption: [
         { resource: "food", rate: BALANCE.upkeep["wood-ranger"], kind: "survival" },
