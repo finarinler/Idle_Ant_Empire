@@ -72,7 +72,10 @@ function startExpedition()
     // Ein manueller Klick startet sofort und verwirft einen eventuell alten Rest-Timer.
     GameState.expedition.scoutRestUntil = 0;
 
-    return beginExpedition("manual");
+    GameState.expedition.progress = 0;
+    const started = beginExpedition("manual");
+    if (started) saveGame();
+    return started;
 }
 
 // Automatischer Start durch die Kundschafterin (jeder Tick, siehe scout.js)
