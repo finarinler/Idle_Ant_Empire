@@ -1023,3 +1023,14 @@ I18N.register("tr", {
     "status.woodExpedition.hiddenWood": "Gizli odun deposu bulundu: fazladan {amount} odun!",
     "status.woodExpedition.rareMushroom": "Nadir mantar bulundu! Toplam {count} mantar: mantar çiftliklerinin yiyecek üretimine +%{bonus}."
 });
+
+
+/* ---------- Dynamic prerequisite labels and research-point tooltip ---------- */
+I18N.register("tr", {
+    "status.build.needBuilder": "{count} inşaatçı gerekli!",
+    "status.requires.research": "Araştırma gerekli!",
+    "status.requires.broodChamber": "Kuluçka odası gerekli!",
+    "status.requires.constructionChamber": "İnşaat odası gerekli!",
+    "status.requires.structure": "{structure} gerekli!",
+    "tooltip.preview.production.researchPoints": "Araştırma puanları"
+});
