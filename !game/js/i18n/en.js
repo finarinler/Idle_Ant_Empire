@@ -274,8 +274,8 @@ I18N.register("en", {
 
 
     "achievement.buildColony.title": "Building the Colony",
-    "achievement.buildColony.locked": "Storage Chamber and Nursery built",
-    "achievement.buildColony.unlocked": "Storage Chamber and Nursery built",
+    "achievement.buildColony.locked": "Storage Chamber, Nursery and Wood Chamber built",
+    "achievement.buildColony.unlocked": "Storage Chamber, Nursery and Wood Chamber built",
     "achievement.buildColony.reward": "Reward: Special units unlocked",
 
     "achievement.mushroomFarmTen.title": "Mushroom Farm Pioneer",
@@ -304,10 +304,10 @@ I18N.register("en", {
     "achievement.mushroomFarmTwoFifty.reward": "Total bonus: +25% mushroom farm production",
 
     "achievement.knowledgeIsPower.title": "Knowledge Is Power",
-    "achievement.knowledgeIsPower.locked": "Train a Storage Guardian and a Grand Nurse",
-    "achievement.knowledgeIsPower.unlocked": "Trained a Storage Guardian and a Grand Nurse",
+    "achievement.knowledgeIsPower.locked": "Train a Storage Guardian, a Grand Nurse and a Wood Warden",
+    "achievement.knowledgeIsPower.unlocked": "A Storage Guardian, a Grand Nurse and a Wood Warden trained",
     "achievement.knowledgeIsPower.reward": "Reward: Research unlocked",
-    "achievement.knowledgeIsPower.progress": "{guardians}/1 Guardian · {nurses}/1 Nurse",
+    "achievement.knowledgeIsPower.progress": "{guardians}/1 Guardian · {nurses}/1 Nurse · {woodWardens}/1 Wood Warden",
 
     "achievement.foundTenAnts.title": "Ant Rescuer",
     "achievement.foundTenAnts.locked": "Find {goal} stray ants on expeditions",
