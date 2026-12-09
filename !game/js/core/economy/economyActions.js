@@ -93,7 +93,7 @@
 
     /* ---------- Vorschau für Bau- und Ausbildungsaktionen ---------- */
 
-    Economy.getActionPreview = function (kind, id, quantity = 1)
+    Economy.getActionPreview = function (kind, id, quantity = 1, targetLevel)
     {
         const amount = Math.max(1, Math.min(1000, Math.floor(Number(quantity) || 1)));
         const costs = { ants: Big(0), food: Big(0), larvae: Big(0), queens: Big(0), wood: Big(0), researchPoints: Big(0) };
@@ -110,7 +110,7 @@
                 for (; completed < amount; completed++)
                 {
                     const cost = Economy.getRecruitCost(id);
-                    COST_KEYS.forEach(key => { costs[key] = costs[key].add(amountOf(cost, key)); });
+                    Object.keys(costs).forEach(key => { costs[key] = costs[key].add(amountOf(cost, key)); });
                     seconds += Economy.getTrainingSeconds(id) * factor;
                     Economy._addUnits(id, 1);
                 }
@@ -121,6 +121,27 @@
                 if (completed) { Economy._removeUnits(id, completed); }
             }
         }
+        else if (kind === "upgrade")
+        {
+            const def = StructureRegistry.get(id);
+            if (!def || !def.upgrade) { throw new Error("Unbekanntes Struktur-Upgrade: " + id); }
+            const levelKey = def.upgrade.levelKey;
+            const originalLevel = GameState.structures[levelKey];
+            const target = Math.max(Number(originalLevel) + 1, Math.floor(Number(targetLevel) || Number(originalLevel) + 1));
+            const info = Economy.getProjectInfo(id, "upgrade", target);
+            Object.keys(costs).forEach(key => { costs[key] = costs[key].add(amountOf(info.cost, key)); });
+            seconds = info.seconds;
+            completed = 1;
+            try
+            {
+                GameState.structures[levelKey] = Math.min(def.upgrade.maxLevel || target, target);
+                after = Economy.computeFlows();
+            }
+            finally
+            {
+                GameState.structures[levelKey] = originalLevel;
+            }
+        }
         else
         {
             const def = StructureRegistry.get(id), store = def.store;
@@ -129,7 +150,7 @@
                 for (; completed < amount; completed++)
                 {
                     const info = Economy.getProjectInfo(id, "build");
-                    COST_KEYS.forEach(key => { costs[key] = costs[key].add(amountOf(info.cost, key)); });
+                    Object.keys(costs).forEach(key => { costs[key] = costs[key].add(amountOf(info.cost, key)); });
                     seconds += info.seconds * factor;
                     GameState[store.section][store.key]++;
                 }
@@ -545,7 +566,7 @@
 
         if (kind === "upgrade" && Economy.getStructureNumber(structureId) <= 0)
         {
-            const info = { key: "status.structureUpgrade.requiresBuilding" };
+            const info = { key: "status.requires.structure", params: { structure: I18N.t(def.nameKey) } };
             return { state: "locked", hint: info, reason: info };
         }
 
@@ -565,7 +586,6 @@
         }
         else
         {
-            if (structureId === "housing-chamber" && kind === "upgrade" && !GameState.achievements.knowledgeIsPower) { const info = { key: "status.requires.research" }; return { state: "locked", hint: info, reason: info }; }
             const level = GameState.structures[operation.levelKey];
 
             if (level >= operation.maxLevel) { return { state: "max", hint: { key: "status.elite.maxReached" } }; }
@@ -600,7 +620,7 @@
 
         if (info.requiresBuilder && Economy.getUnitNumber("builder") < info.requiredBuilders)
         {
-            const message = { key: "status.build.needBuilder" };
+            const message = { key: "status.build.needBuilder", params: { count: info.requiredBuilders } };
             return { state: "missing", hint: message, reason: message };
         }
 
