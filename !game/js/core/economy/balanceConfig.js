@@ -174,6 +174,12 @@ const BALANCE = {
             multiplier: { ants: 2, food: 1.75, larvae: 1.5, queens: 2 },
             maxCount: 5
         },
+        // Vorläufige Platzhalterwerte; Balance wird später festgelegt.
+        woodWarden: {
+            baseCost: { ants: 150, food: 7500, larvae: 2000, queens: 1 },
+            multiplier: { ants: 2, food: 1.75, larvae: 1.5, queens: 2 },
+            maxCount: 5
+        },
         storageRoom: { cost: { larvae: 50, ants: 75, queens: 0, food: 1000 }, totalFoodCapacity: 10000 },
         broodChamber: { cost: { food: 1500, larvae: 75, ants: 100, queens: 0 }, totalLarvaeCapacity: 2500 }
     },
