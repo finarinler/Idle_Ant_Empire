@@ -193,7 +193,7 @@
                 { label: { key: "card.stat.buildTimeNow" }, value: () => `−${formatDecimal((1 - Economy.getBuildTimeFactor()) * 100, 0)} %`, tone: "positive" },
                 {
                     label: { key: "card.stat.upkeep" },
-                    value: () => `−${formatDecimal(5, 0)} [[F]]/s · −${formatDecimal(1, 0)} [[L]]/s`
+                    value: () => `−${formatDecimal(5, 0)} [[F]]/s + −${formatDecimal(1, 0)} [[L]]/s`
                 },
                 housingStat("builder"),
                 trainingStat("builder")
