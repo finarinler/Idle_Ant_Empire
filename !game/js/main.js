@@ -48,6 +48,13 @@ function renderLoadingStatus() {
 
 function updateLoadingStatus(message) {
     currentLoadingMessage = message;
+
+    // Verhindert, dass I18N.applyStatic() während initGame den dynamischen Status überschreibt.
+    const status = document.getElementById("loading-status");
+    if (status) {
+        status.removeAttribute("data-i18n");
+    }
+
     renderLoadingStatus();
 }
 
