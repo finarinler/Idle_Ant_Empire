@@ -6,22 +6,22 @@
 const APP_MODULES = [
     // Big-Number-System: muss vor GameState und allen Berechnungen geladen sein.
     // Die Übersetzungen !game/js/i18n/*.js werden direkt in game.html eingebunden.
-    { script: "!game/js/bignum/bigNumber.js" },
-    { script: "!game/js/core/!core.js", loader: "loadCoreModules" },
-    { script: "!game/js/state/gameState.js" },
-    { script: "!game/js/utils/!utils.js", loader: "loadUtilModules" },
-    { script: "!game/js/ui/!ui.js", loader: "loadUIModules" },
-    { script: "!game/js/persistence/!persistence.js", loader: "loadPersistenceModules" },
-    { script: "achievements/js/!achievements.js", loader: "loadAchievementModules" },
-    { script: "expedition/js/!expeditions.js", loader: "loadExpeditionModules" },
-    { script: "units/js/!units.js", loader: "loadUnitModules" },
-    { script: "structures/js/!structures.js", loader: "loadStructureModules" },
-    { script: "!game/js/initialization/!initialization.js", loader: "loadInitializationModules" },
-    { script: "statistics/js/statistics.js" },
+    { script: "!game/js/bignum/bigNumber.js", statusKey: "loading.stage.bigNumber" },
+    { script: "!game/js/core/!core.js", loader: "loadCoreModules", statusKey: "loading.stage.core" },
+    { script: "!game/js/state/gameState.js", statusKey: "loading.stage.state" },
+    { script: "!game/js/utils/!utils.js", loader: "loadUtilModules", statusKey: "loading.stage.utils" },
+    { script: "!game/js/ui/!ui.js", loader: "loadUIModules", statusKey: "loading.stage.ui" },
+    { script: "!game/js/persistence/!persistence.js", loader: "loadPersistenceModules", statusKey: "loading.stage.persistence" },
+    { script: "achievements/js/!achievements.js", loader: "loadAchievementModules", statusKey: "loading.stage.achievements" },
+    { script: "expedition/js/!expeditions.js", loader: "loadExpeditionModules", statusKey: "loading.stage.expeditions" },
+    { script: "units/js/!units.js", loader: "loadUnitModules", statusKey: "loading.stage.units" },
+    { script: "structures/js/!structures.js", loader: "loadStructureModules", statusKey: "loading.stage.structures" },
+    { script: "!game/js/initialization/!initialization.js", loader: "loadInitializationModules", statusKey: "loading.stage.initializationModules" },
+    { script: "statistics/js/statistics.js", statusKey: "loading.stage.statistics" },
 
     // Freischaltung der Forschungsnavigation und zentraler Spielbereiche.
-    { script: "research/js/researchPanel.js" },
-    { script: "!game/js/gameNavigation.js" }
+    { script: "research/js/researchPanel.js", statusKey: "loading.stage.research" },
+    { script: "!game/js/gameNavigation.js", statusKey: "loading.stage.navigation" }
 ];
 
 
@@ -34,12 +34,21 @@ const APP_MODULES = [
     Loading Status
 ========================= */
 
-function updateLoadingStatus(message) {
-    const status = document.getElementById("loading-status");
+let currentLoadingMessage = "";
+let currentLoadingProgress = 0;
+let completedLoadingSteps = 0;
+let totalLoadingSteps = APP_MODULES.length + 1;
 
+function renderLoadingStatus() {
+    const status = document.getElementById("loading-status");
     if (status) {
-        status.textContent = message;
+        status.textContent = `${currentLoadingMessage} · ${Math.round(currentLoadingProgress)}%`;
     }
+}
+
+function updateLoadingStatus(message) {
+    currentLoadingMessage = message;
+    renderLoadingStatus();
 }
 
 
@@ -48,12 +57,24 @@ function updateLoadingStatus(message) {
 ========================= */
 
 function updateLoadingProgress(percent) {
-    const bar = document.querySelector(".loading-bar-fill");
+    currentLoadingProgress = Math.max(0, Math.min(100, percent));
 
+    const bar = document.querySelector(".loading-bar-fill");
     if (bar) {
-        const progress = Math.max(0, Math.min(100, percent));
-        bar.style.width = `${progress}%`;
+        bar.style.width = `${currentLoadingProgress}%`;
     }
+
+    const progressBar = document.querySelector(".loading-bar");
+    if (progressBar) {
+        progressBar.setAttribute("aria-valuenow", String(Math.round(currentLoadingProgress)));
+    }
+
+    renderLoadingStatus();
+}
+
+function completeLoadingStep() {
+    completedLoadingSteps = Math.min(completedLoadingSteps + 1, totalLoadingSteps);
+    updateLoadingProgress((completedLoadingSteps / totalLoadingSteps) * 100);
 }
 
 
@@ -85,7 +106,7 @@ function hideLoadingScreen() {
 function showFatalError(error) {
     console.error(error);
 
-    updateLoadingStatus(I18N.t("loading.failedStatus"));
+    updateLoadingStatus(`${I18N.t("loading.failedStatus")} (${currentLoadingMessage || I18N.t("loading.unknownError")})`);
 
     const title = document.querySelector(".loading-title");
 
@@ -100,11 +121,7 @@ function showFatalError(error) {
             error.message || I18N.t("loading.unknownError");
     }
 
-    const bar = document.querySelector(".loading-bar");
-
-    if (bar) {
-        bar.style.display = "none";
-    }
+    // Den erreichten Fortschritt sichtbar lassen, damit der Fehlerabschnitt erkennbar bleibt.
 }
 
 
@@ -153,25 +170,24 @@ async function loadModules() {
         if (!window.GameSections || typeof window.GameSections.loadAll !== "function") {
             throw new Error("Der HTML-Ansichtsloader wurde nicht geladen.");
         }
-        await window.GameSections.loadAll();
+
+        // Jeder vollständig geladene HTML-Bereich zählt als abgeschlossener Ladeschritt.
+        await window.GameSections.loadAll((current, total) => {
+            if (current === 1) {
+                totalLoadingSteps = total + APP_MODULES.length + 1;
+            }
+            updateLoadingStatus(I18N.t("loading.sections", { current, total }));
+            completeLoadingStep();
+        });
 
         // Die Musik-Bedienelemente liegen im Optionen-Bereich und existieren erst jetzt im DOM.
-        if (typeof MusicController !== "undefined" && MusicController.initControls)
-        {
+        if (typeof MusicController !== "undefined" && MusicController.initControls) {
             MusicController.initControls();
         }
 
-        updateLoadingProgress(0);
-
         for (let i = 0; i < APP_MODULES.length; i++) {
             const entry = APP_MODULES[i];
-
-            updateLoadingStatus(
-                I18N.t("loading.modules", {
-                    current: i + 1,
-                    total: APP_MODULES.length
-                })
-            );
+            updateLoadingStatus(I18N.t(entry.statusKey));
 
             await loadScript(entry.script);
 
@@ -179,19 +195,12 @@ async function loadModules() {
                 await window[entry.loader]();
             }
 
-            // Ladefortschritt anhand der geladenen Module aktualisieren.
-            // Die letzten 10 % bleiben für den Abschluss reserviert.
-            const progress =
-                ((i + 1) / APP_MODULES.length) * 90;
-
-            updateLoadingProgress(progress);
+            completeLoadingStep();
         }
 
         updateLoadingStatus(I18N.t("loading.awakening"));
-
         await initGame();
-
-        updateLoadingProgress(100);
+        completeLoadingStep();
 
         updateLoadingStatus(I18N.t("loading.ready"));
 
