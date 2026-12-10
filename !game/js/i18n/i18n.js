@@ -279,7 +279,7 @@ const I18N = (function ()
     /* ---------- Sprache wechseln ---------- */
 
     const languageLoadPromises = {};
-    const I18N_SCRIPT_URL = document.currentScript ? document.currentScript.src : null;
+    const I18N_SCRIPT_URL = typeof document !== "undefined" && document.currentScript ? document.currentScript.src : null;
 
     function loadLanguage(language)
     {
