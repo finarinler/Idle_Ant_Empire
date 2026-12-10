@@ -160,6 +160,43 @@ function loadScript(path) {
 ========================= */
 
 async function loadScripts(paths) {
+    // file:// bleibt beim bisherigen Ladeweg, da Preload dort nicht zuverlässig verfügbar ist.
+    const probe = document.createElement("link");
+    const supportsPreload = Boolean(
+        window.location.protocol !== "file:"
+        && probe.relList
+        && typeof probe.relList.supports === "function"
+        && probe.relList.supports("preload")
+    );
+
+    if (!supportsPreload || paths.length < 2) {
+        for (const path of paths) {
+            await loadScript(path);
+        }
+        return;
+    }
+
+    // Downloads parallel starten, die Ausführung aber weiter strikt geordnet halten.
+    const preloads = paths.map(path => {
+        const link = document.createElement("link");
+        link.rel = "preload";
+        link.as = "script";
+        link.href = window.IAE_CACHE_URL(path);
+
+        const loaded = new Promise(resolve => {
+            link.onload = () => resolve();
+            link.onerror = () => resolve();
+        });
+
+        document.head.appendChild(link);
+        return { link, loaded };
+    });
+
+    await Promise.all(preloads.map(item => item.loaded));
+    preloads.forEach(item => item.link.remove());
+
+    // Bewusst weiterhin sequenziell: Fehler stoppen den Ladevorgang wie bisher,
+    // und jedes Skript findet seine zuvor geladenen Abhängigkeiten vor.
     for (const path of paths) {
         await loadScript(path);
     }
