@@ -81,8 +81,75 @@
         }
     }
 
+
+    async function loadViaFetch(onProgress) {
+        const mount = document.getElementById("game-main");
+        if (!mount) {
+            throw new Error("Der Zielcontainer #game-main fehlt.");
+        }
+
+        const controller = new AbortController();
+        let timedOut = false;
+        let completed = 0;
+        const timeout = window.setTimeout(() => {
+            timedOut = true;
+            controller.abort();
+        }, 20000);
+
+        try {
+            const sections = await Promise.all(SECTION_FILES.map(async item => {
+                const url = window.IAE_CACHE_URL(item.path);
+                const response = await window.fetch(url, { signal: controller.signal });
+                if (!response.ok) {
+                    throw new Error(`Datei konnte nicht geladen werden: ${item.path} (HTTP ${response.status})`);
+                }
+
+                const html = await response.text();
+                const parsed = new DOMParser().parseFromString(html, "text/html");
+                if (parsed.querySelector("parsererror")) {
+                    throw new Error(`Ungültiges HTML in ${item.path}.`);
+                }
+
+                const panel = parsed.querySelector(`[data-game-view-panel="${item.name}"]`);
+                if (!panel) {
+                    throw new Error(`Der Ansichtsbereich „${item.name}“ fehlt in ${item.path}.`);
+                }
+
+                completed += 1;
+                if (typeof onProgress === "function") {
+                    onProgress(completed, SECTION_FILES.length, item.name);
+                }
+                return { item, markup: panel.outerHTML };
+            }));
+
+            const fragment = document.createDocumentFragment();
+            sections.forEach(({ item, markup }) => {
+                fragment.appendChild(resolveMarkupUrls(markup, item.path));
+            });
+            mount.appendChild(fragment);
+            return true;
+        } catch (error) {
+            controller.abort();
+            if (timedOut) {
+                throw new Error("Zeitüberschreitung beim Laden der Spielbereiche (20 s).");
+            }
+            throw error;
+        } finally {
+            window.clearTimeout(timeout);
+        }
+    }
+
     function loadAll(onProgress) {
         if (loadPromise) return loadPromise;
+        if (
+            window.location.protocol !== "file:" &&
+            typeof window.fetch === "function" &&
+            typeof DOMParser === "function" &&
+            typeof AbortController === "function"
+        ) {
+            loadPromise = loadViaFetch(onProgress);
+            return loadPromise;
+        }
         loadPromise = new Promise((resolve, reject) => {
             const pending = new Map();
             activePending = pending;
