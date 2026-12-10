@@ -278,6 +278,41 @@ const I18N = (function ()
 
     /* ---------- Sprache wechseln ---------- */
 
+    const languageLoadPromises = {};
+    const I18N_SCRIPT_URL = typeof document !== "undefined" && document.currentScript ? document.currentScript.src : null;
+
+    function loadLanguage(language)
+    {
+        if (!isSupported(language)) return Promise.reject(new Error(`Nicht unterstützte Sprache: ${language}`));
+        if (dictionaries[language]) return Promise.resolve();
+        if (languageLoadPromises[language]) return languageLoadPromises[language];
+        if (!I18N_SCRIPT_URL) return Promise.reject(new Error("Pfad der Übersetzungsdatei nicht verfügbar."));
+
+        languageLoadPromises[language] = new Promise((resolve, reject) =>
+        {
+            const script = document.createElement("script");
+            script.src = window.IAE_CACHE_URL(new URL(language + ".js", I18N_SCRIPT_URL).href);
+            script.onload = resolve;
+            script.onerror = () =>
+            {
+                delete languageLoadPromises[language];
+                reject(new Error(`Übersetzung für "${language}" konnte nicht geladen werden.`));
+            };
+            document.head.appendChild(script);
+        });
+        return languageLoadPromises[language];
+    }
+
+    function notifyLanguageChange(language, changed)
+    {
+        applyStatic();
+        listeners.slice().forEach(listener =>
+        {
+            try { listener(language, changed); }
+            catch (error) { console.error("[i18n] Fehler in Sprachwechsel-Listener:", error); }
+        });
+    }
+
     function setLanguage(language)
     {
         if (!isSupported(language))
@@ -287,23 +322,28 @@ const I18N = (function ()
         }
 
         const changed = language !== currentLanguage;
-
         currentLanguage = language;
         storeLanguage(language);
-        applyStatic();
 
-        listeners.slice().forEach(listener =>
+        if (dictionaries[language])
         {
-            try
+            notifyLanguageChange(language, changed);
+            return true;
+        }
+
+        loadLanguage(language).then(() =>
+        {
+            if (currentLanguage === language) notifyLanguageChange(language, changed);
+        }).catch(error =>
+        {
+            console.error("[i18n]", error);
+            if (currentLanguage === language)
             {
-                listener(language, changed);
-            }
-            catch (error)
-            {
-                console.error("[i18n] Fehler in Sprachwechsel-Listener:", error);
+                currentLanguage = DEFAULT_LANGUAGE;
+                storeLanguage(DEFAULT_LANGUAGE);
+                notifyLanguageChange(DEFAULT_LANGUAGE, true);
             }
         });
-
         return true;
     }
 

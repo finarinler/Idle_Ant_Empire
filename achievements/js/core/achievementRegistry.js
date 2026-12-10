@@ -24,7 +24,7 @@ const ACHIEVEMENT_HIDDEN_REWARD_KEY = "achievement.hiddenReward";
 
 const ACHIEVEMENT_POINT_REWARDS = {
     firstSteps: 5, goldenAge: 50, knowledgeIsPower: 10, smallCollector: 5,
-    buildColony: 10, mushroomFarmTen: 5, mushroomFarmTwentyFive: 5,
+    buildColony: 10, mushroomFarmTen: 5, woodcuttersHutOne: 5, woodcuttersHutTen: 5, mushroomFarmTwentyFive: 5,
     mushroomFarmFifty: 10, mushroomFarmHundred: 15, mushroomFarmTwoFifty: 20,
     purchasedAnts1: 0, purchasedAnts10: 0, purchasedAnts50: 5,
     purchasedAnts100: 10, purchasedAnts250: 10, purchasedAnts500: 15,

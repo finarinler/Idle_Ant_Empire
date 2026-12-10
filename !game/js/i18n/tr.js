@@ -26,11 +26,11 @@ I18N.register("tr", {
     "expedition.eyebrow": "KEŞİF VE GANİMET",
     "expedition.intro": "Karıncalarını dışarı gönder, kaynak topla ve kolonin için yeni olanaklar keşfet.",
     "expedition.cardTitle": "Yiyecek seferini başlat",
-    "expedition.woodTitle": "Odun keşfini başlat",
+    "expedition.woodCardTitle": "Odun keşfini başlat",
     "expedition.researchTitle": "Araştırma keşfini başlat",
     "expedition.comingSoon": "Bu sefer yakında kullanılabilir olacak.",
     "expedition.cardText": "Karıncaların çevreyi keşfeder ve biraz şansla değerli yiyecekler getirir.",
-    "expedition.woodText": "Karıncaların çevreyi keşfeder ve biraz şansla değerli odun getirir.",
+    "expedition.woodCardText": "Karıncaların çevreyi keşfeder ve biraz şansla değerli odun getirir.",
     "expedition.researchText": "Karıncaların çevreyi keşfeder ve biraz şansla değerli araştırma puanları getirir.",
     "military.eyebrow": "KOLONİNİN SAVUNMASI",
     "military.intro": "Savunmanı kur ve kolonini gelecek tehlikelere hazırla.",
@@ -100,6 +100,21 @@ I18N.register("tr", {
     "loading.initial": "Karıncalar toplanıyor ...",
     "loading.progressLabel": "Oyun yükleniyor",
     "loading.gathering": "Karıncaların toplanıyor ...",
+    "loading.sections": "Oyun bölümleri yükleniyor ... ({current}/{total})",
+    "loading.stage.bigNumber": "Sayı sistemi yükleniyor ...",
+    "loading.stage.core": "Temel sistemler yükleniyor ...",
+    "loading.stage.state": "Oyun durumu hazırlanıyor ...",
+    "loading.stage.utils": "Yardımcı araçlar yükleniyor ...",
+    "loading.stage.ui": "Kullanıcı arayüzü yükleniyor ...",
+    "loading.stage.persistence": "Kayıt sistemi yükleniyor ...",
+    "loading.stage.achievements": "Başarımlar yükleniyor ...",
+    "loading.stage.expeditions": "Seferler yükleniyor ...",
+    "loading.stage.units": "Karınca birimleri yükleniyor ...",
+    "loading.stage.structures": "Binalar yükleniyor ...",
+    "loading.stage.initializationModules": "Başlatma modülleri yükleniyor ...",
+    "loading.stage.statistics": "İstatistikler yükleniyor ...",
+    "loading.stage.research": "Araştırma paneli yükleniyor ...",
+    "loading.stage.navigation": "Oyun gezinmesi yükleniyor ...",
     "loading.modules": "Oyun modülleri yükleniyor ... ({current}/{total})",
     "loading.awakening": "Kolonin uyanıyor ...",
     "loading.ready": "Kolonin hazır!",
@@ -131,6 +146,7 @@ I18N.register("tr", {
     "card.stat.recovery": "Dinlenme molası",
     "card.stat.foodLimit": "Yiyecek sınırı",
     "card.stat.larvaeLimit": "Larva sınırı",
+    "card.stat.woodLimit": "Odun sınırı",
     "card.stat.cycle": "Yetiştirme döngüsü",
     "card.stat.yield": "Döngü başına verim",
     "card.hint.soon": "Henüz mevcut değil",
@@ -169,6 +185,8 @@ I18N.register("tr", {
     "unit.storageGuardian.desc": "Yiyecek deposunu ikiye katlar.",
     "unit.grandNurse.name": "Baş Dadı",
     "unit.grandNurse.desc": "Larva deposunu ikiye katlar.",
+    "unit.woodWarden.name": "Odun Bekçisi",
+    "unit.woodWarden.desc": "Odun deposunu ikiye katlar.",
     "unit.broodExpert.name": "Kuluçka Uzmanı",
     "unit.broodExpert.on": "Açık",
     "unit.broodExpert.off": "Kapalı",
@@ -224,11 +242,12 @@ I18N.register("tr", {
     "status.scout.cannotAfford": "Kaşif için kaynaklar yetmiyor.",
     "status.scout.trained": "Kaşif eğitildi!",
     "status.scout.unlocked": "Kaşif açıldı!",
-    "status.elite.requirements": "Önce bir Erzak Odası ve bir Kuluçka Odası gerekiyor.",
+    "status.elite.requirements": "Önce bir erzak odası, kuluçka odası ve odun odası gerekiyor.",
     "status.elite.maxReached": "Bu elit birimden izin verilen en yüksek sayıda zaten eğittin.",
     "status.elite.cannotAfford": "Bu elit birim için kaynaklar yetmiyor.",
     "status.broodExpert.trained": "Kuluçka Uzmanı eğitildi!",
     "status.grandNurse.trained": "Baş Dadı eğitildi! Larva depo kapasiten artıyor.",
+    "status.woodWarden.trained": "Odun Bekçisi eğitildi! Odun depolama kapasiten artar.",
     "status.storageGuardian.trained": "Depo Bekçisi eğitildi! Yiyecek depo kapasiten artıyor.",
     "status.storage.built": "Erzak Odası inşa edildi!",
     "status.storage.effect": "Azami yiyecek kapasitesi belirgin şekilde arttı!",
@@ -270,8 +289,8 @@ I18N.register("tr", {
 
 
     "achievement.buildColony.title": "Kolonin İnşası",
-    "achievement.buildColony.locked": "Erzak Odası ve Kuluçka Odası inşa edildi",
-    "achievement.buildColony.unlocked": "Erzak Odası ve Kuluçka Odası inşa edildi",
+    "achievement.buildColony.locked": "Erzak Odası, Kuluçka Odası ve Odun Odası inşa edildi",
+    "achievement.buildColony.unlocked": "Erzak Odası, Kuluçka Odası ve Odun Odası inşa edildi",
     "achievement.buildColony.reward": "Ödül: Özel birimler açıldı",
 
     "achievement.mushroomFarmTen.title": "Mantar Çiftliği Öncüsü",
@@ -300,10 +319,10 @@ I18N.register("tr", {
     "achievement.mushroomFarmTwoFifty.reward": "Toplam bonus: Mantar çiftliği üretimine +%25",
 
     "achievement.knowledgeIsPower.title": "Bilgi Güçtür",
-    "achievement.knowledgeIsPower.locked": "Bir Depo Bekçisi ve bir Baş Dadı eğit",
-    "achievement.knowledgeIsPower.unlocked": "Bir Depo Bekçisi ve bir Baş Dadı eğitildi",
+    "achievement.knowledgeIsPower.locked": "Bir Depo Bekçisi, bir Baş Dadı ve bir Odun Bekçisi eğit",
+    "achievement.knowledgeIsPower.unlocked": "Bir Depo Bekçisi, bir Baş Dadı ve bir Odun Bekçisi eğitildi",
     "achievement.knowledgeIsPower.reward": "Ödül: Araştırma açıldı",
-    "achievement.knowledgeIsPower.progress": "{guardians}/1 Bekçi · {nurses}/1 Dadı",
+    "achievement.knowledgeIsPower.progress": "{guardians}/1 Bekçi · {nurses}/1 Dadı · {woodWardens}/1 Odun Bekçisi",
 
     "achievement.foundTenAnts.title": "Karınca Kurtarıcı",
     "achievement.foundTenAnts.locked": "Keşiflerde yolunu kaybetmiş {goal} karınca bul",
@@ -427,11 +446,12 @@ I18N.register("tr", {
     "status.build.started": "İnşaat başladı: {structure} ({time})",
     "status.build.inProgress": "İnşa ediliyor … {time} kaldı",
     "status.build.slotBusy": "İnşaat alanı dolu.",
-    "status.build.needBuilder": "Bir inşaatçı gerekir.",
+    "status.build.needBuilder.detail": "Bir inşaatçı gerekir.",
+    "status.build.cannotAfford": "Bu yapıyı inşa etmek için yeterli kaynak yok.",
     "status.housing.full": "Yeterli barınak yok.",
-    "status.requires.research": "Araştırmayla açılır.",
-    "status.requires.broodChamber": "Kuluçka odası gerekir.",
-    "status.requires.constructionChamber": "İnşaat odası gerekir.",
+    "status.requires.research.detail": "Araştırmayla açılır.",
+    "status.requires.broodChamber.detail": "Kuluçka odası gerekir.",
+    "status.requires.constructionChamber.detail": "İnşaat odası gerekir.",
     "status.scout.automationOn": "Kâşif otomasyonu açıldı.",
     "status.scout.automationOff": "Kâşif otomasyonu kapandı. Seferler yine elle başlatılır.",
     "status.builder.trained": "İnşaatçı eğitildi!",
@@ -446,18 +466,26 @@ I18N.register("tr", {
     "unit.scout.switchOn": "Otomasyonu aç",
     "unit.scout.switchOff": "Otomasyonu kapat",
     "structure.nursery.desc": "Larva sınırını artırır\nKuluçka uzmanlarını açar",
+    "structure.woodChamber.name": "Odun Odası",
+    "structure.woodChamber.desc": "Odun sınırını artırır\nEk depo geliştirmelerini sağlar",
+    "structure.woodChamberUpgrade.name": "Odun Odası Geliştirmesi",
+    "structure.woodChamberUpgrade.desc": "Odun deposunu her seviyede 7.500 artırır. Her seviye araştırılmalıdır.",
     "structure.housing.name": "Barınak Odası",
     "structure.housing.desc": "Karıncaların için yaşam alanı sağlar.",
     "structure.housingUpgrade.name": "Barınak Geliştirmesi",
     "structure.housingUpgrade.desc": "Tüm yaşam odalarını geliştirir.\nHer seviye araştırılmalıdır.",
     "structure.housingUpgrade.target": "Hedef: seviye {level}",
     "structure.mushroomFarm.name": "Mantar Çiftliği",
+    "structure.woodcuttersHut.name": "Oduncu Kulübesi",
+    "structure.woodcuttersHut.desc": "Odun üretir.\nAraştırmalar üretimini artırabilir.",
+    "card.stat.woodProduction": "Odun üretimi",
     "structure.mushroomFarm.desc": "Yiyecek üretir.\nToplayıcılar toplam üretimi artırır.",
     "structure.construction.name": "İnşaat Odası",
     "structure.construction.desc": "İnşaatçıları mümkün kılar.\nHer seviye bir tane daha ekler.",
     "card.stat.housing": "Barınak",
     "card.stat.collectorFarmAchievementBonus": "Mantar çiftliği üretim bonusu",
     "card.stat.mushroomFarmTotalBonus": "Mantar çiftliği toplam bonusu",
+    "card.stat.woodcuttersHutTotalBonus": "Oduncu kulübesi üretim bonusu",
     "card.stat.hatchTime": "Çıkma süresi",
     "card.stat.hatchCost": "Çıkma maliyeti",
     "card.stat.buildSpeed": "İnşaatçı başına süre",
@@ -495,6 +523,7 @@ I18N.register("tr", {
 /* ---------- Navigation tooltips & changelog (all releases) ---------- */
 I18N.register("tr", {
     "nav.hint.comingSoon": "Çok yakında!",
+    "nav.hint.knowledgeIsPower": "Başarım: Bilgi Güçtür",
     "nav.hint.underRevision": "Yeniden düzenleniyor",
     "nav.hint.firstSteps": "Başarım: İlk Adımlar — 5 keşif tamamla.",
     "changelog.eyebrow": "DEĞİŞİKLİK GÜNLÜĞÜ",
@@ -846,17 +875,17 @@ I18N.register("tr", {
     "research.science.freePlaces": "Boş yerler",
     "research.science.school.name": "Okul",
     "research.science.school.desc": "Yeni öğrenciler yetiştirir ve eğitim alanı sağlar.",
-    "research.science.school.capacity": "Öğrenci yerleri",
+    "research.science.school.capacity": "Bina başına öğrenci yeri",
     "research.science.school.production": "0 RP/sn",
     "research.science.school.action": "Okul inşa et",
     "research.science.university.name": "Üniversite",
     "research.science.university.desc": "Araştırma puanı üretir ve öğrenciler yetiştirir.",
-    "research.science.university.capacity": "Üniversite öğrenci yerleri",
+    "research.science.university.capacity": "Bina başına üniversite öğrencisi yeri",
     "research.science.university.production": "+0,1 RP/sn",
     "research.science.university.action": "Üniversite inşa et",
     "research.science.lab.name": "Laboratuvar",
     "research.science.lab.desc": "En yüksek eğitim seviyesi için uzmanlaşmış bina.",
-    "research.science.lab.capacity": "Profesör yerleri",
+    "research.science.lab.capacity": "Bina başına profesör yeri",
     "research.science.lab.production": "+0,3 RP/sn",
     "research.science.lab.action": "Laboratuvar inşa et",
     "research.science.pupil.name": "Öğrenci",
@@ -937,6 +966,7 @@ I18N.register("tr", {
     "changelog.entry.cardHintIcons": "Kart ipuçlarına artık küçük altın bir ünlem işareti eklendi.",
     "changelog.entry.newResources": "YENİ KAYNAKLAR! Odun (W) ve araştırma puanları (RP) hazırlık amacıyla uygulandı.",
     "changelog.entry.researchPreparation": "YENİ ÖZELLİK! Araştırma hazırlıkları uygulandı.",
+    "changelog.entry.woodChamber": "Odun Odası eklendi: odun kapasitesini 7.500 W'a çıkarır ve daha fazla geliştirmeye izin verir.",
     "changelog.entry.expeditionNoHousingLog": "Keşif günlüğü iyileştirildi.",
     "changelog.entry.expeditionPreparation": "YENİ KEŞİFLER! Odun keşfi ve araştırma keşfi hazırlık amacıyla uygulandı.",
 });
@@ -947,4 +977,75 @@ I18N.register("tr", {
     "research.startButton": "Araştırmayı başlat",
     "research.startTooltip": "Çok yakında!",
     "research.startAriaLabel": "Araştırmayı başlat – Çok yakında!"
+});
+
+
+/* ---------- Shared structure-upgrade category research ---------- */
+I18N.register("tr", {
+    "research.structureUpgrades.type": "Araştırma · Koloni",
+    "research.structureUpgrades.name": "Yapı planlaması",
+    "research.structureUpgrades.desc": "Yapı Yükseltmeleri kategorisinin tamamını açar. Her yükseltme seviyesi yine kendi araştırmasını gerektirir.",
+    "research.structureUpgrades.effectLabel": "Açılanlar",
+    "research.structureUpgrades.effect": "Tüm yapı yükseltmeleri",
+    "research.structureUpgrades.action": "Yapı planlamasını araştır",
+    "research.structureUpgrades.status": "Araştırma işlevi henüz kullanılamıyor.",
+    "research.structureUpgrades.completed": "Yapı planlaması tamamlandı. Yapı Yükseltmeleri kategorisinin tamamı açıldı.",
+    "status.structureUpgrades.unlocked": "Yapı yükseltmeleri açıldı!",
+    "changelog.entry.structureUpgradeResearch": "Yapı Yükseltmeleri kategorisinin tamamını açacak yeni araştırma hazırlandı."
+});
+
+
+/* ---------- alpha-v0.00.007f ---------- */
+I18N.register("tr", {
+    "changelog.entry.woodWarden": "Odun Bekçisi eklendi. Üç depo birimi artık üç odanın da inşa edilmesini gerektiriyor."
+});
+
+
+/* ---------- Waldläufer und Holzfäller-Erfolge ---------- */
+I18N.register("tr", {
+    "unit.woodRanger.name": "Orman İzci",
+    "unit.woodRanger.desc": "Elle başlatılan odun keşifleri için gereken eşsiz bir elit birimdir.",
+    "status.woodRanger.trained": "Orman izci eğitiliyor.",
+    "achievement.woodcuttersHutOne.title": "İlk Oduncu",
+    "achievement.woodcuttersHutOne.locked": "İlk oduncu kulübeni inşa et.",
+    "achievement.woodcuttersHutOne.unlocked": "İlk oduncu kulüben inşa edildi.",
+    "achievement.woodcuttersHutOne.reward": "Odun üretimine atılan ilk adım.",
+    "achievement.woodcuttersHutTen.title": "Oduncu Yerleşimi",
+    "achievement.woodcuttersHutTen.locked": "10 oduncu kulübesi inşa et.",
+    "achievement.woodcuttersHutTen.unlocked": "10 oduncu kulübesi inşa edildi.",
+    "achievement.woodcuttersHutTen.reward": "Ödül: Orman izci açıldı.",
+    "achievements.series.woodcuttersHuts": "Oduncu Kulübeleri"
+});
+
+
+/* ---------- Wood expedition ---------- */
+I18N.register("tr", {
+    "expedition.woodTitle": "Odun Keşfi",
+    "expedition.woodText": "Orman izcisi beş dakika boyunca ormanı keşfeder ve odunla geri döner.",
+    "expedition.woodRequirement": "10 Oduncu Kulübesi başarısını ve bir Orman İzci gerektirir.",
+    "expedition.woodStart": "Odun Keşfini Başlat (5 dk.)",
+    "expedition.woodLocked": "Henüz açılmadı",
+    "expedition.woodNeedAchievement": "10 Oduncu Kulübesi inşa etme başarısı gerekir.",
+    "expedition.woodNeedRanger": "Bir Orman İzci gerekir.",
+    "expedition.woodUnlockedHint": "Orman izcisi koloninde kalır ve keşif sırasında da yiyecek ve larva tüketir.",
+    "status.woodExpedition.running": "Orman izcisi keşifte",
+    "status.woodExpedition.started": "Orman izcisi odun keşfinde.",
+    "status.woodExpedition.needAchievement": "Odun Keşfi, 10 Oduncu Kulübesi başarısından sonra açılır.",
+    "status.woodExpedition.needRanger": "Odun Keşfi başlatmak için bir Orman İzci gerekir.",
+    "status.woodExpedition.success": "Odun keşfi başarılı! {amount} odun kazandın.{finds}",
+    "status.woodExpedition.verySuccess": "Odun keşfi çok başarılı! {amount} odun kazandın.{finds}",
+    "status.woodExpedition.misfortune": "Odun keşfinde talihsizlik! Yalnızca {amount} odun kurtarabildin. Ek buluntu yok.",
+    "status.woodExpedition.hiddenWood": "Gizli odun deposu bulundu: fazladan {amount} odun!",
+    "status.woodExpedition.rareMushroom": "Nadir mantar bulundu! Toplam {count} mantar: mantar çiftliklerinin yiyecek üretimine +%{bonus}."
+});
+
+
+/* ---------- Dynamic prerequisite labels and research-point tooltip ---------- */
+I18N.register("tr", {
+    "status.build.needBuilder": "{count} inşaatçı gerekli!",
+    "status.requires.research": "Araştırma gerekli!",
+    "status.requires.broodChamber": "Kuluçka odası gerekli!",
+    "status.requires.constructionChamber": "İnşaat odası gerekli!",
+    "status.requires.structure": "{structure} gerekli!",
+    "tooltip.preview.production.researchPoints": "Araştırma puanları"
 });

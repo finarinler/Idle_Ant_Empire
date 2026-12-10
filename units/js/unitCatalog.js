@@ -47,7 +47,7 @@
     const statusOf = id => () =>
     {
         const state = Economy.getRecruitState(id);
-        return { state: state.state, hint: state.hint };
+        return { state: state.state, hint: state.hint || state.reason, reason: state.reason };
     };
 
     const housingStat = id => ({
@@ -74,6 +74,16 @@
         max
     });
 
+    const larvaeUpkeep = (id, decimals) => ({
+        label: { key: "card.stat.upkeep" },
+        value: () =>
+        {
+            const consumption = UnitRegistry.get(id).consumption.find(entry => entry.resource === "larvae");
+            const currentRate = consumption ? (typeof consumption.rate === "function" ? consumption.rate() : consumption.rate) : 0;
+            return rate("−", currentRate, decimals, "L");
+        }
+    });
+
     const survivalUpkeep = (id, decimals) => ({
         label: { key: "card.stat.upkeep" },
         value: () =>
@@ -82,6 +92,23 @@
             const currentRate = typeof consumption === "function" ? consumption() : consumption;
             return rate("−", currentRate, decimals, "F");
         }
+    });
+
+    const combinedUpkeep = (id, decimalsByResource) => ({
+        label: { key: "card.stat.upkeep" },
+        value: () => UnitRegistry.get(id).consumption
+            .map(entry =>
+            {
+                const currentRate = typeof entry.rate === "function" ? entry.rate() : entry.rate;
+                const abbreviation = entry.resource === "food" ? "F"
+                    : entry.resource === "larvae" ? "L"
+                    : entry.resource === "wood" ? "W"
+                    : entry.resource === "researchPoints" ? "RP"
+                    : entry.resource;
+                const decimals = decimalsByResource[entry.resource] ?? 1;
+                return rate("−", currentRate, decimals, abbreviation);
+            })
+            .join(" + ")
     });
 
     /* ---------- Basis-Einheiten ---------- */
@@ -127,7 +154,7 @@
                 housingStat("queen"),
                 trainingStat("queen")
             ],
-            cost: () => ({ values: Economy.getRecruitCost("queen"), order: ["ants", "food"] }),
+            cost: () => ({ values: Economy.getRecruitCost("queen"), order: ["larvae", "ants", "food"] }),
             action: trainAction(buyQueen, "queen"),
             status: statusOf("queen")
         },
@@ -142,7 +169,10 @@
             stats: [
                 { label: { key: "card.stat.foodProduction" }, value: () => rate("+", BALANCE.collector.foodPerSecond, 0, "F"), tone: "positive" },
                 totalProductionStat("collector", "food"),
-                { label: { key: "card.stat.collectorFarmAchievementBonus" }, value: () => `+${formatDecimal(Economy.modifiers.getCollectorAchievementBonus() * 100, 1)} %`, tone: "positive" },
+                {
+                    label: { key: "card.stat.upkeep" },
+                    value: () => rate("−", UnitRegistry.get("collector").consumption[0].rate, 1, "L")
+                },
                 housingStat("collector"),
                 trainingStat("collector")
             ],
@@ -161,7 +191,10 @@
             stats: [
                 { label: { key: "card.stat.buildSpeed" }, value: () => `−${formatDecimal(BALANCE.builder.reductionPerBuilder * 100, 0)} %`, tone: "positive" },
                 { label: { key: "card.stat.buildTimeNow" }, value: () => `−${formatDecimal((1 - Economy.getBuildTimeFactor()) * 100, 0)} %`, tone: "positive" },
-                survivalUpkeep("builder", 0),
+                {
+                    label: { key: "card.stat.upkeep" },
+                    value: () => `−${formatDecimal(5, 0)} [[F]]/s + −${formatDecimal(1, 0)} [[L]]/s`
+                },
                 housingStat("builder"),
                 trainingStat("builder")
             ],
@@ -213,8 +246,24 @@
             {
                 if (hasScout()) { return { state: "available" }; }
                 const state = Economy.getRecruitState("scout");
-                return { state: state.state, hint: state.hint };
+                return { state: state.state, hint: state.hint || state.reason, reason: state.reason };
             }
+        },
+        {
+            id: "wood-ranger",
+            trainingProgressId: "training-wood-ranger-progress",
+            type: { key: "card.type.unitElite" },
+            name: { key: "unit.woodRanger.name" },
+            desc: { key: "unit.woodRanger.desc" },
+            count: countOf("wood-ranger", BALANCE.woodRanger.maxCount),
+            stats: [
+                combinedUpkeep("wood-ranger", { food: 1, larvae: 1 }),
+                housingStat("wood-ranger"),
+                trainingStat("wood-ranger")
+            ],
+            cost: () => ({ values: Economy.getRecruitCost("wood-ranger") }),
+            action: trainAction(buyWoodRanger, "wood-ranger"),
+            status: statusOf("wood-ranger")
         },
 
         {
@@ -227,7 +276,7 @@
             count: countOf("storage-keeper", BALANCE.carriedOver.storageKeeper.maxCount),
             stats: [
                 { label: { key: "card.stat.foodLimit" }, value: "×2", tone: "positive" },
-                survivalUpkeep("storage-keeper", 0),
+                combinedUpkeep("storage-keeper", { food: 0, larvae: 1 }),
                 trainingStat("storage-keeper")
             ],
             cost: () => ({ values: Economy.getRecruitCost("storage-keeper") }),
@@ -244,12 +293,29 @@
             count: countOf("grand-nurse", BALANCE.carriedOver.grandNurse.maxCount),
             stats: [
                 { label: { key: "card.stat.larvaeLimit" }, value: "×2", tone: "positive" },
-                survivalUpkeep("grand-nurse", 0),
+                combinedUpkeep("grand-nurse", { food: 0, larvae: 1 }),
                 trainingStat("grand-nurse")
             ],
             cost: () => ({ values: Economy.getRecruitCost("grand-nurse") }),
             action: trainAction(buyGrandNurse, "grand-nurse"),
             status: statusOf("grand-nurse")
+        },
+        {
+            id: "wood-warden",
+            trainingProgressId: "training-wood-warden-progress",
+            icon: "♜",
+            type: { key: "card.type.unitElite" },
+            name: { key: "unit.woodWarden.name" },
+            desc: { key: "unit.woodWarden.desc" },
+            count: countOf("wood-warden", BALANCE.carriedOver.woodWarden.maxCount),
+            stats: [
+                { label: { key: "card.stat.woodLimit" }, value: "×2", tone: "positive" },
+                combinedUpkeep("wood-warden", { food: 0, larvae: 1 }),
+                trainingStat("wood-warden")
+            ],
+            cost: () => ({ values: Economy.getRecruitCost("wood-warden") }),
+            action: trainAction(buyWoodWarden, "wood-warden"),
+            status: statusOf("wood-warden")
         },
         {
             id: "brood-expert",

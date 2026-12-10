@@ -73,8 +73,6 @@ function updateExpeditionButtonState()
         element.replaceChildren(actionLine, timeLine);
     };
 
-    renderExpeditionStartLabel(document.getElementById("wood-expedition-text"), "???");
-    renderExpeditionStartLabel(document.getElementById("research-expedition-text"), "???");
 
     if (DOM.expeditionText)
     {

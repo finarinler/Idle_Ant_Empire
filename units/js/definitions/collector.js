@@ -97,19 +97,14 @@ function getCollectorCostForNumber(numberValue)
         rememberCollectorCost(number, cached);
     }
 
-    // Die Ameisenkosten entsprechen immer der Sammlerstufe.
-    // Nahrung und Larven behalten ab Sammler 3 ihre bisherige Kostenreihe.
+    // Ameisenkosten entsprechen der Sammlerstufe.
+    // Ab dem zweiten Sammler entsprechen die Larvenkosten ebenfalls der Stufe.
     if (number === 1)
     {
         return { ...cached, ants: Big(1), food: Big(100), larvae: Big(0) };
     }
 
-    if (number === 2)
-    {
-        return { ...cached, ants: Big(2), food: Big(100), larvae: Big(5) };
-    }
-
-    return { ...cached, ants: Big(number) };
+    return { ...cached, ants: Big(number), larvae: Big(number) };
 }
 
 UnitRegistry.register({
@@ -118,8 +113,8 @@ UnitRegistry.register({
     store: { kind: "resource", key: "collectors" },
     housing: 3,
 
-    // Vereinbarter Überlebensverbrauch.
-    consumption: [{ resource: "food", rate: BALANCE.upkeep["collector"], kind: "survival" }],
+    // Jeder Pilzsammler verbraucht 0,1 Larven pro Sekunde.
+    consumption: [{ resource: "larvae", rate: 0.1, kind: "survival" }],
     production: [{ resource: "food", rate: BALANCE.collector.foodPerSecond }],
     abilities: [{ type: "structureBonus", structure: "mushroom-farm", perUnit: BALANCE.collector.bonusPerCollector }],
     refund: { food: BALANCE.refunds["collector"] },

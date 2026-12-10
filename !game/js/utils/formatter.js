@@ -263,12 +263,16 @@ function formatDuration(seconds)
 /* ---------- Ressourcen-Kürzel (gold) ---------- */
 
 const RESOURCE_ABBREVIATIONS = {
-    ants: "A",
-    food: "F",
+    researchPoints: "RP",
     larvae: "L",
+    ants: "A",
     queens: "Q",
+    food: "F",
     wood: "W"
 };
+
+// Verbindliche Reihenfolge für sämtliche Kostenanzeigen auf Einheiten- und Gebäudekarten.
+const COST_RESOURCE_ORDER = ["researchPoints", "larvae", "ants", "queens", "food", "wood"];
 
 /**
  * Baut ein DocumentFragment "<Zahl> <Kürzel>, <Zahl> <Kürzel>, ...".
@@ -280,15 +284,20 @@ const RESOURCE_ABBREVIATIONS = {
 function buildCostFragment(cost, order)
 {
     const fragment = document.createDocumentFragment();
+    const visibleResources = order.filter(resource =>
+        RESOURCE_ABBREVIATIONS[resource] &&
+        cost[resource] !== undefined &&
+        Big(cost[resource] || 0).isPositive()
+    );
 
-    order.forEach((resource, index) =>
+    visibleResources.forEach((resource, index) =>
     {
         if (index > 0)
         {
             fragment.appendChild(document.createTextNode(", "));
         }
 
-        fragment.appendChild(document.createTextNode(formatCostNumber(cost[resource] || 0) + " "));
+        fragment.appendChild(document.createTextNode(formatCostNumber(cost[resource]) + " "));
 
         const abbr = document.createElement("span");
         abbr.className = "abbr-gold";
@@ -303,15 +312,22 @@ function buildCostFragment(cost, order)
  * Schreibt eine Kostenzeile in ein Element. Nur bei Änderung wird neu gezeichnet
  * (wird jeden Tick aufgerufen), die goldenen Kürzel bleiben dadurch stabil.
  */
-function renderCostLine(element, cost, order = ["ants", "food", "larvae", "queens"])
+function renderCostLine(element, cost, order = COST_RESOURCE_ORDER)
 {
     if (!element)
     {
         return;
     }
 
-    const signature = order
-        .map(resource => RESOURCE_ABBREVIATIONS[resource] + ":" + formatCostNumber(cost[resource] || 0))
+    // Die übergebene Reihenfolge ist nur noch aus Kompatibilitätsgründen vorhanden.
+    // Jede Karte verwendet dieselbe globale Sortierung; Nullkosten bleiben unsichtbar.
+    const visibleOrder = COST_RESOURCE_ORDER.filter(resource =>
+        RESOURCE_ABBREVIATIONS[resource] &&
+        cost[resource] !== undefined &&
+        Big(cost[resource] || 0).isPositive()
+    );
+    const signature = visibleOrder
+        .map(resource => RESOURCE_ABBREVIATIONS[resource] + ":" + formatCostNumber(cost[resource]))
         .join("|") + "@" + I18N.getLanguage();
 
     if (element.dataset.costSignature === signature)
@@ -320,7 +336,7 @@ function renderCostLine(element, cost, order = ["ants", "food", "larvae", "queen
     }
 
     element.dataset.costSignature = signature;
-    element.replaceChildren(buildCostFragment(cost, order));
+    element.replaceChildren(buildCostFragment(cost, visibleOrder));
 }
 
 if (typeof module !== "undefined" && module.exports)

@@ -1,7 +1,7 @@
 /* =========================================================
    Idle Ant Empire — Forschungszentrum
-   Die sechs vorhandenen Karten sind in Strukturen und Einheiten
-   getrennt. Die Kartenlogik bleibt unverändert.
+   Forschungsgebäude sind echte Bauprojekte; die Personalkarten
+   bleiben vorerst vorbereitete Platzhalter.
 ========================================================= */
 
 (() =>
@@ -11,24 +11,57 @@
     const SOON = "missing"; // Karte normal dargestellt, Button deaktiviert
     const t = key => () => I18N.t(key);
 
-    function building(id, icon, tier, key, max, productionLabelKey)
+    function building(id, icon, tier, key, structureId)
     {
         const base = `research.science.${key}`;
+        const config = BALANCE.researchBuildings[id === "lab" ? "laboratory" : id];
+        const projectInfo = () => Economy.getProjectInfo(structureId, "build");
+        const projectStatus = () =>
+        {
+            const state = Economy.getProjectState(structureId, "build");
+            if (state.hint && state.hint.key === "status.build.inProgress")
+            {
+                const project = Economy.getProject(structureId, "build");
+                return { state: state.state, hint: { key: state.hint.key, params: { time: formatDuration(project ? project.remaining : 0) } } };
+            }
+            // Bei fehlenden Ressourcen liefert die Wirtschaft den Grund unter
+            // "reason", nicht unter "hint". Für die Forschungskarten wird er
+            // als Tooltip angezeigt.
+            return {
+                state: state.state,
+                hint: state.hint || (state.state === "missing" && state.reason && state.reason.key === "status.elite.cannotAfford" ? { key: "status.build.cannotAfford" } : state.state === "missing" ? state.reason : undefined)
+            };
+        };
         return {
             id: `science-${id}`,
             icon,
             type: () => I18N.t("research.science.type.building").replace("{tier}", tier),
             name: t(`${base}.name`),
             desc: t(`${base}.desc`),
-            count: { value: "0", max },
+            count: { value: () => String(Economy.getStructureNumber(structureId)), max: String(config.maxCount) },
             stats: [
-                { label: t(productionLabelKey), value: t(`${base}.production`) },
-                { label: t("research.science.capacity"), value: () => `0 ${I18N.t(`${base}.capacity`)}` }
+                { label: t("research.science.production.building"), value: t(`${base}.production`) },
+                { label: t(`${base}.capacity`), value: String(config.slotsPerBuilding), tone: "positive" },
+                { label: { key: "card.stat.buildTime" }, value: () => formatDuration(projectInfo().seconds) }
             ],
             costLabel: t("research.science.cost.build"),
-            cost: t("research.science.unavailable"),
-            action: { label: t(`${base}.action`), keepLabel: true },
-            status: () => ({ state: SOON, hint: t("research.science.building.status") })
+            cost: () => {
+                const values = projectInfo().cost;
+                const order = ["researchPoints", "larvae", "ants", "queens", "food", "wood"];
+                return { values, order: order.filter(resource => values[resource] && Big(values[resource]).isPositive()) };
+            },
+            action: {
+                label: t(`${base}.action`),
+                missingLabel: t("button.missingResources"),
+                keepLabel: true,
+                preview: { kind: "structure", id: structureId },
+                run: () => startStructureProject(structureId, "build"),
+                queueProgress: () => {
+                    const project = Economy.getProject(structureId, "build");
+                    return project ? { fraction: Economy.getProjectProgress(structureId, "build"), key: "button.build" } : null;
+                }
+            },
+            status: projectStatus
         };
     }
 
@@ -55,9 +88,10 @@
     }
 
     CardBuilder.register("research-structures", [
-        building("school", "⌂", "I", "school", "20", "research.science.production.building"),
-        building("university", "⌂", "II", "university", "10", "research.science.production.building"),
-        building("lab", "⚗", "III", "lab", "5", "research.science.production.building")
+        building("school", "⌂", "I", "school", "research-school"),
+        building("university", "⌂", "II", "university", "research-university"),
+        building("lab", "⚗", "III", "lab", "research-laboratory"),
+
     ]);
 
     CardBuilder.register("research-units", [

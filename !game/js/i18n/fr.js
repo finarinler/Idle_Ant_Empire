@@ -26,11 +26,11 @@ I18N.register("fr", {
     "expedition.eyebrow": "EXPLORATION & BUTIN",
     "expedition.intro": "Envoie tes fourmis dehors, récolte des ressources et découvre de nouvelles possibilités pour ta colonie.",
     "expedition.cardTitle": "Lancer une expédition alimentaire",
-    "expedition.woodTitle": "Lancer l’expédition de bois",
+    "expedition.woodCardTitle": "Lancer l’expédition de bois",
     "expedition.researchTitle": "Lancer l’expédition de recherche",
     "expedition.comingSoon": "Cette expédition sera bientôt disponible.",
     "expedition.cardText": "Tes fourmis explorent les environs et rapportent, avec un peu de chance, de la nourriture précieuse.",
-    "expedition.woodText": "Tes fourmis explorent les environs et rapportent, avec un peu de chance, du bois précieux.",
+    "expedition.woodCardText": "Tes fourmis explorent les environs et rapportent, avec un peu de chance, du bois précieux.",
     "expedition.researchText": "Tes fourmis explorent les environs et rapportent, avec un peu de chance, de précieux points de recherche.",
     "military.eyebrow": "DÉFENSE DE LA COLONIE",
     "military.intro": "Organise ta défense et prépare ta colonie aux dangers à venir.",
@@ -100,6 +100,21 @@ I18N.register("fr", {
     "loading.initial": "Rassemblement des fourmis ...",
     "loading.progressLabel": "Chargement du jeu",
     "loading.gathering": "Rassemblement de tes fourmis ...",
+    "loading.sections": "Chargement des sections du jeu ... ({current}/{total})",
+    "loading.stage.bigNumber": "Chargement du système numérique ...",
+    "loading.stage.core": "Chargement des systèmes centraux ...",
+    "loading.stage.state": "Préparation de l’état du jeu ...",
+    "loading.stage.utils": "Chargement des utilitaires ...",
+    "loading.stage.ui": "Chargement de l’interface ...",
+    "loading.stage.persistence": "Chargement du système de sauvegarde ...",
+    "loading.stage.achievements": "Chargement des succès ...",
+    "loading.stage.expeditions": "Chargement des expéditions ...",
+    "loading.stage.units": "Chargement des unités de fourmis ...",
+    "loading.stage.structures": "Chargement des bâtiments ...",
+    "loading.stage.initializationModules": "Chargement des modules d’initialisation ...",
+    "loading.stage.statistics": "Chargement des statistiques ...",
+    "loading.stage.research": "Chargement du panneau de recherche ...",
+    "loading.stage.navigation": "Chargement de la navigation du jeu ...",
     "loading.modules": "Chargement des modules du jeu ... ({current}/{total})",
     "loading.awakening": "Ta colonie s’éveille ...",
     "loading.ready": "Ta colonie est prête\u00a0!",
@@ -131,6 +146,7 @@ I18N.register("fr", {
     "card.stat.recovery": "Pause de récupération",
     "card.stat.foodLimit": "Limite de nourriture",
     "card.stat.larvaeLimit": "Limite de larves",
+    "card.stat.woodLimit": "Limite de bois",
     "card.stat.cycle": "Cycle d’élevage",
     "card.stat.yield": "Rendement par cycle",
     "card.hint.soon": "Pas encore disponible",
@@ -169,6 +185,8 @@ I18N.register("fr", {
     "unit.storageGuardian.desc": "Double le stock de nourriture.",
     "unit.grandNurse.name": "Grande nourrice",
     "unit.grandNurse.desc": "Double le stock de larves.",
+    "unit.woodWarden.name": "Gardien du bois",
+    "unit.woodWarden.desc": "Double le stockage de bois.",
     "unit.broodExpert.name": "Experte du couvain",
     "unit.broodExpert.on": "Activées",
     "unit.broodExpert.off": "Désactivées",
@@ -224,11 +242,12 @@ I18N.register("fr", {
     "status.scout.cannotAfford": "Les ressources ne suffisent pas pour l’éclaireuse.",
     "status.scout.trained": "Éclaireuse entraînée\u00a0!",
     "status.scout.unlocked": "Éclaireuse débloquée\u00a0!",
-    "status.elite.requirements": "Tu as d’abord besoin d’un garde-manger et d’une nurserie.",
+    "status.elite.requirements": "Tu as d’abord besoin d’un garde-manger, d’une nurserie et d’une chambre à bois.",
     "status.elite.maxReached": "Tu as déjà entraîné le nombre maximal de cette unité d’élite.",
     "status.elite.cannotAfford": "Les ressources ne suffisent pas pour cette unité d’élite.",
     "status.broodExpert.trained": "Experte du couvain entraînée\u00a0!",
     "status.grandNurse.trained": "Grande nourrice entraînée\u00a0! La capacité de ton stock de larves augmente.",
+    "status.woodWarden.trained": "Gardien du bois formé ! La capacité de stockage du bois augmente.",
     "status.storageGuardian.trained": "Gardienne des réserves entraînée\u00a0! La capacité de ton stock de nourriture augmente.",
     "status.storage.built": "Garde-manger construit\u00a0!",
     "status.storage.effect": "La capacité maximale de nourriture a nettement augmenté\u00a0!",
@@ -270,8 +289,8 @@ I18N.register("fr", {
 
 
     "achievement.buildColony.title": "Construction de la colonie",
-    "achievement.buildColony.locked": "Garde-manger et nurserie construits",
-    "achievement.buildColony.unlocked": "Garde-manger et nurserie construits",
+    "achievement.buildColony.locked": "Garde-manger, nurserie et chambre à bois construits",
+    "achievement.buildColony.unlocked": "Garde-manger, nurserie et chambre à bois construits",
     "achievement.buildColony.reward": "Récompense\u00a0: unités spéciales débloquées",
 
     "achievement.mushroomFarmTen.title": "Pionnier des champignonnières",
@@ -300,10 +319,10 @@ I18N.register("fr", {
     "achievement.mushroomFarmTwoFifty.reward": "Bonus total : +25 % de production",
 
     "achievement.knowledgeIsPower.title": "Le savoir, c’est le pouvoir",
-    "achievement.knowledgeIsPower.locked": "Entraîner une gardienne des réserves et une grande nourrice",
-    "achievement.knowledgeIsPower.unlocked": "Une gardienne des réserves et une grande nourrice entraînées",
+    "achievement.knowledgeIsPower.locked": "Entraîner une gardienne des réserves, une grande nourrice et un gardien du bois",
+    "achievement.knowledgeIsPower.unlocked": "Une gardienne des réserves, une grande nourrice et un gardien du bois entraînés",
     "achievement.knowledgeIsPower.reward": "Récompense\u00a0: recherche débloquée",
-    "achievement.knowledgeIsPower.progress": "{guardians}/1 gardienne · {nurses}/1 nourrice",
+    "achievement.knowledgeIsPower.progress": "{guardians}/1 gardienne · {nurses}/1 nourrice · {woodWardens}/1 gardien du bois",
 
     "achievement.foundTenAnts.title": "Sauveur de fourmis",
     "achievement.foundTenAnts.locked": "Trouver {goal} fourmis égarées lors des expéditions",
@@ -427,11 +446,12 @@ I18N.register("fr", {
     "status.build.started": "Construction lancée : {structure} ({time})",
     "status.build.inProgress": "En construction … encore {time}",
     "status.build.slotBusy": "L'emplacement de construction est occupé.",
-    "status.build.needBuilder": "Nécessite un bâtisseur.",
+    "status.build.needBuilder.detail": "Nécessite un bâtisseur.",
+    "status.build.cannotAfford": "Ressources insuffisantes pour construire ce bâtiment.",
     "status.housing.full": "Pas assez de logements.",
-    "status.requires.research": "Débloqué par la recherche.",
-    "status.requires.broodChamber": "Nécessite la chambre à couvain.",
-    "status.requires.constructionChamber": "Nécessite la chambre de construction.",
+    "status.requires.research.detail": "Débloqué par la recherche.",
+    "status.requires.broodChamber.detail": "Nécessite la chambre à couvain.",
+    "status.requires.constructionChamber.detail": "Nécessite la chambre de construction.",
     "status.scout.automationOn": "Automatisation de l'éclaireuse activée.",
     "status.scout.automationOff": "Automatisation de l'éclaireuse désactivée. Les expéditions sont à nouveau manuelles.",
     "status.builder.trained": "Bâtisseur formé !",
@@ -446,18 +466,26 @@ I18N.register("fr", {
     "unit.scout.switchOn": "Activer l'automatisation",
     "unit.scout.switchOff": "Désactiver l'automatisation",
     "structure.nursery.desc": "Augmente la limite de larves\nDébloque les expertes du couvain",
+    "structure.woodChamber.name": "Chambre à bois",
+    "structure.woodChamber.desc": "Augmente la limite de bois\nPermet d'autres améliorations de stockage",
+    "structure.woodChamberUpgrade.name": "Amélioration de la chambre à bois",
+    "structure.woodChamberUpgrade.desc": "Augmente le stockage de bois de 7 500 par niveau. Chaque niveau doit être recherché.",
     "structure.housing.name": "Chambre d'habitation",
     "structure.housing.desc": "Offre de l'espace de vie à tes fourmis.",
     "structure.housingUpgrade.name": "Amélioration des logements",
     "structure.housingUpgrade.desc": "Améliore toutes les chambres d’habitation.\nChaque niveau doit être recherché.",
     "structure.housingUpgrade.target": "Objectif : niveau {level}",
     "structure.mushroomFarm.name": "Champignonnière",
+    "structure.woodcuttersHut.name": "Cabane du bûcheron",
+    "structure.woodcuttersHut.desc": "Produit du bois.\nLa recherche peut augmenter sa production.",
+    "card.stat.woodProduction": "Production de bois",
     "structure.mushroomFarm.desc": "Produit de la nourriture.\nLes collecteurs augmentent la production totale.",
     "structure.construction.name": "Chambre de construction",
     "structure.construction.desc": "Permet les bâtisseurs.\nChaque niveau en autorise un de plus.",
     "card.stat.housing": "Logement",
     "card.stat.collectorFarmAchievementBonus": "Bonus de production de la champignonnière",
     "card.stat.mushroomFarmTotalBonus": "Bonus total des champignonnières",
+    "card.stat.woodcuttersHutTotalBonus": "Bonus total des huttes de bûcherons",
     "card.stat.hatchTime": "Temps d'éclosion",
     "card.stat.hatchCost": "Coût d'éclosion",
     "card.stat.buildSpeed": "Temps par bâtisseur",
@@ -495,6 +523,7 @@ I18N.register("fr", {
 /* ---------- Navigation tooltips & changelog (all releases) ---------- */
 I18N.register("fr", {
     "nav.hint.comingSoon": "Bientôt disponible !",
+    "nav.hint.knowledgeIsPower": "Succès : Le savoir, c’est le pouvoir",
     "nav.hint.underRevision": "En cours de révision",
     "nav.hint.firstSteps": "Succès : Premiers pas — terminer 5 expéditions.",
     "changelog.eyebrow": "JOURNAL DES MODIFICATIONS",
@@ -846,17 +875,17 @@ I18N.register("fr", {
     "research.science.freePlaces": "Places libres",
     "research.science.school.name": "École",
     "research.science.school.desc": "Forme de nouveaux élèves et crée des places de formation.",
-    "research.science.school.capacity": "Places d’élèves",
+    "research.science.school.capacity": "Places d’élèves par bâtiment",
     "research.science.school.production": "0 RP/s",
     "research.science.school.action": "Construire une école",
     "research.science.university.name": "Université",
     "research.science.university.desc": "Produit des points de recherche et forme des étudiants.",
-    "research.science.university.capacity": "Places d’étudiants",
+    "research.science.university.capacity": "Places d’étudiants par bâtiment",
     "research.science.university.production": "+0,1 RP/s",
     "research.science.university.action": "Construire une université",
     "research.science.lab.name": "Laboratoire",
     "research.science.lab.desc": "Un bâtiment spécialisé pour le niveau de formation le plus élevé.",
-    "research.science.lab.capacity": "Places de professeurs",
+    "research.science.lab.capacity": "Places de professeurs par bâtiment",
     "research.science.lab.production": "+0,3 RP/s",
     "research.science.lab.action": "Construire un laboratoire",
     "research.science.pupil.name": "Élève",
@@ -937,6 +966,7 @@ I18N.register("fr", {
     "changelog.entry.cardHintIcons": "Les conseils des cartes affichent désormais un point d’exclamation doré.",
     "changelog.entry.newResources": "NOUVELLES RESSOURCES ! Le bois (W) et les points de recherche (RP) sont intégrés à titre préparatoire.",
     "changelog.entry.researchPreparation": "NOUVELLE FONCTIONNALITÉ ! Les préparatifs de recherche sont implémentés.",
+    "changelog.entry.woodChamber": "Chambre à bois ajoutée : augmente la capacité de bois à 7 500 W et permet d'autres améliorations.",
     "changelog.entry.expeditionNoHousingLog": "Journal des expéditions amélioré.",
     "changelog.entry.expeditionPreparation": "NOUVELLES EXPÉDITIONS ! L’expédition de bois et l’expédition de recherche sont intégrées à titre préparatoire.",
 });
@@ -947,4 +977,75 @@ I18N.register("fr", {
     "research.startButton": "Lancer la recherche",
     "research.startTooltip": "Bientôt disponible !",
     "research.startAriaLabel": "Lancer la recherche – Bientôt disponible !"
+});
+
+
+/* ---------- Shared structure-upgrade category research ---------- */
+I18N.register("fr", {
+    "research.structureUpgrades.type": "Recherche · Colonie",
+    "research.structureUpgrades.name": "Planification structurelle",
+    "research.structureUpgrades.desc": "Débloque toute la catégorie des améliorations de structures. Chaque niveau d’amélioration nécessite toujours sa propre recherche.",
+    "research.structureUpgrades.effectLabel": "Débloque",
+    "research.structureUpgrades.effect": "Toutes les améliorations de structures",
+    "research.structureUpgrades.action": "Rechercher la planification structurelle",
+    "research.structureUpgrades.status": "La fonction de recherche n’est pas encore disponible.",
+    "research.structureUpgrades.completed": "Planification structurelle terminée. Toute la catégorie des améliorations de structures est débloquée.",
+    "status.structureUpgrades.unlocked": "Améliorations de structures débloquées !",
+    "changelog.entry.structureUpgradeResearch": "Nouvelle recherche préparée pour débloquer toute la catégorie des améliorations de structures."
+});
+
+
+/* ---------- alpha-v0.00.007f ---------- */
+I18N.register("fr", {
+    "changelog.entry.woodWarden": "Gardien du bois ajouté. Les trois unités de stockage nécessitent désormais les trois chambres."
+});
+
+
+/* ---------- Waldläufer und Holzfäller-Erfolge ---------- */
+I18N.register("fr", {
+    "unit.woodRanger.name": "Éclaireur forestier",
+    "unit.woodRanger.desc": "Unité d’élite unique, nécessaire pour lancer manuellement les expéditions de bois.",
+    "status.woodRanger.trained": "L’éclaireur forestier est en formation.",
+    "achievement.woodcuttersHutOne.title": "Premier bûcheron",
+    "achievement.woodcuttersHutOne.locked": "Construis ta première cabane de bûcheron.",
+    "achievement.woodcuttersHutOne.unlocked": "Ta première cabane de bûcheron a été construite.",
+    "achievement.woodcuttersHutOne.reward": "Un premier pas vers la production de bois.",
+    "achievement.woodcuttersHutTen.title": "Colonie forestière",
+    "achievement.woodcuttersHutTen.locked": "Construis 10 cabanes de bûcheron.",
+    "achievement.woodcuttersHutTen.unlocked": "10 cabanes de bûcheron ont été construites.",
+    "achievement.woodcuttersHutTen.reward": "Récompense : éclaireur forestier débloqué.",
+    "achievements.series.woodcuttersHuts": "Cabanes de bûcheron"
+});
+
+
+/* ---------- Wood expedition ---------- */
+I18N.register("fr", {
+    "expedition.woodTitle": "Expédition de bois",
+    "expedition.woodText": "L’éclaireur forestier explore la forêt pendant cinq minutes et rapporte du bois.",
+    "expedition.woodRequirement": "Nécessite le succès des 10 cabanes de bûcheron et un éclaireur forestier.",
+    "expedition.woodStart": "Lancer l’expédition de bois (5 min)",
+    "expedition.woodLocked": "Pas encore débloquée",
+    "expedition.woodNeedAchievement": "Nécessite le succès pour la construction de 10 cabanes de bûcheron.",
+    "expedition.woodNeedRanger": "Nécessite un éclaireur forestier.",
+    "expedition.woodUnlockedHint": "L’éclaireur reste dans votre colonie et consomme de la nourriture et des larves pendant l’expédition.",
+    "status.woodExpedition.running": "L’éclaireur est en expédition",
+    "status.woodExpedition.started": "L’éclaireur forestier est en expédition pour le bois.",
+    "status.woodExpedition.needAchievement": "L’expédition de bois est débloquée après le succès des 10 cabanes de bûcheron.",
+    "status.woodExpedition.needRanger": "Vous avez besoin d’un éclaireur forestier pour lancer une expédition de bois.",
+    "status.woodExpedition.success": "Expédition de bois réussie ! Vous recevez {amount} bois.{finds}",
+    "status.woodExpedition.verySuccess": "Expédition de bois très réussie ! Vous recevez {amount} bois.{finds}",
+    "status.woodExpedition.misfortune": "Malchance lors de l’expédition ! Vous n’avez pu sauver que {amount} bois. Aucune découverte supplémentaire.",
+    "status.woodExpedition.hiddenWood": "Réserve de bois cachée découverte : {amount} bois supplémentaires !",
+    "status.woodExpedition.rareMushroom": "Champignon rare trouvé ! {count} champignons au total : +{bonus}% à la production de nourriture des fermes à champignons."
+});
+
+
+/* ---------- Dynamic prerequisite labels and research-point tooltip ---------- */
+I18N.register("fr", {
+    "status.build.needBuilder": "{count} bâtisseur(s) requis !",
+    "status.requires.research": "Recherche requise !",
+    "status.requires.broodChamber": "Chambre à couvain requise !",
+    "status.requires.constructionChamber": "Chambre de construction requise !",
+    "status.requires.structure": "{structure} requis !",
+    "tooltip.preview.production.researchPoints": "Points de recherche"
 });

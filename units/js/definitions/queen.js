@@ -38,7 +38,15 @@ UnitRegistry.register({
     refund: { food: BALANCE.refunds["queen"] },
 
     recruit: {
-        getCost: () => ({ ants: getCurrentQueenAntCost(), food: getCurrentQueenFoodCost() }),
+        getCost: () => {
+            const queens = Math.max(0, GameState.resources.queens.toNumber() || 0);
+            const ants = getCurrentQueenAntCost();
+            return {
+                ants,
+                larvae: queens === 0 ? 0 : ants.add(5),
+                food: getCurrentQueenFoodCost()
+            };
+        },
         announce: false
     }
 });

@@ -26,11 +26,11 @@ I18N.register("es", {
     "expedition.eyebrow": "EXPLORACIÓN Y BOTÍN",
     "expedition.intro": "Envía a tus hormigas, reúne recursos y descubre nuevas posibilidades para tu colonia.",
     "expedition.cardTitle": "Iniciar expedición de comida",
-    "expedition.woodTitle": "Iniciar expedición de madera",
+    "expedition.woodCardTitle": "Iniciar expedición de madera",
     "expedition.researchTitle": "Iniciar expedición de investigación",
     "expedition.comingSoon": "Esta expedición estará disponible pronto.",
     "expedition.cardText": "Tus hormigas exploran los alrededores y, con algo de suerte, traen comida valiosa.",
-    "expedition.woodText": "Tus hormigas exploran los alrededores y, con algo de suerte, traen madera valiosa.",
+    "expedition.woodCardText": "Tus hormigas exploran los alrededores y, con algo de suerte, traen madera valiosa.",
     "expedition.researchText": "Tus hormigas exploran los alrededores y, con algo de suerte, traen valiosos puntos de investigación.",
     "military.eyebrow": "DEFENSA DE LA COLONIA",
     "military.intro": "Organiza tu defensa y prepara a tu colonia para los peligros venideros.",
@@ -100,6 +100,21 @@ I18N.register("es", {
     "loading.initial": "Reuniendo a las hormigas ...",
     "loading.progressLabel": "Cargando el juego",
     "loading.gathering": "Reuniendo a tus hormigas ...",
+    "loading.sections": "Cargando las secciones del juego ... ({current}/{total})",
+    "loading.stage.bigNumber": "Cargando el sistema numérico ...",
+    "loading.stage.core": "Cargando los sistemas centrales ...",
+    "loading.stage.state": "Preparando el estado del juego ...",
+    "loading.stage.utils": "Cargando utilidades ...",
+    "loading.stage.ui": "Cargando la interfaz ...",
+    "loading.stage.persistence": "Cargando el sistema de guardado ...",
+    "loading.stage.achievements": "Cargando los logros ...",
+    "loading.stage.expeditions": "Cargando expediciones ...",
+    "loading.stage.units": "Cargando unidades de hormigas ...",
+    "loading.stage.structures": "Cargando edificios ...",
+    "loading.stage.initializationModules": "Cargando módulos de inicialización ...",
+    "loading.stage.statistics": "Cargando estadísticas ...",
+    "loading.stage.research": "Cargando el panel de investigación ...",
+    "loading.stage.navigation": "Cargando la navegación del juego ...",
     "loading.modules": "Cargando módulos del juego ... ({current}/{total})",
     "loading.awakening": "Tu colonia está despertando ...",
     "loading.ready": "¡Tu colonia está lista!",
@@ -131,6 +146,7 @@ I18N.register("es", {
     "card.stat.recovery": "Pausa de recuperación",
     "card.stat.foodLimit": "Límite de comida",
     "card.stat.larvaeLimit": "Límite de larvas",
+    "card.stat.woodLimit": "Límite de madera",
     "card.stat.cycle": "Ciclo de cría",
     "card.stat.yield": "Rendimiento por ciclo",
     "card.hint.soon": "Aún no disponible",
@@ -169,6 +185,8 @@ I18N.register("es", {
     "unit.storageGuardian.desc": "Duplica el almacén de comida.",
     "unit.grandNurse.name": "Gran nodriza",
     "unit.grandNurse.desc": "Duplica el almacén de larvas.",
+    "unit.woodWarden.name": "Guardián de la madera",
+    "unit.woodWarden.desc": "Duplica el almacén de madera.",
     "unit.broodExpert.name": "Experta en cría",
     "unit.broodExpert.on": "Activa",
     "unit.broodExpert.off": "Inactiva",
@@ -224,11 +242,12 @@ I18N.register("es", {
     "status.scout.cannotAfford": "No tienes recursos suficientes para la exploradora.",
     "status.scout.trained": "¡Exploradora entrenada!",
     "status.scout.unlocked": "¡Exploradora desbloqueada!",
-    "status.elite.requirements": "Primero necesitas una despensa y una sala de cría.",
+    "status.elite.requirements": "Primero necesitas una despensa, una sala de cría y una cámara de madera.",
     "status.elite.maxReached": "Ya has entrenado el número máximo de esta unidad de élite.",
     "status.elite.cannotAfford": "No tienes recursos suficientes para esta unidad de élite.",
     "status.broodExpert.trained": "¡Experta en cría entrenada!",
     "status.grandNurse.trained": "¡Gran nodriza entrenada! La capacidad de tu almacén de larvas aumenta.",
+    "status.woodWarden.trained": "¡Guardián de la madera entrenado! Aumenta la capacidad de almacenamiento de madera.",
     "status.storageGuardian.trained": "¡Guardiana de la despensa entrenada! La capacidad de tu almacén de comida aumenta.",
     "status.storage.built": "¡Despensa construida!",
     "status.storage.effect": "¡La capacidad máxima de comida ha aumentado notablemente!",
@@ -270,8 +289,8 @@ I18N.register("es", {
 
 
     "achievement.buildColony.title": "Construcción de la colonia",
-    "achievement.buildColony.locked": "Despensa y sala de cría construidas",
-    "achievement.buildColony.unlocked": "Despensa y sala de cría construidas",
+    "achievement.buildColony.locked": "Despensa, sala de cría y cámara de madera construidas",
+    "achievement.buildColony.unlocked": "Despensa, sala de cría y cámara de madera construidas",
     "achievement.buildColony.reward": "Recompensa: unidades especiales desbloqueadas",
 
     "achievement.mushroomFarmTen.title": "Pionero de las granjas de hongos",
@@ -300,10 +319,10 @@ I18N.register("es", {
     "achievement.mushroomFarmTwoFifty.reward": "Bonificación total: +25% de producción",
 
     "achievement.knowledgeIsPower.title": "El saber es poder",
-    "achievement.knowledgeIsPower.locked": "Entrenar una guardiana de la despensa y una gran nodriza",
-    "achievement.knowledgeIsPower.unlocked": "Has entrenado una guardiana de la despensa y una gran nodriza",
+    "achievement.knowledgeIsPower.locked": "Entrenar una guardiana de la despensa, una gran nodriza y un guardián de la madera",
+    "achievement.knowledgeIsPower.unlocked": "Has entrenado una guardiana de la despensa, una gran nodriza y un guardián de la madera",
     "achievement.knowledgeIsPower.reward": "Recompensa: investigación desbloqueada",
-    "achievement.knowledgeIsPower.progress": "{guardians}/1 guardiana · {nurses}/1 nodriza",
+    "achievement.knowledgeIsPower.progress": "{guardians}/1 guardiana · {nurses}/1 nodriza · {woodWardens}/1 guardián de la madera",
 
     "achievement.foundTenAnts.title": "Rescatador de hormigas",
     "achievement.foundTenAnts.locked": "Encontrar {goal} hormigas extraviadas en las expediciones",
@@ -427,11 +446,12 @@ I18N.register("es", {
     "status.build.started": "Construcción iniciada: {structure} ({time})",
     "status.build.inProgress": "En construcción … quedan {time}",
     "status.build.slotBusy": "El espacio de construcción está ocupado.",
-    "status.build.needBuilder": "Requiere un constructor.",
+    "status.build.needBuilder.detail": "Requiere un constructor.",
+    "status.build.cannotAfford": "No hay recursos suficientes para construir esta estructura.",
     "status.housing.full": "No hay suficiente alojamiento.",
-    "status.requires.research": "Se desbloquea con investigación.",
-    "status.requires.broodChamber": "Requiere la cámara de cría.",
-    "status.requires.constructionChamber": "Requiere la cámara de construcción.",
+    "status.requires.research.detail": "Se desbloquea con investigación.",
+    "status.requires.broodChamber.detail": "Requiere la cámara de cría.",
+    "status.requires.constructionChamber.detail": "Requiere la cámara de construcción.",
     "status.scout.automationOn": "Automatización del explorador activada.",
     "status.scout.automationOff": "Automatización del explorador desactivada. Las expediciones vuelven a ser manuales.",
     "status.builder.trained": "¡Constructor entrenado!",
@@ -446,18 +466,26 @@ I18N.register("es", {
     "unit.scout.switchOn": "Activar automatización",
     "unit.scout.switchOff": "Desactivar automatización",
     "structure.nursery.desc": "Aumenta el límite de larvas\nDesbloquea expertas de cría",
+    "structure.woodChamber.name": "Cámara de madera",
+    "structure.woodChamber.desc": "Aumenta el límite de madera\nPermite más mejoras de almacenamiento",
+    "structure.woodChamberUpgrade.name": "Mejora de la cámara de madera",
+    "structure.woodChamberUpgrade.desc": "Aumenta el almacenamiento de madera en 7.500 por nivel. Cada nivel debe investigarse.",
     "structure.housing.name": "Cámara de alojamiento",
     "structure.housing.desc": "Ofrece espacio vital para tus hormigas.",
     "structure.housingUpgrade.name": "Mejora de alojamiento",
     "structure.housingUpgrade.desc": "Mejora todas las cámaras de vivienda.\nCada nivel debe investigarse.",
     "structure.housingUpgrade.target": "Objetivo: nivel {level}",
     "structure.mushroomFarm.name": "Granja de hongos",
+    "structure.woodcuttersHut.name": "Cabaña del leñador",
+    "structure.woodcuttersHut.desc": "Produce madera.\nLa investigación puede aumentar su producción.",
+    "card.stat.woodProduction": "Producción de madera",
     "structure.mushroomFarm.desc": "Produce comida.\nLos recolectores aumentan la producción total.",
     "structure.construction.name": "Cámara de construcción",
     "structure.construction.desc": "Permite constructores.\nCada nivel permite uno más.",
     "card.stat.housing": "Alojamiento",
     "card.stat.collectorFarmAchievementBonus": "Bonus de producción de la granja de hongos",
     "card.stat.mushroomFarmTotalBonus": "Bonus total de las granjas de hongos",
+    "card.stat.woodcuttersHutTotalBonus": "Bonus total de las cabañas de leñadores",
     "card.stat.hatchTime": "Tiempo de eclosión",
     "card.stat.hatchCost": "Coste de eclosión",
     "card.stat.buildSpeed": "Tiempo por constructor",
@@ -495,6 +523,7 @@ I18N.register("es", {
 /* ---------- Navigation tooltips & changelog (all releases) ---------- */
 I18N.register("es", {
     "nav.hint.comingSoon": "¡Próximamente!",
+    "nav.hint.knowledgeIsPower": "Logro: El saber es poder",
     "nav.hint.underRevision": "En revisión",
     "nav.hint.firstSteps": "Logro: Primeros pasos — completa 5 expediciones.",
     "changelog.eyebrow": "HISTORIAL DE CAMBIOS",
@@ -846,17 +875,17 @@ I18N.register("es", {
     "research.science.freePlaces": "Plazas libres",
     "research.science.school.name": "Escuela",
     "research.science.school.desc": "Forma nuevos alumnos y crea plazas de formación.",
-    "research.science.school.capacity": "Plazas para alumnos",
+    "research.science.school.capacity": "Plazas para alumnos por edificio",
     "research.science.school.production": "0 RP/s",
     "research.science.school.action": "Construir escuela",
     "research.science.university.name": "Universidad",
     "research.science.university.desc": "Produce puntos de investigación y forma estudiantes.",
-    "research.science.university.capacity": "Plazas para estudiantes",
+    "research.science.university.capacity": "Plazas para estudiantes por edificio",
     "research.science.university.production": "+0,1 RP/s",
     "research.science.university.action": "Construir universidad",
     "research.science.lab.name": "Laboratorio",
     "research.science.lab.desc": "Un edificio especializado para el nivel de formación más alto.",
-    "research.science.lab.capacity": "Plazas para profesores",
+    "research.science.lab.capacity": "Plazas para profesores por edificio",
     "research.science.lab.production": "+0,3 RP/s",
     "research.science.lab.action": "Construir laboratorio",
     "research.science.pupil.name": "Alumno",
@@ -937,6 +966,7 @@ I18N.register("es", {
     "changelog.entry.cardHintIcons": "Los avisos de las tarjetas ahora incluyen un signo de exclamación dorado.",
     "changelog.entry.newResources": "¡NUEVOS RECURSOS! La madera (W) y los puntos de investigación (RP) se han implementado de forma preliminar.",
     "changelog.entry.researchPreparation": "¡NUEVA FUNCIÓN! Se han implementado los preparativos de investigación.",
+    "changelog.entry.woodChamber": "Cámara de madera añadida: aumenta la capacidad de madera a 7.500 W y permite más mejoras.",
     "changelog.entry.expeditionNoHousingLog": "Registro de expediciones mejorado.",
     "changelog.entry.expeditionPreparation": "¡NUEVAS EXPEDICIONES! La expedición de madera y la expedición de investigación se han implementado de forma preliminar.",
 });
@@ -947,4 +977,75 @@ I18N.register("es", {
     "research.startButton": "Iniciar investigación",
     "research.startTooltip": "¡Próximamente!",
     "research.startAriaLabel": "Iniciar investigación – ¡Próximamente!"
+});
+
+
+/* ---------- Shared structure-upgrade category research ---------- */
+I18N.register("es", {
+    "research.structureUpgrades.type": "Investigación · Colonia",
+    "research.structureUpgrades.name": "Planificación estructural",
+    "research.structureUpgrades.desc": "Desbloquea toda la categoría de mejoras estructurales. Cada nivel de mejora seguirá requiriendo su propia investigación.",
+    "research.structureUpgrades.effectLabel": "Desbloquea",
+    "research.structureUpgrades.effect": "Todas las mejoras estructurales",
+    "research.structureUpgrades.action": "Investigar planificación estructural",
+    "research.structureUpgrades.status": "La función de investigación aún no está disponible.",
+    "research.structureUpgrades.completed": "Planificación estructural completada. Toda la categoría de mejoras estructurales está desbloqueada.",
+    "status.structureUpgrades.unlocked": "¡Mejoras estructurales desbloqueadas!",
+    "changelog.entry.structureUpgradeResearch": "Se ha preparado una nueva investigación para desbloquear toda la categoría de mejoras estructurales."
+});
+
+
+/* ---------- alpha-v0.00.007f ---------- */
+I18N.register("es", {
+    "changelog.entry.woodWarden": "Se añadió el guardián de la madera. Las tres unidades de almacenamiento requieren ahora las tres cámaras."
+});
+
+
+/* ---------- Waldläufer und Holzfäller-Erfolge ---------- */
+I18N.register("es", {
+    "unit.woodRanger.name": "Explorador forestal",
+    "unit.woodRanger.desc": "Unidad de élite única, necesaria para iniciar expediciones de madera manualmente.",
+    "status.woodRanger.trained": "El explorador forestal está en formación.",
+    "achievement.woodcuttersHutOne.title": "El primer leñador",
+    "achievement.woodcuttersHutOne.locked": "Construye tu primera cabaña de leñadores.",
+    "achievement.woodcuttersHutOne.unlocked": "Has construido tu primera cabaña de leñadores.",
+    "achievement.woodcuttersHutOne.reward": "El primer paso hacia la producción de madera.",
+    "achievement.woodcuttersHutTen.title": "Asentamiento maderero",
+    "achievement.woodcuttersHutTen.locked": "Construye 10 cabañas de leñadores.",
+    "achievement.woodcuttersHutTen.unlocked": "Has construido 10 cabañas de leñadores.",
+    "achievement.woodcuttersHutTen.reward": "Recompensa: explorador forestal desbloqueado.",
+    "achievements.series.woodcuttersHuts": "Cabañas de leñadores"
+});
+
+
+/* ---------- Wood expedition ---------- */
+I18N.register("es", {
+    "expedition.woodTitle": "Expedición de madera",
+    "expedition.woodText": "El explorador forestal explora el bosque durante cinco minutos y regresa con madera.",
+    "expedition.woodRequirement": "Requiere el logro de 10 cabañas de leñadores y un explorador forestal.",
+    "expedition.woodStart": "Iniciar expedición de madera (5 min)",
+    "expedition.woodLocked": "Aún no desbloqueada",
+    "expedition.woodNeedAchievement": "Requiere el logro por construir 10 cabañas de leñadores.",
+    "expedition.woodNeedRanger": "Requiere un explorador forestal.",
+    "expedition.woodUnlockedHint": "El explorador permanece en tu colonia y consume comida y larvas durante la expedición.",
+    "status.woodExpedition.running": "El explorador está fuera",
+    "status.woodExpedition.started": "El explorador forestal está de expedición por madera.",
+    "status.woodExpedition.needAchievement": "La expedición de madera se desbloquea al conseguir el logro de 10 cabañas de leñadores.",
+    "status.woodExpedition.needRanger": "Necesitas un explorador forestal para iniciar una expedición de madera.",
+    "status.woodExpedition.success": "¡Expedición de madera exitosa! Recibes {amount} de madera.{finds}",
+    "status.woodExpedition.verySuccess": "¡Expedición de madera extraordinariamente exitosa! Recibes {amount} de madera.{finds}",
+    "status.woodExpedition.misfortune": "¡Mala suerte en la expedición de madera! Solo pudiste salvar {amount} de madera. No hubo hallazgos adicionales.",
+    "status.woodExpedition.hiddenWood": "¡Encontraste una reserva oculta: {amount} de madera adicional!",
+    "status.woodExpedition.rareMushroom": "¡Encontraste un hongo raro! {count} hongos en total: +{bonus}% a la producción de comida de las granjas de hongos."
+});
+
+
+/* ---------- Dynamic prerequisite labels and research-point tooltip ---------- */
+I18N.register("es", {
+    "status.build.needBuilder": "¡Se necesitan {count} constructores!",
+    "status.requires.research": "¡Se necesita investigación!",
+    "status.requires.broodChamber": "¡Se necesita la cámara de cría!",
+    "status.requires.constructionChamber": "¡Se necesita la cámara de construcción!",
+    "status.requires.structure": "¡Se necesita {structure}!",
+    "tooltip.preview.production.researchPoints": "Puntos de investigación"
 });

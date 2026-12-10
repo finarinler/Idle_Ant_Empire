@@ -26,11 +26,11 @@ I18N.register("en", {
     "expedition.eyebrow": "EXPLORATION & LOOT",
     "expedition.intro": "Send your ants out, gather resources and discover new opportunities for your colony.",
     "expedition.cardTitle": "Start food expedition",
-    "expedition.woodTitle": "Start wood expedition",
+    "expedition.woodCardTitle": "Start wood expedition",
     "expedition.researchTitle": "Start research expedition",
     "expedition.comingSoon": "This expedition will be available soon.",
     "expedition.cardText": "Your ants explore the surroundings and, with a little luck, bring back valuable food.",
-    "expedition.woodText": "Your ants explore the surroundings and, with a little luck, bring back valuable wood.",
+    "expedition.woodCardText": "Your ants explore the surroundings and, with a little luck, bring back valuable wood.",
     "expedition.researchText": "Your ants explore the surroundings and, with a little luck, bring back valuable research points.",
     "military.eyebrow": "DEFENCE OF THE COLONY",
     "military.intro": "Assemble your defences and prepare your colony for the dangers ahead.",
@@ -100,6 +100,21 @@ I18N.register("en", {
     "loading.initial": "Gathering the ants ...",
     "loading.progressLabel": "Loading game",
     "loading.gathering": "Gathering your ants ...",
+    "loading.sections": "Loading game sections ... ({current}/{total})",
+    "loading.stage.bigNumber": "Loading number system ...",
+    "loading.stage.core": "Loading core systems ...",
+    "loading.stage.state": "Preparing game state ...",
+    "loading.stage.utils": "Loading utilities ...",
+    "loading.stage.ui": "Loading user interface ...",
+    "loading.stage.persistence": "Loading save system ...",
+    "loading.stage.achievements": "Loading achievements ...",
+    "loading.stage.expeditions": "Loading expeditions ...",
+    "loading.stage.units": "Loading ant units ...",
+    "loading.stage.structures": "Loading buildings ...",
+    "loading.stage.initializationModules": "Loading initialization modules ...",
+    "loading.stage.statistics": "Loading statistics ...",
+    "loading.stage.research": "Loading research panel ...",
+    "loading.stage.navigation": "Loading game navigation ...",
     "loading.modules": "Loading game modules ... ({current}/{total})",
     "loading.awakening": "Your colony is awakening ...",
     "loading.ready": "Your colony is ready!",
@@ -131,6 +146,7 @@ I18N.register("en", {
     "card.stat.recovery": "Recovery break",
     "card.stat.foodLimit": "Food limit",
     "card.stat.larvaeLimit": "Larvae limit",
+    "card.stat.woodLimit": "Wood limit",
     "card.stat.cycle": "Breeding cycle",
     "card.stat.yield": "Yield per cycle",
     "card.hint.soon": "Not available yet",
@@ -169,6 +185,8 @@ I18N.register("en", {
     "unit.storageGuardian.desc": "Doubles the food storage.",
     "unit.grandNurse.name": "Grand Nurse",
     "unit.grandNurse.desc": "Doubles the larvae storage.",
+    "unit.woodWarden.name": "Wood Warden",
+    "unit.woodWarden.desc": "Doubles the wood storage.",
     "unit.broodExpert.name": "Brood Expert",
     "unit.broodExpert.on": "On",
     "unit.broodExpert.off": "Off",
@@ -224,11 +242,12 @@ I18N.register("en", {
     "status.scout.cannotAfford": "Not enough resources for the scout.",
     "status.scout.trained": "Scout trained!",
     "status.scout.unlocked": "Scout unlocked!",
-    "status.elite.requirements": "You first need a Storage Chamber and a Nursery.",
+    "status.elite.requirements": "You first need a Storage Chamber, Nursery and Wood Chamber.",
     "status.elite.maxReached": "You have already trained the maximum number of this elite unit.",
     "status.elite.cannotAfford": "Not enough resources for this elite unit.",
     "status.broodExpert.trained": "Brood Expert trained!",
     "status.grandNurse.trained": "Grand Nurse trained! Your larvae storage capacity is increased.",
+    "status.woodWarden.trained": "Wood Warden trained! Your wood storage capacity is increased.",
     "status.storageGuardian.trained": "Storage Guardian trained! Your food storage capacity is increased.",
     "status.storage.built": "Storage Chamber built!",
     "status.storage.effect": "Maximum food capacity greatly increased!",
@@ -270,8 +289,8 @@ I18N.register("en", {
 
 
     "achievement.buildColony.title": "Building the Colony",
-    "achievement.buildColony.locked": "Storage Chamber and Nursery built",
-    "achievement.buildColony.unlocked": "Storage Chamber and Nursery built",
+    "achievement.buildColony.locked": "Storage Chamber, Nursery and Wood Chamber built",
+    "achievement.buildColony.unlocked": "Storage Chamber, Nursery and Wood Chamber built",
     "achievement.buildColony.reward": "Reward: Special units unlocked",
 
     "achievement.mushroomFarmTen.title": "Mushroom Farm Pioneer",
@@ -300,10 +319,10 @@ I18N.register("en", {
     "achievement.mushroomFarmTwoFifty.reward": "Total bonus: +25% mushroom farm production",
 
     "achievement.knowledgeIsPower.title": "Knowledge Is Power",
-    "achievement.knowledgeIsPower.locked": "Train a Storage Guardian and a Grand Nurse",
-    "achievement.knowledgeIsPower.unlocked": "Trained a Storage Guardian and a Grand Nurse",
+    "achievement.knowledgeIsPower.locked": "Train a Storage Guardian, a Grand Nurse and a Wood Warden",
+    "achievement.knowledgeIsPower.unlocked": "A Storage Guardian, a Grand Nurse and a Wood Warden trained",
     "achievement.knowledgeIsPower.reward": "Reward: Research unlocked",
-    "achievement.knowledgeIsPower.progress": "{guardians}/1 Guardian · {nurses}/1 Nurse",
+    "achievement.knowledgeIsPower.progress": "{guardians}/1 Guardian · {nurses}/1 Nurse · {woodWardens}/1 Wood Warden",
 
     "achievement.foundTenAnts.title": "Ant Rescuer",
     "achievement.foundTenAnts.locked": "Find {goal} stray ants on expeditions",
@@ -426,11 +445,12 @@ I18N.register("en", {
     "status.build.started": "Construction started: {structure} ({time})",
     "status.build.inProgress": "Under construction … {time} left",
     "status.build.slotBusy": "The build slot is occupied.",
-    "status.build.needBuilder": "Requires a builder.",
+    "status.build.needBuilder.detail": "Requires a builder.",
+    "status.build.cannotAfford": "There are not enough resources to build this structure.",
     "status.housing.full": "Not enough housing.",
-    "status.requires.research": "Unlocked through research.",
-    "status.requires.broodChamber": "Requires the brood chamber.",
-    "status.requires.constructionChamber": "Requires the construction chamber.",
+    "status.requires.research.detail": "Unlocked through research.",
+    "status.requires.broodChamber.detail": "Requires the brood chamber.",
+    "status.requires.constructionChamber.detail": "Requires the construction chamber.",
     "status.scout.automationOn": "Scout automation switched on.",
     "status.scout.automationOff": "Scout automation switched off. Expeditions are manual again.",
     "status.builder.trained": "Builder trained!",
@@ -445,18 +465,26 @@ I18N.register("en", {
     "unit.scout.switchOn": "Switch automation on",
     "unit.scout.switchOff": "Switch automation off",
     "structure.nursery.desc": "Raises the larvae limit\nUnlocks brood experts",
+    "structure.woodChamber.name": "Wood Chamber",
+    "structure.woodChamber.desc": "Raises the wood limit\nEnables further storage upgrades",
+    "structure.woodChamberUpgrade.name": "Wood Chamber Upgrade",
+    "structure.woodChamberUpgrade.desc": "Increases wood storage by 7,500 per level. Each level must be researched.",
     "structure.housing.name": "Housing Chamber",
     "structure.housing.desc": "Provides living space for your ants.",
     "structure.housingUpgrade.name": "Housing Upgrade",
     "structure.housingUpgrade.desc": "Improves all housing chambers.\nEach level must be researched.",
     "structure.housingUpgrade.target": "Target: level {level}",
     "structure.mushroomFarm.name": "Mushroom Farm",
+    "structure.woodcuttersHut.name": "Lumberjack's Hut",
+    "structure.woodcuttersHut.desc": "Produces wood.\nResearch can increase its production.",
+    "card.stat.woodProduction": "Wood production",
     "structure.mushroomFarm.desc": "Produces food.\nCollectors boost total output.",
     "structure.construction.name": "Construction Chamber",
     "structure.construction.desc": "Enables builders.\nEach level allows one more.",
     "card.stat.housing": "Housing",
     "card.stat.collectorFarmAchievementBonus": "Mushroom farm production bonus",
     "card.stat.mushroomFarmTotalBonus": "Total mushroom farm bonus",
+    "card.stat.woodcuttersHutTotalBonus": "Total woodcutters' hut bonus",
     "card.stat.hatchTime": "Hatch time",
     "card.stat.hatchCost": "Hatch cost",
     "card.stat.buildSpeed": "Build time per builder",
@@ -498,6 +526,7 @@ I18N.register("en", {
 /* ---------- Navigation tooltips & changelog (all releases) ---------- */
 I18N.register("en", {
     "nav.hint.comingSoon": "Coming soon!",
+    "nav.hint.knowledgeIsPower": "Achievement: Knowledge Is Power",
     "nav.hint.underRevision": "Under revision",
     "nav.hint.firstSteps": "Achievement: First Steps — complete 5 expeditions.",
     "changelog.eyebrow": "CHANGELOG",
@@ -849,17 +878,17 @@ I18N.register("en", {
     "research.science.freePlaces": "Free slots",
     "research.science.school.name": "School",
     "research.science.school.desc": "Trains new pupils and provides training slots.",
-    "research.science.school.capacity": "Pupil slots",
+    "research.science.school.capacity": "Pupil slots per building",
     "research.science.school.production": "0 RP/s",
     "research.science.school.action": "Build school",
     "research.science.university.name": "University",
     "research.science.university.desc": "Produces research points and trains students.",
-    "research.science.university.capacity": "Student slots",
+    "research.science.university.capacity": "Student slots per building",
     "research.science.university.production": "+0.1 RP/s",
     "research.science.university.action": "Build university",
     "research.science.lab.name": "Laboratory",
     "research.science.lab.desc": "A specialized building for the highest training tier.",
-    "research.science.lab.capacity": "Professor slots",
+    "research.science.lab.capacity": "Professor slots per building",
     "research.science.lab.production": "+0.3 RP/s",
     "research.science.lab.action": "Build laboratory",
     "research.science.pupil.name": "Pupil",
@@ -940,6 +969,7 @@ I18N.register("en", {
     "changelog.entry.cardHintIcons": "Card hints now feature a small gold exclamation mark.",
     "changelog.entry.newResources": "NEW RESOURCES! Wood (W) and Research Points (RP) implemented as preliminary features.",
     "changelog.entry.researchPreparation": "NEW FEATURE! Research preparations implemented.",
+    "changelog.entry.woodChamber": "Wood Chamber added: raises wood capacity to 7,500 W and can be upgraded further.",
     "changelog.entry.expeditionNoHousingLog": "Expedition log improved.",
     "changelog.entry.expeditionPreparation": "NEW EXPEDITIONS! Wood Expedition and Research Expedition implemented as preliminary features.",
 });
@@ -950,4 +980,75 @@ I18N.register("en", {
     "research.startButton": "Start research",
     "research.startTooltip": "Coming soon!",
     "research.startAriaLabel": "Start research – Coming soon!"
+});
+
+
+/* ---------- Shared structure-upgrade category research ---------- */
+I18N.register("en", {
+    "research.structureUpgrades.type": "Research · Colony",
+    "research.structureUpgrades.name": "Structural Planning",
+    "research.structureUpgrades.desc": "Unlocks the entire Structure Upgrades category. Individual upgrade levels still require their respective research.",
+    "research.structureUpgrades.effectLabel": "Unlocks",
+    "research.structureUpgrades.effect": "All structure upgrades",
+    "research.structureUpgrades.action": "Research Structural Planning",
+    "research.structureUpgrades.status": "The research function is not available yet.",
+    "research.structureUpgrades.completed": "Structural Planning completed. The entire Structure Upgrades category is unlocked.",
+    "status.structureUpgrades.unlocked": "Structure upgrades unlocked!",
+    "changelog.entry.structureUpgradeResearch": "Prepared new research to unlock the entire Structure Upgrades category."
+});
+
+
+/* ---------- alpha-v0.00.007f ---------- */
+I18N.register("en", {
+    "changelog.entry.woodWarden": "Wood Warden added. Storage Guardian, Grand Nurse and Wood Warden now require all three storage chambers."
+});
+
+
+/* ---------- Waldläufer und Holzfäller-Erfolge ---------- */
+I18N.register("en", {
+    "unit.woodRanger.name": "Wood Ranger",
+    "unit.woodRanger.desc": "A unique elite unit required for manually started wood expeditions.",
+    "status.woodRanger.trained": "The Wood Ranger is being trained.",
+    "achievement.woodcuttersHutOne.title": "First Lumberjack",
+    "achievement.woodcuttersHutOne.locked": "Build your first woodcutter's hut.",
+    "achievement.woodcuttersHutOne.unlocked": "Your first woodcutter's hut has been built.",
+    "achievement.woodcuttersHutOne.reward": "The first step toward wood production.",
+    "achievement.woodcuttersHutTen.title": "Woodcutter Settlement",
+    "achievement.woodcuttersHutTen.locked": "Build 10 woodcutter's huts.",
+    "achievement.woodcuttersHutTen.unlocked": "10 woodcutter's huts have been built.",
+    "achievement.woodcuttersHutTen.reward": "Reward: Wood Ranger unlocked.",
+    "achievements.series.woodcuttersHuts": "Woodcutter Huts"
+});
+
+
+/* ---------- Wood expedition ---------- */
+I18N.register("en", {
+    "expedition.woodTitle": "Wood Expedition",
+    "expedition.woodText": "The Wood Ranger explores the forest for five minutes and returns with wood.",
+    "expedition.woodRequirement": "Requires the 10 Woodcutter Huts achievement and one Wood Ranger.",
+    "expedition.woodStart": "Start Wood Expedition (5 min)",
+    "expedition.woodLocked": "Not yet unlocked",
+    "expedition.woodNeedAchievement": "Requires the achievement for building 10 Woodcutter Huts.",
+    "expedition.woodNeedRanger": "Requires one Wood Ranger.",
+    "expedition.woodUnlockedHint": "The Wood Ranger remains in your colony and consumes food and larvae during the expedition.",
+    "status.woodExpedition.running": "Wood Ranger is away",
+    "status.woodExpedition.started": "The Wood Ranger is on a wood expedition.",
+    "status.woodExpedition.needAchievement": "The Wood Expedition unlocks after the 10 Woodcutter Huts achievement.",
+    "status.woodExpedition.needRanger": "You need a Wood Ranger to start a Wood Expedition.",
+    "status.woodExpedition.success": "Wood expedition successful! You receive {amount} wood.{finds}",
+    "status.woodExpedition.verySuccess": "Wood expedition extremely successful! You receive {amount} wood.{finds}",
+    "status.woodExpedition.misfortune": "Misfortune on the wood expedition! You managed to save only {amount} wood. No random finds were possible.",
+    "status.woodExpedition.hiddenWood": "Hidden wood stash discovered: {amount} additional wood!",
+    "status.woodExpedition.rareMushroom": "Rare mushroom found! {count} mushrooms in total: +{bonus}% to mushroom farm food production."
+});
+
+
+/* ---------- Dynamic prerequisite labels and research-point tooltip ---------- */
+I18N.register("en", {
+    "status.build.needBuilder": "{count} builder(s) required!",
+    "status.requires.research": "Research required!",
+    "status.requires.broodChamber": "Brood chamber required!",
+    "status.requires.constructionChamber": "Construction chamber required!",
+    "status.requires.structure": "{structure} required!",
+    "tooltip.preview.production.researchPoints": "Research points"
 });

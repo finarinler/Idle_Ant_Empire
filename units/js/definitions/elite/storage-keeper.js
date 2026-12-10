@@ -4,10 +4,11 @@
     Verbraucht 5 Nahrung/s (Überlebensressource) und 10 Wohnraum. Maximal 5.
     Die Freischaltung der 2.-5. Vorratshüterin erfolgt später über Forschung
     (bis dahin: BALANCE.provisional.unlockedByResearch).
-    Kosten: bisherige Kosten aus dem Code (Kosten-Neuordnung steht aus).
+    Kosten und Steigerung sind zentral in BALANCE.carriedOver.storageKeeper festgelegt.
 ========================= */
 
 UnitRegistry.register({
+    deathImmune: true,
     id: "storage-keeper",
     nameKey: "unit.storageGuardian.name",
     store: { kind: "number", section: "eliteUnits", key: "storageGuardianCount" },
@@ -15,14 +16,24 @@ UnitRegistry.register({
     maxCount: BALANCE.carriedOver.storageKeeper.maxCount,
     unlockedCount: () => BALANCE.provisional.unlockedByResearch.storageKeeper,
 
-    consumption: [{ resource: "food", rate: BALANCE.upkeep["storage-keeper"], kind: "survival" }],
+    consumption: [
+        { resource: "food", rate: BALANCE.upkeep["storage-keeper"], kind: "survival" },
+        { resource: "larvae", rate: BALANCE.eliteLarvaeUpkeepPerSecond, kind: "survival" }
+    ],
     production: [],
     capacityEffects: [{ resource: "food", type: "doubling" }],
     refund: { food: BALANCE.refunds["storage-keeper"] },
 
-    requirement: () => (GameState.structures.storageCount > 0 && GameState.structures.nurseryCount > 0)
-        ? null
-        : { key: "status.elite.requirements" },
+    requirement: () =>
+    {
+        const missing = [];
+        if (!(GameState.structures.storageCount > 0)) { missing.push("structure.storage.name"); }
+        if (!(GameState.structures.nurseryCount > 0)) { missing.push("structure.nursery.name"); }
+        if (!(GameState.structures.woodChamberCount > 0)) { missing.push("structure.woodChamber.name"); }
+        return missing.length
+            ? { text: missing.map(key => I18N.t("status.requires.structure", { structure: I18N.t(key) })).join(" ") }
+            : null;
+    },
 
     recruit: {
         getCost: () => getScaledCost(

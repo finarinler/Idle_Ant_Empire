@@ -29,19 +29,28 @@ const GameState = {
     structures: {
         storageCount: 0,
         nurseryCount: 0,
+        woodChamberCount: 0,
         hasStorage: false,
         hasNursery: false,
+        hasWoodChamber: false,
         housingCount: 1,
         housingLevel: 1,
         storageRoomLevel: 1,
         broodChamberLevel: 1,
+        woodChamberLevel: 1,
         mushroomFarmCount: 0,
+        woodcuttersHutCount: 0,
+        researchSchoolCount: 0,
+        researchUniversityCount: 0,
+        researchLaboratoryCount: 0,
         constructionLevel: 0
     },
 
     eliteUnits: {
         storageGuardianCount: 0,
         grandNurseCount: 0,
+        woodWardenCount: 0,
+        woodRangerCount: 0,
         broodExpertCount: 0,
         scoutCount: 0,
         builderCount: 0
@@ -90,8 +99,13 @@ const GameState = {
         // Stufe 1 = Grundgebäude; spätere Forschung schaltet die Ausbaustufen 2–10 frei.
         storageRoomUpgradeLevel: 1,
         broodChamberUpgradeLevel: 1,
+        woodChamberUpgradeLevel: 1,
+        // Schaltet die gesamte Kategorie „Strukturupgrades“ frei.
+        structureUpgradesUnlocked: false,
         // Höchste freigeschaltete Baukammer; Forschung erhöht diesen Wert später stufenweise.
-        constructionChamberLevel: 1
+        constructionChamberLevel: 1,
+        universityUnlocked: false,
+        laboratoryUnlocked: false
     },
 
     achievements: {
@@ -119,6 +133,8 @@ const GameState = {
         mushroomFarmFifty: false,
         mushroomFarmHundred: false,
         mushroomFarmTwoFifty: false,
+        woodcuttersHutOne: false,
+        woodcuttersHutTen: false,
         knowledgeIsPower: false,
         foundTenAnts: false,
         expeditionVeteran: false,
@@ -165,7 +181,16 @@ const GameState = {
         startTime: 0,
         progress: 0,
         scoutRestUntil: 0,
+        startedByScout: false,
         scoutEnabled: true
+    },
+
+    // Eigenständiger Zustand der manuell gestarteten Holzexpedition.
+    woodExpedition: {
+        isActive: false,
+        startTime: 0,
+        progress: 0,
+        rareMushroomsFound: 0
     },
 
     ui: {

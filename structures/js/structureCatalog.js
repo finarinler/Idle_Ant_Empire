@@ -10,14 +10,14 @@
     "use strict";
 
     const SECOND = () => I18N.t("statistics.unit.second");
-    const COST_ORDER = ["larvae", "ants", "queens", "food"];
+    const COST_ORDER = ["larvae", "ants", "queens", "food", "wood"];
 
     const totalProductionStat = (structureId, resource) => ({
         label: { key: "card.stat.totalProduction" },
         value: () =>
         {
             const total = Economy.computeFlows().structureProduced[structureId][resource].roundTo(1);
-            const abbreviation = resource === "food" ? "F" : "L";
+            const abbreviation = resource === "food" ? "F" : resource === "wood" ? "W" : "L";
             return `${total.isPositive() ? "+" : ""}${formatRate(total)} [[${abbreviation}]]/s`;
         },
         tone: "positive"
@@ -49,7 +49,7 @@
             return { state: state.state, hint: { key: state.hint.key, params: { time: formatDuration(project ? project.remaining : 0) } } };
         }
 
-        return { state: state.state, hint: state.hint };
+        return { state: state.state, hint: state.hint || state.reason, reason: state.reason };
     }
 
     const buildCost = (structureId, order) => () => {
@@ -86,8 +86,13 @@
                 { label: { key: "card.stat.buildTime" }, value: () => formatDuration(Economy.getProjectInfo(config.structureId, "upgrade", getTarget()).seconds) },
                 { label: { key: "card.stat.needsBuilder" }, value: { key: "card.value.yes" } }
             ],
-            cost: () => ({ values: Economy.getProjectInfo(config.structureId, "upgrade", getTarget()).cost, order: [config.resource] }),
-            action: { label: { key: "button.upgrade" }, missingLabel: { key: "button.upgrade" }, run: () => startStructureProject(config.structureId, "upgrade", getTarget()) },
+            cost: () => { const values = Economy.getProjectInfo(config.structureId, "upgrade", getTarget()).cost; return { values, order: COST_ORDER.filter(resource => values[resource] && Big(values[resource]).isPositive()) }; },
+            action: {
+                label: { key: "button.upgrade" },
+                missingLabel: { key: "button.upgrade" },
+                preview: { kind: "upgrade", id: config.structureId, targetLevel: getTarget },
+                run: () => startStructureProject(config.structureId, "upgrade", getTarget())
+            },
             status: () => projectStatus(config.structureId, "upgrade", getTarget())
         };
     }
@@ -117,13 +122,30 @@
             count: { value: () => GameState.structures.mushroomFarmCount },
             stats: [
                 { label: { key: "card.stat.foodProduction" }, value: () => `+${formatDecimal(BALANCE.mushroomFarm.foodPerSecond, 0)} [[F]]/s`, tone: "positive" },
-                { label: { key: "card.stat.mushroomFarmTotalBonus" }, value: () => `+${formatDecimal(Economy.modifiers.getProductionBonus("mushroom-farm", "food") * 100, 1)} %`, tone: "positive" },
+                { label: { key: "card.stat.mushroomFarmTotalBonus" }, value: () => `+${formatDecimal(Economy.modifiers.getProductionBonus("mushroom-farm", "food") * 100, 2)} %`, tone: "positive" },
                 totalProductionStat("mushroom-farm", "food"),
                 buildTimeStat("mushroom-farm", "build")
             ],
             cost: buildCost("mushroom-farm", ["food", "wood"]),
             action: buildAction("mushroom-farm"),
             status: () => projectStatus("mushroom-farm", "build")
+        },
+        {
+            id: "woodcutters-hut",
+            icon: "♧",
+            type: { key: "card.type.structureBasic" },
+            name: { key: "structure.woodcuttersHut.name" },
+            desc: { key: "structure.woodcuttersHut.desc" },
+            count: { value: () => GameState.structures.woodcuttersHutCount },
+            stats: [
+                { label: { key: "card.stat.woodProduction" }, value: () => `+${formatDecimal(BALANCE.woodcuttersHut.woodPerSecond, 1)} [[W]]/s`, tone: "positive", cardOrder: 0 },
+                { label: { key: "card.stat.woodcuttersHutTotalBonus" }, value: () => `+${formatDecimal(Economy.modifiers.getProductionBonus("woodcutters-hut", "wood") * 100, 2)} %`, tone: "positive", cardOrder: 1 },
+                { ...totalProductionStat("woodcutters-hut", "wood"), cardOrder: 2 },
+                { ...buildTimeStat("woodcutters-hut", "build"), cardOrder: 3 }
+            ],
+            cost: buildCost("woodcutters-hut", ["food", "wood"]),
+            action: buildAction("woodcutters-hut"),
+            status: () => projectStatus("woodcutters-hut", "build")
         },
         {
             id: "royal-chamber",
@@ -169,7 +191,8 @@
                 // Weitere Stufen werden einzeln durch Forschung freigeschaltet.
                 if (level >= unlockedLevel)
                 {
-                    return { state: "locked", hint: { key: "status.requires.research" } };
+                    const info = { key: "status.requires.research" };
+                    return { state: "locked", hint: info, reason: info };
                 }
 
                 return projectStatus("construction-chamber", "build");
@@ -187,7 +210,7 @@
                 buildTimeStat("storage-room", "build")
             ],
             progressId: "progress-storage",
-            cost: buildCost("storage-room", ["larvae", "ants", "food"]),
+            cost: buildCost("storage-room"),
             action: buildAction("storage-room"),
             status: () => projectStatus("storage-room", "build")
         },
@@ -203,9 +226,25 @@
                 buildTimeStat("brood-chamber", "build")
             ],
             progressId: "progress-nursery",
-            cost: buildCost("brood-chamber", ["larvae", "ants", "food"]),
+            cost: buildCost("brood-chamber"),
             action: buildAction("brood-chamber"),
             status: () => projectStatus("brood-chamber", "build")
+        },
+        {
+            id: "wood-chamber",
+            icon: "▤",
+            type: { key: "card.type.structureElite" },
+            name: { key: "structure.woodChamber.name" },
+            desc: { key: "structure.woodChamber.desc" },
+            count: { value: () => GameState.structures.woodChamberCount, max: 1 },
+            stats: [
+                { label: { key: "card.stat.woodLimit" }, value: () => formatGameNumber(WOOD_CHAMBER_BASE_CAPACITY), tone: "positive" },
+                buildTimeStat("wood-chamber", "build")
+            ],
+            progressId: "progress-wood-chamber",
+            cost: buildCost("wood-chamber"),
+            action: buildAction("wood-chamber"),
+            status: () => projectStatus("wood-chamber", "build")
         }
     ]);
 
@@ -237,6 +276,7 @@
             action: {
                 label: { key: "button.upgrade" },
                 missingLabel: { key: "button.upgrade" },
+                preview: { kind: "upgrade", id: "housing-chamber", targetLevel: getNextHousingUpgradeTarget },
                 run: () => startStructureProject("housing-chamber", "upgrade", getNextHousingUpgradeTarget())
             },
             status: () => GameState.structures.housingLevel >= BALANCE.housing.maxLevel
@@ -244,6 +284,7 @@
                 : projectStatus("housing-chamber", "upgrade", getNextHousingUpgradeTarget())
         },
         createCapacityUpgradeCard({ id: "storage-room-upgrade", structureId: "storage-room", levelKey: "storageRoomLevel", maxLevel: 10, nameKey: "structure.storageUpgrade.name", descKey: "structure.storageUpgrade.desc", capacityLabel: "card.stat.foodLimit", resource: "food" }),
-        createCapacityUpgradeCard({ id: "brood-chamber-upgrade", structureId: "brood-chamber", levelKey: "broodChamberLevel", maxLevel: 10, nameKey: "structure.broodUpgrade.name", descKey: "structure.broodUpgrade.desc", capacityLabel: "card.stat.larvaeLimit", resource: "larvae" })
+        createCapacityUpgradeCard({ id: "brood-chamber-upgrade", structureId: "brood-chamber", levelKey: "broodChamberLevel", maxLevel: 10, nameKey: "structure.broodUpgrade.name", descKey: "structure.broodUpgrade.desc", capacityLabel: "card.stat.larvaeLimit", resource: "larvae" }),
+        createCapacityUpgradeCard({ id: "wood-chamber-upgrade", structureId: "wood-chamber", levelKey: "woodChamberLevel", maxLevel: 10, nameKey: "structure.woodChamberUpgrade.name", descKey: "structure.woodChamberUpgrade.desc", capacityLabel: "card.stat.woodLimit", resource: "wood" })
     ]);
 })();

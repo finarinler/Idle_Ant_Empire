@@ -26,11 +26,11 @@ I18N.register("de", {
     "expedition.eyebrow": "ERKUNDUNG & BEUTE",
     "expedition.intro": "Schicke deine Ameisen hinaus, sammle Ressourcen und entdecke neue Möglichkeiten für deine Kolonie.",
     "expedition.cardTitle": "Nahrungsexpedition starten",
-    "expedition.woodTitle": "Holzexpedition starten",
+    "expedition.woodCardTitle": "Holzexpedition starten",
     "expedition.researchTitle": "Forschungsexpedition starten",
     "expedition.comingSoon": "Diese Expedition wird bald verfügbar sein.",
     "expedition.cardText": "Deine Ameisen erkunden die Umgebung und bringen mit etwas Glück wertvolle Nahrung zurück.",
-    "expedition.woodText": "Deine Ameisen erkunden die Umgebung und bringen mit etwas Glück wertvolles Holz zurück.",
+    "expedition.woodCardText": "Deine Ameisen erkunden die Umgebung und bringen mit etwas Glück\nwertvolles Holz zurück.",
     "expedition.researchText": "Deine Ameisen erkunden die Umgebung und bringen mit etwas Glück wertvolle Forschungspunkte zurück.",
     "military.eyebrow": "VERTEIDIGUNG DER KOLONIE",
     "military.intro": "Stelle deine Verteidigung zusammen und bereite deine Kolonie auf kommende Gefahren vor.",
@@ -100,6 +100,21 @@ I18N.register("de", {
     "loading.initial": "Ameisen werden versammelt ...",
     "loading.progressLabel": "Spiel wird geladen",
     "loading.gathering": "Deine Ameisen werden versammelt ...",
+    "loading.sections": "Lade Spielbereiche ... ({current}/{total})",
+    "loading.stage.bigNumber": "Zahlensystem wird geladen ...",
+    "loading.stage.core": "Grundsystem wird geladen ...",
+    "loading.stage.state": "Spielzustand wird vorbereitet ...",
+    "loading.stage.utils": "Hilfsfunktionen werden geladen ...",
+    "loading.stage.ui": "Benutzeroberfläche wird geladen ...",
+    "loading.stage.persistence": "Spielstandsystem wird geladen ...",
+    "loading.stage.achievements": "Erfolge werden geladen ...",
+    "loading.stage.expeditions": "Expeditionen werden geladen ...",
+    "loading.stage.units": "Ameiseneinheiten werden geladen ...",
+    "loading.stage.structures": "Gebäude werden geladen ...",
+    "loading.stage.initializationModules": "Initialisierungsmodule werden geladen ...",
+    "loading.stage.statistics": "Statistiken werden geladen ...",
+    "loading.stage.research": "Forschungsbereich wird geladen ...",
+    "loading.stage.navigation": "Spielnavigation wird geladen ...",
     "loading.modules": "Lade Spielmodule ... ({current}/{total})",
     "loading.awakening": "Deine Kolonie erwacht ...",
     "loading.ready": "Deine Kolonie ist bereit!",
@@ -131,6 +146,7 @@ I18N.register("de", {
     "card.stat.recovery": "Erholungspause",
     "card.stat.foodLimit": "Nahrungslimit",
     "card.stat.larvaeLimit": "Larvenlimit",
+    "card.stat.woodLimit": "Holzlimit",
     "card.stat.cycle": "Brutzyklus",
     "card.stat.yield": "Ertrag pro Zyklus",
     "card.hint.soon": "Noch nicht verfügbar",
@@ -169,6 +185,8 @@ I18N.register("de", {
     "unit.storageGuardian.desc": "Verdoppelt das Nahrungslager.",
     "unit.grandNurse.name": "Groß-Amme",
     "unit.grandNurse.desc": "Verdoppelt das Larvenlager.",
+    "unit.woodWarden.name": "Holzwart",
+    "unit.woodWarden.desc": "Verdoppelt das Holzlager.",
     "unit.broodExpert.name": "Brut-Expertin",
     "unit.broodExpert.on": "An",
     "unit.broodExpert.off": "Aus",
@@ -224,11 +242,12 @@ I18N.register("de", {
     "status.scout.cannotAfford": "Ressourcen für die Kundschafterin reichen nicht aus.",
     "status.scout.trained": "Kundschafterin ausgebildet!",
     "status.scout.unlocked": "Kundschafterin freigeschaltet!",
-    "status.elite.requirements": "Du benötigst zuerst Vorratskammer und Brutkammer.",
+    "status.elite.requirements": "Du benötigst zuerst Vorratskammer, Brutkammer und Holzkammer.",
     "status.elite.maxReached": "Du hast bereits die maximale Anzahl dieser Elite-Einheit ausgebildet.",
     "status.elite.cannotAfford": "Ressourcen für diese Elite-Einheit reichen nicht aus.",
     "status.broodExpert.trained": "Brut-Expertin ausgebildet!",
     "status.grandNurse.trained": "Groß-Amme ausgebildet! Deine Larvenlagerkapazität wird erhöht.",
+    "status.woodWarden.trained": "Holzwart ausgebildet! Deine Holzlagerkapazität wird erhöht.",
     "status.storageGuardian.trained": "Vorrats-Hüterin ausgebildet! Deine Nahrungslagerkapazität wird erhöht.",
     "status.storage.built": "Vorratskammer gebaut!",
     "status.storage.effect": "Maximale Nahrungskapazität deutlich erhöht!",
@@ -270,8 +289,8 @@ I18N.register("de", {
 
 
     "achievement.buildColony.title": "Bau der Kolonie",
-    "achievement.buildColony.locked": "Vorratskammer und Brutkammer errichtet",
-    "achievement.buildColony.unlocked": "Vorratskammer und Brutkammer errichtet",
+    "achievement.buildColony.locked": "Vorratskammer, Brutkammer und Holzkammer errichtet",
+    "achievement.buildColony.unlocked": "Vorratskammer, Brutkammer und Holzkammer errichtet",
     "achievement.buildColony.reward": "Belohnung: Spezialeinheiten freigeschaltet",
 
     "achievement.mushroomFarmTen.title": "Pilzfarm-Pionier",
@@ -300,10 +319,10 @@ I18N.register("de", {
     "achievement.mushroomFarmTwoFifty.reward": "Belohnung: +25 % Pilzfarm-Produktion",
 
     "achievement.knowledgeIsPower.title": "Wissen ist Macht",
-    "achievement.knowledgeIsPower.locked": "Eine Vorrats-Hüterin und eine Groß-Amme ausbilden",
-    "achievement.knowledgeIsPower.unlocked": "Eine Vorrats-Hüterin und eine Groß-Amme ausgebildet",
+    "achievement.knowledgeIsPower.locked": "Eine Vorrats-Hüterin, eine Groß-Amme und einen Holzwart ausbilden",
+    "achievement.knowledgeIsPower.unlocked": "Eine Vorrats-Hüterin, eine Groß-Amme und einen Holzwart ausgebildet",
     "achievement.knowledgeIsPower.reward": "Belohnung: Forschung freigeschaltet",
-    "achievement.knowledgeIsPower.progress": "{guardians}/1 Hüterin · {nurses}/1 Amme",
+    "achievement.knowledgeIsPower.progress": "{guardians}/1 Hüterin · {nurses}/1 Amme · {woodWardens}/1 Holzwart",
 
     "achievement.foundTenAnts.title": "Ameisenretter",
     "achievement.foundTenAnts.locked": "{goal} verirrte Ameisen auf Expeditionen finden",
@@ -426,11 +445,12 @@ I18N.register("de", {
     "status.build.started": "Bau gestartet: {structure} ({time})",
     "status.build.inProgress": "Wird gebaut … noch {time}",
     "status.build.slotBusy": "Der Bauplatz ist belegt.",
-    "status.build.needBuilder": "Benötigt einen Baumeister.",
+    "status.build.needBuilder.detail": "Benötigt einen Baumeister.",
+    "status.build.cannotAfford": "Die Ressourcen für dieses Gebäude reichen nicht aus.",
     "status.housing.full": "Nicht genug Wohnraum.",
-    "status.requires.research": "Wird über Forschung freigeschaltet.",
-    "status.requires.broodChamber": "Benötigt die Brutkammer.",
-    "status.requires.constructionChamber": "Benötigt die Baukammer.",
+    "status.requires.research.detail": "Wird über Forschung freigeschaltet.",
+    "status.requires.broodChamber.detail": "Benötigt die Brutkammer.",
+    "status.requires.constructionChamber.detail": "Benötigt die Baukammer.",
     "status.scout.automationOn": "Automatik der Kundschafterin eingeschaltet.",
     "status.scout.automationOff": "Automatik der Kundschafterin ausgeschaltet. Expeditionen starten wieder manuell.",
     "status.builder.trained": "Baumeister ausgebildet!",
@@ -445,18 +465,26 @@ I18N.register("de", {
     "unit.scout.switchOn": "Automatik einschalten",
     "unit.scout.switchOff": "Automatik ausschalten",
     "structure.nursery.desc": "Erhöht das Larvenlimit\nSchaltet Brutexpertinnen frei",
+    "structure.woodChamber.name": "Holzkammer",
+    "structure.woodChamber.desc": "Erhöht das Holzlimit\nErmöglicht weitere Lagerausbauten",
+    "structure.woodChamberUpgrade.name": "Holzkammer-Ausbau",
+    "structure.woodChamberUpgrade.desc": "Erhöht das Holzlager um 7.500 je Stufe. Jede Stufe muss erforscht werden.",
     "structure.housing.name": "Wohnkammer",
     "structure.housing.desc": "Bietet Wohnraum für deine Ameisen.",
     "structure.housingUpgrade.name": "Wohnkammer-Ausbau",
     "structure.housingUpgrade.desc": "Verbessert alle Wohnkammern.\nJede Stufe muss erforscht werden.",
     "structure.housingUpgrade.target": "Ziel: Stufe {level}",
     "structure.mushroomFarm.name": "Pilzfarm",
+    "structure.woodcuttersHut.name": "Holzfällerhütte",
+    "structure.woodcuttersHut.desc": "Produziert Holz.\nDie Produktion kann durch Forschung gesteigert werden.",
+    "card.stat.woodProduction": "Holzproduktion",
     "structure.mushroomFarm.desc": "Produziert Nahrung.\nSammler steigern die Gesamtproduktion.",
     "structure.construction.name": "Baukammer",
     "structure.construction.desc": "Ermöglicht Baumeister.\nJede Stufe erlaubt einen weiteren.",
     "card.stat.housing": "Wohnraum",
     "card.stat.collectorFarmAchievementBonus": "Pilzfarm-Produktionsbonus",
     "card.stat.mushroomFarmTotalBonus": "Pilzfarm-Produktionsbonus",
+    "card.stat.woodcuttersHutTotalBonus": "Holzfällerhütten-Produktionsbonus",
     "card.stat.hatchTime": "Schlupfzeit",
     "card.stat.hatchCost": "Schlupfkosten",
     "card.stat.buildSpeed": "Bauzeit je Baumeister",
@@ -498,6 +526,7 @@ I18N.register("de", {
 /* ---------- Navigation tooltips & changelog (all releases) ---------- */
 I18N.register("de", {
     "nav.hint.comingSoon": "Kommt bald!",
+    "nav.hint.knowledgeIsPower": "Erfolg: Wissen ist Macht",
     "nav.hint.underRevision": "Wird überarbeitet",
     "nav.hint.firstSteps": "Erfolg: Erste Schritte — 5 Expeditionen abgeschlossen.",
     "changelog.eyebrow": "ÄNDERUNGSVERLAUF",
@@ -849,17 +878,17 @@ I18N.register("de", {
     "research.science.freePlaces": "Freie Plätze",
     "research.science.school.name": "Schule",
     "research.science.school.desc": "Bildet neue Schüler aus und schafft Ausbildungsplätze.",
-    "research.science.school.capacity": "Schülerplätze",
+    "research.science.school.capacity": "Schülerplätze pro Gebäude",
     "research.science.school.production": "0 RP/s",
     "research.science.school.action": "Schule bauen",
     "research.science.university.name": "Universität",
     "research.science.university.desc": "Produziert Forschungspunkte und bildet Studenten aus.",
-    "research.science.university.capacity": "Studentenplätze",
+    "research.science.university.capacity": "Studentenplätze pro Gebäude",
     "research.science.university.production": "+0,1 RP/s",
     "research.science.university.action": "Universität bauen",
     "research.science.lab.name": "Labor",
     "research.science.lab.desc": "Ein spezialisiertes Gebäude für die höchste Ausbildungsstufe.",
-    "research.science.lab.capacity": "Professorenplätze",
+    "research.science.lab.capacity": "Professorenplätze pro Gebäude",
     "research.science.lab.production": "+0,3 RP/s",
     "research.science.lab.action": "Labor bauen",
     "research.science.pupil.name": "Schüler",
@@ -940,6 +969,7 @@ I18N.register("de", {
     "changelog.entry.cardHintIcons": "Hinweise unter Karten erhalten ein goldenes Ausrufezeichen.",
     "changelog.entry.newResources": "NEUE RESSOURCEN! Holz (W) und Forschungspunkte (RP) vorbereitend implementiert.",
     "changelog.entry.researchPreparation": "NEUE FUNKTION! Forschungsvorbereitungen implementiert.",
+    "changelog.entry.woodChamber": "Holzkammer hinzugefügt: erhöht die Holzkapazität auf 7.500 W und kann weiter ausgebaut werden.",
     "changelog.entry.expeditionNoHousingLog": "Expeditionslog verbessert.",
     "changelog.entry.expeditionPreparation": "NEUE EXPEDITIONEN! Holzexpedition und Forschungsexpedition vorbereitend implementiert.",
 });
@@ -950,4 +980,75 @@ I18N.register("de", {
     "research.startButton": "Forschung starten",
     "research.startTooltip": "Kommt bald!",
     "research.startAriaLabel": "Forschung starten – Kommt bald!"
+});
+
+
+/* ---------- Shared structure-upgrade category research ---------- */
+I18N.register("de", {
+    "research.structureUpgrades.type": "Forschung · Kolonie",
+    "research.structureUpgrades.name": "Strukturplanung",
+    "research.structureUpgrades.desc": "Schaltet die gesamte Kategorie „Strukturupgrades“ frei. Einzelne Ausbaustufen benötigen weiterhin ihre jeweilige Forschung.",
+    "research.structureUpgrades.effectLabel": "Freischaltung",
+    "research.structureUpgrades.effect": "Alle Strukturupgrades",
+    "research.structureUpgrades.action": "Strukturplanung erforschen",
+    "research.structureUpgrades.status": "Die Forschungsfunktion ist noch nicht verfügbar.",
+    "research.structureUpgrades.completed": "Strukturplanung abgeschlossen. Die gesamte Kategorie „Strukturupgrades“ ist freigeschaltet.",
+    "status.structureUpgrades.unlocked": "Strukturupgrades freigeschaltet!",
+    "changelog.entry.structureUpgradeResearch": "Neue Forschung zur Freischaltung der gesamten Kategorie „Strukturupgrades“ vorbereitet."
+});
+
+
+/* ---------- alpha-v0.00.007f ---------- */
+I18N.register("de", {
+    "changelog.entry.woodWarden": "Holzwart hinzugefügt. Vorratshüterin, Groß-Amme und Holzwart benötigen jetzt alle drei Lagerkammern."
+});
+
+
+/* ---------- Waldläufer und Holzfäller-Erfolge ---------- */
+I18N.register("de", {
+    "unit.woodRanger.name": "Waldläufer",
+    "unit.woodRanger.desc": "Einmalige Eliteeinheit. Erforderlich für manuell gestartete Holzexpeditionen.",
+    "status.woodRanger.trained": "Der Waldläufer wird ausgebildet.",
+    "achievement.woodcuttersHutOne.title": "Der erste Holzfäller",
+    "achievement.woodcuttersHutOne.locked": "Baue deine erste Holzfällerhütte.",
+    "achievement.woodcuttersHutOne.unlocked": "Die erste Holzfällerhütte wurde errichtet.",
+    "achievement.woodcuttersHutOne.reward": "Ein erster Schritt in die Holzproduktion.",
+    "achievement.woodcuttersHutTen.title": "Holzfäller-Siedlung",
+    "achievement.woodcuttersHutTen.locked": "Baue 10 Holzfällerhütten.",
+    "achievement.woodcuttersHutTen.unlocked": "10 Holzfällerhütten wurden errichtet.",
+    "achievement.woodcuttersHutTen.reward": "Belohnung: Waldläufer freigeschaltet.",
+    "achievements.series.woodcuttersHuts": "Holzfällerhütten"
+});
+
+
+/* ---------- Wood expedition ---------- */
+I18N.register("de", {
+    "expedition.woodTitle": "Holzexpedition",
+    "expedition.woodText": "Deine Ameisen erkunden die Umgebung und bringen mit etwas Glück\nwertvolles Holz zurück.",
+    "expedition.woodRequirement": "Benötigt den Erfolg für 10 Holzfällerhütten und einen Waldläufer.",
+    "expedition.woodStart": "Holzexpedition starten (5 Min.)",
+    "expedition.woodLocked": "Noch nicht freigeschaltet",
+    "expedition.woodNeedAchievement": "Benötigt: Erfolg für 10 Holzfällerhütten.",
+    "expedition.woodNeedRanger": "Benötigt: einen Waldläufer.",
+    "expedition.woodUnlockedHint": "Der Waldläufer bleibt dauerhaft in deiner Kolonie und verbraucht auch während der Expedition Nahrung und Larven.",
+    "status.woodExpedition.running": "Waldläufer unterwegs",
+    "status.woodExpedition.started": "Der Waldläufer ist auf Holzexpedition.",
+    "status.woodExpedition.needAchievement": "Die Holzexpedition wird erst nach dem Erfolg für 10 Holzfällerhütten freigeschaltet.",
+    "status.woodExpedition.needRanger": "Für eine Holzexpedition benötigst du einen Waldläufer.",
+    "status.woodExpedition.success": "Holzexpedition erfolgreich! Du erhältst {amount} Holz.{finds}",
+    "status.woodExpedition.verySuccess": "Holzexpedition sehr erfolgreich! Du erhältst {amount} Holz.{finds}",
+    "status.woodExpedition.misfortune": "Unglück auf der Holzexpedition! Du konntest nur {amount} Holz retten. Es gab keine Zufallsfunde.",
+    "status.woodExpedition.hiddenWood": "Versteckter Holzvorrat entdeckt: zusätzlich {amount} Holz!",
+    "status.woodExpedition.rareMushroom": "Seltener Pilz gefunden! Insgesamt {count} Pilze: +{bonus} % auf die F-Produktion der Pilzfarmen."
+});
+
+
+/* ---------- Dynamic prerequisite labels and research-point tooltip ---------- */
+I18N.register("de", {
+    "status.build.needBuilder": "{count} Baumeister benötigt!",
+    "status.requires.research": "Forschung benötigt!",
+    "status.requires.broodChamber": "Brutkammer benötigt!",
+    "status.requires.constructionChamber": "Baukammer benötigt!",
+    "status.requires.structure": "{structure} benötigt!",
+    "tooltip.preview.production.researchPoints": "Forschungspunkte"
 });

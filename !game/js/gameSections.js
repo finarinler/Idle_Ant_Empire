@@ -1,8 +1,7 @@
 /* =========================================================
    Idle Ant Empire — HTML-Ansichtsloader
-   Lädt die getrennten Bereichsdateien über versteckte iframes.
-   Die Bereiche senden ihr Markup per postMessage; die Hauptseite
-   setzt es in game.html ein. Kein fetch(), kein URL-Wechsel.
+   Lädt alle Spielbereiche online parallel per fetch() und
+   setzt sie anschließend in der festgelegten Reihenfolge ein.
 ========================================================= */
 (() => {
     "use strict";
@@ -20,7 +19,6 @@
         { name: "changelog", path: "changelog/changelog.html" }
     ];
 
-    const frames = new Map();
     let loadPromise = null;
 
     function resolveMarkupUrls(markup, sectionPath) {
@@ -38,96 +36,66 @@
         return template.content;
     }
 
-    function receiveSection(event, pending, resolve, reject) {
-        const section = [...frames.entries()].find(([, frame]) => frame.contentWindow === event.source)?.[0];
-        if (!section || !event.data || typeof event.data !== "object") return;
-        if (event.data.type === "iae-section-error") {
-            reject(new Error(`Bereich „${section}“ konnte nicht geladen werden: ${event.data.message || "Unbekannter Fehler"}`));
-            return;
-        }
-        if (event.data.type !== "iae-section-ready" || event.data.name !== section || typeof event.data.html !== "string") return;
-
-        pending.set(section, event.data.html);
-        if (pending.size !== SECTION_FILES.length) return;
-
+    async function loadViaFetch(onProgress) {
         const mount = document.getElementById("game-main");
         if (!mount) {
-            reject(new Error("Der Zielcontainer #game-main fehlt."));
-            return;
+            throw new Error("Der Zielcontainer #game-main fehlt.");
         }
 
-        SECTION_FILES.forEach(item => {
-            const markup = pending.get(item.name);
-            mount.appendChild(resolveMarkupUrls(markup, item.path));
-        });
+        const controller = new AbortController();
+        let timedOut = false;
+        let completed = 0;
+        const timeout = window.setTimeout(() => {
+            timedOut = true;
+            controller.abort();
+        }, 20000);
 
-        frames.forEach(frame => frame.remove());
-        frames.clear();
-        window.removeEventListener("message", onMessage);
-        resolve(true);
-    }
-
-    let activePending = null;
-    let activeResolve = null;
-    let activeReject = null;
-    function onMessage(event) {
-        if (activePending && activeResolve && activeReject) {
-            receiveSection(event, activePending, activeResolve, activeReject);
-        }
-    }
-
-    function loadAll() {
-        if (loadPromise) return loadPromise;
-        loadPromise = new Promise((resolve, reject) => {
-            const pending = new Map();
-            activePending = pending;
-            activeResolve = resolve;
-            let timeout = null;
-            const cleanup = () => {
-                if (timeout !== null) {
-                    window.clearTimeout(timeout);
-                    timeout = null;
+        try {
+            const sections = await Promise.all(SECTION_FILES.map(async item => {
+                const url = window.IAE_CACHE_URL(item.path);
+                const response = await window.fetch(url, { signal: controller.signal });
+                if (!response.ok) {
+                    throw new Error(`Datei konnte nicht geladen werden: ${item.path} (HTTP ${response.status})`);
                 }
-                window.removeEventListener("message", onMessage);
-                frames.forEach(frame => frame.remove());
-                frames.clear();
-                activePending = activeResolve = activeReject = null;
-            };
 
-            activeReject = error => {
-                cleanup();
-                reject(error);
-            };
-            activeResolve = value => {
-                cleanup();
-                resolve(value);
-            };
-            window.addEventListener("message", onMessage);
+                const html = await response.text();
+                const parsed = new DOMParser().parseFromString(html, "text/html");
+                if (parsed.querySelector("parsererror")) {
+                    throw new Error(`Ungültiges HTML in ${item.path}.`);
+                }
 
-            // Alle Bereiche laden parallel. Ein fehlendes/fehlerhaftes Dokument
-            // kann bei iframes ohne error-Event erkannt werden, sobald das Timeout greift.
-            timeout = window.setTimeout(() => {
-                activeReject(new Error("Zeitüberschreitung beim Laden der Spielbereiche (20 s)."));
-            }, 20000);
+                const panel = parsed.querySelector(`[data-game-view-panel="${item.name}"]`);
+                if (!panel) {
+                    throw new Error(`Der Ansichtsbereich „${item.name}“ fehlt in ${item.path}.`);
+                }
 
-            SECTION_FILES.forEach(item => {
-                const frame = document.createElement("iframe");
-                frame.title = `Lade Spielbereich: ${item.name}`;
-                frame.setAttribute("aria-hidden", "true");
-                frame.tabIndex = -1;
-                frame.style.cssText = "position:absolute;width:1px;height:1px;left:-10000px;top:-10000px;border:0;visibility:hidden";
-                frame.src = window.IAE_CACHE_URL(item.path);
-                frames.set(item.name, frame);
-                frame.addEventListener("error", () =>
-                {
-                    if (typeof activeReject === "function")
-                    {
-                        activeReject(new Error(`Datei konnte nicht geladen werden: ${item.path}`));
-                    }
-                }, { once: true });
-                document.body.appendChild(frame);
+                completed += 1;
+                if (typeof onProgress === "function") {
+                    onProgress(completed, SECTION_FILES.length, item.name);
+                }
+                return { item, markup: panel.outerHTML };
+            }));
+
+            const fragment = document.createDocumentFragment();
+            sections.forEach(({ item, markup }) => {
+                fragment.appendChild(resolveMarkupUrls(markup, item.path));
             });
-        });
+            mount.appendChild(fragment);
+            return true;
+        } catch (error) {
+            controller.abort();
+            if (timedOut) {
+                throw new Error("Zeitüberschreitung beim Laden der Spielbereiche (20 s).");
+            }
+            throw error;
+        } finally {
+            window.clearTimeout(timeout);
+        }
+    }
+
+    function loadAll(onProgress) {
+        if (loadPromise) return loadPromise;
+        loadPromise = loadViaFetch(onProgress);
         return loadPromise;
     }
 

@@ -18,11 +18,14 @@
       document.write(
         script("../!game/js/i18n/i18n.js") +
         script("../!game/js/i18n/de.js") +
-        script("../!game/js/i18n/en.js") +
-        script("../!game/js/i18n/es.js") +
-        script("../!game/js/i18n/fr.js") +
-        script("../!game/js/i18n/it.js") +
-        script("../!game/js/i18n/tr.js") +
+        (() => {
+          let selected = "de";
+          try {
+            const stored = window.localStorage.getItem("ant_empire_language");
+            if (["en", "es", "fr", "it", "tr"].includes(stored)) selected = stored;
+          } catch (_) {}
+          return selected === "de" ? "" : script("../!game/js/i18n/" + selected + ".js");
+        })() +
         script("maintenance.js")
       );
     })();

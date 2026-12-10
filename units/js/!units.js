@@ -9,10 +9,12 @@ const UNIT_MODULES = [
     "units/js/definitions/queen.js",
     "units/js/definitions/collector.js",
     "units/js/definitions/elite/scout.js",
+    "units/js/definitions/elite/wood-ranger.js",
     "units/js/definitions/elite/brood-expert.js",
     "units/js/definitions/builder.js",
     "units/js/definitions/elite/storage-keeper.js",
     "units/js/definitions/elite/grand-nurse.js",
+    "units/js/definitions/elite/wood-warden.js",
     "units/js/unitActions.js",
     "units/js/unitCatalog.js"
 ];

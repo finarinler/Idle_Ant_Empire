@@ -26,11 +26,11 @@ I18N.register("it", {
     "expedition.eyebrow": "ESPLORAZIONE E BOTTINO",
     "expedition.intro": "Manda fuori le tue formiche, raccogli risorse e scopri nuove possibilità per la tua colonia.",
     "expedition.cardTitle": "Avvia spedizione di cibo",
-    "expedition.woodTitle": "Avvia spedizione di legno",
+    "expedition.woodCardTitle": "Avvia spedizione di legno",
     "expedition.researchTitle": "Avvia spedizione di ricerca",
     "expedition.comingSoon": "Questa spedizione sarà disponibile a breve.",
     "expedition.cardText": "Le tue formiche esplorano i dintorni e, con un po’ di fortuna, riportano cibo prezioso.",
-    "expedition.woodText": "Le tue formiche esplorano i dintorni e, con un po’ di fortuna, riportano legno prezioso.",
+    "expedition.woodCardText": "Le tue formiche esplorano i dintorni e, con un po’ di fortuna, riportano legno prezioso.",
     "expedition.researchText": "Le tue formiche esplorano i dintorni e, con un po’ di fortuna, riportano preziosi punti ricerca.",
     "military.eyebrow": "DIFESA DELLA COLONIA",
     "military.intro": "Organizza la tua difesa e prepara la colonia ai pericoli futuri.",
@@ -100,6 +100,21 @@ I18N.register("it", {
     "loading.initial": "Le formiche si stanno radunando ...",
     "loading.progressLabel": "Caricamento del gioco",
     "loading.gathering": "Radunamento delle tue formiche ...",
+    "loading.sections": "Caricamento delle sezioni di gioco ... ({current}/{total})",
+    "loading.stage.bigNumber": "Caricamento del sistema numerico ...",
+    "loading.stage.core": "Caricamento dei sistemi principali ...",
+    "loading.stage.state": "Preparazione dello stato del gioco ...",
+    "loading.stage.utils": "Caricamento delle utilità ...",
+    "loading.stage.ui": "Caricamento dell’interfaccia ...",
+    "loading.stage.persistence": "Caricamento del sistema di salvataggio ...",
+    "loading.stage.achievements": "Caricamento degli obiettivi ...",
+    "loading.stage.expeditions": "Caricamento delle spedizioni ...",
+    "loading.stage.units": "Caricamento delle unità di formiche ...",
+    "loading.stage.structures": "Caricamento degli edifici ...",
+    "loading.stage.initializationModules": "Caricamento dei moduli di inizializzazione ...",
+    "loading.stage.statistics": "Caricamento delle statistiche ...",
+    "loading.stage.research": "Caricamento del pannello di ricerca ...",
+    "loading.stage.navigation": "Caricamento della navigazione del gioco ...",
     "loading.modules": "Caricamento dei moduli di gioco ... ({current}/{total})",
     "loading.awakening": "La tua colonia si sta risvegliando ...",
     "loading.ready": "La tua colonia è pronta!",
@@ -131,6 +146,7 @@ I18N.register("it", {
     "card.stat.recovery": "Pausa di recupero",
     "card.stat.foodLimit": "Limite di cibo",
     "card.stat.larvaeLimit": "Limite di larve",
+    "card.stat.woodLimit": "Limite del legno",
     "card.stat.cycle": "Ciclo di allevamento",
     "card.stat.yield": "Resa per ciclo",
     "card.hint.soon": "Non ancora disponibile",
@@ -169,6 +185,8 @@ I18N.register("it", {
     "unit.storageGuardian.desc": "Raddoppia la scorta di cibo.",
     "unit.grandNurse.name": "Grande balia",
     "unit.grandNurse.desc": "Raddoppia la scorta di larve.",
+    "unit.woodWarden.name": "Guardiano del legno",
+    "unit.woodWarden.desc": "Raddoppia il deposito di legno.",
     "unit.broodExpert.name": "Esperta della covata",
     "unit.broodExpert.on": "Attiva",
     "unit.broodExpert.off": "Disattiva",
@@ -224,11 +242,12 @@ I18N.register("it", {
     "status.scout.cannotAfford": "Le risorse non bastano per l’esploratrice.",
     "status.scout.trained": "Esploratrice addestrata!",
     "status.scout.unlocked": "Esploratrice sbloccata!",
-    "status.elite.requirements": "Prima ti servono una dispensa e una camera della covata.",
+    "status.elite.requirements": "Prima ti servono una dispensa, una camera della covata e una camera del legno.",
     "status.elite.maxReached": "Hai già addestrato il numero massimo di questa unità d’élite.",
     "status.elite.cannotAfford": "Le risorse non bastano per questa unità d’élite.",
     "status.broodExpert.trained": "Esperta della covata addestrata!",
     "status.grandNurse.trained": "Grande balia addestrata! La capacità della tua scorta di larve aumenta.",
+    "status.woodWarden.trained": "Guardiano del legno addestrato! La capacità di deposito del legno aumenta.",
     "status.storageGuardian.trained": "Guardiana delle scorte addestrata! La capacità della tua scorta di cibo aumenta.",
     "status.storage.built": "Dispensa costruita!",
     "status.storage.effect": "La capacità massima di cibo è aumentata notevolmente!",
@@ -270,8 +289,8 @@ I18N.register("it", {
 
 
     "achievement.buildColony.title": "Costruzione della colonia",
-    "achievement.buildColony.locked": "Dispensa e camera della covata costruite",
-    "achievement.buildColony.unlocked": "Dispensa e camera della covata costruite",
+    "achievement.buildColony.locked": "Dispensa, camera della covata e camera del legno costruite",
+    "achievement.buildColony.unlocked": "Dispensa, camera della covata e camera del legno costruite",
     "achievement.buildColony.reward": "Ricompensa: unità speciali sbloccate",
 
     "achievement.mushroomFarmTen.title": "Pioniere delle fungaie",
@@ -300,10 +319,10 @@ I18N.register("it", {
     "achievement.mushroomFarmTwoFifty.reward": "Bonus totale: +25% alla produzione",
 
     "achievement.knowledgeIsPower.title": "Sapere è potere",
-    "achievement.knowledgeIsPower.locked": "Addestrare una guardiana delle scorte e una grande balia",
-    "achievement.knowledgeIsPower.unlocked": "Una guardiana delle scorte e una grande balia addestrate",
+    "achievement.knowledgeIsPower.locked": "Addestrare una guardiana delle scorte, una grande balia e un guardiano del legno",
+    "achievement.knowledgeIsPower.unlocked": "Una guardiana delle scorte, una grande balia e un guardiano del legno addestrati",
     "achievement.knowledgeIsPower.reward": "Ricompensa: ricerca sbloccata",
-    "achievement.knowledgeIsPower.progress": "{guardians}/1 guardiana · {nurses}/1 balia",
+    "achievement.knowledgeIsPower.progress": "{guardians}/1 guardiana · {nurses}/1 balia · {woodWardens}/1 guardiano del legno",
 
     "achievement.foundTenAnts.title": "Salvatore di formiche",
     "achievement.foundTenAnts.locked": "Trovare {goal} formiche smarrite durante le spedizioni",
@@ -427,11 +446,12 @@ I18N.register("it", {
     "status.build.started": "Costruzione avviata: {structure} ({time})",
     "status.build.inProgress": "In costruzione … ancora {time}",
     "status.build.slotBusy": "Lo slot di costruzione è occupato.",
-    "status.build.needBuilder": "Richiede un costruttore.",
+    "status.build.needBuilder.detail": "Richiede un costruttore.",
+    "status.build.cannotAfford": "Risorse insufficienti per costruire questa struttura.",
     "status.housing.full": "Alloggi insufficienti.",
-    "status.requires.research": "Si sblocca con la ricerca.",
-    "status.requires.broodChamber": "Richiede la camera della covata.",
-    "status.requires.constructionChamber": "Richiede la camera di costruzione.",
+    "status.requires.research.detail": "Si sblocca con la ricerca.",
+    "status.requires.broodChamber.detail": "Richiede la camera della covata.",
+    "status.requires.constructionChamber.detail": "Richiede la camera di costruzione.",
     "status.scout.automationOn": "Automazione dell'esploratrice attivata.",
     "status.scout.automationOff": "Automazione dell'esploratrice disattivata. Le spedizioni tornano manuali.",
     "status.builder.trained": "Costruttore addestrato!",
@@ -446,18 +466,26 @@ I18N.register("it", {
     "unit.scout.switchOn": "Attiva automazione",
     "unit.scout.switchOff": "Disattiva automazione",
     "structure.nursery.desc": "Aumenta il limite di larve\nSblocca le esperte della covata",
+    "structure.woodChamber.name": "Camera del legno",
+    "structure.woodChamber.desc": "Aumenta il limite del legno\nPermette ulteriori potenziamenti del deposito",
+    "structure.woodChamberUpgrade.name": "Potenziamento della camera del legno",
+    "structure.woodChamberUpgrade.desc": "Aumenta il deposito di legno di 7.500 per livello. Ogni livello deve essere ricercato.",
     "structure.housing.name": "Camera abitativa",
     "structure.housing.desc": "Offre spazio abitativo alle tue formiche.",
     "structure.housingUpgrade.name": "Potenziamento alloggi",
     "structure.housingUpgrade.desc": "Migliora tutte le camere abitative.\nOgni livello deve essere ricercato.",
     "structure.housingUpgrade.target": "Obiettivo: livello {level}",
     "structure.mushroomFarm.name": "Fungaia",
+    "structure.woodcuttersHut.name": "Capanna del taglialegna",
+    "structure.woodcuttersHut.desc": "Produce legno.\nLa ricerca può aumentarne la produzione.",
+    "card.stat.woodProduction": "Produzione di legno",
     "structure.mushroomFarm.desc": "Produce cibo.\nI raccoglitori aumentano la produzione totale.",
     "structure.construction.name": "Camera di costruzione",
     "structure.construction.desc": "Abilita i costruttori.\nOgni livello ne consente uno in più.",
     "card.stat.housing": "Alloggio",
     "card.stat.collectorFarmAchievementBonus": "Bonus produzione della fungaia",
     "card.stat.mushroomFarmTotalBonus": "Bonus totale delle fungaie",
+    "card.stat.woodcuttersHutTotalBonus": "Bonus totale delle capanne dei taglialegna",
     "card.stat.hatchTime": "Tempo di schiusa",
     "card.stat.hatchCost": "Costo di schiusa",
     "card.stat.buildSpeed": "Tempo per costruttore",
@@ -495,6 +523,7 @@ I18N.register("it", {
 /* ---------- Navigation tooltips & changelog (all releases) ---------- */
 I18N.register("it", {
     "nav.hint.comingSoon": "Prossimamente!",
+    "nav.hint.knowledgeIsPower": "Obiettivo: Sapere è potere",
     "nav.hint.underRevision": "In revisione",
     "nav.hint.firstSteps": "Obiettivo: Primi passi — completa 5 spedizioni.",
     "changelog.eyebrow": "CRONOLOGIA MODIFICHE",
@@ -846,17 +875,17 @@ I18N.register("it", {
     "research.science.freePlaces": "Posti liberi",
     "research.science.school.name": "Scuola",
     "research.science.school.desc": "Forma nuovi allievi e crea posti di addestramento.",
-    "research.science.school.capacity": "Posti per allievi",
+    "research.science.school.capacity": "Posti per allievi per edificio",
     "research.science.school.production": "0 RP/s",
     "research.science.school.action": "Costruisci scuola",
     "research.science.university.name": "Università",
     "research.science.university.desc": "Produce punti ricerca e forma studenti.",
-    "research.science.university.capacity": "Posti per studenti",
+    "research.science.university.capacity": "Posti per studenti per edificio",
     "research.science.university.production": "+0,1 RP/s",
     "research.science.university.action": "Costruisci università",
     "research.science.lab.name": "Laboratorio",
     "research.science.lab.desc": "Un edificio specializzato per il livello di formazione più alto.",
-    "research.science.lab.capacity": "Posti per professori",
+    "research.science.lab.capacity": "Posti per professori per edificio",
     "research.science.lab.production": "+0,3 RP/s",
     "research.science.lab.action": "Costruisci laboratorio",
     "research.science.pupil.name": "Allievo",
@@ -937,6 +966,7 @@ I18N.register("it", {
     "changelog.entry.cardHintIcons": "Gli avvisi sulle schede ora includono un punto esclamativo dorato.",
     "changelog.entry.newResources": "NUOVE RISORSE! Il legno (W) e i punti ricerca (RP) sono stati implementati in via preliminare.",
     "changelog.entry.researchPreparation": "NUOVA FUNZIONALITÀ! Preparativi per la ricerca implementati.",
+    "changelog.entry.woodChamber": "Camera del legno aggiunta: aumenta la capacità del legno a 7.500 W e consente ulteriori potenziamenti.",
     "changelog.entry.expeditionNoHousingLog": "Registro spedizioni migliorato.",
     "changelog.entry.expeditionPreparation": "NUOVE SPEDIZIONI! La spedizione di legno e la spedizione di ricerca sono state implementate in via preliminare.",
 });
@@ -947,4 +977,75 @@ I18N.register("it", {
     "research.startButton": "Avvia ricerca",
     "research.startTooltip": "Prossimamente!",
     "research.startAriaLabel": "Avvia ricerca – Prossimamente!"
+});
+
+
+/* ---------- Shared structure-upgrade category research ---------- */
+I18N.register("it", {
+    "research.structureUpgrades.type": "Ricerca · Colonia",
+    "research.structureUpgrades.name": "Pianificazione strutturale",
+    "research.structureUpgrades.desc": "Sblocca l’intera categoria dei potenziamenti delle strutture. Ogni livello di potenziamento richiede comunque la propria ricerca.",
+    "research.structureUpgrades.effectLabel": "Sblocca",
+    "research.structureUpgrades.effect": "Tutti i potenziamenti delle strutture",
+    "research.structureUpgrades.action": "Ricerca pianificazione strutturale",
+    "research.structureUpgrades.status": "La funzione di ricerca non è ancora disponibile.",
+    "research.structureUpgrades.completed": "Pianificazione strutturale completata. L’intera categoria dei potenziamenti delle strutture è sbloccata.",
+    "status.structureUpgrades.unlocked": "Potenziamenti delle strutture sbloccati!",
+    "changelog.entry.structureUpgradeResearch": "Preparata una nuova ricerca per sbloccare l’intera categoria dei potenziamenti delle strutture."
+});
+
+
+/* ---------- alpha-v0.00.007f ---------- */
+I18N.register("it", {
+    "changelog.entry.woodWarden": "Aggiunto il guardiano del legno. Le tre unità di deposito richiedono ora tutte e tre le camere."
+});
+
+
+/* ---------- Waldläufer und Holzfäller-Erfolge ---------- */
+I18N.register("it", {
+    "unit.woodRanger.name": "Esploratore forestale",
+    "unit.woodRanger.desc": "Unità élite unica, necessaria per avviare manualmente le spedizioni del legno.",
+    "status.woodRanger.trained": "L’esploratore forestale è in addestramento.",
+    "achievement.woodcuttersHutOne.title": "Il primo taglialegna",
+    "achievement.woodcuttersHutOne.locked": "Costruisci la tua prima capanna del taglialegna.",
+    "achievement.woodcuttersHutOne.unlocked": "La tua prima capanna del taglialegna è stata costruita.",
+    "achievement.woodcuttersHutOne.reward": "Il primo passo verso la produzione di legname.",
+    "achievement.woodcuttersHutTen.title": "Insediamento forestale",
+    "achievement.woodcuttersHutTen.locked": "Costruisci 10 capanne del taglialegna.",
+    "achievement.woodcuttersHutTen.unlocked": "Sono state costruite 10 capanne del taglialegna.",
+    "achievement.woodcuttersHutTen.reward": "Ricompensa: esploratore forestale sbloccato.",
+    "achievements.series.woodcuttersHuts": "Capanne del taglialegna"
+});
+
+
+/* ---------- Wood expedition ---------- */
+I18N.register("it", {
+    "expedition.woodTitle": "Spedizione del legno",
+    "expedition.woodText": "L’esploratore forestale esplora il bosco per cinque minuti e torna con del legno.",
+    "expedition.woodRequirement": "Richiede l’obiettivo delle 10 capanne del taglialegna e un esploratore forestale.",
+    "expedition.woodStart": "Avvia spedizione del legno (5 min)",
+    "expedition.woodLocked": "Non ancora sbloccata",
+    "expedition.woodNeedAchievement": "Richiede l’obiettivo per la costruzione di 10 capanne del taglialegna.",
+    "expedition.woodNeedRanger": "Richiede un esploratore forestale.",
+    "expedition.woodUnlockedHint": "L’esploratore rimane nella colonia e consuma cibo e larve anche durante la spedizione.",
+    "status.woodExpedition.running": "L’esploratore è in spedizione",
+    "status.woodExpedition.started": "L’esploratore forestale è in spedizione per il legno.",
+    "status.woodExpedition.needAchievement": "La spedizione del legno si sblocca dopo l’obiettivo delle 10 capanne del taglialegna.",
+    "status.woodExpedition.needRanger": "Serve un esploratore forestale per avviare una spedizione del legno.",
+    "status.woodExpedition.success": "Spedizione del legno riuscita! Ricevi {amount} legno.{finds}",
+    "status.woodExpedition.verySuccess": "Spedizione del legno molto riuscita! Ricevi {amount} legno.{finds}",
+    "status.woodExpedition.misfortune": "Sfortuna durante la spedizione! Sei riuscito a salvare solo {amount} legno. Nessun ritrovamento aggiuntivo.",
+    "status.woodExpedition.hiddenWood": "Trovata una riserva nascosta: altri {amount} legno!",
+    "status.woodExpedition.rareMushroom": "Trovato un fungo raro! {count} funghi in totale: +{bonus}% alla produzione di cibo delle fattorie di funghi."
+});
+
+
+/* ---------- Dynamic prerequisite labels and research-point tooltip ---------- */
+I18N.register("it", {
+    "status.build.needBuilder": "Servono {count} costruttori!",
+    "status.requires.research": "Ricerca necessaria!",
+    "status.requires.broodChamber": "Camera di covata necessaria!",
+    "status.requires.constructionChamber": "Camera di costruzione necessaria!",
+    "status.requires.structure": "{structure} necessaria!",
+    "tooltip.preview.production.researchPoints": "Punti ricerca"
 });

@@ -204,34 +204,58 @@ function sanitizeLoadedState()
         return Number.isFinite(number) ? Math.floor(number) : fallback;
     };
 
-    ["storageCount", "nurseryCount", "housingCount", "mushroomFarmCount", "housingLevel", "constructionLevel"]
+    ["storageCount", "nurseryCount", "woodChamberCount", "housingCount", "mushroomFarmCount", "woodcuttersHutCount", "researchSchoolCount", "researchUniversityCount", "researchLaboratoryCount", "housingLevel", "constructionLevel"]
         .forEach(key => { structures[key] = integerOr(structures[key], key === "housingCount" || key === "housingLevel" ? 1 : 0); });
 
     structures.hasStorage = structures.storageCount > 0;
     structures.hasNursery = structures.nurseryCount > 0;
+    structures.hasWoodChamber = structures.woodChamberCount > 0;
     structures.housingCount = Math.max(1, structures.housingCount);
     structures.housingLevel = Math.max(1, Math.min(BALANCE.housing.maxLevel, structures.housingLevel));
     structures.storageRoomLevel = Math.max(1, Math.min(STORAGE_ROOM_UPGRADE_MAX_LEVEL, integerOr(structures.storageRoomLevel, 1)));
     structures.broodChamberLevel = Math.max(1, Math.min(BROOD_CHAMBER_UPGRADE_MAX_LEVEL, integerOr(structures.broodChamberLevel, 1)));
+    structures.woodChamberLevel = Math.max(1, Math.min(WOOD_CHAMBER_UPGRADE_MAX_LEVEL, integerOr(structures.woodChamberLevel, 1)));
     structures.constructionLevel = Math.max(0, Math.min(BALANCE.builder.maxBuilders, structures.constructionLevel));
 
     if (!state.research || typeof state.research !== "object") state.research = {};
     const research = state.research;
     research.storageRoomUpgradeLevel = Math.max(1, Math.min(STORAGE_ROOM_UPGRADE_MAX_LEVEL, integerOr(research.storageRoomUpgradeLevel, 1)));
     research.broodChamberUpgradeLevel = Math.max(1, Math.min(BROOD_CHAMBER_UPGRADE_MAX_LEVEL, integerOr(research.broodChamberUpgradeLevel, 1)));
+    research.woodChamberUpgradeLevel = Math.max(1, Math.min(WOOD_CHAMBER_UPGRADE_MAX_LEVEL, integerOr(research.woodChamberUpgradeLevel, 1)));
+    research.structureUpgradesUnlocked = research.structureUpgradesUnlocked === true;
+    research.universityUnlocked = research.universityUnlocked === true;
+    research.laboratoryUnlocked = research.laboratoryUnlocked === true;
     research.constructionChamberLevel = Math.max(1, Math.min(BALANCE.builder.maxBuilders, integerOr(research.constructionChamberLevel, 1)));
 
     Object.keys(state.eliteUnits).forEach(key => { state.eliteUnits[key] = Math.floor(state.eliteUnits[key]); });
     state.eliteUnits.scoutCount = Math.min(state.eliteUnits.scoutCount, BALANCE.carriedOver.scout.maxCount);
+    state.eliteUnits.woodRangerCount = Math.min(state.eliteUnits.woodRangerCount, BALANCE.woodRanger.maxCount);
+
+    const woodExpedition = state.woodExpedition;
+    woodExpedition.rareMushroomsFound = Math.max(0, integerOr(woodExpedition.rareMushroomsFound, 0));
+    woodExpedition.progress = Math.max(0, Math.min(Number(woodExpedition.progress) || 0, 100));
+    woodExpedition.isActive = woodExpedition.isActive === true;
+    if (!woodExpedition.isActive)
+    {
+        woodExpedition.progress = 0;
+        woodExpedition.startTime = 0;
+    }
+    else if (!Number.isFinite(woodExpedition.startTime) || woodExpedition.startTime <= 0)
+    {
+        woodExpedition.startTime = Date.now() - (woodExpedition.progress / 100) * CORE_CONFIG.WOOD_EXPEDITION_DURATION_MS;
+    }
 
     const expedition = state.expedition;
 
+    // Alte Spielstände ohne Starttyp gelten als manuell gestartete Expedition.
+    expedition.startedByScout = expedition.startedByScout === true;
     expedition.progress = Math.min(expedition.progress, 100);
 
     if (!expedition.isActive)
     {
         expedition.progress = 0;
         expedition.startTime = 0;
+        expedition.startedByScout = false;
     }
 
     // Eine manipulierte / in der Zukunft liegende Erholungszeit darf den Späher nie dauerhaft blockieren
@@ -356,6 +380,7 @@ function loadGame()
         mergeSavedSection(GameState.achievements, parsed.achievements);
         mergeSavedSection(GameState.research, parsed.research);
         mergeSavedSection(GameState.expedition, parsed.expedition);
+        mergeSavedSection(GameState.woodExpedition, parsed.woodExpedition);
         mergeSavedSection(GameState.time, parsed.time);
         loadSavedEconomy(parsed.economy);
         loadSavedConstruction(parsed.construction);

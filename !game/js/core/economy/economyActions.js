@@ -10,7 +10,7 @@
 {
     "use strict";
 
-    const COST_KEYS = ["ants", "food", "larvae", "queens", "wood"];
+    const COST_KEYS = ["ants", "food", "larvae", "queens", "wood", "researchPoints"];
 
     /* ---------- Kosten ---------- */
 
@@ -27,7 +27,8 @@
             && resources.food.gte(amountOf(cost, "food"))
             && resources.larvae.gte(amountOf(cost, "larvae"))
             && resources.queens.gte(amountOf(cost, "queens"))
-            && resources.wood.gte(amountOf(cost, "wood"));
+            && resources.wood.gte(amountOf(cost, "wood"))
+            && resources.researchPoints.gte(amountOf(cost, "researchPoints"));
     };
 
     // Intern (nur Wirtschaft): Kosten abziehen. Gibt false zurück und ändert NICHTS, wenn nicht bezahlbar.
@@ -45,6 +46,7 @@
         resources.larvae = resources.larvae.sub(amountOf(cost, "larvae"));
         resources.queens = resources.queens.sub(amountOf(cost, "queens"));
         resources.wood = resources.wood.sub(amountOf(cost, "wood"));
+        resources.researchPoints = resources.researchPoints.sub(amountOf(cost, "researchPoints"));
 
         return true;
     };
@@ -91,10 +93,10 @@
 
     /* ---------- Vorschau für Bau- und Ausbildungsaktionen ---------- */
 
-    Economy.getActionPreview = function (kind, id, quantity = 1)
+    Economy.getActionPreview = function (kind, id, quantity = 1, targetLevel)
     {
         const amount = Math.max(1, Math.min(1000, Math.floor(Number(quantity) || 1)));
-        const costs = { ants: Big(0), food: Big(0), larvae: Big(0), queens: Big(0), wood: Big(0) };
+        const costs = { ants: Big(0), food: Big(0), larvae: Big(0), queens: Big(0), wood: Big(0), researchPoints: Big(0) };
         const before = Economy.computeFlows();
         let seconds = 0;
         let factor = BALANCE.getBatchFactor(amount);
@@ -108,7 +110,7 @@
                 for (; completed < amount; completed++)
                 {
                     const cost = Economy.getRecruitCost(id);
-                    COST_KEYS.forEach(key => { costs[key] = costs[key].add(amountOf(cost, key)); });
+                    Object.keys(costs).forEach(key => { costs[key] = costs[key].add(amountOf(cost, key)); });
                     seconds += Economy.getTrainingSeconds(id) * factor;
                     Economy._addUnits(id, 1);
                 }
@@ -119,6 +121,27 @@
                 if (completed) { Economy._removeUnits(id, completed); }
             }
         }
+        else if (kind === "upgrade")
+        {
+            const def = StructureRegistry.get(id);
+            if (!def || !def.upgrade) { throw new Error("Unbekanntes Struktur-Upgrade: " + id); }
+            const levelKey = def.upgrade.levelKey;
+            const originalLevel = GameState.structures[levelKey];
+            const target = Math.max(Number(originalLevel) + 1, Math.floor(Number(targetLevel) || Number(originalLevel) + 1));
+            const info = Economy.getProjectInfo(id, "upgrade", target);
+            Object.keys(costs).forEach(key => { costs[key] = costs[key].add(amountOf(info.cost, key)); });
+            seconds = info.seconds;
+            completed = 1;
+            try
+            {
+                GameState.structures[levelKey] = Math.min(def.upgrade.maxLevel || target, target);
+                after = Economy.computeFlows();
+            }
+            finally
+            {
+                GameState.structures[levelKey] = originalLevel;
+            }
+        }
         else
         {
             const def = StructureRegistry.get(id), store = def.store;
@@ -127,7 +150,7 @@
                 for (; completed < amount; completed++)
                 {
                     const info = Economy.getProjectInfo(id, "build");
-                    COST_KEYS.forEach(key => { costs[key] = costs[key].add(amountOf(info.cost, key)); });
+                    Object.keys(costs).forEach(key => { costs[key] = costs[key].add(amountOf(info.cost, key)); });
                     seconds += info.seconds * factor;
                     GameState[store.section][store.key]++;
                 }
@@ -175,6 +198,12 @@
     // Ausbildungszeit abhängig von der Nummer des neu ausgebildeten Sammlers.
     Economy.getTrainingSeconds = function (id)
     {
+        if (["storage-keeper", "grand-nurse", "wood-warden"].includes(id))
+        {
+            const nextElite = Economy.getUnitNumber(id) + 1;
+            return BALANCE.eliteStorageTrainingSecondsByCount[Math.min(5, nextElite) - 1];
+        }
+
         if (id === "collector")
         {
             const nextCollector = Economy.getUnitNumber(id) + 1;
@@ -199,7 +228,7 @@
 
         if (blocked)
         {
-            return { state: "locked", hint: blocked.key ? blocked : undefined, reason: blocked };
+            return { state: "locked", hint: blocked.key || blocked.text ? blocked : undefined, reason: blocked };
         }
 
         if (GameState.economy.trainings && GameState.economy.trainings[id])
@@ -276,7 +305,8 @@
             food: GameState.resources.food,
             larvae: GameState.resources.larvae,
             queens: GameState.resources.queens,
-            wood: GameState.resources.wood
+            wood: GameState.resources.wood,
+            researchPoints: GameState.resources.researchPoints
         };
         let affordable = 0;
         try
@@ -432,6 +462,17 @@
         return max === undefined || max === null ? Infinity : max;
     }
 
+    // Forschungsfreigabe für weitere Gebäude derselben Stufe/Art.
+    // Ohne implementierte Forschung bleibt mindestens das erste Gebäude freigeschaltet.
+    function getStructureUnlockedCount(def)
+    {
+        const max = getStructureMaxCount(def);
+        const unlocked = typeof def.unlockedCount === "function" ? def.unlockedCount() : def.unlockedCount;
+        return unlocked === undefined || unlocked === null
+            ? max
+            : Math.min(max, Math.max(0, Number(unlocked) || 0));
+    }
+
     function getOperation(def, kind)
     {
         return kind === "upgrade" ? def.upgrade : def.build;
@@ -455,12 +496,18 @@
             requiredBuilders = Math.min(Economy.getUnitNumber("builder"), BALANCE.builder.maxBuilders);
         }
 
+        // Forschungsgebäude binden alle verfügbaren Baumeister (mindestens einen).
+        if (kind === "build" && ["research-school", "research-university", "research-laboratory"].includes(structureId))
+        {
+            requiredBuilders = Math.max(1, Math.min(Economy.getUnitNumber("builder"), BALANCE.builder.maxBuilders));
+        }
+
         // Ausbauprojekte reservieren die für ihre sichtbare Zielstufe festgelegte Baumeisterzahl.
         if (kind === "upgrade" && structureId === "housing-chamber")
         {
             requiredBuilders = BALANCE.builder.housingUpgradeRequirements[Math.max(0, (targetLevel || GameState.structures.housingLevel + 1) - 2)] || 1;
         }
-        else if (kind === "upgrade" && (structureId === "storage-room" || structureId === "brood-chamber"))
+        else if (kind === "upgrade" && (structureId === "storage-room" || structureId === "brood-chamber" || structureId === "wood-chamber"))
         {
             requiredBuilders = BALANCE.builder.capacityUpgradeRequirements[Math.max(0, (targetLevel || GameState.structures[operation.levelKey] + 1) - 2)] || 1;
         }
@@ -468,7 +515,7 @@
         let requiresBuilder = requiredBuilders > 0;
 
         // Wohnkammern und Pilzfarmen verwenden dieselbe Baumeisterstaffel.
-        if (kind === "build" && (structureId === "housing-chamber" || structureId === "mushroom-farm"))
+        if (kind === "build" && (structureId === "housing-chamber" || structureId === "mushroom-farm" || structureId === "woodcutters-hut"))
         {
             const nextNumber = Economy.getStructureNumber(structureId) + 1;
             requiredBuilders = Math.max(requiredBuilders, BALANCE.getBasicStructureRequiredBuilders(nextNumber));
@@ -478,10 +525,18 @@
         // Auch ältere Bauprojekte mit einfachem Baumeisterbedarf reservieren mindestens einen.
         if (requiresBuilder) { requiredBuilders = Math.max(1, requiredBuilders); }
 
+        const isResearchBuilding = kind === "build"
+            && ["research-school", "research-university", "research-laboratory"].includes(structureId);
+        // Die Basiszeit der Forschungsgebäude enthält bereits einen Baumeister.
+        // Daher reduziert erst jeder weitere Baumeister die Zeit um zusätzliche 5 %.
+        const buildTimeFactor = isResearchBuilding
+            ? 1 - BALANCE.builder.reductionPerBuilder * (requiredBuilders - 1)
+            : Economy.getBuildTimeFactor(requiresBuilder ? requiredBuilders : 0);
+
         return {
             cost: info.cost,
             baseSeconds: info.seconds,
-            seconds: info.seconds * Economy.getBuildTimeFactor(requiresBuilder ? requiredBuilders : 0),
+            seconds: info.seconds * buildTimeFactor,
             requiresBuilder,
             requiredBuilders
         };
@@ -522,7 +577,7 @@
 
         if (kind === "upgrade" && Economy.getStructureNumber(structureId) <= 0)
         {
-            const info = { key: "status.structureUpgrade.requiresBuilding" };
+            const info = { key: "status.requires.structure", params: { structure: I18N.t(def.nameKey) } };
             return { state: "locked", hint: info, reason: info };
         }
 
@@ -535,14 +590,27 @@
                 return { state: "missing", hint: { key: "status.build.inProgress" }, reason: { key: "status.build.inProgress" } };
             }
 
-            if (Economy.getStructureNumber(structureId) >= maxCount)
+            const currentCount = Economy.getStructureNumber(structureId);
+            if (currentCount >= maxCount)
             {
                 return { state: "built" };
+            }
+
+            if (currentCount >= getStructureUnlockedCount(def))
+            {
+                const info = { key: "status.requires.research" };
+                return { state: "locked", hint: info, reason: info };
             }
         }
         else
         {
-            if (structureId === "housing-chamber" && kind === "upgrade" && !GameState.achievements.knowledgeIsPower) { const info = { key: "status.requires.research" }; return { state: "locked", hint: info, reason: info }; }
+            // Wohnkammer-Ausbau bleibt vollständig deaktiviert, bis das Forschungssystem umgesetzt ist.
+            if (structureId === "housing-chamber" && kind === "upgrade")
+            {
+                const info = { key: "status.requires.research" };
+                return { state: "locked", hint: info, reason: info };
+            }
+
             const level = GameState.structures[operation.levelKey];
 
             if (level >= operation.maxLevel) { return { state: "max", hint: { key: "status.elite.maxReached" } }; }
@@ -577,7 +645,7 @@
 
         if (info.requiresBuilder && Economy.getUnitNumber("builder") < info.requiredBuilders)
         {
-            const message = { key: "status.build.needBuilder" };
+            const message = { key: "status.build.needBuilder", params: { count: info.requiredBuilders } };
             return { state: "missing", hint: message, reason: message };
         }
 
@@ -601,8 +669,8 @@
         // Während dieses Gebäudes bereits gebaut wird, sind alle weiteren Batch-Buttons gesperrt.
         if (active > 0) { return { ten: false, twentyFive: false, max: 0 }; }
         const pending = active + queue.reduce((n, job) => n + (Number(job.count) || 0), 0);
-        const limit = Math.max(0, Math.min(1000, Math.floor(getStructureMaxCount(def) - current - pending)));
-        const stock = { ants: getTotalAnts(), food: GameState.resources.food, larvae: GameState.resources.larvae, queens: GameState.resources.queens, wood: GameState.resources.wood };
+        const limit = Math.max(0, Math.min(1000, Math.floor(getStructureUnlockedCount(def) - current - pending)));
+        const stock = { ants: getTotalAnts(), food: GameState.resources.food, larvae: GameState.resources.larvae, queens: GameState.resources.queens, wood: GameState.resources.wood, researchPoints: GameState.resources.researchPoints };
         let affordable = 0;
         // Aktive und bereits vorgemerkte Bauaufträge bei dynamischen Folgekosten berücksichtigen.
         GameState[store.section][store.key] += pending;
@@ -659,7 +727,9 @@
         if (!queue || !queue.length) { delete queues[id]; return false; }
         if (["free", "builder"].some(slot => GameState.construction[slot] && GameState.construction[slot].structureId === id && GameState.construction[slot].kind === "build")) return false;
         const def = StructureRegistry.get(id);
-        if ((def.requirement && def.requirement()) || Economy.getStructureNumber(id) >= getStructureMaxCount(def)) return false;
+        if ((def.requirement && def.requirement())
+            || Economy.getStructureNumber(id) >= getStructureMaxCount(def)
+            || Economy.getStructureNumber(id) >= getStructureUnlockedCount(def)) return false;
         const job = queue[0], info = Economy.getProjectInfo(id, "build"), slot = info.requiresBuilder ? "builder" : "free";
         if (GameState.construction[slot] || (info.requiresBuilder && Economy.getUnitNumber("builder") < info.requiredBuilders) || !Economy._spend(info.cost)) return false;
         const duration = info.seconds * job.factor;

@@ -57,6 +57,7 @@
     box-shadow: inset -5px 0 10px rgba(0, 0, 0, 0.2);
     transition: width 0.1s linear;
     z-index: 1;
+    pointer-events: none;
 }
 
 .btn-text
@@ -125,4 +126,18 @@
     opacity: 1;
     visibility: visible;
     transform: translate(-50%, 0);
+}
+
+
+.wood-expedition-button-wrap {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    overflow: visible;
+}
+.wood-expedition-button-wrap .btn-progress {
+    width: 100%;
+}
+.wood-expedition-card .btn-progress:disabled {
+    filter: grayscale(.45);
 }

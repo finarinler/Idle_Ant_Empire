@@ -6,6 +6,7 @@
 ========================= */
 
 UnitRegistry.register({
+    deathImmune: true,
     id: "grand-nurse",
     nameKey: "unit.grandNurse.name",
     store: { kind: "number", section: "eliteUnits", key: "grandNurseCount" },
@@ -13,14 +14,24 @@ UnitRegistry.register({
     maxCount: BALANCE.carriedOver.grandNurse.maxCount,
     unlockedCount: () => BALANCE.provisional.unlockedByResearch.grandNurse,
 
-    consumption: [{ resource: "food", rate: BALANCE.upkeep["grand-nurse"], kind: "survival" }],
+    consumption: [
+        { resource: "food", rate: BALANCE.upkeep["grand-nurse"], kind: "survival" },
+        { resource: "larvae", rate: BALANCE.eliteLarvaeUpkeepPerSecond, kind: "survival" }
+    ],
     production: [],
     capacityEffects: [{ resource: "larvae", type: "doubling" }],
     refund: { food: BALANCE.refunds["grand-nurse"] },
 
-    requirement: () => (GameState.structures.storageCount > 0 && GameState.structures.nurseryCount > 0)
-        ? null
-        : { key: "status.elite.requirements" },
+    requirement: () =>
+    {
+        const missing = [];
+        if (!(GameState.structures.storageCount > 0)) { missing.push("structure.storage.name"); }
+        if (!(GameState.structures.nurseryCount > 0)) { missing.push("structure.nursery.name"); }
+        if (!(GameState.structures.woodChamberCount > 0)) { missing.push("structure.woodChamber.name"); }
+        return missing.length
+            ? { text: missing.map(key => I18N.t("status.requires.structure", { structure: I18N.t(key) })).join(" ") }
+            : null;
+    },
 
     recruit: {
         getCost: () => getScaledCost(

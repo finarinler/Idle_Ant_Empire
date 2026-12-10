@@ -8,12 +8,13 @@ registerAchievement({
     {
         const guardians = Math.min(GameState.eliteUnits.storageGuardianCount, 1);
         const nurses = Math.min(GameState.eliteUnits.grandNurseCount, 1);
+        const woodWardens = Math.min(GameState.eliteUnits.woodWardenCount, 1);
 
         return {
-            current: guardians + nurses,
-            goal: 2,
+            current: guardians + nurses + woodWardens,
+            goal: 3,
             textKey: "achievement.knowledgeIsPower.progress",
-            textParams: { guardians, nurses }
+            textParams: { guardians, nurses, woodWardens }
         };
     },
     onUnlock: () => {}

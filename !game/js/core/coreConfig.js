@@ -8,7 +8,7 @@
 /* =========================
     Version  (EINZIGE Stelle, an der die Versionsnummer steht)
 ========================= */
-const GAME_VERSION = "alpha-v0.00.007e";
+const GAME_VERSION = "alpha-v0.00.007f";
 
 /* =========================
     Spielstand-Reset-Marker
@@ -31,6 +31,7 @@ const CORE_CONFIG = {
     DEATH_TIMER_SECONDS: 10,
     EXPEDITION_DURATION_MS: 10000,
     EXPEDITION_DURATION_FAST_MS: 5000,
+    WOOD_EXPEDITION_DURATION_MS: 5 * 60 * 1000,
     SCOUT_REST_MS: 5000,
     MAX_LOG_ENTRIES: 50,
     STATUS_RESET_MS: 10000,

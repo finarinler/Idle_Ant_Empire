@@ -175,7 +175,10 @@ const CardBuilder = (function ()
             quantity = requested === "max"
                 ? Math.max(1, Number(options.max) || 0)
                 : Math.max(1, Number(requested) || 1);
-            preview = Economy.getActionPreview(entry.action.preview.kind, entry.action.preview.id, quantity);
+            const targetLevel = typeof entry.action.preview.targetLevel === "function"
+                ? entry.action.preview.targetLevel()
+                : entry.action.preview.targetLevel;
+            preview = Economy.getActionPreview(entry.action.preview.kind, entry.action.preview.id, quantity, targetLevel);
             if (!preview || !preview.quantity) { throw new Error("Keine Vorschau-Menge berechnet."); }
         }
         catch (error)
@@ -187,8 +190,14 @@ const CardBuilder = (function ()
             heading.className = "iae-card-preview-heading";
             heading.textContent = I18N.t("tooltip.preview.expectedCosts");
             nodes.preview.appendChild(heading);
-            const costs = Economy.getRecruitCost(entry.action.preview.id) || {};
-            const names = { ants: I18N.t("tooltip.preview.ants"), food: I18N.t("resource.food"), larvae: I18N.t("resource.larvae"), queens: I18N.t("tooltip.preview.queens"), wood: I18N.t("resource.wood") };
+            const descriptor = entry.action.preview;
+            const targetLevel = typeof descriptor.targetLevel === "function" ? descriptor.targetLevel() : descriptor.targetLevel;
+            const costs = descriptor.kind === "unit"
+                ? Economy.getRecruitCost(descriptor.id) || {}
+                : descriptor.kind === "upgrade"
+                    ? Economy.getProjectInfo(descriptor.id, "upgrade", targetLevel).cost
+                    : Economy.getProjectInfo(descriptor.id, "build").cost;
+            const names = { researchPoints: "RP", larvae: I18N.t("resource.larvae"), ants: I18N.t("tooltip.preview.ants"), queens: I18N.t("tooltip.preview.queens"), food: I18N.t("resource.food"), wood: I18N.t("resource.wood") };
             Object.keys(names).forEach(key =>
             {
                 const value = costs[key];
@@ -197,7 +206,7 @@ const CardBuilder = (function ()
                 line.textContent = formatCostNumber(value) + " " + names[key];
                 nodes.preview.appendChild(line);
             });
-            const unit = UnitRegistry.get(entry.action.preview.id);
+            const unit = descriptor.kind === "unit" ? UnitRegistry.get(descriptor.id) : null;
             if (unit && unit.housing > 0)
             {
                 const line = document.createElement("div");
@@ -213,7 +222,7 @@ const CardBuilder = (function ()
         const consumptionLines = [];
         const otherLines = [];
         const timeLines = [];
-        const resourceNames = { food: "F", larvae: "L", ants: "A", queens: "Q", wood: "W" };
+        const resourceNames = { researchPoints: "RP", larvae: "L", ants: "A", queens: "Q", food: "F", wood: "W" };
 
         RESOURCE_IDS.forEach(resource =>
         {
@@ -221,11 +230,11 @@ const CardBuilder = (function ()
             const consumed = preview.consumed[resource];
             if (produced && produced.isPositive())
             {
-                productionLines.push({ text: `${I18N.t("tooltip.preview.production." + resource)}: +${formatRate(produced)} ${resourceNames[resource]}/s`, tone: "production" });
+                productionLines.push({ text: `${I18N.t("tooltip.preview.production." + resource)}: +${formatRate(produced)}`, tone: "production", abbreviation: resourceNames[resource], suffix: "/s" });
             }
             if (consumed && consumed.isPositive())
             {
-                consumptionLines.push({ text: `${I18N.t("tooltip.preview.consumption." + resource)}: −${formatRate(consumed)} ${resourceNames[resource]}/s`, tone: "consumption" });
+                consumptionLines.push({ text: `${I18N.t("tooltip.preview.consumption." + resource)}: −${formatRate(consumed)}`, tone: "consumption", abbreviation: resourceNames[resource], suffix: "/s" });
             }
             const capacity = preview.capacity[resource];
             if (capacity && capacity.isPositive())
@@ -258,6 +267,7 @@ const CardBuilder = (function ()
                 : resource === "larvae" ? I18N.t("resource.larvae")
                 : resource === "ants" ? I18N.t("tooltip.preview.ants")
                 : resource === "wood" ? I18N.t("resource.wood")
+                : resource === "researchPoints" ? "RP"
                 : I18N.t("tooltip.preview.queens");
             costLines.push({ cost: value, label, abbreviation: resourceNames[resource] });
         });
@@ -625,7 +635,22 @@ const CardBuilder = (function ()
             }
         }
 
-        setText(nodes.hint, status.hint || "");
+        // Unter Kartenbuttons bleiben ausschließlich echte Freischaltvoraussetzungen sichtbar.
+        // Allgemeine Zustands-, Ressourcen-, Fortschritts- und Platzhalterhinweise werden ausgeblendet.
+        const hint = status.hint || status.reason;
+        const hintKey = hint && typeof hint === "object" ? hint.key : null;
+        const isPrerequisiteHint = state === "locked"
+            || [
+                "status.build.needBuilder",
+                "status.requires.structure",
+                "status.requires.broodChamber",
+                "status.requires.constructionChamber",
+                "status.housing.full"
+            ].includes(hintKey);
+        const visibleHint = isPrerequisiteHint
+            ? hint && (typeof hint !== "object" || hintKey || typeof hint.text === "string") ? hint : { key: "status.requires.research" }
+            : "";
+        setText(nodes.hint, visibleHint);
         if (nodes.batchButtons)
         {
             let options = { ten: false, twentyFive: false, max: 0 };
@@ -745,7 +770,8 @@ const CardBuilder = (function ()
     function setPreviewsEnabled(enabled)
     {
         previewsEnabled = Boolean(enabled);
-        try { localStorage.setItem(PREVIEW_ENABLED_KEY, String(previewsEnabled)); } catch (_) {}
+        try { localStorage.setItem(PREVIEW_ENABLED_KEY, String(previewsEnabled)); }
+        catch (_) { /* Die Einstellung bleibt bis zum Neuladen im Arbeitsspeicher erhalten. */ }
         if (!previewsEnabled) { mounted.forEach(({ nodes }) => hidePreview(nodes)); }
     }
 
