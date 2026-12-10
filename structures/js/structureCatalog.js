@@ -138,10 +138,10 @@
             desc: { key: "structure.woodcuttersHut.desc" },
             count: { value: () => GameState.structures.woodcuttersHutCount },
             stats: [
-                { label: { key: "card.stat.woodProduction" }, value: () => `+${formatDecimal(BALANCE.woodcuttersHut.woodPerSecond, 1)} [[W]]/s`, tone: "positive" },
-                { label: { key: "card.stat.woodcuttersHutTotalBonus" }, value: () => `+${formatDecimal(Economy.modifiers.getProductionBonus("woodcutters-hut", "wood") * 100, 2)} %`, tone: "positive" },
-                totalProductionStat("woodcutters-hut", "wood"),
-                buildTimeStat("woodcutters-hut", "build")
+                { label: { key: "card.stat.woodProduction" }, value: () => `+${formatDecimal(BALANCE.woodcuttersHut.woodPerSecond, 1)} [[W]]/s`, tone: "positive", cardOrder: 0 },
+                { label: { key: "card.stat.woodcuttersHutTotalBonus" }, value: () => `+${formatDecimal(Economy.modifiers.getProductionBonus("woodcutters-hut", "wood") * 100, 2)} %`, tone: "positive", cardOrder: 1 },
+                { ...totalProductionStat("woodcutters-hut", "wood"), cardOrder: 2 },
+                { ...buildTimeStat("woodcutters-hut", "build"), cardOrder: 3 }
             ],
             cost: buildCost("woodcutters-hut", ["food", "wood"]),
             action: buildAction("woodcutters-hut"),
