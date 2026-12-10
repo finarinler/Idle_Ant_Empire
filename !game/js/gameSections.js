@@ -38,7 +38,7 @@
         return template.content;
     }
 
-    function receiveSection(event, pending, resolve, reject) {
+    function receiveSection(event, pending, resolve, reject, onProgress) {
         const section = [...frames.entries()].find(([, frame]) => frame.contentWindow === event.source)?.[0];
         if (!section || !event.data || typeof event.data !== "object") return;
         if (event.data.type === "iae-section-error") {
@@ -47,7 +47,11 @@
         }
         if (event.data.type !== "iae-section-ready" || event.data.name !== section || typeof event.data.html !== "string") return;
 
+        if (pending.has(section)) return;
         pending.set(section, event.data.html);
+        if (typeof onProgress === "function") {
+            onProgress(pending.size, SECTION_FILES.length, section);
+        }
         if (pending.size !== SECTION_FILES.length) return;
 
         const mount = document.getElementById("game-main");
@@ -70,17 +74,19 @@
     let activePending = null;
     let activeResolve = null;
     let activeReject = null;
+    let activeProgress = null;
     function onMessage(event) {
         if (activePending && activeResolve && activeReject) {
-            receiveSection(event, activePending, activeResolve, activeReject);
+            receiveSection(event, activePending, activeResolve, activeReject, activeProgress);
         }
     }
 
-    function loadAll() {
+    function loadAll(onProgress) {
         if (loadPromise) return loadPromise;
         loadPromise = new Promise((resolve, reject) => {
             const pending = new Map();
             activePending = pending;
+            activeProgress = typeof onProgress === "function" ? onProgress : null;
             activeResolve = resolve;
             let timeout = null;
             const cleanup = () => {
@@ -91,7 +97,7 @@
                 window.removeEventListener("message", onMessage);
                 frames.forEach(frame => frame.remove());
                 frames.clear();
-                activePending = activeResolve = activeReject = null;
+                activePending = activeResolve = activeReject = activeProgress = null;
             };
 
             activeReject = error => {
