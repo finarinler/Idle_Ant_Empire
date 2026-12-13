@@ -34,7 +34,33 @@ function updateWoodExpeditionButtonState()
                 ? "expedition.woodStart"
                 : "expedition.woodLocked";
         const label = I18N.tPlain(key, { seconds: CORE_CONFIG.WOOD_EXPEDITION_DURATION_MS / 1000 });
-        if (text.textContent !== label) text.textContent = label;
+
+        if (running)
+        {
+            if (text.textContent !== label) text.textContent = label;
+        }
+        else
+        {
+            const match = label.match(/^(.*?)\\s*\\((.*?)\\)$/);
+            if (match)
+            {
+                const actionLine = document.createElement("span");
+                actionLine.className = "expedition-action-line";
+                actionLine.textContent = match[1].trim();
+
+                const timeLine = document.createElement("span");
+                timeLine.className = "expedition-time-line";
+                timeLine.textContent = "(" + match[2] + ")";
+
+                text.replaceChildren(actionLine, timeLine);
+                text.style.textTransform = "none";
+            }
+            else if (text.textContent !== label)
+            {
+                text.textContent = label;
+            }
+        }
+
         text.classList.toggle("dot-animation", running);
     }
 
