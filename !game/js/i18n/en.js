@@ -158,7 +158,7 @@ I18N.register("en", {
 
     /* ---------- Expedition ---------- */
     "expedition.start": "GO ON EXPEDITION ({seconds}s)",
-    "expedition.running": "On expedition",
+    "expedition.running": "Food Expedition",
     "expedition.scoutLockedTitle": "The scout runs expeditions automatically.",
 
     /* ---------- Units ---------- */
@@ -947,9 +947,9 @@ I18N.register("en", {
     "status.woodExpedition.started": "The Wood Ranger is on a wood expedition.",
     "status.woodExpedition.needAchievement": "The Wood Expedition unlocks after the 10 Woodcutter Huts achievement.",
     "status.woodExpedition.needRanger": "You need a Wood Ranger to start a Wood Expedition.",
-    "status.woodExpedition.success": "Wood expedition successful! You receive {amount} wood.{finds}",
-    "status.woodExpedition.verySuccess": "Wood expedition extremely successful! You receive {amount} wood.{finds}",
-    "status.woodExpedition.misfortune": "Misfortune on the wood expedition! You managed to save only {amount} wood. No random finds were possible.",
+    "status.woodExpedition.success": "Wood expedition successful: You receive {amount} wood.{finds}",
+    "status.woodExpedition.verySuccess": "Wood expedition extremely successful: You receive {amount} wood.{finds}",
+    "status.woodExpedition.misfortune": "Misfortune on the wood expedition: You managed to save only {amount} wood. No random finds were possible.",
     "status.woodExpedition.hiddenWood": "Hidden wood stash discovered: {amount} additional wood!",
     "status.woodExpedition.rareMushroom": "Rare mushroom found! {count} mushrooms in total: +{bonus}% to mushroom farm food production."
 });
