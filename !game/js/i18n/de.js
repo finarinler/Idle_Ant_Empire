@@ -1057,7 +1057,7 @@ I18N.register("de", {
 I18N.register("de", {
     "achievement.initialEducation.title": "Anfängliche Bildung",
     "achievement.initialEducation.locked": "Errichte deine erste Schule.",
-    "achievement.initialEducation.unlocked": "Die erste Schule wurde errichtet.",
+    "achievement.initialEducation.unlocked": "Errichte die erste Schule.",
     "achievement.initialEducation.reward": "Belohnung: +100 RP",
     "achievements.series.researchBuildings": "Gebäude"
 });
