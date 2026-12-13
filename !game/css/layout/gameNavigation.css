@@ -763,9 +763,8 @@
     padding: 12px 16px;
     text-align: center;
     pointer-events: none;
-    /* Gesperrte Forschungsexpedition optisch wie die Holzexpedition darstellen. */
-    filter: grayscale(.45);
-    opacity: .9;
+    filter: grayscale(.55);
+    opacity: .68;
 }
 .expedition-page-view .expedition-tooltip {
     position: absolute;
@@ -797,6 +796,14 @@
     opacity: 1;
     visibility: visible;
     transform: translateY(0);
+}
+
+/* Desktop: gesperrte Forschungsexpedition wie die Holzexpedition darstellen. */
+@media (min-width: 801px) {
+    .expedition-page-view .expedition-button-wrap > .btn-progress {
+        filter: grayscale(.45);
+        opacity: .9;
+    }
 }
 @media (max-width: 800px) {
     .expedition-page-view .expedition-button-wrap {
