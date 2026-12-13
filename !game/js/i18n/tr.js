@@ -211,6 +211,8 @@ I18N.register("tr", {
     "status.expedition.failed": "Keşif başarısız: Hiçbir şey bulunamadı.",
     "status.expedition.criticalSuccess": "Keşif çok başarılı: {amount} yiyecek bulundu.",
     "status.expedition.success": "Keşif başarılı: {amount} yiyecek bulundu.",
+    "status.expedition.successWithAnt": "Keşif başarılı: {amount} yiyecek bulundu. {ant}",
+    "status.expedition.criticalSuccessWithAnt": "Keşif çok başarılı: {amount} yiyecek bulundu. {ant}",
     "status.expedition.antFound": "Yolunu kaybetmiş bir karınca kolonine katıldı.",
     "status.expedition.antFoundCritical": "Bir karınca kolonine katıldı.",
     "status.ant.foundCritical": "Bir karınca kolonine katıldı!",
