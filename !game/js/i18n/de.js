@@ -1027,7 +1027,7 @@ I18N.register("de", {
     "expedition.woodText": "Deine Ameisen erkunden die Umgebung und bringen mit etwas Glück\nwertvolles Holz zurück.",
     "expedition.woodRequirement": "Benötigt den Erfolg für 10 Holzfällerhütten und einen Waldläufer.",
     "expedition.woodStart": "Auf Expedition Gehen (5 min)",
-    "expedition.woodLocked": "Noch nicht freigeschaltet",
+    "expedition.woodLocked": "Waldläufer benötigt",
     "expedition.woodNeedAchievement": "Benötigt: Erfolg für 10 Holzfällerhütten.",
     "expedition.woodNeedRanger": "Benötigt: einen Waldläufer.",
     "expedition.woodUnlockedHint": "Der Waldläufer bleibt dauerhaft in deiner Kolonie und verbraucht auch während der Expedition Nahrung und Larven.",
