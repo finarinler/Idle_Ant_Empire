@@ -211,6 +211,8 @@ I18N.register("es", {
     "status.expedition.failed": "Expedición fallida: no se ha encontrado nada.",
     "status.expedition.criticalSuccess": "Expedición muy exitosa: se han encontrado {amount} unidades de comida.",
     "status.expedition.success": "Expedición exitosa: se han encontrado {amount} unidades de comida.",
+    "status.expedition.successWithAnt": "Expedición exitosa: se han encontrado {amount} unidades de comida. {ant}",
+    "status.expedition.criticalSuccessWithAnt": "Expedición muy exitosa: se han encontrado {amount} unidades de comida. {ant}",
     "status.expedition.antFound": "¡Una hormiga extraviada se ha unido a tu colonia!",
     "status.expedition.antFoundCritical": "¡Una hormiga se ha unido a tu colonia!",
     "status.ant.foundCritical": "¡Una hormiga se ha unido a tu colonia!",
