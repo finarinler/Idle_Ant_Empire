@@ -59,7 +59,7 @@ I18N.register("de", {
     "achievements.cat.build": "Bauen",
     "achievements.cat.units": "Einheiten",
     "achievements.cat.expedition": "Expeditionen",
-    "achievements.cat.research": "Froschung",
+    "achievements.cat.research": "Forschung",
     "achievements.cat.military": "Militär",
     "achievements.cat.other": "Weitere Erfolge",
     "statistics.eyebrow": "DIE BILANZ DEINER KOLONIE",
@@ -1051,4 +1051,13 @@ I18N.register("de", {
     "status.requires.constructionChamber": "Baukammer benötigt!",
     "status.requires.structure": "{structure} benötigt!",
     "tooltip.preview.production.researchPoints": "Forschungspunkte"
+});
+
+
+I18N.register("de", {
+    "achievement.initialEducation.title": "Anfängliche Bildung",
+    "achievement.initialEducation.locked": "Errichte deine erste Schule.",
+    "achievement.initialEducation.unlocked": "Die erste Schule wurde errichtet.",
+    "achievement.initialEducation.reward": "Belohnung: +100 RP",
+    "achievements.series.researchBuildings": "Gebäude"
 });
