@@ -1049,3 +1049,13 @@ I18N.register("es", {
     "status.requires.structure": "¡Se necesita {structure}!",
     "tooltip.preview.production.researchPoints": "Puntos de investigación"
 });
+
+
+/* ---------- Research achievement: Initial Education ---------- */
+I18N.register("es", {
+    "achievement.initialEducation.title": "Educación inicial",
+    "achievement.initialEducation.locked": "Construye tu primera escuela.",
+    "achievement.initialEducation.unlocked": "Se ha construido la primera escuela.",
+    "achievement.initialEducation.reward": "Recompensa: +100 puntos de investigación",
+    "achievements.series.researchBuildings": "Edificios"
+});
