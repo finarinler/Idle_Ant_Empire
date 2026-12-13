@@ -1055,7 +1055,7 @@ I18N.register("tr", {
 I18N.register("tr", {
     "achievement.initialEducation.title": "İlk Eğitim",
     "achievement.initialEducation.locked": "İlk okulunu inşa et.",
-    "achievement.initialEducation.unlocked": "İlk okul inşa edildi.",
+    "achievement.initialEducation.unlocked": "İlk okulu inşa et.",
     "achievement.initialEducation.reward": "Ödül: +100 araştırma puanı",
     "achievements.series.researchBuildings": "Binalar"
 });
