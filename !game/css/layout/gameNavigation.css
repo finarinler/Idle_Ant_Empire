@@ -797,14 +797,6 @@
     visibility: visible;
     transform: translateY(0);
 }
-
-/* Desktop: gesperrte Forschungsexpedition wie die Holzexpedition darstellen. */
-@media (min-width: 801px) {
-    .expedition-page-view .expedition-button-wrap > .btn-progress {
-        filter: grayscale(.45);
-        opacity: .9;
-    }
-}
 @media (max-width: 800px) {
     .expedition-page-view .expedition-button-wrap {
         flex: 0 0 auto;
