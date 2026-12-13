@@ -25,12 +25,9 @@ I18N.register("it", {
     "structures.intro": "Costruisci edifici importanti, crea spazio per le tue formiche e migliora le risorse della colonia.",
     "expedition.eyebrow": "ESPLORAZIONE E BOTTINO",
     "expedition.intro": "Manda fuori le tue formiche, raccogli risorse e scopri nuove possibilità per la tua colonia.",
-    "expedition.cardTitle": "Avvia spedizione di cibo",
-    "expedition.woodCardTitle": "Avvia spedizione di legno",
-    "expedition.researchTitle": "Avvia spedizione di ricerca",
-    "expedition.comingSoon": "Questa spedizione sarà disponibile a breve.",
+    "expedition.cardTitle": "Spedizione di cibo",
+    "expedition.researchTitle": "Spedizione di ricerca",
     "expedition.cardText": "Le tue formiche esplorano i dintorni e, con un po’ di fortuna, riportano cibo prezioso.",
-    "expedition.woodCardText": "Le tue formiche esplorano i dintorni e, con un po’ di fortuna, riportano legno prezioso.",
     "expedition.researchText": "Le tue formiche esplorano i dintorni e, con un po’ di fortuna, riportano preziosi punti ricerca.",
     "military.eyebrow": "DIFESA DELLA COLONIA",
     "military.intro": "Organizza la tua difesa e prepara la colonia ai pericoli futuri.",
@@ -44,7 +41,6 @@ I18N.register("it", {
     "military.nextText": "In futuro qui verranno riunite truppe, valori di difesa e potenziamenti militari. Le tue unità e le meccaniche di gioco esistenti restano intatte durante la ristrutturazione.",
     "military.viewUnits": "Vedi unità",
     "research.eyebrow": "CONOSCENZA ED EVOLUZIONE",
-    "research.centerTitle": "Centro di ricerca",
     "research.intro": "Sviluppa il tuo impero di formiche e sblocca nuove possibilità.",
     "logbook.eyebrow": "CRONACA DELLA COLONIA",
     "logbook.intro": "Tutti gli eventi importanti della tua colonia: chiari, cronologici e riconoscibili per tipo di evento.",
@@ -88,8 +84,6 @@ I18N.register("it", {
     "options.save": "Salva partita",
     "options.saved": "Partita salvata",
     "options.delete": "Elimina salvataggio",
-    "statistics.unit.day": "g",
-    "statistics.unit.hour": "h",
     "statistics.unit.minute": "min",
     "statistics.unit.second": "s",
     "music.disabled": "Musica disattivata",
@@ -115,7 +109,6 @@ I18N.register("it", {
     "loading.stage.statistics": "Caricamento delle statistiche ...",
     "loading.stage.research": "Caricamento del pannello di ricerca ...",
     "loading.stage.navigation": "Caricamento della navigazione del gioco ...",
-    "loading.modules": "Caricamento dei moduli di gioco ... ({current}/{total})",
     "loading.awakening": "La tua colonia si sta risvegliando ...",
     "loading.ready": "La tua colonia è pronta!",
     "loading.failedStatus": "Caricamento non riuscito. Controlla il messaggio di errore.",
@@ -136,7 +129,6 @@ I18N.register("it", {
     "card.type.structureBasic": "Edificio · Base",
     "card.type.structureElite": "Edificio · Elite",
     "card.label.cost": "Costo",
-    "card.stat.bought": "Acquistate",
     "card.stat.foodProduction": "Produzione",
     "card.stat.foodProductionPerAnt": "Produzione per formica addestrata manualmente",
     "card.stat.totalProduction": "Produzione totale",
@@ -147,11 +139,7 @@ I18N.register("it", {
     "card.stat.foodLimit": "Limite di cibo",
     "card.stat.larvaeLimit": "Limite di larve",
     "card.stat.woodLimit": "Limite del legno",
-    "card.stat.cycle": "Ciclo di allevamento",
-    "card.stat.yield": "Resa per ciclo",
     "card.hint.soon": "Non ancora disponibile",
-    "ui.achievements": "Obiettivi",
-    "ui.achievementsLocked": "Obiettivi ancora bloccati",
     "status.label": "Stato:",
     "status.init": "Inizializzazione...",
     "status.default": "La tua colonia è pronta e in attesa",
@@ -175,10 +163,8 @@ I18N.register("it", {
 
     /* ---------- Unità ---------- */
     "unit.ant.name": "Formica ([[A]])",
-    "unit.ant.buy": "Compra formica",
     "unit.queen.name": "Regina ([[Q]])",
     "unit.queen.desc": "Depone le larve da cui nascono nuove formiche.",
-    "unit.queen.buy": "Compra regina",
     "unit.scout.name": "Esploratrice",
     "unit.scout.desc": "Automatizza le spedizioni.\nMa ha bisogno di pause per riposare",
     "unit.storageGuardian.name": "Guardiana delle scorte",
@@ -194,8 +180,6 @@ I18N.register("it", {
     "unit.broodExpert.switchOff": "Disattiva le Esperte della covata",
     "status.broodExpert.on": "Le Esperte della covata sono attive.",
     "status.broodExpert.off": "Le Esperte della covata sono disattive.",
-    "unit.soldier.name": "Soldato d’élite",
-    "unit.soldier.desc": "Mette in sicurezza il territorio durante le spedizioni.\nNecessario per l’espansione.",
 
     /* ---------- Strutture ---------- */
     "structure.storage.name": "Dispensa",
@@ -219,45 +203,33 @@ I18N.register("it", {
     "achievement.reached": "Raggiunto",
     "achievement.hiddenReward": "Ricompensa: ???",
     "status.achievementUnlocked": "Obiettivo: {title}",
-    "log.achievementUnlocked": "Obiettivo sbloccato: {title}",
 
     /* ---------- Messaggi ---------- */
-    "status.production.queensStarved": "Produzione interrotta: cibo insufficiente per le regine!",
     "status.production.starving": "Grave carenza di cibo: la colonia ha fame!",
     "status.expeditionStarted": "La tua colonia è in spedizione",
     "status.expeditionLockedByScout": "Le spedizioni manuali sono bloccate: l’esploratrice le conduce automaticamente.",
-    "status.expedition.failed": "Spedizione fallita: non è stato trovato nulla.",
-    "status.expedition.criticalSuccess": "Spedizione di grande successo: trovate {amount} unità di cibo.",
-    "status.expedition.success": "Spedizione riuscita: trovate {amount} unità di cibo.",
-    "status.expedition.failedWithAnt": "Spedizione fallita: non è stato trovato nulla – ma {ant}",
-    "status.expedition.successWithAnt": "Spedizione riuscita: trovate {amount} unità di cibo – {ant}",
+    "status.expedition.failed": "Spedizione di cibo fallita: non è stato trovato nulla.",
+    "status.expedition.criticalSuccess": "Spedizione di cibo di grande successo: trovate {amount} unità di cibo.",
+    "status.expedition.success": "Spedizione di cibo riuscita: trovate {amount} unità di cibo.",
+    "status.expedition.successWithAnt": "Spedizione di cibo riuscita: trovate {amount} unità di cibo. {ant}",
+    "status.expedition.criticalSuccessWithAnt": "Spedizione di cibo di grande successo: trovate {amount} unità di cibo. {ant}",
     "status.expedition.antFound": "Una formica smarrita si è unita alla tua colonia.",
     "status.expedition.antFoundCritical": "Una formica si è unita alla tua colonia.",
-    "status.expedition.criticalSuccessWithAnt": "Spedizione di grande successo: trovate {amount} unità di cibo – {ant}",
     "status.ant.foundCritical": "Una formica si è unita alla tua colonia!",
     "status.ant.foundStray": "Una formica smarrita si è unita alla tua colonia!",
     "status.ant.noHousing": "Non c’è posto per dormire: la formica smarrita prosegue il suo cammino.",
     "status.scout.needAchievement": "Sblocca prima l’obiettivo {achievement}.",
-    "status.scout.alreadyTrained": "Hai già addestrato un’esploratrice.",
-    "status.scout.cannotAfford": "Le risorse non bastano per l’esploratrice.",
     "status.scout.trained": "Esploratrice addestrata!",
-    "status.scout.unlocked": "Esploratrice sbloccata!",
-    "status.elite.requirements": "Prima ti servono una dispensa, una camera della covata e una camera del legno.",
     "status.elite.maxReached": "Hai già addestrato il numero massimo di questa unità d’élite.",
     "status.elite.cannotAfford": "Le risorse non bastano per questa unità d’élite.",
     "status.broodExpert.trained": "Esperta della covata addestrata!",
     "status.grandNurse.trained": "Grande balia addestrata! La capacità della tua scorta di larve aumenta.",
     "status.woodWarden.trained": "Guardiano del legno addestrato! La capacità di deposito del legno aumenta.",
     "status.storageGuardian.trained": "Guardiana delle scorte addestrata! La capacità della tua scorta di cibo aumenta.",
-    "status.storage.built": "Dispensa costruita!",
-    "status.storage.effect": "La capacità massima di cibo è aumentata notevolmente!",
-    "status.nursery.built": "Camera della covata costruita!",
-    "status.nursery.effect": "La capacità massima di larve è aumentata notevolmente!",
     "status.structuresUnlocked": "Strutture di base sbloccate!",
     "status.eliteUnlocked": "Unità speciali sbloccate!",
     "status.logCleared": "Diario svuotato.",
     "status.loadSuccess": "Salvataggio caricato correttamente.",
-    "status.loadMigrated": "Un salvataggio precedente è stato convertito nel nuovo formato.",
     "status.loadFailed": "Impossibile caricare il salvataggio.",
     "error.invalidSaveFormat": "Formato di salvataggio non valido.",
     "confirm.resetGame": "Vuoi davvero eliminare l’intero salvataggio? L’operazione non può essere annullata!",
@@ -440,18 +412,13 @@ I18N.register("it", {
 /* ---------- alpha-v0.00.007a: neue Wirtschaft (überschreibt gleichnamige ältere Einträge) ---------- */
 I18N.register("it", {
     "status.versionReset": "Nuova versione: il salvataggio è stato azzerato una volta. Inizia una nuova partita!",
-    "status.unit.died": "{count}× {unit} è morto di fame.",
     "status.units.starved": "{count} unità morte di fame: {units}",
     "status.build.completed": "{structure} completato!",
     "status.build.started": "Costruzione avviata: {structure} ({time})",
     "status.build.inProgress": "In costruzione … ancora {time}",
     "status.build.slotBusy": "Lo slot di costruzione è occupato.",
-    "status.build.needBuilder.detail": "Richiede un costruttore.",
     "status.build.cannotAfford": "Risorse insufficienti per costruire questa struttura.",
     "status.housing.full": "Alloggi insufficienti.",
-    "status.requires.research.detail": "Si sblocca con la ricerca.",
-    "status.requires.broodChamber.detail": "Richiede la camera della covata.",
-    "status.requires.constructionChamber.detail": "Richiede la camera di costruzione.",
     "status.scout.automationOn": "Automazione dell'esploratrice attivata.",
     "status.scout.automationOff": "Automazione dell'esploratrice disattivata. Le spedizioni tornano manuali.",
     "status.builder.trained": "Costruttore addestrato!",
@@ -474,7 +441,6 @@ I18N.register("it", {
     "structure.housing.desc": "Offre spazio abitativo alle tue formiche.",
     "structure.housingUpgrade.name": "Potenziamento alloggi",
     "structure.housingUpgrade.desc": "Migliora tutte le camere abitative.\nOgni livello deve essere ricercato.",
-    "structure.housingUpgrade.target": "Obiettivo: livello {level}",
     "structure.mushroomFarm.name": "Fungaia",
     "structure.woodcuttersHut.name": "Capanna del taglialegna",
     "structure.woodcuttersHut.desc": "Produce legno.\nLa ricerca può aumentarne la produzione.",
@@ -483,7 +449,6 @@ I18N.register("it", {
     "structure.construction.name": "Camera di costruzione",
     "structure.construction.desc": "Abilita i costruttori.\nOgni livello ne consente uno in più.",
     "card.stat.housing": "Alloggio",
-    "card.stat.collectorFarmAchievementBonus": "Bonus produzione della fungaia",
     "card.stat.mushroomFarmTotalBonus": "Bonus totale delle fungaie",
     "card.stat.woodcuttersHutTotalBonus": "Bonus totale delle capanne dei taglialegna",
     "card.stat.hatchTime": "Tempo di schiusa",
@@ -529,7 +494,6 @@ I18N.register("it", {
     "changelog.eyebrow": "CRONOLOGIA MODIFICHE",
     "changelog.title": "Modifiche",
     "changelog.intro": "Qui trovi le principali novità e modifiche di questa versione del gioco.",
-    "changelog.release": "Versione attuale",
     "changelog.group.unitsTraining": "Unità e addestramento",
     "changelog.group.achievements": "Obiettivi e ricompense",
     "changelog.group.new": "NOVITÀ",
@@ -550,7 +514,6 @@ I18N.register("it", {
     "changelog.entry.resourceAbbreviations": "Aggiunte abbreviazioni per risorse e unità.",
     "changelog.entry.totalProduction": "La visualizzazione «Produzione totale» mostra ora il contributo del rispettivo tipo di unità.",
     "changelog.entry.productionLabels": "Le etichette di produzione e consumo sono state uniformate.",
-    "changelog.entry.unitBuildingTerminology": "Ora le unità vengono addestrate in modo uniforme in tutto il gioco e gli edifici vengono costruiti.",
     "changelog.group.design": "Aspetto",
     "changelog.group.performance": "Prestazioni",
     "changelog.entry.performance": "Prestazioni migliorate.",
@@ -672,8 +635,6 @@ I18N.register("it", {
     "tooltip.preview.expectedTime": "Tempo",
     "tooltip.preview.expectedCosts": "Costi previsti",
     "tooltip.preview.expectedDuration": "Durata prevista",
-    "tooltip.preview.effect": "Effetto aggiuntivo",
-    "tooltip.preview.cost": "Costo totale",
     "tooltip.preview.capacity": "di capacità",
     "changelog.entry.housingCostScaling": "Costi della Camera Abitativa modificati.",
     "changelog.entry.strayAntHousing": "Le formiche smarrite si uniscono alla colonia solo se c’è spazio abitativo sufficiente.",
@@ -727,7 +688,6 @@ I18N.register("it", {
 I18N.register("it", {
     "achievements.cat.ep": "Traguardi EP",
     "achievementPoints.current": "Punti obiettivo attuali",
-    "achievementPoints.lifetime": "Totale accumulato",
     "statistics.totalAchievementPoints": "Punti obiettivo ottenuti in totale",
     "achievements.series.foodReserves": "Riserve di cibo",
     "achievements.series.larvaeReserves": "Riserve di larve",
@@ -855,7 +815,6 @@ I18N.register("it", {
 
 
 I18N.register("it", {
-    "status.structureUpgrade.requiresBuilding": "La camera corrispondente deve essere costruita prima."
 });
 
 
@@ -868,9 +827,6 @@ I18N.register("it", {
     "research.science.capacity": "Capacità",
     "research.science.cost.build": "Costo di costruzione",
     "research.science.cost.training": "Costo di addestramento",
-    "research.science.unavailable": "Non ancora disponibile",
-    "research.science.building.status": "La funzione di costruzione arriverà presto...",
-    "research.science.production.fp": "Produzione edificio",
     "research.science.production.building": "Produzione edificio",
     "research.science.freePlaces": "Posti liberi",
     "research.science.school.name": "Scuola",
@@ -914,38 +870,6 @@ I18N.register("it", {
 
 /* ---------- Research page: complete localization ---------- */
 I18N.register("it", {
-    "research.page.colony": "LA COLONIA",
-    "research.page.resources": "Risorse",
-    "research.page.sharedStock": "Scorte condivise della colonia",
-    "research.page.fp": "Punti ricerca",
-    "research.page.fpRate": "+0,00 RP/s",
-    "research.page.food": "Cibo",
-    "research.page.larvae": "Larve",
-    "research.page.ants": "Formiche",
-    "research.page.colonyStock": "Scorte della colonia",
-    "research.page.availableWorkers": "Lavoratori disponibili",
-    "research.page.overview": "Panoramica scientifica",
-    "research.page.buildings": "Edifici scientifici",
-    "research.page.buildingsDetail": "Scuole, università e laboratori",
-    "research.page.staff": "Personale scientifico",
-    "research.page.staffDetail": "Allievi, studenti e professori",
-    "research.page.training": "Addestramenti in corso",
-    "research.page.trainingDetail": "L'addestramento completato sblocca la produzione",
-    "research.page.sections": "Aree di ricerca",
-    "research.page.science": "Scienza",
-    "research.page.tree": "Albero della ricerca",
-    "research.page.later": "Più avanti",
-    "research.page.scienceEyebrow": "COSTRUZIONE E FORMAZIONE",
-    "research.page.scienceNote": "Espandi la tua catena di produzione scientifica.",
-    "research.page.chain": "Ordine della catena di produzione scientifica",
-    "research.page.progress": "PROGRESSI",
-    "research.page.processes": "0 processi",
-    "research.page.emptyTitle": "Nessun addestramento in corso",
-    "research.page.emptyDesc": "Qui appariranno i processi di addestramento in corso, con progressi e tempo rimanente.",
-    "research.page.preparing": "IN PREPARAZIONE",
-    "research.page.outlook": "L'albero della ricerca",
-    "research.page.outlookDesc": "Nuove scoperte, specializzazioni e miglioramenti saranno aggiunti in un prossimo aggiornamento.",
-    "research.page.unavailable": "Non ancora disponibile"
 });
 
 /* ---------- Batch completion summaries ---------- */
@@ -982,14 +906,6 @@ I18N.register("it", {
 
 /* ---------- Shared structure-upgrade category research ---------- */
 I18N.register("it", {
-    "research.structureUpgrades.type": "Ricerca · Colonia",
-    "research.structureUpgrades.name": "Pianificazione strutturale",
-    "research.structureUpgrades.desc": "Sblocca l’intera categoria dei potenziamenti delle strutture. Ogni livello di potenziamento richiede comunque la propria ricerca.",
-    "research.structureUpgrades.effectLabel": "Sblocca",
-    "research.structureUpgrades.effect": "Tutti i potenziamenti delle strutture",
-    "research.structureUpgrades.action": "Ricerca pianificazione strutturale",
-    "research.structureUpgrades.status": "La funzione di ricerca non è ancora disponibile.",
-    "research.structureUpgrades.completed": "Pianificazione strutturale completata. L’intera categoria dei potenziamenti delle strutture è sbloccata.",
     "status.structureUpgrades.unlocked": "Potenziamenti delle strutture sbloccati!",
     "changelog.entry.structureUpgradeResearch": "Preparata una nuova ricerca per sbloccare l’intera categoria dei potenziamenti delle strutture."
 });
@@ -1022,19 +938,15 @@ I18N.register("it", {
 I18N.register("it", {
     "expedition.woodTitle": "Spedizione del legno",
     "expedition.woodText": "L’esploratore forestale esplora il bosco per cinque minuti e torna con del legno.",
-    "expedition.woodRequirement": "Richiede l’obiettivo delle 10 capanne del taglialegna e un esploratore forestale.",
     "expedition.woodStart": "Avvia spedizione del legno (5 min)",
     "expedition.woodLocked": "Non ancora sbloccata",
-    "expedition.woodNeedAchievement": "Richiede l’obiettivo per la costruzione di 10 capanne del taglialegna.",
-    "expedition.woodNeedRanger": "Richiede un esploratore forestale.",
-    "expedition.woodUnlockedHint": "L’esploratore rimane nella colonia e consuma cibo e larve anche durante la spedizione.",
     "status.woodExpedition.running": "L’esploratore è in spedizione",
     "status.woodExpedition.started": "L’esploratore forestale è in spedizione per il legno.",
     "status.woodExpedition.needAchievement": "La spedizione del legno si sblocca dopo l’obiettivo delle 10 capanne del taglialegna.",
     "status.woodExpedition.needRanger": "Serve un esploratore forestale per avviare una spedizione del legno.",
-    "status.woodExpedition.success": "Spedizione del legno riuscita! Ricevi {amount} legno.{finds}",
-    "status.woodExpedition.verySuccess": "Spedizione del legno molto riuscita! Ricevi {amount} legno.{finds}",
-    "status.woodExpedition.misfortune": "Sfortuna durante la spedizione! Sei riuscito a salvare solo {amount} legno. Nessun ritrovamento aggiuntivo.",
+    "status.woodExpedition.success": "Spedizione del legno riuscita: Ricevi {amount} legno.{finds}",
+    "status.woodExpedition.verySuccess": "Spedizione del legno molto riuscita: Ricevi {amount} legno.{finds}",
+    "status.woodExpedition.misfortune": "Sfortuna durante la spedizione: Sei riuscito a salvare solo {amount} legno. Nessun ritrovamento aggiuntivo.",
     "status.woodExpedition.hiddenWood": "Trovata una riserva nascosta: altri {amount} legno!",
     "status.woodExpedition.rareMushroom": "Trovato un fungo raro! {count} funghi in totale: +{bonus}% alla produzione di cibo delle fattorie di funghi."
 });
@@ -1048,4 +960,14 @@ I18N.register("it", {
     "status.requires.constructionChamber": "Camera di costruzione necessaria!",
     "status.requires.structure": "{structure} necessaria!",
     "tooltip.preview.production.researchPoints": "Punti ricerca"
+});
+
+
+/* ---------- Research achievement: Initial Education ---------- */
+I18N.register("it", {
+    "achievement.initialEducation.title": "Istruzione iniziale",
+    "achievement.initialEducation.locked": "Costruisci la tua prima scuola.",
+    "achievement.initialEducation.unlocked": "Costruisci la prima scuola.",
+    "achievement.initialEducation.reward": "Ricompensa: +100 punti ricerca",
+    "achievements.series.researchBuildings": "Edifici"
 });

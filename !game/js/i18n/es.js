@@ -25,12 +25,9 @@ I18N.register("es", {
     "structures.intro": "Construye edificios importantes, crea espacio para tus hormigas y mejora el suministro de tu colonia.",
     "expedition.eyebrow": "EXPLORACIÓN Y BOTÍN",
     "expedition.intro": "Envía a tus hormigas, reúne recursos y descubre nuevas posibilidades para tu colonia.",
-    "expedition.cardTitle": "Iniciar expedición de comida",
-    "expedition.woodCardTitle": "Iniciar expedición de madera",
-    "expedition.researchTitle": "Iniciar expedición de investigación",
-    "expedition.comingSoon": "Esta expedición estará disponible pronto.",
+    "expedition.cardTitle": "Expedición de comida",
+    "expedition.researchTitle": "Expedición de investigación",
     "expedition.cardText": "Tus hormigas exploran los alrededores y, con algo de suerte, traen comida valiosa.",
-    "expedition.woodCardText": "Tus hormigas exploran los alrededores y, con algo de suerte, traen madera valiosa.",
     "expedition.researchText": "Tus hormigas exploran los alrededores y, con algo de suerte, traen valiosos puntos de investigación.",
     "military.eyebrow": "DEFENSA DE LA COLONIA",
     "military.intro": "Organiza tu defensa y prepara a tu colonia para los peligros venideros.",
@@ -44,7 +41,6 @@ I18N.register("es", {
     "military.nextText": "Aquí se reunirán en el futuro las tropas, los valores de defensa y las mejoras militares. Tus unidades y mecánicas de juego actuales se conservan durante la reforma.",
     "military.viewUnits": "Ver unidades",
     "research.eyebrow": "CONOCIMIENTO Y EVOLUCIÓN",
-    "research.centerTitle": "Centro de investigación",
     "research.intro": "Desarrolla tu imperio de hormigas y descubre nuevas posibilidades.",
     "logbook.eyebrow": "CRÓNICA DE LA COLONIA",
     "logbook.intro": "Todos los acontecimientos importantes de tu colonia: claros, cronológicos y reconocibles por tipo de evento.",
@@ -88,8 +84,6 @@ I18N.register("es", {
     "options.save": "Guardar partida",
     "options.saved": "Partida guardada",
     "options.delete": "Borrar partida",
-    "statistics.unit.day": "d",
-    "statistics.unit.hour": "h",
     "statistics.unit.minute": "min",
     "statistics.unit.second": "s",
     "music.disabled": "Música desactivada",
@@ -115,7 +109,6 @@ I18N.register("es", {
     "loading.stage.statistics": "Cargando estadísticas ...",
     "loading.stage.research": "Cargando el panel de investigación ...",
     "loading.stage.navigation": "Cargando la navegación del juego ...",
-    "loading.modules": "Cargando módulos del juego ... ({current}/{total})",
     "loading.awakening": "Tu colonia está despertando ...",
     "loading.ready": "¡Tu colonia está lista!",
     "loading.failedStatus": "La carga ha fallado. Revisa el mensaje de error.",
@@ -136,7 +129,6 @@ I18N.register("es", {
     "card.type.structureBasic": "Edificio · Básico",
     "card.type.structureElite": "Edificio · Élite",
     "card.label.cost": "Coste",
-    "card.stat.bought": "Compradas",
     "card.stat.foodProduction": "Producción",
     "card.stat.foodProductionPerAnt": "Producción por hormiga entrenada manualmente",
     "card.stat.totalProduction": "Producción total",
@@ -147,11 +139,7 @@ I18N.register("es", {
     "card.stat.foodLimit": "Límite de comida",
     "card.stat.larvaeLimit": "Límite de larvas",
     "card.stat.woodLimit": "Límite de madera",
-    "card.stat.cycle": "Ciclo de cría",
-    "card.stat.yield": "Rendimiento por ciclo",
     "card.hint.soon": "Aún no disponible",
-    "ui.achievements": "Logros",
-    "ui.achievementsLocked": "Logros aún bloqueados",
     "status.label": "Estado:",
     "status.init": "Inicializando...",
     "status.default": "Tu colonia está lista y a la espera",
@@ -175,10 +163,8 @@ I18N.register("es", {
 
     /* ---------- Unidades ---------- */
     "unit.ant.name": "Hormiga ([[A]])",
-    "unit.ant.buy": "Comprar hormiga",
     "unit.queen.name": "Reina ([[Q]])",
     "unit.queen.desc": "Pone las larvas de las que nacen nuevas hormigas.",
-    "unit.queen.buy": "Comprar reina",
     "unit.scout.name": "Exploradora",
     "unit.scout.desc": "Automatiza las expediciones.\nPero necesita descansos",
     "unit.storageGuardian.name": "Guardiana de la despensa",
@@ -194,8 +180,6 @@ I18N.register("es", {
     "unit.broodExpert.switchOff": "Desactivar expertas en cría",
     "status.broodExpert.on": "Las expertas en cría están activadas.",
     "status.broodExpert.off": "Las expertas en cría están desactivadas.",
-    "unit.soldier.name": "Soldado de élite",
-    "unit.soldier.desc": "Asegura territorio en las expediciones.\nNecesario para la expansión.",
 
     /* ---------- Estructuras ---------- */
     "structure.storage.name": "Despensa",
@@ -219,45 +203,33 @@ I18N.register("es", {
     "achievement.reached": "Conseguido",
     "achievement.hiddenReward": "Recompensa: ???",
     "status.achievementUnlocked": "Logro: {title}",
-    "log.achievementUnlocked": "Logro desbloqueado: {title}",
 
     /* ---------- Mensajes ---------- */
-    "status.production.queensStarved": "Producción detenida: ¡no hay suficiente comida para las reinas!",
     "status.production.starving": "Escasez crítica de comida: ¡la colonia pasa hambre!",
     "status.expeditionStarted": "Tu colonia está de expedición",
     "status.expeditionLockedByScout": "Las expediciones manuales están bloqueadas: la exploradora las realiza automáticamente.",
-    "status.expedition.failed": "Expedición fallida: no se ha encontrado nada.",
-    "status.expedition.criticalSuccess": "Expedición muy exitosa: se han encontrado {amount} unidades de comida.",
-    "status.expedition.success": "Expedición exitosa: se han encontrado {amount} unidades de comida.",
-    "status.expedition.failedWithAnt": "Expedición fallida: no se encontró nada, pero {ant}",
-    "status.expedition.successWithAnt": "Expedición exitosa: se encontraron {amount} unidades de comida – {ant}",
+    "status.expedition.failed": "Expedición de comida fallida: no se ha encontrado nada.",
+    "status.expedition.criticalSuccess": "Expedición de comida muy exitosa: se han encontrado {amount} unidades de comida.",
+    "status.expedition.success": "Expedición de comida exitosa: se han encontrado {amount} unidades de comida.",
+    "status.expedition.successWithAnt": "Expedición de comida exitosa: se han encontrado {amount} unidades de comida. {ant}",
+    "status.expedition.criticalSuccessWithAnt": "Expedición de comida muy exitosa: se han encontrado {amount} unidades de comida. {ant}",
     "status.expedition.antFound": "¡Una hormiga extraviada se ha unido a tu colonia!",
     "status.expedition.antFoundCritical": "¡Una hormiga se ha unido a tu colonia!",
-    "status.expedition.criticalSuccessWithAnt": "Expedición muy exitosa: se encontraron {amount} unidades de comida – {ant}",
     "status.ant.foundCritical": "¡Una hormiga se ha unido a tu colonia!",
     "status.ant.foundStray": "¡Una hormiga extraviada se ha unido a tu colonia!",
     "status.ant.noHousing": "No hay espacio para dormir: la hormiga extraviada sigue su camino.",
     "status.scout.needAchievement": "Primero desbloquea el logro {achievement}.",
-    "status.scout.alreadyTrained": "Ya has entrenado a una exploradora.",
-    "status.scout.cannotAfford": "No tienes recursos suficientes para la exploradora.",
     "status.scout.trained": "¡Exploradora entrenada!",
-    "status.scout.unlocked": "¡Exploradora desbloqueada!",
-    "status.elite.requirements": "Primero necesitas una despensa, una sala de cría y una cámara de madera.",
     "status.elite.maxReached": "Ya has entrenado el número máximo de esta unidad de élite.",
     "status.elite.cannotAfford": "No tienes recursos suficientes para esta unidad de élite.",
     "status.broodExpert.trained": "¡Experta en cría entrenada!",
     "status.grandNurse.trained": "¡Gran nodriza entrenada! La capacidad de tu almacén de larvas aumenta.",
     "status.woodWarden.trained": "¡Guardián de la madera entrenado! Aumenta la capacidad de almacenamiento de madera.",
     "status.storageGuardian.trained": "¡Guardiana de la despensa entrenada! La capacidad de tu almacén de comida aumenta.",
-    "status.storage.built": "¡Despensa construida!",
-    "status.storage.effect": "¡La capacidad máxima de comida ha aumentado notablemente!",
-    "status.nursery.built": "¡Sala de cría construida!",
-    "status.nursery.effect": "¡La capacidad máxima de larvas ha aumentado notablemente!",
     "status.structuresUnlocked": "¡Estructuras básicas desbloqueadas!",
     "status.eliteUnlocked": "¡Unidades especiales desbloqueadas!",
     "status.logCleared": "Registro vaciado.",
     "status.loadSuccess": "Partida cargada correctamente.",
-    "status.loadMigrated": "Una partida antigua se ha convertido al nuevo formato.",
     "status.loadFailed": "No se pudo cargar la partida.",
     "error.invalidSaveFormat": "Formato de guardado no válido.",
     "confirm.resetGame": "¿De verdad quieres borrar toda la partida? ¡Esta acción no se puede deshacer!",
@@ -440,18 +412,13 @@ I18N.register("es", {
 /* ---------- alpha-v0.00.007a: neue Wirtschaft (überschreibt gleichnamige ältere Einträge) ---------- */
 I18N.register("es", {
     "status.versionReset": "Nueva versión: la partida se reinició una vez. ¡Empieza un juego nuevo!",
-    "status.unit.died": "{count}× {unit} murió de hambre.",
     "status.units.starved": "{count} unidades murieron de hambre: {units}",
     "status.build.completed": "¡{structure} terminado!",
     "status.build.started": "Construcción iniciada: {structure} ({time})",
     "status.build.inProgress": "En construcción … quedan {time}",
     "status.build.slotBusy": "El espacio de construcción está ocupado.",
-    "status.build.needBuilder.detail": "Requiere un constructor.",
     "status.build.cannotAfford": "No hay recursos suficientes para construir esta estructura.",
     "status.housing.full": "No hay suficiente alojamiento.",
-    "status.requires.research.detail": "Se desbloquea con investigación.",
-    "status.requires.broodChamber.detail": "Requiere la cámara de cría.",
-    "status.requires.constructionChamber.detail": "Requiere la cámara de construcción.",
     "status.scout.automationOn": "Automatización del explorador activada.",
     "status.scout.automationOff": "Automatización del explorador desactivada. Las expediciones vuelven a ser manuales.",
     "status.builder.trained": "¡Constructor entrenado!",
@@ -474,7 +441,6 @@ I18N.register("es", {
     "structure.housing.desc": "Ofrece espacio vital para tus hormigas.",
     "structure.housingUpgrade.name": "Mejora de alojamiento",
     "structure.housingUpgrade.desc": "Mejora todas las cámaras de vivienda.\nCada nivel debe investigarse.",
-    "structure.housingUpgrade.target": "Objetivo: nivel {level}",
     "structure.mushroomFarm.name": "Granja de hongos",
     "structure.woodcuttersHut.name": "Cabaña del leñador",
     "structure.woodcuttersHut.desc": "Produce madera.\nLa investigación puede aumentar su producción.",
@@ -483,7 +449,6 @@ I18N.register("es", {
     "structure.construction.name": "Cámara de construcción",
     "structure.construction.desc": "Permite constructores.\nCada nivel permite uno más.",
     "card.stat.housing": "Alojamiento",
-    "card.stat.collectorFarmAchievementBonus": "Bonus de producción de la granja de hongos",
     "card.stat.mushroomFarmTotalBonus": "Bonus total de las granjas de hongos",
     "card.stat.woodcuttersHutTotalBonus": "Bonus total de las cabañas de leñadores",
     "card.stat.hatchTime": "Tiempo de eclosión",
@@ -529,7 +494,6 @@ I18N.register("es", {
     "changelog.eyebrow": "HISTORIAL DE CAMBIOS",
     "changelog.title": "Cambios",
     "changelog.intro": "Aquí encontrarás las novedades y ajustes más importantes de esta versión del juego.",
-    "changelog.release": "Versión actual",
     "changelog.group.unitsTraining": "Unidades y entrenamiento",
     "changelog.group.achievements": "Logros y recompensas",
     "changelog.group.new": "NOVEDADES",
@@ -550,7 +514,6 @@ I18N.register("es", {
     "changelog.entry.resourceAbbreviations": "Se añadieron abreviaturas para recursos y unidades.",
     "changelog.entry.totalProduction": "La visualización «Producción total» ahora muestra la contribución del tipo de unidad correspondiente.",
     "changelog.entry.productionLabels": "Se unificaron las etiquetas de producción y consumo.",
-    "changelog.entry.unitBuildingTerminology": "Ahora las unidades se entrenan de forma uniforme en todo el juego y los edificios se construyen.",
     "changelog.group.design": "Presentación",
     "changelog.group.performance": "Rendimiento",
     "changelog.entry.performance": "Rendimiento mejorado.",
@@ -672,8 +635,6 @@ I18N.register("es", {
     "tooltip.preview.expectedTime": "Tiempo",
     "tooltip.preview.expectedCosts": "Costes previstos",
     "tooltip.preview.expectedDuration": "Duración prevista",
-    "tooltip.preview.effect": "Efecto adicional",
-    "tooltip.preview.cost": "Coste total",
     "tooltip.preview.capacity": "de capacidad",
     "changelog.entry.housingCostScaling": "Costes de la Cámara de Vivienda ajustados.",
     "changelog.entry.strayAntHousing": "Las hormigas extraviadas solo se unen si hay suficiente espacio disponible.",
@@ -727,7 +688,6 @@ I18N.register("es", {
 I18N.register("es", {
     "achievements.cat.ep": "Hitos de EP",
     "achievementPoints.current": "Puntos de logro actuales",
-    "achievementPoints.lifetime": "Total acumulado",
     "statistics.totalAchievementPoints": "Puntos de logro acumulados",
     "achievements.series.foodReserves": "Reservas de alimento",
     "achievements.series.larvaeReserves": "Reservas de larvas",
@@ -855,7 +815,6 @@ I18N.register("es", {
 
 
 I18N.register("es", {
-    "status.structureUpgrade.requiresBuilding": "Primero debes construir la cámara correspondiente."
 });
 
 
@@ -868,9 +827,6 @@ I18N.register("es", {
     "research.science.capacity": "Capacidad",
     "research.science.cost.build": "Coste de construcción",
     "research.science.cost.training": "Coste de entrenamiento",
-    "research.science.unavailable": "Todavía no disponible",
-    "research.science.building.status": "La función de construcción llegará pronto...",
-    "research.science.production.fp": "Producción del edificio",
     "research.science.production.building": "Producción del edificio",
     "research.science.freePlaces": "Plazas libres",
     "research.science.school.name": "Escuela",
@@ -914,38 +870,6 @@ I18N.register("es", {
 
 /* ---------- Research page: complete localization ---------- */
 I18N.register("es", {
-    "research.page.colony": "LA COLONIA",
-    "research.page.resources": "Recursos",
-    "research.page.sharedStock": "Reservas compartidas de tu colonia",
-    "research.page.fp": "Puntos de investigación",
-    "research.page.fpRate": "+0,00 RP/s",
-    "research.page.food": "Comida",
-    "research.page.larvae": "Larvas",
-    "research.page.ants": "Hormigas",
-    "research.page.colonyStock": "Reservas de la colonia",
-    "research.page.availableWorkers": "Trabajadores disponibles",
-    "research.page.overview": "Resumen científico",
-    "research.page.buildings": "Edificios científicos",
-    "research.page.buildingsDetail": "Escuelas, universidades y laboratorios",
-    "research.page.staff": "Personal científico",
-    "research.page.staffDetail": "Alumnos, estudiantes y profesores",
-    "research.page.training": "Entrenamientos en curso",
-    "research.page.trainingDetail": "El entrenamiento completado desbloquea la producción",
-    "research.page.sections": "Áreas de investigación",
-    "research.page.science": "Ciencia",
-    "research.page.tree": "Árbol de investigación",
-    "research.page.later": "Más adelante",
-    "research.page.scienceEyebrow": "CONSTRUCCIÓN Y FORMACIÓN",
-    "research.page.scienceNote": "Amplía tu cadena de producción científica.",
-    "research.page.chain": "Orden de la cadena de producción científica",
-    "research.page.progress": "PROGRESO",
-    "research.page.processes": "0 procesos",
-    "research.page.emptyTitle": "No hay entrenamientos en curso",
-    "research.page.emptyDesc": "Aquí aparecerán tus procesos de entrenamiento, con su progreso y el tiempo restante.",
-    "research.page.preparing": "EN PREPARACIÓN",
-    "research.page.outlook": "El árbol de investigación",
-    "research.page.outlookDesc": "Se añadirán nuevos descubrimientos, especializaciones y mejoras en una futura actualización.",
-    "research.page.unavailable": "Todavía no disponible"
 });
 
 /* ---------- Batch completion summaries ---------- */
@@ -982,14 +906,6 @@ I18N.register("es", {
 
 /* ---------- Shared structure-upgrade category research ---------- */
 I18N.register("es", {
-    "research.structureUpgrades.type": "Investigación · Colonia",
-    "research.structureUpgrades.name": "Planificación estructural",
-    "research.structureUpgrades.desc": "Desbloquea toda la categoría de mejoras estructurales. Cada nivel de mejora seguirá requiriendo su propia investigación.",
-    "research.structureUpgrades.effectLabel": "Desbloquea",
-    "research.structureUpgrades.effect": "Todas las mejoras estructurales",
-    "research.structureUpgrades.action": "Investigar planificación estructural",
-    "research.structureUpgrades.status": "La función de investigación aún no está disponible.",
-    "research.structureUpgrades.completed": "Planificación estructural completada. Toda la categoría de mejoras estructurales está desbloqueada.",
     "status.structureUpgrades.unlocked": "¡Mejoras estructurales desbloqueadas!",
     "changelog.entry.structureUpgradeResearch": "Se ha preparado una nueva investigación para desbloquear toda la categoría de mejoras estructurales."
 });
@@ -1022,19 +938,15 @@ I18N.register("es", {
 I18N.register("es", {
     "expedition.woodTitle": "Expedición de madera",
     "expedition.woodText": "El explorador forestal explora el bosque durante cinco minutos y regresa con madera.",
-    "expedition.woodRequirement": "Requiere el logro de 10 cabañas de leñadores y un explorador forestal.",
     "expedition.woodStart": "Iniciar expedición de madera (5 min)",
     "expedition.woodLocked": "Aún no desbloqueada",
-    "expedition.woodNeedAchievement": "Requiere el logro por construir 10 cabañas de leñadores.",
-    "expedition.woodNeedRanger": "Requiere un explorador forestal.",
-    "expedition.woodUnlockedHint": "El explorador permanece en tu colonia y consume comida y larvas durante la expedición.",
     "status.woodExpedition.running": "El explorador está fuera",
     "status.woodExpedition.started": "El explorador forestal está de expedición por madera.",
     "status.woodExpedition.needAchievement": "La expedición de madera se desbloquea al conseguir el logro de 10 cabañas de leñadores.",
     "status.woodExpedition.needRanger": "Necesitas un explorador forestal para iniciar una expedición de madera.",
-    "status.woodExpedition.success": "¡Expedición de madera exitosa! Recibes {amount} de madera.{finds}",
-    "status.woodExpedition.verySuccess": "¡Expedición de madera extraordinariamente exitosa! Recibes {amount} de madera.{finds}",
-    "status.woodExpedition.misfortune": "¡Mala suerte en la expedición de madera! Solo pudiste salvar {amount} de madera. No hubo hallazgos adicionales.",
+    "status.woodExpedition.success": "Expedición de madera exitosa: Recibes {amount} de madera.{finds}",
+    "status.woodExpedition.verySuccess": "Expedición de madera extraordinariamente exitosa: Recibes {amount} de madera.{finds}",
+    "status.woodExpedition.misfortune": "Mala suerte en la expedición de madera: Solo pudiste salvar {amount} de madera. No hubo hallazgos adicionales.",
     "status.woodExpedition.hiddenWood": "¡Encontraste una reserva oculta: {amount} de madera adicional!",
     "status.woodExpedition.rareMushroom": "¡Encontraste un hongo raro! {count} hongos en total: +{bonus}% a la producción de comida de las granjas de hongos."
 });
@@ -1048,4 +960,14 @@ I18N.register("es", {
     "status.requires.constructionChamber": "¡Se necesita la cámara de construcción!",
     "status.requires.structure": "¡Se necesita {structure}!",
     "tooltip.preview.production.researchPoints": "Puntos de investigación"
+});
+
+
+/* ---------- Research achievement: Initial Education ---------- */
+I18N.register("es", {
+    "achievement.initialEducation.title": "Educación inicial",
+    "achievement.initialEducation.locked": "Construye tu primera escuela.",
+    "achievement.initialEducation.unlocked": "Construye la primera escuela.",
+    "achievement.initialEducation.reward": "Recompensa: +100 puntos de investigación",
+    "achievements.series.researchBuildings": "Edificios"
 });

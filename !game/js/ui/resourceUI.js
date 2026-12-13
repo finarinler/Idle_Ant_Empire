@@ -57,7 +57,14 @@ function updateResources(options = {})
         { element: DOM.researchPointsRate, resource: "researchPoints", abbreviation: "RP", currentClass: "research-points-rate-current", maxClass: "research-points-rate-max" }
     ].forEach(item => {
         if (!item.element) return;
-        const current = flows.net[item.resource].roundTo(1);
+        let currentRate = flows.net[item.resource];
+
+        if (item.resource === "wood" && resources.wood.gte(flows.capacity.wood) && currentRate.isPositive())
+        {
+            currentRate = BigNum.ZERO;
+        }
+
+        const current = currentRate.roundTo(1);
         const currentNode = item.element.querySelector("." + item.currentClass);
         const maxNode = item.element.querySelector("." + item.maxClass);
         if (currentNode) setRateDisplay(currentNode, current, (current.isPositive() ? "+" : "") + formatRate(current) + " [[" + item.abbreviation + "]]/s");

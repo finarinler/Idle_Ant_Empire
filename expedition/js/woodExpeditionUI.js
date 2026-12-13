@@ -22,8 +22,10 @@ function updateWoodExpeditionButtonState()
 
     if (button)
     {
-        button.disabled = running || !unlocked;
-        button.setAttribute("aria-disabled", String(button.disabled));
+        const disabled = running || !unlocked;
+        if (button.disabled !== disabled) button.disabled = disabled;
+        if (button.getAttribute("aria-disabled") !== String(disabled))
+            button.setAttribute("aria-disabled", String(disabled));
     }
 
     if (text)
@@ -34,8 +36,43 @@ function updateWoodExpeditionButtonState()
                 ? "expedition.woodStart"
                 : "expedition.woodLocked";
         const label = I18N.tPlain(key, { seconds: CORE_CONFIG.WOOD_EXPEDITION_DURATION_MS / 1000 });
-        if (text.textContent !== label) text.textContent = label;
-        text.classList.toggle("dot-animation", running);
+
+        const signature = key + "|" + label;
+
+        // Kein erneutes Erzeugen der Textknoten bei jedem 100-ms-Spieltick.
+        if (text.dataset.woodExpeditionLabelSignature !== signature)
+        {
+            if (running)
+            {
+                text.textContent = label;
+            }
+            else
+            {
+                const match = label.match(/^(.*?)\s*\((.*?)\)$/);
+                if (match)
+                {
+                    const actionLine = document.createElement("span");
+                    actionLine.className = "expedition-action-line";
+                    actionLine.textContent = match[1].trim();
+
+                    const timeLine = document.createElement("span");
+                    timeLine.className = "expedition-time-line";
+                    timeLine.textContent = "(" + match[2] + ")";
+
+                    text.replaceChildren(actionLine, timeLine);
+                    text.style.textTransform = "none";
+                }
+                else
+                {
+                    text.textContent = label;
+                }
+            }
+
+            text.dataset.woodExpeditionLabelSignature = signature;
+        }
+
+        if (text.classList.contains("dot-animation") !== running)
+            text.classList.toggle("dot-animation", running);
     }
 
 }

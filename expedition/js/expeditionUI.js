@@ -11,27 +11,33 @@ function updateExpeditionButtonState()
 
     if (DOM.expeditionBtn)
     {
-        // Echte Sperre: ein deaktivierter Button löst keine Klicks aus
-        DOM.expeditionBtn.disabled = locked;
-        DOM.expeditionBtn.setAttribute("aria-disabled", String(locked));
-        DOM.expeditionBtn.classList.toggle("scout-locked", isScoutAutomationOn());
+        // Attribute und Klassen nur ändern, wenn sich der Zustand tatsächlich ändert.
+        if (DOM.expeditionBtn.disabled !== locked) DOM.expeditionBtn.disabled = locked;
+        if (DOM.expeditionBtn.getAttribute("aria-disabled") !== String(locked))
+            DOM.expeditionBtn.setAttribute("aria-disabled", String(locked));
+
+        const scoutOn = isScoutAutomationOn();
+        if (DOM.expeditionBtn.classList.contains("scout-locked") !== scoutOn)
+            DOM.expeditionBtn.classList.toggle("scout-locked", scoutOn);
 
         const actionBar = DOM.expeditionBtn.closest(".action-bar");
-        if (isScoutAutomationOn())
+        if (actionBar)
         {
-            // Gestalteter Tooltip statt des nativen weißen Browser-Titels.
-            if (actionBar)
+            if (scoutOn)
             {
-                actionBar.dataset.tooltip = I18N.tPlain("expedition.scoutLockedTitle");
-                actionBar.classList.add("scout-tooltip-active");
+                const tooltip = I18N.tPlain("expedition.scoutLockedTitle");
+                if (actionBar.dataset.tooltip !== tooltip) actionBar.dataset.tooltip = tooltip;
+                if (!actionBar.classList.contains("scout-tooltip-active"))
+                    actionBar.classList.add("scout-tooltip-active");
+            }
+            else
+            {
+                if (actionBar.hasAttribute("data-tooltip")) delete actionBar.dataset.tooltip;
+                if (actionBar.classList.contains("scout-tooltip-active"))
+                    actionBar.classList.remove("scout-tooltip-active");
             }
         }
-        else if (actionBar)
-        {
-            delete actionBar.dataset.tooltip;
-            actionBar.classList.remove("scout-tooltip-active");
-        }
-        DOM.expeditionBtn.removeAttribute("title");
+        if (DOM.expeditionBtn.hasAttribute("title")) DOM.expeditionBtn.removeAttribute("title");
     }
 
     const durationSeconds = getExpeditionDurationMs() / 1000;
@@ -39,38 +45,50 @@ function updateExpeditionButtonState()
     {
         if (!element) return;
 
-        // Manuell gerenderte Starttexte dürfen keinen alten I18N-Cache behalten.
+        const label = I18N.tPlain("expedition.start", { seconds });
+
+        // Nur bei geänderter Beschriftung neu rendern. Der Aufruf erfolgt
+        // regelmäßig über die Ressourcenaktualisierung.
+        if (element.dataset.expeditionLabelMode === "idle"
+            && element.dataset.expeditionLabel === label)
+        {
+            return;
+        }
+
         delete element.dataset.i18nSignature;
         element.style.textTransform = "none";
-        const label = I18N.tPlain("expedition.start", { seconds });
         const match = label.match(/^(.*?)\s*\((.*?)\)$/);
         if (!match)
         {
             element.textContent = label;
-            return;
-        }
-
-        const actionLine = document.createElement("span");
-        actionLine.className = "expedition-action-line";
-        actionLine.textContent = match[1].trim();
-
-        const timeLine = document.createElement("span");
-        timeLine.className = "expedition-time-line";
-        const timeMatch = match[2].match(/^(.*?)(s|sn)$/i);
-        if (timeMatch)
-        {
-            timeLine.append(document.createTextNode("(" + timeMatch[1]));
-            const unit = document.createElement("small");
-            unit.className = "expedition-time-unit";
-            unit.textContent = timeMatch[2];
-            timeLine.append(unit, document.createTextNode(")"));
         }
         else
         {
-            timeLine.textContent = "(" + match[2] + ")";
+            const actionLine = document.createElement("span");
+            actionLine.className = "expedition-action-line";
+            actionLine.textContent = match[1].trim();
+
+            const timeLine = document.createElement("span");
+            timeLine.className = "expedition-time-line";
+            const timeMatch = match[2].match(/^(.*?)(s|sn)$/i);
+            if (timeMatch)
+            {
+                timeLine.append(document.createTextNode("(" + timeMatch[1]));
+                const unit = document.createElement("small");
+                unit.className = "expedition-time-unit";
+                unit.textContent = timeMatch[2];
+                timeLine.append(unit, document.createTextNode(")"));
+            }
+            else
+            {
+                timeLine.textContent = "(" + match[2] + ")";
+            }
+
+            element.replaceChildren(actionLine, timeLine);
         }
 
-        element.replaceChildren(actionLine, timeLine);
+        element.dataset.expeditionLabelMode = "idle";
+        element.dataset.expeditionLabel = label;
     };
 
 
@@ -79,13 +97,16 @@ function updateExpeditionButtonState()
         if (running)
         {
             I18N.setText(DOM.expeditionText, "expedition.running");
+            if (DOM.expeditionText.dataset.expeditionLabelMode !== "running")
+                DOM.expeditionText.dataset.expeditionLabelMode = "running";
         }
         else
         {
             renderExpeditionStartLabel(DOM.expeditionText);
         }
 
-        DOM.expeditionText.classList.toggle("dot-animation", running);
+        if (DOM.expeditionText.classList.contains("dot-animation") !== running)
+            DOM.expeditionText.classList.toggle("dot-animation", running);
     }
 }
 
