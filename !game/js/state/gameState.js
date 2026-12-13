@@ -136,6 +136,7 @@ const GameState = {
         woodcuttersHutOne: false,
         woodcuttersHutTen: false,
         knowledgeIsPower: false,
+        initialEducation: false,
         foundTenAnts: false,
         expeditionVeteran: false,
         speedExpeditions: false,
