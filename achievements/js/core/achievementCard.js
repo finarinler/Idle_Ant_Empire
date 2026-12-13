@@ -19,7 +19,8 @@ const ACHIEVEMENT_SERIES = [
  {id:"completedExpeditions",category:"expedition",titleKey:"achievements.series.completedExpeditions",icon:"🧭",ids:["expeditionVeteran","speedExpeditions","expeditionCommander","expeditionColony2500","expeditionWorld5000"]},
  {id:"verySuccessfulExpeditions",category:"expedition",titleKey:"achievements.series.verySuccessfulExpeditions",icon:"⭐",ids:["criticalMastery","criticalFortune500","criticalFortune1000"]},
  {id:"expeditionAchievements",category:"expedition",titleKey:"achievements.series.expeditionAchievements",icon:"🏆",ids:["foundTenAnts","colonyRescuer25"]},
- {id:"expeditionFailures",category:"expedition",titleKey:"achievements.series.expeditionFailures",icon:"🛡️",ids:["expeditionMisfortune","expeditionMisfortuneMaster","expeditionMisfortuneLegend"]}
+ {id:"expeditionFailures",category:"expedition",titleKey:"achievements.series.expeditionFailures",icon:"🛡️",ids:["expeditionMisfortune","expeditionMisfortuneMaster","expeditionMisfortuneLegend"]},
+ {id:"researchBuildings",category:"research",titleKey:"achievements.series.researchBuildings",icon:"🏫",ids:["initialEducation"]}
 ];
 function getAchievementDefinition(id){return ACHIEVEMENTS.find(item=>item.id===id);}
 function getAchievementCategory(id){const d=getAchievementDefinition(id);return d&&d.category?d.category:"other";}
