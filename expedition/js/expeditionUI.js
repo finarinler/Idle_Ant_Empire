@@ -97,7 +97,8 @@ function updateExpeditionButtonState()
         if (running)
         {
             I18N.setText(DOM.expeditionText, "expedition.running");
-            DOM.expeditionText.dataset.expeditionLabelMode = "running";
+            if (DOM.expeditionText.dataset.expeditionLabelMode !== "running")
+                DOM.expeditionText.dataset.expeditionLabelMode = "running";
         }
         else
         {
