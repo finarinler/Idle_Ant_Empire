@@ -158,7 +158,7 @@ I18N.register("it", {
 
     /* ---------- Spedizione ---------- */
     "expedition.start": "PARTI IN SPEDIZIONE ({seconds} s)",
-    "expedition.running": "In spedizione",
+    "expedition.running": "Spedizione di cibo",
     "expedition.scoutLockedTitle": "L’esploratrice conduce le spedizioni automaticamente.",
 
     /* ---------- Unità ---------- */
@@ -944,9 +944,9 @@ I18N.register("it", {
     "status.woodExpedition.started": "L’esploratore forestale è in spedizione per il legno.",
     "status.woodExpedition.needAchievement": "La spedizione del legno si sblocca dopo l’obiettivo delle 10 capanne del taglialegna.",
     "status.woodExpedition.needRanger": "Serve un esploratore forestale per avviare una spedizione del legno.",
-    "status.woodExpedition.success": "Spedizione del legno riuscita! Ricevi {amount} legno.{finds}",
-    "status.woodExpedition.verySuccess": "Spedizione del legno molto riuscita! Ricevi {amount} legno.{finds}",
-    "status.woodExpedition.misfortune": "Sfortuna durante la spedizione! Sei riuscito a salvare solo {amount} legno. Nessun ritrovamento aggiuntivo.",
+    "status.woodExpedition.success": "Spedizione del legno riuscita: Ricevi {amount} legno.{finds}",
+    "status.woodExpedition.verySuccess": "Spedizione del legno molto riuscita: Ricevi {amount} legno.{finds}",
+    "status.woodExpedition.misfortune": "Sfortuna durante la spedizione: Sei riuscito a salvare solo {amount} legno. Nessun ritrovamento aggiuntivo.",
     "status.woodExpedition.hiddenWood": "Trovata una riserva nascosta: altri {amount} legno!",
     "status.woodExpedition.rareMushroom": "Trovato un fungo raro! {count} funghi in totale: +{bonus}% alla produzione di cibo delle fattorie di funghi."
 });
