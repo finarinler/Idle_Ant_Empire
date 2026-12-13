@@ -150,3 +150,12 @@
         filter: none;
     }
 }
+
+/* Desktop: gesperrte Forschungsexpedition optisch wie die anderen Expeditionsbuttons. */
+@media (min-width: 801px) {
+    .expedition-page-view .expedition-coming-soon .btn-progress:disabled {
+        background: var(--gold-brown);
+        filter: none;
+        opacity: 1;
+    }
+}
