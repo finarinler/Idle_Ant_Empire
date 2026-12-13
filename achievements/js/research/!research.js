@@ -6,7 +6,8 @@
 ========================= */
 
 const RESEARCH_ACHIEVEMENT_MODULES = [
-    "achievements/js/research/knowledgeIsPower.js"
+    "achievements/js/research/knowledgeIsPower.js",
+    "achievements/js/research/initialEducation.js"
 ];
 
 async function loadResearchAchievements()
