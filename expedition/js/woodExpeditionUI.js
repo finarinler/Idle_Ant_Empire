@@ -41,7 +41,7 @@ function updateWoodExpeditionButtonState()
         }
         else
         {
-            const match = label.match(/^(.*?)\\s*\\((.*?)\\)$/);
+            const match = label.match(/^(.*?)\s*\((.*?)\)$/);
             if (match)
             {
                 const actionLine = document.createElement("span");
