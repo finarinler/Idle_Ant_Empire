@@ -158,7 +158,7 @@ I18N.register("tr", {
 
     /* ---------- Keşif ---------- */
     "expedition.start": "KEŞFE ÇIK ({seconds} sn)",
-    "expedition.running": "Yiyecek Seferi",
+    "expedition.running": "Keşifte",
     "expedition.scoutLockedTitle": "Kaşif, keşifleri otomatik olarak yapar.",
 
     /* ---------- Birimler ---------- */
