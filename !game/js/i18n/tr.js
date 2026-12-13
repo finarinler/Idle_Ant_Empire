@@ -1049,3 +1049,13 @@ I18N.register("tr", {
     "status.requires.structure": "{structure} gerekli!",
     "tooltip.preview.production.researchPoints": "Araştırma puanları"
 });
+
+
+/* ---------- Research achievement: Initial Education ---------- */
+I18N.register("tr", {
+    "achievement.initialEducation.title": "İlk Eğitim",
+    "achievement.initialEducation.locked": "İlk okulunu inşa et.",
+    "achievement.initialEducation.unlocked": "İlk okul inşa edildi.",
+    "achievement.initialEducation.reward": "Ödül: +100 araştırma puanı",
+    "achievements.series.researchBuildings": "Binalar"
+});
