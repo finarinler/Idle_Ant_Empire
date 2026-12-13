@@ -1052,3 +1052,12 @@ I18N.register("en", {
     "status.requires.structure": "{structure} required!",
     "tooltip.preview.production.researchPoints": "Research points"
 });
+
+
+I18N.register("en", {
+    "achievement.initialEducation.title": "Initial Education",
+    "achievement.initialEducation.locked": "Build your first school.",
+    "achievement.initialEducation.unlocked": "Your first school has been built.",
+    "achievement.initialEducation.reward": "Reward: +100 RP",
+    "achievements.series.researchBuildings": "Buildings"
+});
