@@ -90,8 +90,9 @@
 .btn-progress.scout-locked:disabled
 {
     cursor: not-allowed;
-    filter: grayscale(0.6);
-    opacity: 0.7;
+    /* Optisch wie der Holzexpeditionsbutton: gesperrt bleibt funktional, aber nicht ausgegraut. */
+    filter: grayscale(0.45);
+    opacity: 0.9;
 }
 
 /* Gestalteter Hinweis, wenn die Kundschafterin den manuellen Start übernimmt. */
