@@ -158,7 +158,7 @@ I18N.register("fr", {
 
     /* ---------- Expédition ---------- */
     "expedition.start": "PARTIR EN EXPÉDITION ({seconds} s)",
-    "expedition.running": "En expédition",
+    "expedition.running": "Expédition alimentaire",
     "expedition.scoutLockedTitle": "L’éclaireuse mène les expéditions automatiquement.",
 
     /* ---------- Unités ---------- */
@@ -944,9 +944,9 @@ I18N.register("fr", {
     "status.woodExpedition.started": "L’éclaireur forestier est en expédition pour le bois.",
     "status.woodExpedition.needAchievement": "L’expédition de bois est débloquée après le succès des 10 cabanes de bûcheron.",
     "status.woodExpedition.needRanger": "Vous avez besoin d’un éclaireur forestier pour lancer une expédition de bois.",
-    "status.woodExpedition.success": "Expédition de bois réussie ! Vous recevez {amount} bois.{finds}",
-    "status.woodExpedition.verySuccess": "Expédition de bois très réussie ! Vous recevez {amount} bois.{finds}",
-    "status.woodExpedition.misfortune": "Malchance lors de l’expédition ! Vous n’avez pu sauver que {amount} bois. Aucune découverte supplémentaire.",
+    "status.woodExpedition.success": "Expédition de bois réussie : Vous recevez {amount} bois.{finds}",
+    "status.woodExpedition.verySuccess": "Expédition de bois très réussie : Vous recevez {amount} bois.{finds}",
+    "status.woodExpedition.misfortune": "Malchance lors de l’expédition : Vous n’avez pu sauver que {amount} bois. Aucune découverte supplémentaire.",
     "status.woodExpedition.hiddenWood": "Réserve de bois cachée découverte : {amount} bois supplémentaires !",
     "status.woodExpedition.rareMushroom": "Champignon rare trouvé ! {count} champignons au total : +{bonus}% à la production de nourriture des fermes à champignons."
 });
