@@ -143,3 +143,10 @@
 .wood-expedition-card .btn-progress:disabled {
     filter: grayscale(.45);
 }
+
+/* Desktop: beide benutzbaren Expeditionsbuttons auch im Laufzustand identisch darstellen. */
+@media (min-width: 801px) {
+    .expedition-page-view .expedition-action-card .btn-progress:disabled {
+        filter: none;
+    }
+}
