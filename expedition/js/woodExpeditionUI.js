@@ -37,7 +37,7 @@ function updateWoodExpeditionButtonState()
                 : "expedition.woodLocked";
         const label = I18N.tPlain(key, { seconds: CORE_CONFIG.WOOD_EXPEDITION_DURATION_MS / 1000 });
 
-        const signature = key + "\u0000" + label;
+        const signature = key + "|" + label;
 
         // Kein erneutes Erzeugen der Textknoten bei jedem 100-ms-Spieltick.
         if (text.dataset.woodExpeditionLabelSignature !== signature)
