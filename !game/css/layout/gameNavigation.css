@@ -763,8 +763,9 @@
     padding: 12px 16px;
     text-align: center;
     pointer-events: none;
-    filter: grayscale(.55);
-    opacity: .68;
+    /* Gesperrte Forschungsexpedition optisch wie die Holzexpedition darstellen. */
+    filter: grayscale(.45);
+    opacity: .9;
 }
 .expedition-page-view .expedition-tooltip {
     position: absolute;
