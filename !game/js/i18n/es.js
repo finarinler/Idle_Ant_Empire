@@ -158,7 +158,7 @@ I18N.register("es", {
 
     /* ---------- Expedición ---------- */
     "expedition.start": "SALIR DE EXPEDICIÓN ({seconds} s)",
-    "expedition.running": "Expedición de comida",
+    "expedition.running": "De expedición",
     "expedition.scoutLockedTitle": "La exploradora realiza las expediciones automáticamente.",
 
     /* ---------- Unidades ---------- */
