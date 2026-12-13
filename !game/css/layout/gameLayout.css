@@ -78,13 +78,7 @@ body {
 .res-rate { margin-top: 4px; color: var(--game-green); }
 
 .action-bar { margin-top: 12px; }
-#expedition-btn {
-    min-height: 46px;
-    border: 1px solid #67502f;
-    border-radius: 10px;
-    background: linear-gradient(120deg, #382b18, #211a12);
-    color: #f1dfbd;
-}
+/* #expedition-btn uses the shared .btn-progress styling. */
 
 .game-navigation {
     position: sticky;
