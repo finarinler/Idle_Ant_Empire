@@ -211,6 +211,8 @@ I18N.register("fr", {
     "status.expedition.failed": "Expédition ratée\u00a0: rien n’a été trouvé.",
     "status.expedition.criticalSuccess": "Expédition très réussie\u00a0: {amount} unités de nourriture trouvées.",
     "status.expedition.success": "Expédition réussie\u00a0: {amount} unités de nourriture trouvées.",
+    "status.expedition.successWithAnt": "Expédition réussie : {amount} unités de nourriture trouvées. {ant}",
+    "status.expedition.criticalSuccessWithAnt": "Expédition très réussie : {amount} unités de nourriture trouvées. {ant}",
     "status.expedition.antFound": "Une fourmi égarée a rejoint ta colonie.",
     "status.expedition.antFoundCritical": "Une fourmi a rejoint ta colonie.",
     "status.ant.foundCritical": "Une fourmi a rejoint ta colonie\u00a0!",
