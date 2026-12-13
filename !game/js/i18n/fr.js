@@ -158,7 +158,7 @@ I18N.register("fr", {
 
     /* ---------- Expédition ---------- */
     "expedition.start": "PARTIR EN EXPÉDITION ({seconds} s)",
-    "expedition.running": "Expédition alimentaire",
+    "expedition.running": "En expédition",
     "expedition.scoutLockedTitle": "L’éclaireuse mène les expéditions automatiquement.",
 
     /* ---------- Unités ---------- */
