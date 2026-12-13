@@ -1055,7 +1055,7 @@ I18N.register("fr", {
 I18N.register("fr", {
     "achievement.initialEducation.title": "Première éducation",
     "achievement.initialEducation.locked": "Construisez votre première école.",
-    "achievement.initialEducation.unlocked": "La première école a été construite.",
+    "achievement.initialEducation.unlocked": "Construisez la première école.",
     "achievement.initialEducation.reward": "Récompense : +100 points de recherche",
     "achievements.series.researchBuildings": "Bâtiments"
 });
