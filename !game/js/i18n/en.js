@@ -158,7 +158,7 @@ I18N.register("en", {
 
     /* ---------- Expedition ---------- */
     "expedition.start": "GO ON EXPEDITION ({seconds}s)",
-    "expedition.running": "Food Expedition",
+    "expedition.running": "On expedition",
     "expedition.scoutLockedTitle": "The scout runs expeditions automatically.",
 
     /* ---------- Units ---------- */
