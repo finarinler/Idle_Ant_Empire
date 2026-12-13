@@ -211,6 +211,8 @@ I18N.register("it", {
     "status.expedition.failed": "Spedizione fallita: non è stato trovato nulla.",
     "status.expedition.criticalSuccess": "Spedizione di grande successo: trovate {amount} unità di cibo.",
     "status.expedition.success": "Spedizione riuscita: trovate {amount} unità di cibo.",
+    "status.expedition.successWithAnt": "Spedizione riuscita: trovate {amount} unità di cibo. {ant}",
+    "status.expedition.criticalSuccessWithAnt": "Spedizione di grande successo: trovate {amount} unità di cibo. {ant}",
     "status.expedition.antFound": "Una formica smarrita si è unita alla tua colonia.",
     "status.expedition.antFoundCritical": "Una formica si è unita alla tua colonia.",
     "status.ant.foundCritical": "Una formica si è unita alla tua colonia!",
