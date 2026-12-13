@@ -158,7 +158,7 @@ I18N.register("es", {
 
     /* ---------- Expedición ---------- */
     "expedition.start": "SALIR DE EXPEDICIÓN ({seconds} s)",
-    "expedition.running": "De expedición",
+    "expedition.running": "Expedición de comida",
     "expedition.scoutLockedTitle": "La exploradora realiza las expediciones automáticamente.",
 
     /* ---------- Unidades ---------- */
@@ -944,9 +944,9 @@ I18N.register("es", {
     "status.woodExpedition.started": "El explorador forestal está de expedición por madera.",
     "status.woodExpedition.needAchievement": "La expedición de madera se desbloquea al conseguir el logro de 10 cabañas de leñadores.",
     "status.woodExpedition.needRanger": "Necesitas un explorador forestal para iniciar una expedición de madera.",
-    "status.woodExpedition.success": "¡Expedición de madera exitosa! Recibes {amount} de madera.{finds}",
-    "status.woodExpedition.verySuccess": "¡Expedición de madera extraordinariamente exitosa! Recibes {amount} de madera.{finds}",
-    "status.woodExpedition.misfortune": "¡Mala suerte en la expedición de madera! Solo pudiste salvar {amount} de madera. No hubo hallazgos adicionales.",
+    "status.woodExpedition.success": "Expedición de madera exitosa: Recibes {amount} de madera.{finds}",
+    "status.woodExpedition.verySuccess": "Expedición de madera extraordinariamente exitosa: Recibes {amount} de madera.{finds}",
+    "status.woodExpedition.misfortune": "Mala suerte en la expedición de madera: Solo pudiste salvar {amount} de madera. No hubo hallazgos adicionales.",
     "status.woodExpedition.hiddenWood": "¡Encontraste una reserva oculta: {amount} de madera adicional!",
     "status.woodExpedition.rareMushroom": "¡Encontraste un hongo raro! {count} hongos en total: +{bonus}% a la producción de comida de las granjas de hongos."
 });
