@@ -158,7 +158,7 @@ I18N.register("it", {
 
     /* ---------- Spedizione ---------- */
     "expedition.start": "PARTI IN SPEDIZIONE ({seconds} s)",
-    "expedition.running": "Spedizione di cibo",
+    "expedition.running": "In spedizione",
     "expedition.scoutLockedTitle": "L’esploratrice conduce le spedizioni automaticamente.",
 
     /* ---------- Unità ---------- */
