@@ -973,3 +973,32 @@ I18N.register("de", {
     "achievement.initialEducation.reward": "Belohnung: +100 RP",
     "achievements.series.researchBuildings": "Gebäude"
 });
+
+
+/* ---------- Research skill tree ---------- */
+I18N.register("de", {
+    "research.tree.eyebrow": "TECHNOLOGIEBAUM",
+    "research.tree.title": "Forschungsbaum",
+    "research.tree.subtitle": "Entdecke neue Wege für die Entwicklung deiner Kolonie.",
+    "research.tree.points": "Verfügbare Forschungspunkte",
+    "research.tree.trialTitle": "Probierforschung",
+    "research.tree.trialDesc": "Der erste Schritt in die Welt der Forschung.",
+    "research.tree.researchBranch": "FORSCHUNG",
+    "research.tree.studentsTitle": "Schüler",
+    "research.tree.studentsDesc": "Der Anfang einer wissenschaftlichen Gemeinschaft.",
+    "research.tree.scienceBranch": "FORSCHUNGSWESEN",
+    "research.tree.university": "Universität",
+    "research.tree.studentsFuture": "Studenten",
+    "research.tree.laboratory": "Labor",
+    "research.tree.colonyBranch": "KOLONIEENTWICKLUNG",
+    "research.tree.foodLarvae": "Nahrung & Larven",
+    "research.tree.storageBuildings": "Lager & Gebäude",
+    "research.tree.footer": "Weitere Technologien werden nach und nach im Forschungsbaum ergänzt.",
+    "research.tree.completed": "Erforscht",
+    "research.tree.remaining": "Verbleibend:",
+    "research.tree.anotherRunning": "Andere Forschung läuft bereits",
+    "research.tree.requiresTrial": "Benötigt Probierforschung",
+    "research.tree.notEnough": "Nicht genügend RP",
+    "research.tree.startResearch": "Forschung starten",
+    "research.tree.close": "Forschungsbaum schließen"
+});
