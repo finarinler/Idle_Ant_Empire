@@ -105,7 +105,12 @@ const GameState = {
         // Höchste freigeschaltete Baukammer; Forschung erhöht diesen Wert später stufenweise.
         constructionChamberLevel: 1,
         universityUnlocked: false,
-        laboratoryUnlocked: false
+        laboratoryUnlocked: false,
+        skillTree: {
+            completedNodes: [],
+            activeNode: null,
+            branches: { research: false, researchSpecializations: false, colonyDevelopment: false }
+        }
     },
 
     achievements: {
