@@ -1,5 +1,16 @@
 /* Forschungs-Skilltree: Desktop-Fenster, mobile Forschungsansicht bleibt unverändert. */
 @media (min-width: 801px) {
+    /* Der Forschungsstart ist auf Desktop aktiv, der mobile Platzhalter bleibt unangetastet. */
+    .research-action-button {
+        opacity: 1;
+        cursor: pointer;
+        transition: border-color .2s, background .2s, transform .2s;
+    }
+    .research-action-button:hover {
+        border-color: #bd914a;
+        background: linear-gradient(120deg, #49371f, #2b2114);
+        transform: translateY(-1px);
+    }
     #research-tree-overlay {
         position: fixed;
         inset: 0;
