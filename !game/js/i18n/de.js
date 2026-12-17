@@ -991,7 +991,7 @@ I18N.register("de", {
     "research.tree.requiresTrial": "Benötigt Probierforschung",
     "research.tree.notEnough": "Nicht genügend RP",
     "research.tree.startResearch": "Forschung starten",
-    "research.tree.close": "Forschungsbaum schließen"
+    "research.tree.close": "Forschungsbaum schließen",
     "research.tree.universityTitle": "Universität",
     "research.tree.universityDesc": "Ein Ort für die vertiefte Ausbildung.",
     "research.tree.universityStudentsTitle": "Studenten",
