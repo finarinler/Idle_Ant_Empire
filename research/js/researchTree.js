@@ -1,17 +1,25 @@
 /* =========================================================
    Idle Ant Empire — Forschungs-Skilltree
-   Die Forschung läuft über den gespeicherten Spielzustand und
-   wird im normalen Spieltick abgeschlossen.
+   Jeder Forschungsschritt ist ein eigener, speicherbarer Knoten.
 ========================================================= */
 (() => {
     "use strict";
 
-    const COSTS = { trialResearch: 50, students: 25 };
-    const DURATION_MS = 60 * 1000;
+    const NODES = {
+        trialResearch: { cost: 50, duration: 60_000, requires: [], title: "trialTitle", desc: "trialDesc" },
+        students: { cost: 25, duration: 60_000, requires: ["trialResearch"], title: "studentsTitle", desc: "studentsDesc" },
+        university: { cost: 25, duration: 60_000, requires: ["students"], title: "universityTitle", desc: "universityDesc" },
+        universityStudents: { cost: 25, duration: 60_000, requires: ["university"], title: "universityStudentsTitle", desc: "universityStudentsDesc" },
+        laboratory: { cost: 25, duration: 60_000, requires: ["universityStudents"], title: "laboratoryTitle", desc: "laboratoryDesc" },
+        professors: { cost: 25, duration: 60_000, requires: ["laboratory"], title: "professorsTitle", desc: "professorsDesc" },
+        library: { cost: 25, duration: 60_000, requires: ["professors"], title: "libraryTitle", desc: "libraryDesc" },
+        librarian: { cost: 25, duration: 60_000, requires: ["professors", "library"], title: "librarianTitle", desc: "librarianDesc" },
+        unknown: { cost: null, duration: null, requires: ["students", "professors"], title: "unknownTitle", desc: "unknownDesc", placeholder: true }
+    };
+
     const DESKTOP_QUERY = "(min-width: 801px)";
     const $ = id => document.getElementById(id);
     const t = key => I18N.t("research.tree." + key);
-
     const overlay = $("research-tree-overlay");
     if (!overlay || !window.matchMedia(DESKTOP_QUERY).matches) return;
 
@@ -22,11 +30,7 @@
     function getTree() {
         const research = GameState.research;
         if (!research.skillTree || typeof research.skillTree !== "object") {
-            research.skillTree = {
-                completedNodes: [],
-                activeNode: null,
-                branches: { research: false, researchSpecializations: false, colonyDevelopment: false }
-            };
+            research.skillTree = { completedNodes: [], activeNode: null, branches: {} };
         }
         const tree = research.skillTree;
         if (!Array.isArray(tree.completedNodes)) tree.completedNodes = [];
@@ -43,33 +47,32 @@
         return Math.floor(seconds / 60) + ":" + String(seconds % 60).padStart(2, "0");
     }
 
-    function setText(selector, value) {
-        const element = overlay.querySelector(selector);
-        if (element) element.textContent = value;
-    }
-
     function renderNode(id) {
+        const config = NODES[id];
         const button = overlay.querySelector('[data-research-node="' + id + '"]');
-        if (!button) return;
+        if (!config || !button) return;
+
         const tree = getTree();
         const active = tree.activeNode && tree.activeNode.id === id ? tree.activeNode : null;
         const done = completed(id);
-        const prerequisiteMet = id === "trialResearch" || completed("trialResearch");
-        const affordable = hasEnoughRP(COSTS[id]);
+        const requirementsMet = config.requires.every(completed);
+        const affordable = config.cost === null || hasEnoughRP(config.cost);
+        const placeholder = config.placeholder === true;
         const meta = overlay.querySelector('[data-research-meta="' + id + '"]');
         const action = overlay.querySelector('[data-research-action="' + id + '"]');
 
-        button.disabled = done || Boolean(active) || Boolean(tree.activeNode) || !prerequisiteMet || !affordable;
+        button.disabled = placeholder || done || Boolean(active) || Boolean(tree.activeNode) || !requirementsMet || !affordable;
         button.classList.toggle("is-complete", done);
         button.classList.toggle("is-running", Boolean(active));
-        button.classList.toggle("is-available", !done && !active && prerequisiteMet && affordable && !tree.activeNode);
+        button.classList.toggle("is-available", !placeholder && !done && !active && requirementsMet && affordable && !tree.activeNode);
 
-        if (meta) meta.textContent = COSTS[id] + " RP · 1 min";
+        if (meta) meta.textContent = config.cost === null ? t("costPending") : config.cost + " RP · " + Math.round(config.duration / 60_000) + " min";
         if (action) {
-            if (done) action.textContent = t("completed");
+            if (placeholder) action.textContent = t("placeholderPending");
+            else if (done) action.textContent = t("completed");
             else if (active) action.textContent = t("remaining") + " " + formatTime(active.endsAt - Date.now());
             else if (tree.activeNode) action.textContent = t("anotherRunning");
-            else if (!prerequisiteMet) action.textContent = t("requiresTrial");
+            else if (!requirementsMet) action.textContent = t("requires") + " " + config.requires.filter(id => !completed(id)).map(id => t(NODES[id].title)).join(" + ");
             else if (!affordable) action.textContent = t("notEnough");
             else action.textContent = t("startResearch");
         }
@@ -90,32 +93,23 @@
     }
 
     function render() {
-        if (!overlay || overlay.hidden) return;
-        const tree = getTree();
+        if (overlay.hidden) return;
         const points = GameState.resources.researchPoints;
-        setText("#research-tree-points", points.toString() + " RP");
-        renderNode("trialResearch");
-
-        const researchUnlocked = completed("trialResearch");
-        const studentsUnlocked = researchUnlocked;
-        $("research-branch-label").hidden = !researchUnlocked;
-        $("research-node-students").hidden = !studentsUnlocked;
-        $("research-future-science").hidden = !completed("students");
-        $("research-future-colony").hidden = !completed("students");
-        renderNode("students");
+        $("research-tree-points").textContent = points.toString() + " RP";
+        Object.keys(NODES).forEach(renderNode);
     }
 
     function startResearch(id) {
+        const config = NODES[id];
         const tree = getTree();
-        if (!Object.prototype.hasOwnProperty.call(COSTS, id) || tree.activeNode || completed(id)) return;
-        if (id === "students" && !completed("trialResearch")) return;
-
-        const cost = Big(COSTS[id]);
+        if (!config || config.placeholder || config.cost === null || tree.activeNode || completed(id)) return;
+        if (!config.requires.every(completed)) return;
+        const cost = Big(config.cost);
         if (GameState.resources.researchPoints.lt(cost)) return;
 
         GameState.resources.researchPoints = GameState.resources.researchPoints.sub(cost);
         const startedAt = Date.now();
-        tree.activeNode = { id, startedAt, endsAt: startedAt + DURATION_MS };
+        tree.activeNode = { id, startedAt, endsAt: startedAt + config.duration };
         if (typeof updateResources === "function") updateResources();
         if (typeof saveGame === "function") saveGame();
         render();
@@ -124,12 +118,12 @@
     function updateResearchTree() {
         const tree = getTree();
         const active = tree.activeNode;
-        if (active && Date.now() >= active.endsAt) {
+        if (active && NODES[active.id] && Date.now() >= active.endsAt) {
             if (!tree.completedNodes.includes(active.id)) tree.completedNodes.push(active.id);
             tree.activeNode = null;
             tree.branches.research = completed("trialResearch");
             tree.branches.researchSpecializations = completed("students");
-            tree.branches.colonyDevelopment = completed("students");
+            tree.branches.colonyDevelopment = false;
             if (typeof saveGame === "function") saveGame();
             if (typeof updateResources === "function") updateResources();
         }
@@ -140,8 +134,6 @@
         button.addEventListener("click", () => startResearch(button.dataset.researchNode));
     });
 
-    // Der Forschungsbaum wird aus der Forschungsübersicht heraus geöffnet.
-    // Auf Mobilgeräten bleibt der vorbereitete Button deaktiviert.
     if (startButton) {
         startButton.disabled = false;
         startButton.setAttribute("aria-disabled", "false");
@@ -152,10 +144,7 @@
         });
     }
 
-    closeButton?.addEventListener("click", () => {
-        // Das Popup liegt über der Forschungsübersicht; beim Schließen dort bleiben.
-        overlay.hidden = true;
-    });
+    closeButton?.addEventListener("click", () => { overlay.hidden = true; });
 
     function applyText() {
         overlay.querySelectorAll("[data-research-i18n]").forEach(element => {
@@ -167,7 +156,6 @@
 
     if (typeof I18N.onChange === "function") I18N.onChange(applyText);
     applyText();
-
     window.updateResearchTree = updateResearchTree;
     window.addEventListener("resize", () => {
         if (!window.matchMedia(DESKTOP_QUERY).matches) overlay.hidden = true;
