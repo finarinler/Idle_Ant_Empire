@@ -989,7 +989,7 @@ I18N.register("es", {
     "research.tree.requiresTrial": "Requiere Investigación experimental",
     "research.tree.notEnough": "Puntos de investigación insuficientes",
     "research.tree.startResearch": "Iniciar investigación",
-    "research.tree.close": "Cerrar árbol de investigación"
+    "research.tree.close": "Cerrar árbol de investigación",
     "research.tree.universityTitle": "Universidad",
     "research.tree.universityDesc": "Un lugar para la formación avanzada.",
     "research.tree.universityStudentsTitle": "Estudiantes",
