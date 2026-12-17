@@ -90,7 +90,7 @@
     .research-tree-close:hover { background: #49351b; border-color: #b78b49; }
     .research-tree-scroll { flex: 1; min-height: 0; overflow: auto; cursor: grab; user-select: none; overscroll-behavior: contain; }
     .research-tree-scroll.is-panning { cursor: grabbing; }
-    .research-tree-stage { position: relative; width: 1900px; height: 700px; margin: 0 auto; }
+    .research-tree-stage { position: relative; width: 1900px; height: 700px; margin: 0; }
     .research-tree-canvas {
         position: absolute;
         left: 0;
