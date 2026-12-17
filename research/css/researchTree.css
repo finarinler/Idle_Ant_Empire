@@ -128,7 +128,7 @@
     .node-laboratory { left: 54.2%; top: 48.6%; }
     .node-professors { left: 66.3%; top: 48.6%; }
     .node-library { left: 78.4%; top: 48.6%; }
-    .node-librarian { left: 90.5%; top: 76.4%; }
+    .node-librarian { left: 78.4%; top: 86%; }
     .node-unknown { left: 66.3%; top: 86%; }
     .research-node-button {
         position: relative;
