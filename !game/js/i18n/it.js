@@ -487,8 +487,8 @@ I18N.register("it", {
 
 /* ---------- Navigation tooltips & changelog (all releases) ---------- */
 I18N.register("it", {
-    "nav.hint.comingSoon": "Prossimamente!",
-    "nav.hint.knowledgeIsPower": "Obiettivo: Sapere è potere",
+    "nav.hint.comingSoon": "Prossimamente!",    "nav.hint.knowledgeIsPower": "Obiettivo: Sapere è potere",
+    "nav.hint.initialEducation": "Obiettivo: Istruzione iniziale — costruisci la tua prima scuola.",
     "nav.hint.underRevision": "In revisione",
     "nav.hint.firstSteps": "Obiettivo: Primi passi — completa 5 spedizioni.",
     "changelog.eyebrow": "CRONOLOGIA MODIFICHE",
