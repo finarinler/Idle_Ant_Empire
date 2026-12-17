@@ -227,7 +227,7 @@ function sanitizeLoadedState()
     research.laboratoryUnlocked = research.laboratoryUnlocked === true;
 
     const skillTree = research.skillTree && typeof research.skillTree === "object" ? research.skillTree : {};
-    const validResearchNodes = new Set(["trialResearch", "students"]);
+    const validResearchNodes = new Set(["trialResearch", "students", "university", "universityStudents", "laboratory", "professors", "library", "librarian"]);
     skillTree.completedNodes = Array.isArray(skillTree.completedNodes)
         ? [...new Set(skillTree.completedNodes.filter(id => validResearchNodes.has(id)))]
         : [];
