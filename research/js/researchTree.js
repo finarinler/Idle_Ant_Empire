@@ -25,6 +25,19 @@
 
     const startButton = $("research-start-button");
     const closeButton = $("research-tree-close");
+    const viewport = $("research-tree-scroll");
+    const stage = $("research-tree-stage");
+    const canvas = $("research-tree-canvas");
+    const zoomLabel = $("research-tree-zoom-level");
+    const zoomIn = $("research-tree-zoom-in");
+    const zoomOut = $("research-tree-zoom-out");
+    const zoomReset = $("research-tree-zoom-reset");
+    const MIN_ZOOM = 0.4;
+    const MAX_ZOOM = 1.8;
+    const BASE_WIDTH = 1900;
+    const BASE_HEIGHT = 700;
+    let zoom = 0.85;
+    let panState = null;
     const completed = id => getTree().completedNodes.includes(id);
 
     function getTree() {
@@ -92,6 +105,60 @@
         }
     }
 
+    function applyZoom(nextZoom, anchorX, anchorY) {
+        if (!viewport || !stage || !canvas) return;
+        const previous = zoom;
+        zoom = Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, nextZoom));
+        const rect = viewport.getBoundingClientRect();
+        const pointX = Number.isFinite(anchorX) ? anchorX : rect.width / 2;
+        const pointY = Number.isFinite(anchorY) ? anchorY : rect.height / 2;
+        const contentX = (viewport.scrollLeft + pointX) / previous;
+        const contentY = (viewport.scrollTop + pointY) / previous;
+        canvas.style.transform = "scale(" + zoom + ")";
+        stage.style.width = (BASE_WIDTH * zoom) + "px";
+        stage.style.height = (BASE_HEIGHT * zoom) + "px";
+        viewport.scrollLeft = contentX * zoom - pointX;
+        viewport.scrollTop = contentY * zoom - pointY;
+        if (zoomLabel) zoomLabel.textContent = Math.round(zoom * 100) + "%";
+    }
+
+    function setupCanvasNavigation() {
+        if (!viewport || !stage || !canvas) return;
+        applyZoom(zoom);
+        zoomIn?.addEventListener("click", () => applyZoom(zoom + 0.1));
+        zoomOut?.addEventListener("click", () => applyZoom(zoom - 0.1));
+        zoomReset?.addEventListener("click", () => {
+            applyZoom(0.85);
+            viewport.scrollLeft = 0;
+            viewport.scrollTop = 0;
+        });
+        viewport.addEventListener("wheel", event => {
+            if (!event.ctrlKey && !event.metaKey) return;
+            event.preventDefault();
+            const rect = viewport.getBoundingClientRect();
+            applyZoom(zoom + (event.deltaY < 0 ? 0.08 : -0.08), event.clientX - rect.left, event.clientY - rect.top);
+        }, { passive: false });
+        viewport.addEventListener("pointerdown", event => {
+            if (event.button !== 0 || event.target.closest("button, a, input, select, textarea")) return;
+            panState = { pointerId: event.pointerId, x: event.clientX, y: event.clientY, left: viewport.scrollLeft, top: viewport.scrollTop };
+            viewport.classList.add("is-panning");
+            viewport.setPointerCapture(event.pointerId);
+        });
+        viewport.addEventListener("pointermove", event => {
+            if (!panState || event.pointerId !== panState.pointerId) return;
+            viewport.scrollLeft = panState.left - (event.clientX - panState.x);
+            viewport.scrollTop = panState.top - (event.clientY - panState.y);
+        });
+        const stopPan = event => {
+            if (!panState || (event && event.pointerId !== panState.pointerId)) return;
+            panState = null;
+            viewport.classList.remove("is-panning");
+        };
+        viewport.addEventListener("pointerup", stopPan);
+        viewport.addEventListener("pointercancel", stopPan);
+        viewport.addEventListener("lostpointercapture", stopPan);
+    }
+
     function render() {
         if (overlay.hidden) return;
         const points = GameState.resources.researchPoints;
@@ -156,6 +223,7 @@
 
     if (typeof I18N.onChange === "function") I18N.onChange(applyText);
     applyText();
+    setupCanvasNavigation();
     window.updateResearchTree = updateResearchTree;
     window.addEventListener("resize", () => {
         if (!window.matchMedia(DESKTOP_QUERY).matches) overlay.hidden = true;
