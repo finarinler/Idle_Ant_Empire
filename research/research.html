@@ -61,6 +61,63 @@
                 transform: translate(-50%, 0);
             }
         </style>
+
+        <div id="research-tree-overlay" class="research-tree-overlay" hidden>
+            <div class="research-tree-window" role="dialog" aria-modal="true" aria-labelledby="research-tree-title">
+                <header class="research-tree-header">
+                    <div>
+                        <p class="research-tree-eyebrow" data-research-i18n="eyebrow"></p>
+                        <h2 id="research-tree-title" data-research-i18n="title"></h2>
+                        <p class="research-tree-subtitle" data-research-i18n="subtitle"></p>
+                    </div>
+                    <div class="research-tree-header-side">
+                        <div class="research-tree-points"><span data-research-i18n="points"></span><strong id="research-tree-points">0 RP</strong></div>
+                        <button id="research-tree-close" class="research-tree-close" type="button" aria-label="Close research tree">×</button>
+                    </div>
+                </header>
+                <div class="research-tree-scroll">
+                    <div class="research-tree-canvas">
+                        <svg class="research-tree-connectors" viewBox="0 0 1200 560" preserveAspectRatio="none" aria-hidden="true">
+                            <path class="tree-line tree-line-root" d="M600 280 C680 280 690 280 770 280"/>
+                            <path class="tree-line tree-line-branch" d="M870 280 C930 280 930 155 1000 155"/>
+                            <path class="tree-line tree-line-branch" d="M870 280 C930 280 930 405 1000 405"/>
+                        </svg>
+                        <div class="research-tree-node node-trial" id="research-node-trial">
+                            <span class="research-node-orbit"></span>
+                            <button type="button" class="research-node-button" data-research-node="trialResearch">
+                                <span class="research-node-icon">✧</span>
+                                <strong data-research-i18n="trialTitle"></strong>
+                                <small data-research-i18n="trialDesc"></small>
+                                <span class="research-node-meta" data-research-meta="trialResearch"></span>
+                                <span class="research-node-action" data-research-action="trialResearch"></span>
+                            </button>
+                        </div>
+                        <div class="research-tree-branch-label" id="research-branch-label" hidden data-research-i18n="researchBranch"></div>
+                        <div class="research-tree-node node-students" id="research-node-students" hidden>
+                            <button type="button" class="research-node-button" data-research-node="students">
+                                <span class="research-node-icon">♙</span>
+                                <strong data-research-i18n="studentsTitle"></strong>
+                                <small data-research-i18n="studentsDesc"></small>
+                                <span class="research-node-meta" data-research-meta="students"></span>
+                                <span class="research-node-action" data-research-action="students"></span>
+                            </button>
+                        </div>
+                        <section class="research-tree-future future-science" id="research-future-science" hidden>
+                            <h3 data-research-i18n="scienceBranch"></h3>
+                            <span data-research-i18n="university"></span>
+                            <span data-research-i18n="studentsFuture"></span>
+                            <span data-research-i18n="laboratory"></span>
+                        </section>
+                        <section class="research-tree-future future-colony" id="research-future-colony" hidden>
+                            <h3 data-research-i18n="colonyBranch"></h3>
+                            <span data-research-i18n="foodLarvae"></span>
+                            <span data-research-i18n="storageBuildings"></span>
+                        </section>
+                    </div>
+                </div>
+                <footer class="research-tree-footer"><span data-research-i18n="footer"></span></footer>
+            </div>
+        </div>
         <div class="research-action-wrap" tabindex="0" role="group" data-i18n-aria-label="research.startAriaLabel">
             <span class="research-action-tooltip" role="tooltip" data-i18n="research.startTooltip">Kommt bald!</span>
             <button class="research-action-button" type="button" disabled aria-disabled="true" data-i18n="research.startButton" data-i18n-title="research.startTooltip">
