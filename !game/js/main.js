@@ -21,6 +21,7 @@ const APP_MODULES = [
 
     // Freischaltung der Forschungsnavigation und zentraler Spielbereiche.
     { script: "research/js/researchPanel.js", statusKey: "loading.stage.research" },
+    { script: "research/js/researchTree.js", statusKey: "loading.stage.research" },
     { script: "!game/js/gameNavigation.js", statusKey: "loading.stage.navigation" }
 ];
 
