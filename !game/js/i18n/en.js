@@ -973,3 +973,32 @@ I18N.register("en", {
     "achievement.initialEducation.reward": "Reward: +100 RP",
     "achievements.series.researchBuildings": "Buildings"
 });
+
+
+/* ---------- Research skill tree ---------- */
+I18N.register("en", {
+    "research.tree.eyebrow": "TECHNOLOGY TREE",
+    "research.tree.title": "Research Tree",
+    "research.tree.subtitle": "Discover new paths for the development of your colony.",
+    "research.tree.points": "Available research points",
+    "research.tree.trialTitle": "Trial Research",
+    "research.tree.trialDesc": "The first step into the world of research.",
+    "research.tree.researchBranch": "RESEARCH",
+    "research.tree.studentsTitle": "Pupils",
+    "research.tree.studentsDesc": "The beginning of a scientific community.",
+    "research.tree.scienceBranch": "SCIENTIFIC DEVELOPMENT",
+    "research.tree.university": "University",
+    "research.tree.studentsFuture": "Students",
+    "research.tree.laboratory": "Laboratory",
+    "research.tree.colonyBranch": "COLONY DEVELOPMENT",
+    "research.tree.foodLarvae": "Food & Larvae",
+    "research.tree.storageBuildings": "Storage & Buildings",
+    "research.tree.footer": "More technologies will be added to the research tree over time.",
+    "research.tree.completed": "Researched",
+    "research.tree.remaining": "Remaining:",
+    "research.tree.anotherRunning": "Another research is already running",
+    "research.tree.requiresTrial": "Requires Trial Research",
+    "research.tree.notEnough": "Not enough RP",
+    "research.tree.startResearch": "Start research",
+    "research.tree.close": "Close research tree"
+});
