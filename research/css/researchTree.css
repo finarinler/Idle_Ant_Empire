@@ -61,6 +61,10 @@
     }
     .research-tree-subtitle { margin: 6px 0 0; color: #a69b86; font-size: .9rem; }
     .research-tree-header-side { display: flex; align-items: center; gap: 22px; }
+    .research-tree-zoom { display: flex; align-items: center; gap: 7px; padding: 5px; border: 1px solid rgba(191,151,84,.3); border-radius: 10px; background: rgba(0,0,0,.24); }
+    .research-tree-zoom button { display: grid; place-items: center; width: 34px; height: 32px; border: 1px solid rgba(191,151,84,.35); border-radius: 7px; background: #211b12; color: #e9d4ad; font: inherit; font-size: 1.15rem; font-weight: 800; cursor: pointer; }
+    .research-tree-zoom button:hover { border-color: #bd914a; background: #49351b; }
+    .research-tree-zoom span { min-width: 46px; color: #d3b77f; font-size: .75rem; font-weight: 800; text-align: center; }
     .research-tree-points {
         display: flex;
         flex-direction: column;
@@ -84,9 +88,15 @@
         cursor: pointer;
     }
     .research-tree-close:hover { background: #49351b; border-color: #b78b49; }
-    .research-tree-scroll { flex: 1; min-height: 0; overflow: auto; }
+    .research-tree-scroll { flex: 1; min-height: 0; overflow: auto; cursor: grab; user-select: none; overscroll-behavior: contain; }
+    .research-tree-scroll.is-panning { cursor: grabbing; }
+    .research-tree-stage { position: relative; width: 1900px; height: 700px; margin: 0 auto; }
     .research-tree-canvas {
-        position: relative;
+        position: absolute;
+        left: 0;
+        top: 0;
+        transform-origin: top left;
+        will-change: transform;
         width: 1900px;
         min-width: 1900px;
         height: 700px;
