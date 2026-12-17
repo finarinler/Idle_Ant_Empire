@@ -179,10 +179,9 @@
             const achievements = state.achievements || {};
             const gates = {
                 research: {
-                    // Der Forschungsbaum wird mit der ersten gebauten Schule freigeschaltet.
-                    unlocked: Number(state.structures?.researchSchoolCount || 0) >= 1
-                        || Boolean(achievements.initialEducation),
-                    hint: I18N.t("nav.hint.initialEducation")
+                    // Der Navigationsbereich Forschung wird durch den Erfolg „Wissen ist Macht“ freigeschaltet.
+                    unlocked: Boolean(achievements.knowledgeIsPower),
+                    hint: I18N.t("nav.hint.knowledgeIsPower")
                 },
                 military: {
                     unlocked: Boolean(
