@@ -151,9 +151,16 @@
         if (window.GameNavigation) window.GameNavigation.showView("expeditions");
     });
 
-    overlay.querySelectorAll("[data-research-i18n]").forEach(element => {
-        element.textContent = t(element.dataset.researchI18n);
-    });
+    function applyText() {
+        overlay.querySelectorAll("[data-research-i18n]").forEach(element => {
+            element.textContent = t(element.dataset.researchI18n);
+        });
+        if (closeButton) closeButton.setAttribute("aria-label", t("close"));
+        render();
+    }
+
+    if (typeof I18N.onChange === "function") I18N.onChange(applyText);
+    applyText();
 
     window.updateResearchTree = updateResearchTree;
     window.addEventListener("resize", () => {
