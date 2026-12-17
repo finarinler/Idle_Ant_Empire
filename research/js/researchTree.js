@@ -15,7 +15,7 @@
     const overlay = $("research-tree-overlay");
     if (!overlay || !window.matchMedia(DESKTOP_QUERY).matches) return;
 
-    const navButton = $("game-nav-research");
+    const startButton = $("research-start-button");
     const closeButton = $("research-tree-close");
     const completed = id => getTree().completedNodes.includes(id);
 
@@ -140,15 +140,21 @@
         button.addEventListener("click", () => startResearch(button.dataset.researchNode));
     });
 
-    navButton?.addEventListener("click", () => {
-        if (navButton.getAttribute("aria-disabled") === "true") return;
-        overlay.hidden = false;
-        render();
-    });
+    // Der Forschungsbaum wird aus der Forschungsübersicht heraus geöffnet.
+    // Auf Mobilgeräten bleibt der vorbereitete Button deaktiviert.
+    if (startButton) {
+        startButton.disabled = false;
+        startButton.setAttribute("aria-disabled", "false");
+        startButton.removeAttribute("title");
+        startButton.addEventListener("click", () => {
+            overlay.hidden = false;
+            render();
+        });
+    }
 
     closeButton?.addEventListener("click", () => {
+        // Das Popup liegt über der Forschungsübersicht; beim Schließen dort bleiben.
         overlay.hidden = true;
-        if (window.GameNavigation) window.GameNavigation.showView("expeditions");
     });
 
     function applyText() {
