@@ -225,6 +225,26 @@ function sanitizeLoadedState()
     research.structureUpgradesUnlocked = research.structureUpgradesUnlocked === true;
     research.universityUnlocked = research.universityUnlocked === true;
     research.laboratoryUnlocked = research.laboratoryUnlocked === true;
+
+    const skillTree = research.skillTree && typeof research.skillTree === "object" ? research.skillTree : {};
+    const validResearchNodes = new Set(["trialResearch", "students"]);
+    skillTree.completedNodes = Array.isArray(skillTree.completedNodes)
+        ? [...new Set(skillTree.completedNodes.filter(id => validResearchNodes.has(id)))]
+        : [];
+    const completed = new Set(skillTree.completedNodes);
+    skillTree.branches = {
+        research: completed.has("trialResearch"),
+        researchSpecializations: completed.has("students"),
+        colonyDevelopment: completed.has("students")
+    };
+    const active = skillTree.activeNode;
+    skillTree.activeNode = active && validResearchNodes.has(active.id)
+        && !completed.has(active.id)
+        && Number.isFinite(active.startedAt) && Number.isFinite(active.endsAt)
+        && active.endsAt > active.startedAt
+        ? { id: active.id, startedAt: active.startedAt, endsAt: active.endsAt }
+        : null;
+    research.skillTree = skillTree;
     research.constructionChamberLevel = Math.max(1, Math.min(BALANCE.builder.maxBuilders, integerOr(research.constructionChamberLevel, 1)));
 
     Object.keys(state.eliteUnits).forEach(key => { state.eliteUnits[key] = Math.floor(state.eliteUnits[key]); });
