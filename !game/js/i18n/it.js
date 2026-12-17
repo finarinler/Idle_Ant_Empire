@@ -971,3 +971,32 @@ I18N.register("it", {
     "achievement.initialEducation.reward": "Ricompensa: +100 punti ricerca",
     "achievements.series.researchBuildings": "Edifici"
 });
+
+
+/* ---------- Research skill tree ---------- */
+I18N.register("it", {
+    "research.tree.eyebrow": "ALBERO TECNOLOGICO",
+    "research.tree.title": "Albero della ricerca",
+    "research.tree.subtitle": "Scopri nuove possibilità per lo sviluppo della colonia.",
+    "research.tree.points": "Punti ricerca disponibili",
+    "research.tree.trialTitle": "Ricerca sperimentale",
+    "research.tree.trialDesc": "Il primo passo nel mondo della ricerca.",
+    "research.tree.researchBranch": "RICERCA",
+    "research.tree.studentsTitle": "Allievi",
+    "research.tree.studentsDesc": "L’inizio di una comunità scientifica.",
+    "research.tree.scienceBranch": "SVILUPPO SCIENTIFICO",
+    "research.tree.university": "Università",
+    "research.tree.studentsFuture": "Studenti",
+    "research.tree.laboratory": "Laboratorio",
+    "research.tree.colonyBranch": "SVILUPPO DELLA COLONIA",
+    "research.tree.foodLarvae": "Cibo e larve",
+    "research.tree.storageBuildings": "Depositi ed edifici",
+    "research.tree.footer": "Nuove tecnologie verranno aggiunte gradualmente all’albero della ricerca.",
+    "research.tree.completed": "Ricercato",
+    "research.tree.remaining": "Rimanente:",
+    "research.tree.anotherRunning": "Un’altra ricerca è già in corso",
+    "research.tree.requiresTrial": "Richiede Ricerca sperimentale",
+    "research.tree.notEnough": "Punti ricerca insufficienti",
+    "research.tree.startResearch": "Avvia ricerca",
+    "research.tree.close": "Chiudi albero della ricerca"
+});
