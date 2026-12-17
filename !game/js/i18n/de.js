@@ -490,8 +490,8 @@ I18N.register("de", {
 
 /* ---------- Navigation tooltips & changelog (all releases) ---------- */
 I18N.register("de", {
-    "nav.hint.comingSoon": "Kommt bald!",
-    "nav.hint.knowledgeIsPower": "Erfolg: Wissen ist Macht",
+    "nav.hint.comingSoon": "Kommt bald!",    "nav.hint.knowledgeIsPower": "Erfolg: Wissen ist Macht",
+    "nav.hint.initialEducation": "Erfolg: Anfängliche Bildung — erste Schule errichten.",
     "nav.hint.underRevision": "Wird überarbeitet",
     "nav.hint.firstSteps": "Erfolg: Erste Schritte — 5 Expeditionen abgeschlossen.",
     "changelog.eyebrow": "ÄNDERUNGSVERLAUF",
