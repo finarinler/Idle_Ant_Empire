@@ -971,3 +971,32 @@ I18N.register("fr", {
     "achievement.initialEducation.reward": "Récompense : +100 points de recherche",
     "achievements.series.researchBuildings": "Bâtiments"
 });
+
+
+/* ---------- Research skill tree ---------- */
+I18N.register("fr", {
+    "research.tree.eyebrow": "ARBRE TECHNOLOGIQUE",
+    "research.tree.title": "Arbre de recherche",
+    "research.tree.subtitle": "Découvrez de nouvelles voies pour développer votre colonie.",
+    "research.tree.points": "Points de recherche disponibles",
+    "research.tree.trialTitle": "Recherche expérimentale",
+    "research.tree.trialDesc": "Le premier pas dans le monde de la recherche.",
+    "research.tree.researchBranch": "RECHERCHE",
+    "research.tree.studentsTitle": "Élèves",
+    "research.tree.studentsDesc": "Le début d’une communauté scientifique.",
+    "research.tree.scienceBranch": "DÉVELOPPEMENT SCIENTIFIQUE",
+    "research.tree.university": "Université",
+    "research.tree.studentsFuture": "Étudiants",
+    "research.tree.laboratory": "Laboratoire",
+    "research.tree.colonyBranch": "DÉVELOPPEMENT DE LA COLONIE",
+    "research.tree.foodLarvae": "Nourriture et larves",
+    "research.tree.storageBuildings": "Réserves et bâtiments",
+    "research.tree.footer": "De nouvelles technologies seront ajoutées progressivement à l’arbre.",
+    "research.tree.completed": "Recherché",
+    "research.tree.remaining": "Restant :",
+    "research.tree.anotherRunning": "Une autre recherche est déjà en cours",
+    "research.tree.requiresTrial": "Nécessite la recherche expérimentale",
+    "research.tree.notEnough": "Points de recherche insuffisants",
+    "research.tree.startResearch": "Lancer la recherche",
+    "research.tree.close": "Fermer l’arbre de recherche"
+});
