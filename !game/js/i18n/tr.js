@@ -971,3 +971,32 @@ I18N.register("tr", {
     "achievement.initialEducation.reward": "Ödül: +100 araştırma puanı",
     "achievements.series.researchBuildings": "Binalar"
 });
+
+
+/* ---------- Research skill tree ---------- */
+I18N.register("tr", {
+    "research.tree.eyebrow": "TEKNOLOJİ AĞACI",
+    "research.tree.title": "Araştırma Ağacı",
+    "research.tree.subtitle": "Koloninin gelişimi için yeni yollar keşfet.",
+    "research.tree.points": "Kullanılabilir araştırma puanları",
+    "research.tree.trialTitle": "Deneme Araştırması",
+    "research.tree.trialDesc": "Araştırma dünyasına atılan ilk adım.",
+    "research.tree.researchBranch": "ARAŞTIRMA",
+    "research.tree.studentsTitle": "Öğrenciler",
+    "research.tree.studentsDesc": "Bilimsel bir topluluğun başlangıcı.",
+    "research.tree.scienceBranch": "BİLİMSEL GELİŞİM",
+    "research.tree.university": "Üniversite",
+    "research.tree.studentsFuture": "Üniversite öğrencileri",
+    "research.tree.laboratory": "Laboratuvar",
+    "research.tree.colonyBranch": "KOLONİ GELİŞİMİ",
+    "research.tree.foodLarvae": "Yiyecek ve larvalar",
+    "research.tree.storageBuildings": "Depolar ve binalar",
+    "research.tree.footer": "Araştırma ağacına zamanla yeni teknolojiler eklenecek.",
+    "research.tree.completed": "Araştırıldı",
+    "research.tree.remaining": "Kalan:",
+    "research.tree.anotherRunning": "Başka bir araştırma zaten sürüyor",
+    "research.tree.requiresTrial": "Deneme Araştırması gerekli",
+    "research.tree.notEnough": "Yeterli araştırma puanı yok",
+    "research.tree.startResearch": "Araştırmayı başlat",
+    "research.tree.close": "Araştırma ağacını kapat"
+});
