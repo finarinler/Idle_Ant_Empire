@@ -76,10 +76,11 @@
     .research-tree-scroll { flex: 1; min-height: 0; overflow: auto; }
     .research-tree-canvas {
         position: relative;
-        width: 100%;
-        min-width: 1120px;
-        height: 100%;
+        width: 1200px;
+        min-width: 1200px;
+        height: 560px;
         min-height: 560px;
+        margin: 0 auto;
         background-image: radial-gradient(rgba(196,158,91,.12) .8px, transparent .8px);
         background-size: 25px 25px;
     }
