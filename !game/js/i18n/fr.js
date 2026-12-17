@@ -487,8 +487,8 @@ I18N.register("fr", {
 
 /* ---------- Navigation tooltips & changelog (all releases) ---------- */
 I18N.register("fr", {
-    "nav.hint.comingSoon": "Bientôt disponible !",
-    "nav.hint.knowledgeIsPower": "Succès : Le savoir, c’est le pouvoir",
+    "nav.hint.comingSoon": "Bientôt disponible !",    "nav.hint.knowledgeIsPower": "Succès : Le savoir, c’est le pouvoir",
+    "nav.hint.initialEducation": "Succès : Première éducation — construisez votre première école.",
     "nav.hint.underRevision": "En cours de révision",
     "nav.hint.firstSteps": "Succès : Premiers pas — terminer 5 expéditions.",
     "changelog.eyebrow": "JOURNAL DES MODIFICATIONS",
