@@ -1047,3 +1047,12 @@ I18N.register("de", {
     "research.tree.plannedResearchDesc": "Dieser Forschungsplatz wird später mit Kosten und Wirkung festgelegt.",
     "research.tree.structureUpgradesUnlockTitle": "Strukturupgrades freischalten"
 });
+
+
+/* Missing tooltip and statistics translations */
+I18N.register("de", {
+    "tooltip.preview.production.wood": "Holzproduktion",
+    "tooltip.preview.consumption.wood": "Holzverbrauch",
+    "statistics.unit.hour": "Stunde",
+    "statistics.unit.day": "Tag"
+});
