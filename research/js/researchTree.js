@@ -56,10 +56,10 @@
 
     // Strukturupgrades: vier einzelne Forschungsknoten mit je zehn Forschungsstufen.
     const PLANNED_UPGRADES = [
-        { id:"housingChamberUpgrade", labelKey:"housingChamber", x:1250, y:2600, icon:"⌂" },
-        { id:"storageChamberUpgrade", labelKey:"storageChamber", x:1000, y:2700, icon:"▤" },
-        { id:"broodChamberUpgrade", labelKey:"broodChamber", x:950, y:3000, icon:"♡" },
-        { id:"woodChamberUpgrade", labelKey:"woodChamber", x:1000, y:3300, icon:"⚒" }
+        { id:"housingChamberUpgrade", labelKey:"housingChamber", x:850, y:2050, icon:"⌂" },
+        { id:"storageChamberUpgrade", labelKey:"storageChamber", x:550, y:2180, icon:"▤" },
+        { id:"broodChamberUpgrade", labelKey:"broodChamber", x:400, y:2320, icon:"♡" },
+        { id:"woodChamberUpgrade", labelKey:"woodChamber", x:550, y:2460, icon:"⚒" }
     ];
     PLANNED_UPGRADES.forEach(upgrade => {
         NODES[upgrade.id] = {
@@ -70,7 +70,7 @@
     });
 
     // Jede Baukammer-Stufe ist ein eigener Forschungsknoten.
-    for (let level=1; level<=8; level++) {
+    for (let level=1; level<=9; level++) {
         const id="constructionChamberLevel"+level;
         NODES[id]={
             cost:null, duration:null,
@@ -352,34 +352,42 @@
             container.appendChild(node);
         };
 
-        // Baukammer-Zweig deutlich links vom Nahrungszweig.
-        const constructionX=650;
+        // Wie in der Skizze: Baukammer als eigene Säule links neben den drei Lagerzweigen.
+        // Der unterste Baukammerknoten sitzt auf derselben Höhe wie die untersten Lagerknoten.
+        const constructionX=1150;
+        const constructionBaseY=2430;
+        const constructionGap=270;
         for(let level=1;level<=9;level++){
-            const y=3000-(level-1)*270;
+            const y=constructionBaseY-(level-1)*constructionGap;
             makeNode("constructionChamberLevel"+level,constructionX,y,"⚒");
             if(level>1) line("M "+(constructionX+95)+" "+(y+220)+" V "+(y+270));
         }
 
-        // Freischaltungsknoten liegt zwischen Baukammer und Probierforschung.
-        makeNode("structureUpgradesUnlock",1250,3000,"⌂");
-        // Baukammer +1 ist eine sichtbare Voraussetzung der Freischaltung.
-        line("M "+(constructionX+190)+" 3110 H 1250");
-        // Anschluss an die Probierforschung rechts.
-        line("M 1440 3110 H 1755");
+        // Der zentrale Struktur-Freischaltungsknoten liegt links von der Baukammer.
+        const unlockX=850;
+        const unlockY=2430;
+        makeNode("structureUpgradesUnlock",unlockX,unlockY,"⌂");
 
-        // Vier einzelne Upgrade-Knoten gehen in den vorgegebenen Richtungen ab.
+        // Verbindung: Baukammer +1 -> Strukturfreischaltung -> Probierforschung.
+        line("M "+constructionX+" "+(unlockY+110)+" H "+(unlockX+190));
+        line("M "+(unlockX+190)+" "+(unlockY+110)+" H 1755");
+
+        // Vier Strukturupgrade-Forschungen strahlen in den vier Richtungen aus.
         PLANNED_UPGRADES.forEach(upgrade=>{
             makeNode(upgrade.id,upgrade.x,upgrade.y,upgrade.icon);
-            const centerX=upgrade.x+95;
             const centerY=upgrade.y+110;
             if(upgrade.id==="housingChamberUpgrade"){
-                line("M 1345 3000 V "+(upgrade.y+220));
+                // nach oben
+                line("M "+(unlockX+95)+" "+unlockY+" V "+(upgrade.y+220));
             } else if(upgrade.id==="storageChamberUpgrade"){
-                line("M 1250 3050 L "+(upgrade.x+190)+" "+centerY);
+                // nach links oben
+                line("M "+unlockX+" "+(unlockY+55)+" L "+(upgrade.x+190)+" "+centerY);
             } else if(upgrade.id==="broodChamberUpgrade"){
-                line("M 1250 3110 H "+(upgrade.x+190));
+                // nach links
+                line("M "+unlockX+" "+(unlockY+110)+" H "+(upgrade.x+190));
             } else {
-                line("M 1250 3170 L "+(upgrade.x+190)+" "+centerY);
+                // nach links unten
+                line("M "+unlockX+" "+(unlockY+165)+" L "+(upgrade.x+190)+" "+centerY);
             }
         });
     }
