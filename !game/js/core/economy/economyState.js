@@ -271,8 +271,20 @@ const Economy = {
 
                 const efficiency = effOf ? effOf(def.id) : 1;
 
-                if (effect.type === "doubling")
-                {
+                if (["storage-keeper", "grand-nurse", "wood-warden"].includes(def.id)) {
+                    const completedNodes = new Set(GameState.research?.skillTree?.completedNodes || []);
+                    const prefix = def.id === "storage-keeper" ? "foodKeeper" : def.id === "grand-nurse" ? "grandNurse" : "woodWarden";
+                    const countNumber = Math.max(0, Math.floor(count.toNumber()));
+                    for (let unit = 1; unit <= countNumber; unit++) {
+                        let level = 0;
+                        for (let step = 1; step <= 10; step++) {
+                            if (completedNodes.has(prefix + "Upgrade" + unit + "_" + step)) level++;
+                        }
+                        multiplier = multiplier.mul(Big(1 + efficiency + level * 0.1));
+                    }
+                    const finalNode = prefix + "StorageDouble";
+                    if (completedNodes.has(finalNode)) multiplier = multiplier.mul(2);
+                } else if (effect.type === "doubling") {
                     multiplier = multiplier.mul(Big(1 + efficiency).pow(count));
                 }
                 else if (effect.type === "absolute")
