@@ -1047,3 +1047,12 @@ I18N.register("en", {
     "research.tree.plannedResearchDesc": "This research will be defined later, including its cost and effect.",
     "research.tree.structureUpgradesUnlockTitle": "Unlock Structure Upgrades"
 });
+
+
+/* Missing tooltip and statistics translations */
+I18N.register("en", {
+    "tooltip.preview.production.wood": "Wood production",
+    "tooltip.preview.consumption.wood": "Wood consumption",
+    "statistics.unit.hour": "hour",
+    "statistics.unit.day": "day"
+});
