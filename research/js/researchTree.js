@@ -107,8 +107,8 @@
     const zoomReset = $("research-tree-zoom-reset");
     const MIN_ZOOM = 0.35;
     const MAX_ZOOM = 1.8;
-    const BASE_WIDTH = 5200;
-    const BASE_HEIGHT = 8000;
+    const BASE_WIDTH = 10000;
+    const BASE_HEIGHT = 10000;
     let zoom = 0.7;
     let panState = null;
     const completed = id => getTree().completedNodes.includes(id);
