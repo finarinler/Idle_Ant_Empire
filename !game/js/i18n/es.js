@@ -1054,3 +1054,10 @@ I18N.register("es", {
     "statistics.unit.hour": "hora",
     "statistics.unit.day": "día"
 });
+
+
+/* Plural forms for statistics duration */
+I18N.register("es", {
+    "statistics.unit.hourPlural": "horas",
+    "statistics.unit.dayPlural": "días"
+});
