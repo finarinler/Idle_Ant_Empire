@@ -12,7 +12,10 @@ UnitRegistry.register({
     store: { kind: "number", section: "eliteUnits", key: "grandNurseCount" },
     housing: 10,
     maxCount: BALANCE.carriedOver.grandNurse.maxCount,
-    unlockedCount: () => BALANCE.provisional.unlockedByResearch.grandNurse,
+    unlockedCount: () => {
+        const completed = GameState.research?.skillTree?.completedNodes || [];
+        return 1 + [2, 3, 4, 5].filter(number => completed.includes("grandNurseUnlock" + number)).length;
+    },
 
     consumption: [
         { resource: "food", rate: BALANCE.upkeep["grand-nurse"], kind: "survival" },
