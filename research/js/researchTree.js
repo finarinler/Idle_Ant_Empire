@@ -127,7 +127,7 @@
         const action = overlay.querySelector('[data-research-action="' + id + '"]');
 
         button.disabled = placeholder || done || Boolean(active) || Boolean(tree.activeNode) || !requirementsMet || !affordable;
-        const revealed = done || Boolean(active) || requirementsMet;
+        const revealed = done || Boolean(active) || researchRequirementsMet;
         button.classList.toggle("is-undiscovered", !revealed);
         button.classList.toggle("is-complete", done);
         button.classList.toggle("is-running", Boolean(active));
