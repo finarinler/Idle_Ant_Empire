@@ -149,6 +149,24 @@
         transition: border-color .2s, box-shadow .2s, transform .2s, opacity .2s;
     }
     .research-node-button:disabled { cursor: not-allowed; }
+    /* Noch nicht entdeckte Forschungen bleiben als schlichte, graue Kacheln sichtbar. */
+    .research-node-button.is-undiscovered {
+        min-height: 174px;
+        padding: 0;
+        border: 1px solid #555650;
+        border-radius: 12px;
+        background: linear-gradient(145deg, #555650, #383a36);
+        box-shadow: none;
+        cursor: default;
+    }
+    .research-node-button.is-undiscovered > * {
+        visibility: hidden;
+    }
+    .research-node-button.is-undiscovered:hover {
+        transform: none;
+        border-color: #555650;
+        box-shadow: none;
+    }
     .research-node-button.is-available {
         border-color: #bd914a;
         box-shadow: 0 0 0 1px rgba(189,145,74,.18), 0 0 28px rgba(189,145,74,.15), 0 12px 30px rgba(0,0,0,.5);
