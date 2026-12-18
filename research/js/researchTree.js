@@ -72,8 +72,8 @@
     const zoomReset = $("research-tree-zoom-reset");
     const MIN_ZOOM = 0.4;
     const MAX_ZOOM = 1.8;
-    const BASE_WIDTH = 3300;
-    const BASE_HEIGHT = 4400;
+    const BASE_WIDTH = 3900;
+    const BASE_HEIGHT = 6000;
     let zoom = 0.85;
     let panState = null;
     const completed = id => getTree().completedNodes.includes(id);
@@ -228,10 +228,10 @@
     function buildStorageBranches() {
         if (!storageContainer || !storageConnectors) return;
         const svgNS = "http://www.w3.org/2000/svg";
-        const startY = 2350;
+        const startY = 2750;
         const rowGap = 220;
         const trunk = document.createElementNS(svgNS, "path");
-        trunk.setAttribute("d", "M 1000 2513 V 2460 H 400 M 1000 2460 H 1600");
+        trunk.setAttribute("d", "M 1800 2913 V 2860 H 1200 M 1800 2860 H 2400");
         trunk.setAttribute("class", "tree-line tree-line-storage");
         storageConnectors.appendChild(trunk);
 
@@ -239,7 +239,7 @@
             const heading = document.createElement("div");
             heading.className = "research-storage-heading";
             heading.style.left = branch.x + "px";
-            heading.style.top = "2500px";
+            heading.style.top = "2900px";
             heading.dataset.researchBranch = branch.unitI18n;
             heading.textContent = t("storageBranch" + branch.unitI18n);
             storageContainer.appendChild(heading);
@@ -355,8 +355,8 @@
             overlay.hidden = false;
             render();
             requestAnimationFrame(() => {
-                const rootX = 1000 * zoom;
-                const rootY = 2600 * zoom;
+                const rootX = 1800 * zoom;
+                const rootY = 3000 * zoom;
                 viewport.scrollLeft = Math.max(0, rootX - viewport.clientWidth / 2);
                 viewport.scrollTop = Math.max(0, rootY - viewport.clientHeight / 2);
             });
