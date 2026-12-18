@@ -29,8 +29,9 @@
         const minutes = Math.floor((seconds % 3600) / 60);
         const secs = seconds % 60;
         const u = key => I18N.tPlain("statistics.unit." + key);
-        if (days) return `${days} ${u("day")} ${hours} ${u("hour")} ${minutes} ${u("minute")}`;
-        if (hours) return `${hours} ${u("hour")} ${minutes} ${u("minute")}`;
+        const plural = (key, count) => I18N.tPlain("statistics.unit." + key + (count === 1 ? "" : "Plural"));
+        if (days) return `${days} ${plural("day", days)} ${hours} ${plural("hour", hours)} ${minutes} ${u("minute")}`;
+        if (hours) return `${hours} ${plural("hour", hours)} ${minutes} ${u("minute")}`;
         if (minutes) return `${minutes} ${u("minute")} ${secs} ${u("second")}`;
         return `${secs} ${u("second")}`;
     }
