@@ -235,7 +235,8 @@ function sanitizeLoadedState()
         }
         validResearchNodes.add(prefix + "StorageDouble");
     });
-    skillTree.nodeLevels = skillTree.nodeLevels && typeof skillTree.nodeLevels === "object" ? Object.fromEntries(Object.entries(skillTree.nodeLevels).filter(([id, level]) => validResearchNodes.has(id) && /Upgrade[1-5]$/.test(id) && Number.isInteger(level) && level >= 0 && level <= 10)) : {};\n    skillTree.completedNodes = Array.isArray(skillTree.completedNodes)
+    skillTree.nodeLevels = skillTree.nodeLevels && typeof skillTree.nodeLevels === "object" ? Object.fromEntries(Object.entries(skillTree.nodeLevels).filter(([id, level]) => validResearchNodes.has(id) && /Upgrade[1-5]$/.test(id) && Number.isInteger(level) && level >= 0 && level <= 10)) : {};
+    skillTree.completedNodes = Array.isArray(skillTree.completedNodes)
         ? [...new Set(skillTree.completedNodes.filter(id => validResearchNodes.has(id)))]
         : [];
     const completed = new Set(skillTree.completedNodes);
