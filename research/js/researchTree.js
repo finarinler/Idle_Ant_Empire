@@ -230,6 +230,10 @@
         const svgNS = "http://www.w3.org/2000/svg";
         const startY = 820;
         const rowGap = 155;
+        const trunk = document.createElementNS(svgNS, "path");
+        trunk.setAttribute("d", "M 110 427 C 55 510, 55 650, 55 710 H 1480");
+        trunk.setAttribute("class", "tree-line tree-line-storage");
+        storageConnectors.appendChild(trunk);
         STORAGE_BRANCHES.forEach(branch => {
             const heading = document.createElement("div");
             heading.className = "research-storage-heading";
@@ -272,7 +276,7 @@
                 const toY = startY + index * rowGap - 87;
                 const fromX = branch.x;
                 const d = index === 0
-                    ? "M 110 427 C 55 510, 55 650, 55 710 H 1480 M " + fromX + " 710 V " + toY
+                    ? "M " + fromX + " 710 V " + toY
                     : "M " + fromX + " " + fromY + " V " + toY;
                 path.setAttribute("d", d);
                 path.setAttribute("class", "tree-line tree-line-storage");
