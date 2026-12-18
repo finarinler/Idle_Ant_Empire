@@ -90,7 +90,7 @@
     .research-tree-close:hover { background: #49351b; border-color: #b78b49; }
     .research-tree-scroll { flex: 1; min-height: 0; overflow: auto; cursor: grab; user-select: none; overscroll-behavior: contain; }
     .research-tree-scroll.is-panning { cursor: grabbing; }
-    .research-tree-stage { position: relative; width: 1900px; height: 700px; margin: 0; }
+    .research-tree-stage { position: relative; width: 1900px; height: 4300px; margin: 0; }
     .research-tree-canvas {
         position: absolute;
         left: 0;
@@ -99,8 +99,8 @@
         will-change: transform;
         width: 1900px;
         min-width: 1900px;
-        height: 700px;
-        min-height: 700px;
+        height: 4300px;
+        min-height: 4300px;
         margin: 0 auto;
         background-image: radial-gradient(rgba(196,158,91,.12) .8px, transparent .8px);
         background-size: 25px 25px;
@@ -231,5 +231,54 @@
         color: #827a69;
         font-size: .72rem;
         text-align: center;
+    }
+}
+
+@media (min-width: 801px) {
+    .research-storage-heading {
+        position: absolute;
+        z-index: 3;
+        width: 180px;
+        transform: translate(-50%, -50%);
+        color: #d3b77f;
+        font-size: .9rem;
+        font-weight: 850;
+        text-align: center;
+        letter-spacing: .08em;
+        text-transform: uppercase;
+    }
+    .research-storage-node {
+        width: 190px;
+        transform: translate(-50%, -50%);
+    }
+    .research-storage-node .research-node-button {
+        min-height: 54px;
+        height: 54px;
+        padding: 4px 8px;
+        border-radius: 9px;
+        gap: 1px;
+    }
+    .research-storage-node .research-node-button strong {
+        color: #f0d9aa;
+        font-size: .76rem;
+        line-height: 1.1;
+    }
+    .research-storage-node .research-node-button small {
+        margin-top: 1px;
+        font-size: .62rem;
+        line-height: 1.1;
+    }
+    .research-storage-node .research-node-meta,
+    .research-storage-node .research-node-action {
+        margin-top: 1px;
+        font-size: .58rem;
+        line-height: 1;
+    }
+    .research-storage-node .research-node-progress { height: 3px; margin-top: 2px; }
+    .tree-line-storage { stroke-width: 2; stroke-dasharray: 5 6; }
+    .research-storage-node .research-node-button.is-undiscovered {
+        min-height: 54px;
+        height: 54px;
+        padding: 0;
     }
 }
