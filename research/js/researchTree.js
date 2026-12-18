@@ -72,7 +72,7 @@
     const zoomReset = $("research-tree-zoom-reset");
     const MIN_ZOOM = 0.4;
     const MAX_ZOOM = 1.8;
-    const BASE_WIDTH = 3700;
+    const BASE_WIDTH = 4200;
     const BASE_HEIGHT = 6000;
     let zoom = 0.85;
     let panState = null;
@@ -228,10 +228,10 @@
     function buildStorageBranches() {
         if (!storageContainer || !storageConnectors) return;
         const svgNS = "http://www.w3.org/2000/svg";
-        const startY = 2750;
+        const startY = 2540;
         const rowGap = 270;
         const trunk = document.createElementNS(svgNS, "path");
-        trunk.setAttribute("d", "M 1850 2913 V 2860 H 1500 M 1850 2860 H 2200");
+        trunk.setAttribute("d", "M 1850 2890 V 2700 H 1500 V 2540 M 1850 2700 V 2540 M 1850 2700 H 2200 V 2540");
         trunk.setAttribute("class", "tree-line tree-line-storage");
         storageConnectors.appendChild(trunk);
 
@@ -265,13 +265,13 @@
                 node.appendChild(button);
                 storageContainer.appendChild(node);
 
-                const path = document.createElementNS(svgNS, "path");
-                const d = index === 0
-                    ? "M " + branch.x + " 2460 V " + (nodeY + 110)
-                    : "M " + branch.x + " " + (startY - (index - 1) * rowGap - 110) + " V " + (nodeY + 87);
-                path.setAttribute("d", d);
-                path.setAttribute("class", "tree-line tree-line-storage");
-                storageConnectors.appendChild(path);
+                if (index > 0) {
+                    const path = document.createElementNS(svgNS, "path");
+                    const d = "M " + branch.x + " " + (startY - (index - 1) * rowGap - 110) + " V " + (nodeY + 110);
+                    path.setAttribute("d", d);
+                    path.setAttribute("class", "tree-line tree-line-storage");
+                    storageConnectors.appendChild(path);
+                }
             });
         });
     }
