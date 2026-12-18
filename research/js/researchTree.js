@@ -354,7 +354,7 @@
 
         // Baukammer-Zweig deutlich links vom Nahrungszweig.
         const constructionX=650;
-        for(let level=1;level<=8;level++){
+        for(let level=1;level<=9;level++){
             const y=3000-(level-1)*270;
             makeNode("constructionChamberLevel"+level,constructionX,y,"⚒");
             if(level>1) line("M "+(constructionX+95)+" "+(y+220)+" V "+(y+270));
