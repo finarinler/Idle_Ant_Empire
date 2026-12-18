@@ -1008,3 +1008,23 @@ I18N.register("tr", {
     "research.tree.costPending": "Maliyet belirlenecek",
     "research.tree.placeholderPending": "Daha sonra belirlenecek",
 });
+
+/* ---------- Storage keeper research branches ---------- */
+I18N.register("tr", {
+    "research.tree.storageKeeper": "Erzak Koruyucusu",
+    "research.tree.grandNurse": "Başhemşire",
+    "research.tree.woodWarden": "Odun Muhafızı",
+    "research.tree.food": "Yiyecek",
+    "research.tree.larvae": "Larva",
+    "research.tree.wood": "Odun",
+    "research.tree.storageBranchstorageKeeper": "Yiyecek · Erzak Koruyucusu",
+    "research.tree.storageBranchgrandNurse": "Larva · Başhemşire",
+    "research.tree.storageBranchwoodWarden": "Odun · Odun Muhafızı",
+    "research.tree.storageUpgradeTitle": "{unit} {number} – Geliştirme {level}/10",
+    "research.tree.storageUpgradeDesc": "Bu birimin depo kapasitesini %10 artırır.",
+    "research.tree.storageUnlockTitle": "{unit} {number} kilidini aç",
+    "research.tree.storageUnlockDesc": "Bir ek birimin eğitilmesini sağlar.",
+    "research.tree.storageFinalTitle": "Toplam {resource} deposunu ikiye katla",
+    "research.tree.storageFinalDesc": "Bu kaynağın toplam depo kapasitesini ikiye katlar.",
+    "research.tree.storageRequiresUnit": "Eğitilmiş olması gerekir: {unit} {number}"
+});
