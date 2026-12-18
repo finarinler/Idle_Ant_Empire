@@ -1035,3 +1035,15 @@ I18N.register("de", {
 I18N.register("de", {
     "research.tree.storageLevel": "Stufe {level}/{max}"
 });
+
+
+/* Planned research tree branches */
+I18N.register("de", {
+    "research.tree.housingChamber": "Wohnkammer-Ausbau",
+    "research.tree.storageChamber": "Vorratskammer-Ausbau",
+    "research.tree.broodChamber": "Brutkammer-Ausbau",
+    "research.tree.woodChamber": "Holzkammer-Ausbau",
+    "research.tree.constructionChamber": "Baukammer",
+    "research.tree.plannedResearchDesc": "Dieser Forschungsplatz wird später mit Kosten und Wirkung festgelegt.",
+    "research.tree.structureUpgradesUnlockTitle": "Strukturupgrades freischalten"
+});
