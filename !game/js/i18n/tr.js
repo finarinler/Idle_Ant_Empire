@@ -1045,3 +1045,12 @@ I18N.register("tr", {
     "research.tree.plannedResearchDesc": "Bu araştırma, maliyeti ve etkisiyle birlikte daha sonra tanımlanacaktır.",
     "research.tree.structureUpgradesUnlockTitle": "Yapı geliştirmelerini aç"
 });
+
+
+/* Missing tooltip and statistics translations */
+I18N.register("tr", {
+    "tooltip.preview.production.wood": "Odun üretimi",
+    "tooltip.preview.consumption.wood": "Odun tüketimi",
+    "statistics.unit.hour": "saat",
+    "statistics.unit.day": "gün"
+});
