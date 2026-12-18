@@ -18,9 +18,9 @@
     };
 
     const STORAGE_BRANCHES = [
-        { id: "foodKeeper", unitKey: "storageKeeper", unitI18n: "storageKeeper", resourceKey: "food", resourceI18n: "food", x: 300 },
-        { id: "grandNurse", unitKey: "grandNurse", unitI18n: "grandNurse", resourceKey: "larvae", resourceI18n: "larvae", x: 950 },
-        { id: "woodWarden", unitKey: "woodWarden", unitI18n: "woodWarden", resourceKey: "wood", resourceI18n: "wood", x: 1600 }
+        { id: "foodKeeper", unitKey: "storageKeeper", unitI18n: "storageKeeper", unitId: "storage-keeper", resourceKey: "food", resourceI18n: "food", x: 300 },
+        { id: "grandNurse", unitKey: "grandNurse", unitI18n: "grandNurse", unitId: "grand-nurse", resourceKey: "larvae", resourceI18n: "larvae", x: 950 },
+        { id: "woodWarden", unitKey: "woodWarden", unitI18n: "woodWarden", unitId: "wood-warden", resourceKey: "wood", resourceI18n: "wood", x: 1600 }
     ];
     const STORAGE_NODE_IDS = [];
     STORAGE_BRANCHES.forEach(branch => {
@@ -31,7 +31,7 @@
                 NODES[id] = {
                     cost: 25, duration: 60_000, requires: [previous],
                     title: "storageUpgradeTitle", desc: "storageUpgradeDesc",
-                    branch, unit, level, kind: "upgrade"
+                    branch, unit, level, kind: "upgrade", requiresUnitCount: unit, unitId: branch.unitId
                 };
                 STORAGE_NODE_IDS.push(id);
                 previous = id;
@@ -75,7 +75,7 @@
     const MIN_ZOOM = 0.4;
     const MAX_ZOOM = 1.8;
     const BASE_WIDTH = 1900;
-    const BASE_HEIGHT = 4300;
+    const BASE_HEIGHT = 4600;
     let zoom = 0.85;
     let panState = null;
     const completed = id => getTree().completedNodes.includes(id);
@@ -108,7 +108,9 @@
         const tree = getTree();
         const active = tree.activeNode && tree.activeNode.id === id ? tree.activeNode : null;
         const done = completed(id);
-        const requirementsMet = config.requires.every(completed);
+        const researchRequirementsMet = config.requires.every(completed);
+        const unitRequirementMet = !config.requiresUnitCount || Economy.getUnitNumber(config.unitId) >= config.requiresUnitCount;
+        const requirementsMet = researchRequirementsMet && unitRequirementMet;
         const affordable = config.cost === null || hasEnoughRP(config.cost);
         const placeholder = config.placeholder === true;
         const meta = overlay.querySelector('[data-research-meta="' + id + '"]');
@@ -137,7 +139,8 @@
             else if (done) action.textContent = t("completed");
             else if (active) action.textContent = t("remaining") + " " + formatTime(active.endsAt - Date.now());
             else if (tree.activeNode) action.textContent = t("anotherRunning");
-            else if (!requirementsMet) action.textContent = t("requires") + " " + config.requires.filter(id => !completed(id)).map(id => t(NODES[id].title)).join(" + ");
+            else if (!researchRequirementsMet) action.textContent = t("requires") + " " + config.requires.filter(id => !completed(id)).map(id => t(NODES[id].title)).join(" + ");
+            else if (!unitRequirementMet) action.textContent = t("storageRequiresUnit").replace("{number}", String(config.requiresUnitCount)).replace("{unit}", t(config.branch.unitI18n));
             else if (!affordable) action.textContent = t("notEnough");
             else action.textContent = t("startResearch");
         }
@@ -214,7 +217,7 @@
     function buildStorageBranches() {
         if (!storageContainer || !storageConnectors) return;
         const svgNS = "http://www.w3.org/2000/svg";
-        const startY = 650;
+        const startY = 850;
         const rowGap = 66;
         STORAGE_BRANCHES.forEach(branch => {
             const heading = document.createElement("div");
@@ -276,6 +279,7 @@
         const tree = getTree();
         if (!config || config.placeholder || config.cost === null || tree.activeNode || completed(id)) return;
         if (!config.requires.every(completed)) return;
+        if (config.requiresUnitCount && Economy.getUnitNumber(config.unitId) < config.requiresUnitCount) return;
         const cost = Big(config.cost);
         if (GameState.resources.researchPoints.lt(cost)) return;
 
