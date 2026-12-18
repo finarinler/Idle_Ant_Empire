@@ -243,6 +243,9 @@
                 button.type = "button";
                 button.className = "research-node-button";
                 button.dataset.researchNode = id;
+                const icon = document.createElement("span");
+                icon.className = "research-node-icon";
+                icon.textContent = branch.id === "foodKeeper" ? "♧" : branch.id === "grandNurse" ? "♡" : "⚒";
                 const title = document.createElement("strong");
                 title.dataset.researchTitle = "true";
                 const desc = document.createElement("small");
@@ -253,7 +256,7 @@
                 const action = document.createElement("span");
                 action.className = "research-node-action";
                 action.dataset.researchAction = id;
-                button.append(title, desc, meta, action);
+                button.append(icon, title, desc, meta, action);
                 node.appendChild(button);
                 storageContainer.appendChild(node);
 
