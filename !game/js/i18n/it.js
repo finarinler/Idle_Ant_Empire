@@ -1008,3 +1008,23 @@ I18N.register("it", {
     "research.tree.costPending": "Costo da definire",
     "research.tree.placeholderPending": "Da definire più avanti",
 });
+
+/* ---------- Storage keeper research branches ---------- */
+I18N.register("it", {
+    "research.tree.storageKeeper": "Custode delle scorte",
+    "research.tree.grandNurse": "Grande nutrice",
+    "research.tree.woodWarden": "Custode del legno",
+    "research.tree.food": "cibo",
+    "research.tree.larvae": "larve",
+    "research.tree.wood": "legno",
+    "research.tree.storageBranchstorageKeeper": "Cibo · Custode delle scorte",
+    "research.tree.storageBranchgrandNurse": "Larve · Grande nutrice",
+    "research.tree.storageBranchwoodWarden": "Legno · Custode del legno",
+    "research.tree.storageUpgradeTitle": "{unit} {number} – Miglioramento {level}/10",
+    "research.tree.storageUpgradeDesc": "+10% di capacità di stoccaggio per questa unità.",
+    "research.tree.storageUnlockTitle": "Sblocca {unit} {number}",
+    "research.tree.storageUnlockDesc": "Sblocca l'addestramento di un'unità aggiuntiva.",
+    "research.tree.storageFinalTitle": "Raddoppia tutto il deposito di {resource}",
+    "research.tree.storageFinalDesc": "Raddoppia la capacità totale di stoccaggio di questa risorsa.",
+    "research.tree.storageRequiresUnit": "Richiede l'addestramento di: {unit} {number}"
+});
