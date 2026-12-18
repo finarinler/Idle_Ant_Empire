@@ -18,33 +18,31 @@
     };
 
     const STORAGE_BRANCHES = [
-        { id: "foodKeeper", unitKey: "storageKeeper", unitI18n: "storageKeeper", unitId: "storage-keeper", resourceKey: "food", resourceI18n: "food", x: 300 },
-        { id: "grandNurse", unitKey: "grandNurse", unitI18n: "grandNurse", unitId: "grand-nurse", resourceKey: "larvae", resourceI18n: "larvae", x: 950 },
-        { id: "woodWarden", unitKey: "woodWarden", unitI18n: "woodWarden", unitId: "wood-warden", resourceKey: "wood", resourceI18n: "wood", x: 1600 }
+        { id: "foodKeeper", unitI18n: "storageKeeper", unitId: "storage-keeper", resourceI18n: "food", x: 420 },
+        { id: "grandNurse", unitI18n: "grandNurse", unitId: "grand-nurse", resourceI18n: "larvae", x: 950 },
+        { id: "woodWarden", unitI18n: "woodWarden", unitId: "wood-warden", resourceI18n: "wood", x: 1480 }
     ];
     const STORAGE_NODE_IDS = [];
     STORAGE_BRANCHES.forEach(branch => {
         let previous = "trialResearch";
         for (let unit = 1; unit <= 5; unit++) {
-            for (let level = 1; level <= 10; level++) {
-                const id = branch.id + "Upgrade" + unit + "_" + level;
-                NODES[id] = {
-                    cost: 25, duration: 60_000, requires: [previous],
-                    title: "storageUpgradeTitle", desc: "storageUpgradeDesc",
-                    branch, unit, level, kind: "upgrade", requiresUnitCount: unit, unitId: branch.unitId
-                };
-                STORAGE_NODE_IDS.push(id);
-                previous = id;
-            }
+            const id = branch.id + "Upgrade" + unit;
+            NODES[id] = {
+                cost: 25, duration: 60_000, requires: [previous],
+                title: "storageUpgradeTitle", desc: "storageUpgradeDesc",
+                branch, unit, kind: "upgrade", requiresUnitCount: unit, unitId: branch.unitId
+            };
+            STORAGE_NODE_IDS.push(id);
+            previous = id;
             if (unit < 5) {
-                const id = branch.id + "Unlock" + (unit + 1);
-                NODES[id] = {
+                const unlockId = branch.id + "Unlock" + (unit + 1);
+                NODES[unlockId] = {
                     cost: 25, duration: 60_000, requires: [previous],
                     title: "storageUnlockTitle", desc: "storageUnlockDesc",
                     branch, unit: unit + 1, kind: "unlock"
                 };
-                STORAGE_NODE_IDS.push(id);
-                previous = id;
+                STORAGE_NODE_IDS.push(unlockId);
+                previous = unlockId;
             }
         }
         const finalId = branch.id + "StorageDouble";
@@ -75,7 +73,7 @@
     const MIN_ZOOM = 0.4;
     const MAX_ZOOM = 1.8;
     const BASE_WIDTH = 1900;
-    const BASE_HEIGHT = 4600;
+    const BASE_HEIGHT = 2600;
     let zoom = 0.85;
     let panState = null;
     const completed = id => getTree().completedNodes.includes(id);
@@ -88,6 +86,7 @@
         }
         const tree = research.skillTree;
         if (!Array.isArray(tree.completedNodes)) tree.completedNodes = [];
+        if (!tree.nodeLevels || typeof tree.nodeLevels !== "object") tree.nodeLevels = {};
         if (!tree.branches || typeof tree.branches !== "object") tree.branches = {};
         return tree;
     }
@@ -108,7 +107,9 @@
 
         const tree = getTree();
         const active = tree.activeNode && tree.activeNode.id === id ? tree.activeNode : null;
-        const done = completed(id);
+        const level = config.kind === "upgrade" ? Math.max(0, Math.min(10, Number(tree.nodeLevels[id]) || 0)) : 0;
+        const done = config.kind === "upgrade" ? level >= 10 : completed(id);
+        const levelReady = config.kind === "upgrade" && level < 10;
         const researchRequirementsMet = config.requires.every(completed);
         const unitRequirementMet = !config.requiresUnitCount || Economy.getUnitNumber(config.unitId) >= config.requiresUnitCount;
         const requirementsMet = researchRequirementsMet && unitRequirementMet;
@@ -121,6 +122,7 @@
             const unitName = t(config.branch.unitI18n);
             const resourceName = t(config.branch.resourceI18n);
             let title = t(config.title).replace("{unit}", unitName).replace("{number}", String(config.unit || "")).replace("{level}", String(config.level || ""));
+            if (config.kind === "upgrade") title = t(config.title).replace("{unit}", unitName).replace("{number}", String(config.unit)).replace("{level}", String(level) + "/10");
             if (config.kind === "final") title = t(config.title).replace("{resource}", resourceName);
             titleElement.textContent = title;
         }
@@ -138,6 +140,7 @@
         if (action) {
             if (placeholder) action.textContent = t("placeholderPending");
             else if (done) action.textContent = t("completed");
+            else if (config.kind === "upgrade") action.textContent = t("storageLevel").replace("{level}", String(level)).replace("{max}", "10");
             else if (active) action.textContent = t("remaining") + " " + formatTime(active.endsAt - Date.now());
             else if (tree.activeNode) action.textContent = t("anotherRunning");
             else if (!researchRequirementsMet) action.textContent = t("requires") + " " + config.requires.filter(id => !completed(id)).map(id => t(NODES[id].title)).join(" + ");
@@ -281,6 +284,7 @@
         const tree = getTree();
         if (!config || config.placeholder || config.cost === null || tree.activeNode || completed(id)) return;
         if (!config.requires.every(completed)) return;
+        if (config.kind === "upgrade" && (Number(tree.nodeLevels[id]) || 0) >= 10) return;
         if (config.requiresUnitCount && Economy.getUnitNumber(config.unitId) < config.requiresUnitCount) return;
         const cost = Big(config.cost);
         if (GameState.resources.researchPoints.lt(cost)) return;
@@ -298,7 +302,11 @@
         let active = tree.activeNode;
         let researchCompleted = false;
         if (active && NODES[active.id] && Date.now() >= active.endsAt) {
-            if (!tree.completedNodes.includes(active.id)) tree.completedNodes.push(active.id);
+            const activeConfig = NODES[active.id];
+            if (activeConfig?.kind === "upgrade") {
+                tree.nodeLevels[active.id] = Math.min(10, (Number(tree.nodeLevels[active.id]) || 0) + 1);
+                if (tree.nodeLevels[active.id] >= 10 && !tree.completedNodes.includes(active.id)) tree.completedNodes.push(active.id);
+            } else if (!tree.completedNodes.includes(active.id)) tree.completedNodes.push(active.id);
             tree.activeNode = null;
             tree.branches.research = completed("trialResearch");
             tree.branches.researchSpecializations = completed("students");
