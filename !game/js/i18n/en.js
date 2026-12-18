@@ -1010,3 +1010,23 @@ I18N.register("en", {
     "research.tree.costPending": "Cost pending",
     "research.tree.placeholderPending": "To be defined later",
 });
+
+/* ---------- Storage keeper research branches ---------- */
+I18N.register("en", {
+    "research.tree.storageKeeper": "Storage Keeper",
+    "research.tree.grandNurse": "Grand Nurse",
+    "research.tree.woodWarden": "Wood Warden",
+    "research.tree.food": "Food",
+    "research.tree.larvae": "Larvae",
+    "research.tree.wood": "Wood",
+    "research.tree.storageBranchstorageKeeper": "Food · Storage Keeper",
+    "research.tree.storageBranchgrandNurse": "Larvae · Grand Nurse",
+    "research.tree.storageBranchwoodWarden": "Wood · Wood Warden",
+    "research.tree.storageUpgradeTitle": "{unit} {number} – Upgrade {level}/10",
+    "research.tree.storageUpgradeDesc": "+10% storage capacity for this unit.",
+    "research.tree.storageUnlockTitle": "Unlock {unit} {number}",
+    "research.tree.storageUnlockDesc": "Unlocks training one additional unit.",
+    "research.tree.storageFinalTitle": "Double total {resource} storage",
+    "research.tree.storageFinalDesc": "Doubles the total storage capacity of this resource.",
+    "research.tree.storageRequiresUnit": "Requires trained {unit} #{number}"
+});
