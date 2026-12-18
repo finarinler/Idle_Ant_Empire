@@ -72,8 +72,8 @@
     const zoomReset = $("research-tree-zoom-reset");
     const MIN_ZOOM = 0.4;
     const MAX_ZOOM = 1.8;
-    const BASE_WIDTH = 1900;
-    const BASE_HEIGHT = 2600;
+    const BASE_WIDTH = 3300;
+    const BASE_HEIGHT = 4400;
     let zoom = 0.85;
     let panState = null;
     const completed = id => getTree().completedNodes.includes(id);
@@ -228,28 +228,30 @@
     function buildStorageBranches() {
         if (!storageContainer || !storageConnectors) return;
         const svgNS = "http://www.w3.org/2000/svg";
-        const startY = 820;
-        const rowGap = 155;
+        const startY = 2350;
+        const rowGap = 220;
         const trunk = document.createElementNS(svgNS, "path");
-        trunk.setAttribute("d", "M 110 427 C 55 510, 55 650, 55 710 H 1480");
+        trunk.setAttribute("d", "M 1000 2513 V 2460 H 400 M 1000 2460 H 1600");
         trunk.setAttribute("class", "tree-line tree-line-storage");
         storageConnectors.appendChild(trunk);
+
         STORAGE_BRANCHES.forEach(branch => {
             const heading = document.createElement("div");
             heading.className = "research-storage-heading";
             heading.style.left = branch.x + "px";
-            heading.style.top = (startY - 72) + "px";
+            heading.style.top = "2500px";
             heading.dataset.researchBranch = branch.unitI18n;
             heading.textContent = t("storageBranch" + branch.unitI18n);
             storageContainer.appendChild(heading);
 
             const ids = STORAGE_NODE_IDS.filter(id => NODES[id].branch === branch);
             ids.forEach((id, index) => {
-                const config = NODES[id];
+                const nodeY = startY - index * rowGap;
                 const node = document.createElement("div");
                 node.className = "research-tree-node research-storage-node";
                 node.style.left = branch.x + "px";
-                node.style.top = (startY + index * rowGap) + "px";
+                node.style.top = nodeY + "px";
+
                 const button = document.createElement("button");
                 button.type = "button";
                 button.className = "research-node-button";
@@ -272,19 +274,15 @@
                 storageContainer.appendChild(node);
 
                 const path = document.createElementNS(svgNS, "path");
-                const fromY = index === 0 ? 500 : startY + (index - 1) * rowGap + 87;
-                const toY = startY + index * rowGap - 87;
-                const fromX = branch.x;
                 const d = index === 0
-                    ? "M " + fromX + " 710 V " + toY
-                    : "M " + fromX + " " + fromY + " V " + toY;
+                    ? "M " + branch.x + " 2460 V " + (nodeY + 87)
+                    : "M " + branch.x + " " + (startY - (index - 1) * rowGap - 87) + " V " + (nodeY + 87);
                 path.setAttribute("d", d);
                 path.setAttribute("class", "tree-line tree-line-storage");
                 storageConnectors.appendChild(path);
             });
         });
     }
-
     function render() {
         if (overlay.hidden) return;
         const points = GameState.resources.researchPoints;
@@ -356,6 +354,12 @@
         startButton.addEventListener("click", () => {
             overlay.hidden = false;
             render();
+            requestAnimationFrame(() => {
+                const rootX = 1000 * zoom;
+                const rootY = 2600 * zoom;
+                viewport.scrollLeft = Math.max(0, rootX - viewport.clientWidth / 2);
+                viewport.scrollTop = Math.max(0, rootY - viewport.clientHeight / 2);
+            });
         });
     }
 
