@@ -363,8 +363,8 @@ const BALANCE = {
         requiresBuilder: { housingBuild: false, housingUpgrade: true, mushroomFarm: false, woodcuttersHut: false,
                            storageRoom: true, broodChamber: true, constructionChamber: false },
 
-        // Forschungs-Freischaltung der 2.-5. Vorratshüterin / Groß-Amme ist noch nicht
-        // implementiert: bis dahin ist nur die erste verfügbar.
+        // Ausgangsfreigabe: je eine Einheit. Weitere Exemplare werden über die
+        // individuellen Forschungszweige in research/js/researchTree.js freigeschaltet.
         unlockedByResearch: { storageKeeper: 1, grandNurse: 1, woodWarden: 1 },
         // Stufe der Baukammer, bis zu der ohne Forschung ausgebaut werden kann
         unlockedConstructionLevel: 1
