@@ -54,26 +54,40 @@
         STORAGE_NODE_IDS.push(finalId);
     });
 
-    // Geplante Zweige bleiben Platzhalter, bis Kosten und Effekte definiert sind.
-    const PLANNED_BRANCHES = [
-        { id:"housingChamber", labelKey:"housingChamber", count:10, x:300 },
-        { id:"storageChamber", labelKey:"storageChamber", count:10, x:550 },
-        { id:"broodChamber", labelKey:"broodChamber", count:10, x:800 },
-        { id:"woodChamber", labelKey:"woodChamber", count:10, x:1050 }
+    // Strukturupgrades: vier einzelne Forschungsknoten mit je zehn Forschungsstufen.
+    const PLANNED_UPGRADES = [
+        { id:"housingChamberUpgrade", labelKey:"housingChamber", x:1550, y:2600, icon:"⌂" },
+        { id:"storageChamberUpgrade", labelKey:"storageChamber", x:1260, y:2700, icon:"▤" },
+        { id:"broodChamberUpgrade", labelKey:"broodChamber", x:1120, y:3000, icon:"♡" },
+        { id:"woodChamberUpgrade", labelKey:"woodChamber", x:1260, y:3300, icon:"⚒" }
     ];
-    PLANNED_BRANCHES.forEach(branch => {
-        let previous = "structureUpgradesUnlock";
-        for (let level=1; level<=branch.count; level++) {
-            const id=branch.id+"Upgrade"+level;
-            NODES[id]={cost:null,duration:null,requires:[previous],placeholder:true,alwaysReveal:true,title:"plannedResearchTitle",desc:"plannedResearchDesc",branchLabelKey:branch.labelKey,level};
-            previous=id;
-        }
+    PLANNED_UPGRADES.forEach(upgrade => {
+        NODES[upgrade.id] = {
+            cost:null, duration:null, requires:["structureUpgradesUnlock"],
+            placeholder:true, alwaysReveal:true, kind:"upgrade",
+            title:upgrade.labelKey, desc:"plannedResearchDesc"
+        };
     });
-    NODES.structureUpgradesUnlock={cost:null,duration:null,requires:["trialResearch"],placeholder:true,alwaysReveal:true,title:"structureUpgradesUnlockTitle",desc:"plannedResearchDesc"};
+
+    // Jede Baukammer-Stufe ist ein eigener Forschungsknoten.
     for (let level=1; level<=8; level++) {
         const id="constructionChamberLevel"+level;
-        NODES[id]={cost:null,duration:null,requires:[level===1?"trialResearch":"constructionChamberLevel"+(level-1)],placeholder:true,alwaysReveal:true,title:"plannedResearchTitle",desc:"plannedResearchDesc",branchLabelKey:"constructionChamber",level};
+        NODES[id]={
+            cost:null, duration:null,
+            requires:[level===1 ? "trialResearch" : "constructionChamberLevel"+(level-1)],
+            placeholder:true, alwaysReveal:true,
+            title:"plannedResearchTitle", desc:"plannedResearchDesc",
+            branchLabelKey:"constructionChamber", level
+        };
     }
+
+    // Die Freischaltung benötigt sowohl die Probierforschung als auch Baukammer +1.
+    NODES.structureUpgradesUnlock={
+        cost:null, duration:null,
+        requires:["trialResearch","constructionChamberLevel1"],
+        placeholder:true, alwaysReveal:true,
+        title:"structureUpgradesUnlockTitle", desc:"plannedResearchDesc"
+    };
     const DESKTOP_QUERY = "(min-width: 801px)";
     const $ = id => document.getElementById(id);
     const t = key => I18N.t("research.tree." + key);
@@ -139,7 +153,7 @@
         const titleElement = button.querySelector("[data-research-title]");
         const descElement = button.querySelector("[data-research-desc]");
         if (titleElement && config.branchLabelKey) {
-            titleElement.textContent = t(config.branchLabelKey) + " +" + config.level;
+            titleElement.textContent = t(config.branchLabelKey) + (config.kind === "upgrade" ? "" : " +" + config.level);
             if (descElement) descElement.textContent = t(config.desc);
         }
         if (titleElement && config.branch) {
@@ -169,7 +183,7 @@
             else {
                 const blockers = [];
                 if (!researchRequirementsMet) {
-                    blockers.push(t("requires") + " " + config.requires.filter(id => !completed(id)).map(id => t(NODES[id].title)).join(" + "));
+                    blockers.push(t("requires") + " " + config.requires.filter(id => !completed(id)).map(id => NODES[id].branchLabelKey ? t(NODES[id].branchLabelKey) + " +" + NODES[id].level : t(NODES[id].title)).join(" + "));
                 }
                 if (!unitRequirementMet) {
                     blockers.push(t("storageRequiresUnit").replace("{number}", String(config.requiresUnitCount)).replace("{unit}", t(config.branch.unitI18n)));
@@ -305,33 +319,69 @@
         const container=$("research-planned-branches");
         if(!container||!storageConnectors)return;
         const ns="http://www.w3.org/2000/svg";
-        const line=d=>{const p=document.createElementNS(ns,"path");p.setAttribute("d",d);p.setAttribute("class","tree-line tree-line-planned");storageConnectors.appendChild(p);};
-        const makeNode=(id,x,y,icon)=>{
-            const node=document.createElement("div");node.className="research-tree-node research-planned-node";node.style.left=x+"px";node.style.top=y+"px";
-            const b=document.createElement("button");b.type="button";b.className="research-node-button";b.dataset.researchNode=id;
-            const i=document.createElement("span");i.className="research-node-icon";i.textContent=icon;
-            const title=document.createElement("strong");title.dataset.researchTitle="true";
-            const desc=document.createElement("small");desc.dataset.researchDesc="true";
-            const meta=document.createElement("span");meta.className="research-node-meta";meta.dataset.researchMeta=id;
-            const action=document.createElement("span");action.className="research-node-action";action.dataset.researchAction=id;
-            b.append(i,title,desc,meta,action);node.appendChild(b);container.appendChild(node);
+        const line=d=>{
+            const path=document.createElementNS(ns,"path");
+            path.setAttribute("d",d);
+            path.setAttribute("class","tree-line tree-line-planned");
+            storageConnectors.appendChild(path);
         };
-        makeNode("structureUpgradesUnlock",1550,3000,"⌂");
-        line("M 1755 3000 H 1645");
-        PLANNED_BRANCHES.forEach(branch=>{
-            for(let level=1;level<=branch.count;level++){
-                const y=3000-(level-1)*270,id=branch.id+"Upgrade"+level;
-                makeNode(id,branch.x,y,"⇧");
-                if(level>1)line("M "+branch.x+" "+(y+110)+" V "+(y+160));
-            }
-            line("M 1550 3110 V 3250 H "+branch.x+" V 3110");
-        });
+        const makeNode=(id,x,y,icon)=>{
+            const node=document.createElement("div");
+            node.className="research-tree-node research-planned-node";
+            node.style.left=x+"px";
+            node.style.top=y+"px";
+            const button=document.createElement("button");
+            button.type="button";
+            button.className="research-node-button";
+            button.dataset.researchNode=id;
+            const glyph=document.createElement("span");
+            glyph.className="research-node-icon";
+            glyph.textContent=icon;
+            const title=document.createElement("strong");
+            title.dataset.researchTitle="true";
+            const desc=document.createElement("small");
+            desc.dataset.researchDesc="true";
+            const meta=document.createElement("span");
+            meta.className="research-node-meta";
+            meta.dataset.researchMeta=id;
+            const action=document.createElement("span");
+            action.className="research-node-action";
+            action.dataset.researchAction=id;
+            button.append(glyph,title,desc,meta,action);
+            node.appendChild(button);
+            container.appendChild(node);
+        };
+
+        // Baukammer-Zweig deutlich links vom Nahrungszweig.
+        const constructionX=850;
         for(let level=1;level<=8;level++){
-            const x=1300,y=3000-(level-1)*270,id="constructionChamberLevel"+level;
-            makeNode(id,x,y,"⚒");
-            if(level>1)line("M "+x+" "+(y+110)+" V "+(y+160));
+            const y=3000-(level-1)*270;
+            makeNode("constructionChamberLevel"+level,constructionX,y,"⚒");
+            if(level>1) line("M "+(constructionX+95)+" "+(y+220)+" V "+(y+270));
         }
-        line("M 1300 3110 V 3200 H 1550 V 3110");
+
+        // Freischaltungsknoten liegt zwischen Baukammer und Probierforschung.
+        makeNode("structureUpgradesUnlock",1550,3000,"⌂");
+        // Baukammer +1 ist eine sichtbare Voraussetzung der Freischaltung.
+        line("M "+(constructionX+190)+" 3110 H 1550");
+        // Anschluss an die Probierforschung rechts.
+        line("M 1740 3110 H 1755");
+
+        // Vier einzelne Upgrade-Knoten gehen in den vorgegebenen Richtungen ab.
+        PLANNED_UPGRADES.forEach(upgrade=>{
+            makeNode(upgrade.id,upgrade.x,upgrade.y,upgrade.icon);
+            const centerX=upgrade.x+95;
+            const centerY=upgrade.y+110;
+            if(upgrade.id==="housingChamberUpgrade"){
+                line("M 1645 3000 V "+(upgrade.y+220));
+            } else if(upgrade.id==="storageChamberUpgrade"){
+                line("M 1550 3050 L "+(upgrade.x+190)+" "+centerY);
+            } else if(upgrade.id==="broodChamberUpgrade"){
+                line("M 1550 3110 H "+(upgrade.x+190));
+            } else {
+                line("M 1550 3170 L "+(upgrade.x+190)+" "+centerY);
+            }
+        });
     }
 
     function render() {
