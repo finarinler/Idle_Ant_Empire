@@ -97,10 +97,10 @@
         top: 0;
         transform-origin: top left;
         will-change: transform;
-        width: 5200px;
-        min-width: 5200px;
-        height: 8000px;
-        min-height: 8000px;
+        width: 10000px;
+        min-width: 10000px;
+        height: 10000px;
+        min-height: 10000px;
         margin: 0 auto;
         background-image: radial-gradient(rgba(196,158,91,.12) .8px, transparent .8px);
         background-size: 25px 25px;
