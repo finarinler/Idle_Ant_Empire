@@ -379,7 +379,8 @@
         line("M " + (unlockX - 95) + " " + (unlockY + 40) + " L 745 4210");
 
         // Der Hub-Zweig führt zurück zum zentralen Einstieg der Probierforschung.
-        line("M " + (unlockX + 95) + " " + (unlockY + 110) + " L 2105 4890");
+        // Baukammer +1 wird direkt durch die Probierforschung freigeschaltet.
+        line("M " + (constructionX + 95) + " " + (constructionBaseY + 220) + " L 2295 5000");
     }
 
     function render() {
