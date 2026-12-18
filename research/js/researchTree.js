@@ -229,21 +229,13 @@
         if (!storageContainer || !storageConnectors) return;
         const svgNS = "http://www.w3.org/2000/svg";
         const startY = 2750;
-        const rowGap = 220;
+        const rowGap = 270;
         const trunk = document.createElementNS(svgNS, "path");
         trunk.setAttribute("d", "M 1850 2913 V 2860 H 1250 M 1850 2860 H 2450");
         trunk.setAttribute("class", "tree-line tree-line-storage");
         storageConnectors.appendChild(trunk);
 
         STORAGE_BRANCHES.forEach(branch => {
-            const heading = document.createElement("div");
-            heading.className = "research-storage-heading";
-            heading.style.left = branch.x + "px";
-            heading.style.top = "2900px";
-            heading.dataset.researchBranch = branch.unitI18n;
-            heading.textContent = t("storageBranch" + branch.unitI18n);
-            storageContainer.appendChild(heading);
-
             const ids = STORAGE_NODE_IDS.filter(id => NODES[id].branch === branch);
             ids.forEach((id, index) => {
                 const nodeY = startY - index * rowGap;
@@ -275,8 +267,8 @@
 
                 const path = document.createElementNS(svgNS, "path");
                 const d = index === 0
-                    ? "M " + branch.x + " 2460 V " + (nodeY + 87)
-                    : "M " + branch.x + " " + (startY - (index - 1) * rowGap - 87) + " V " + (nodeY + 87);
+                    ? "M " + branch.x + " 2460 V " + (nodeY + 110)
+                    : "M " + branch.x + " " + (startY - (index - 1) * rowGap - 110) + " V " + (nodeY + 87);
                 path.setAttribute("d", d);
                 path.setAttribute("class", "tree-line tree-line-storage");
                 storageConnectors.appendChild(path);
@@ -370,9 +362,6 @@
             element.textContent = t(element.dataset.researchI18n);
         });
         if (closeButton) closeButton.setAttribute("aria-label", t("close"));
-        overlay.querySelectorAll("[data-research-branch]").forEach(element => {
-            element.textContent = t("storageBranch" + element.dataset.researchBranch);
-        });
         render();
     }
 
