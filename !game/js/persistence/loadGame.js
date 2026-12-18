@@ -230,12 +230,12 @@ function sanitizeLoadedState()
     const validResearchNodes = new Set(["trialResearch", "students", "university", "universityStudents", "laboratory", "professors", "library", "librarian"]);
     ["foodKeeper", "grandNurse", "woodWarden"].forEach(prefix => {
         for (let unit = 1; unit <= 5; unit++) {
-            for (let level = 1; level <= 10; level++) validResearchNodes.add(prefix + "Upgrade" + unit + "_" + level);
+            validResearchNodes.add(prefix + "Upgrade" + unit);
             if (unit < 5) validResearchNodes.add(prefix + "Unlock" + (unit + 1));
         }
         validResearchNodes.add(prefix + "StorageDouble");
     });
-    skillTree.completedNodes = Array.isArray(skillTree.completedNodes)
+    skillTree.nodeLevels = skillTree.nodeLevels && typeof skillTree.nodeLevels === "object" ? Object.fromEntries(Object.entries(skillTree.nodeLevels).filter(([id, level]) => validResearchNodes.has(id) && /Upgrade[1-5]$/.test(id) && Number.isInteger(level) && level >= 0 && level <= 10)) : {};\n    skillTree.completedNodes = Array.isArray(skillTree.completedNodes)
         ? [...new Set(skillTree.completedNodes.filter(id => validResearchNodes.has(id)))]
         : [];
     const completed = new Set(skillTree.completedNodes);
