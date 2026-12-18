@@ -79,6 +79,7 @@
     let zoom = 0.85;
     let panState = null;
     const completed = id => getTree().completedNodes.includes(id);
+    let lastRenderedPoints = null;
 
     function getTree() {
         const research = GameState.research;
@@ -224,6 +225,7 @@
             heading.className = "research-storage-heading";
             heading.style.left = branch.x + "px";
             heading.style.top = (startY - 72) + "px";
+            heading.dataset.researchBranch = branch.unitI18n;
             heading.textContent = t("storageBranch" + branch.unitI18n);
             storageContainer.appendChild(heading);
 
@@ -271,6 +273,7 @@
         if (overlay.hidden) return;
         const points = GameState.resources.researchPoints;
         $("research-tree-points").textContent = points.toString() + " RP";
+        lastRenderedPoints = points.toString();
         Object.keys(NODES).forEach(renderNode);
     }
 
@@ -293,7 +296,8 @@
 
     function updateResearchTree() {
         const tree = getTree();
-        const active = tree.activeNode;
+        let active = tree.activeNode;
+        let researchCompleted = false;
         if (active && NODES[active.id] && Date.now() >= active.endsAt) {
             if (!tree.completedNodes.includes(active.id)) tree.completedNodes.push(active.id);
             tree.activeNode = null;
@@ -302,8 +306,17 @@
             tree.branches.colonyDevelopment = completed("students");
             if (typeof saveGame === "function") saveGame();
             if (typeof updateResources === "function") updateResources();
+            researchCompleted = true;
+            active = null;
         }
-        if (!overlay.hidden) render();
+        if (!overlay.hidden) {
+            const points = GameState.resources.researchPoints.toString();
+            if (researchCompleted || points !== lastRenderedPoints) render();
+            else if (active) {
+                $("research-tree-points").textContent = points + " RP";
+                renderNode(active.id);
+            }
+        }
     }
 
     buildStorageBranches();
@@ -328,6 +341,9 @@
             element.textContent = t(element.dataset.researchI18n);
         });
         if (closeButton) closeButton.setAttribute("aria-label", t("close"));
+        overlay.querySelectorAll("[data-research-branch]").forEach(element => {
+            element.textContent = t("storageBranch" + element.dataset.researchBranch);
+        });
         render();
     }
 
