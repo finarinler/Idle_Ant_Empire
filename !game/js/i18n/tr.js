@@ -1054,3 +1054,10 @@ I18N.register("tr", {
     "statistics.unit.hour": "saat",
     "statistics.unit.day": "gün"
 });
+
+
+/* Plural forms for statistics duration */
+I18N.register("tr", {
+    "statistics.unit.hourPlural": "saat",
+    "statistics.unit.dayPlural": "gün"
+});
