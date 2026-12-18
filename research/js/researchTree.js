@@ -109,7 +109,6 @@
         const active = tree.activeNode && tree.activeNode.id === id ? tree.activeNode : null;
         const level = config.kind === "upgrade" ? Math.max(0, Math.min(10, Number(tree.nodeLevels[id]) || 0)) : 0;
         const done = config.kind === "upgrade" ? level >= 10 : completed(id);
-        const levelReady = config.kind === "upgrade" && level < 10;
         const researchRequirementsMet = config.requires.every(completed);
         const unitRequirementMet = !config.requiresUnitCount || Economy.getUnitNumber(config.unitId) >= config.requiresUnitCount;
         const requirementsMet = researchRequirementsMet && unitRequirementMet;
@@ -122,7 +121,7 @@
             const unitName = t(config.branch.unitI18n);
             const resourceName = t(config.branch.resourceI18n);
             let title = t(config.title).replace("{unit}", unitName).replace("{number}", String(config.unit || "")).replace("{level}", String(config.level || ""));
-            if (config.kind === "upgrade") title = t(config.title).replace("{unit}", unitName).replace("{number}", String(config.unit)).replace("{level}", String(level) + "/10");
+            if (config.kind === "upgrade") title = t(config.title).replace("{unit}", unitName).replace("{number}", String(config.unit)).replace("{level}", String(level));
             if (config.kind === "final") title = t(config.title).replace("{resource}", resourceName);
             titleElement.textContent = title;
         }
@@ -142,11 +141,19 @@
             else if (done) action.textContent = t("completed");
             else if (active) action.textContent = t("remaining") + " " + formatTime(active.endsAt - Date.now());
             else if (tree.activeNode) action.textContent = t("anotherRunning");
-            else if (config.kind === "upgrade") action.textContent = t("storageLevel").replace("{level}", String(level)).replace("{max}", "10");
-            else if (!researchRequirementsMet) action.textContent = t("requires") + " " + config.requires.filter(id => !completed(id)).map(id => t(NODES[id].title)).join(" + ");
-            else if (!unitRequirementMet) action.textContent = t("storageRequiresUnit").replace("{number}", String(config.requiresUnitCount)).replace("{unit}", t(config.branch.unitI18n));
-            else if (!affordable) action.textContent = t("notEnough");
-            else action.textContent = t("startResearch");
+            else {
+                const blockers = [];
+                if (!researchRequirementsMet) {
+                    blockers.push(t("requires") + " " + config.requires.filter(id => !completed(id)).map(id => t(NODES[id].title)).join(" + "));
+                }
+                if (!unitRequirementMet) {
+                    blockers.push(t("storageRequiresUnit").replace("{number}", String(config.requiresUnitCount)).replace("{unit}", t(config.branch.unitI18n)));
+                }
+                if (!affordable) blockers.push(t("notEnough"));
+                if (blockers.length) action.textContent = blockers.join(" · ");
+                else if (config.kind === "upgrade") action.textContent = t("storageLevel").replace("{level}", String(level)).replace("{max}", "10");
+                else action.textContent = t("startResearch");
+            }
         }
 
         let progress = button.querySelector(".research-node-progress");
@@ -265,7 +272,7 @@
                 const toY = startY + index * rowGap - 87;
                 const fromX = branch.x;
                 const d = index === 0
-                    ? "M 950 340 C 950 430, " + fromX + " 430, " + fromX + " " + toY
+                    ? "M 110 427 C 55 510, 55 650, 55 710 H 1480 M " + fromX + " 710 V " + toY
                     : "M " + fromX + " " + fromY + " V " + toY;
                 path.setAttribute("d", d);
                 path.setAttribute("class", "tree-line tree-line-storage");
