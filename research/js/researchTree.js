@@ -18,9 +18,9 @@
     };
 
     const STORAGE_BRANCHES = [
-        { id: "foodKeeper", unitI18n: "storageKeeper", unitId: "storage-keeper", resourceI18n: "food", x: 1250 },
+        { id: "foodKeeper", unitI18n: "storageKeeper", unitId: "storage-keeper", resourceI18n: "food", x: 1500 },
         { id: "grandNurse", unitI18n: "grandNurse", unitId: "grand-nurse", resourceI18n: "larvae", x: 1850 },
-        { id: "woodWarden", unitI18n: "woodWarden", unitId: "wood-warden", resourceI18n: "wood", x: 2450 }
+        { id: "woodWarden", unitI18n: "woodWarden", unitId: "wood-warden", resourceI18n: "wood", x: 2200 }
     ];
     const STORAGE_NODE_IDS = [];
     STORAGE_BRANCHES.forEach(branch => {
@@ -231,7 +231,7 @@
         const startY = 2750;
         const rowGap = 270;
         const trunk = document.createElementNS(svgNS, "path");
-        trunk.setAttribute("d", "M 1850 2913 V 2860 H 1250 M 1850 2860 H 2450");
+        trunk.setAttribute("d", "M 1850 2913 V 2860 H 1500 M 1850 2860 H 2200");
         trunk.setAttribute("class", "tree-line tree-line-storage");
         storageConnectors.appendChild(trunk);
 
