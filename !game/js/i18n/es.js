@@ -1033,3 +1033,15 @@ I18N.register("es", {
 I18N.register("es", {
     "research.tree.storageLevel": "Nivel {level}/{max}"
 });
+
+
+/* Planned research tree branches */
+I18N.register("es", {
+    "research.tree.housingChamber": "Mejora de cámara habitacional",
+    "research.tree.storageChamber": "Mejora de cámara de almacén",
+    "research.tree.broodChamber": "Mejora de cámara de cría",
+    "research.tree.woodChamber": "Mejora de cámara de madera",
+    "research.tree.constructionChamber": "Cámara de construcción",
+    "research.tree.plannedResearchDesc": "Esta investigación se definirá más adelante, incluidos su coste y efecto.",
+    "research.tree.structureUpgradesUnlockTitle": "Desbloquear mejoras estructurales"
+});
