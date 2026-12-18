@@ -56,10 +56,10 @@
 
     // Strukturupgrades: vier einzelne Forschungsknoten mit je zehn Forschungsstufen.
     const PLANNED_UPGRADES = [
-        { id:"housingChamberUpgrade", labelKey:"housingChamber", x:1550, y:2600, icon:"⌂" },
-        { id:"storageChamberUpgrade", labelKey:"storageChamber", x:1260, y:2700, icon:"▤" },
-        { id:"broodChamberUpgrade", labelKey:"broodChamber", x:1120, y:3000, icon:"♡" },
-        { id:"woodChamberUpgrade", labelKey:"woodChamber", x:1260, y:3300, icon:"⚒" }
+        { id:"housingChamberUpgrade", labelKey:"housingChamber", x:1250, y:2600, icon:"⌂" },
+        { id:"storageChamberUpgrade", labelKey:"storageChamber", x:1000, y:2700, icon:"▤" },
+        { id:"broodChamberUpgrade", labelKey:"broodChamber", x:950, y:3000, icon:"♡" },
+        { id:"woodChamberUpgrade", labelKey:"woodChamber", x:1000, y:3300, icon:"⚒" }
     ];
     PLANNED_UPGRADES.forEach(upgrade => {
         NODES[upgrade.id] = {
@@ -353,7 +353,7 @@
         };
 
         // Baukammer-Zweig deutlich links vom Nahrungszweig.
-        const constructionX=850;
+        const constructionX=650;
         for(let level=1;level<=8;level++){
             const y=3000-(level-1)*270;
             makeNode("constructionChamberLevel"+level,constructionX,y,"⚒");
@@ -361,11 +361,11 @@
         }
 
         // Freischaltungsknoten liegt zwischen Baukammer und Probierforschung.
-        makeNode("structureUpgradesUnlock",1550,3000,"⌂");
+        makeNode("structureUpgradesUnlock",1250,3000,"⌂");
         // Baukammer +1 ist eine sichtbare Voraussetzung der Freischaltung.
-        line("M "+(constructionX+190)+" 3110 H 1550");
+        line("M "+(constructionX+190)+" 3110 H 1250");
         // Anschluss an die Probierforschung rechts.
-        line("M 1740 3110 H 1755");
+        line("M 1440 3110 H 1755");
 
         // Vier einzelne Upgrade-Knoten gehen in den vorgegebenen Richtungen ab.
         PLANNED_UPGRADES.forEach(upgrade=>{
@@ -373,13 +373,13 @@
             const centerX=upgrade.x+95;
             const centerY=upgrade.y+110;
             if(upgrade.id==="housingChamberUpgrade"){
-                line("M 1645 3000 V "+(upgrade.y+220));
+                line("M 1345 3000 V "+(upgrade.y+220));
             } else if(upgrade.id==="storageChamberUpgrade"){
-                line("M 1550 3050 L "+(upgrade.x+190)+" "+centerY);
+                line("M 1250 3050 L "+(upgrade.x+190)+" "+centerY);
             } else if(upgrade.id==="broodChamberUpgrade"){
-                line("M 1550 3110 H "+(upgrade.x+190));
+                line("M 1250 3110 H "+(upgrade.x+190));
             } else {
-                line("M 1550 3170 L "+(upgrade.x+190)+" "+centerY);
+                line("M 1250 3170 L "+(upgrade.x+190)+" "+centerY);
             }
         });
     }
