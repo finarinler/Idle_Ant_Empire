@@ -139,9 +139,10 @@
         if (meta) meta.textContent = config.cost === null ? t("costPending") : config.cost + " RP · " + Math.round(config.duration / 60_000) + " min";
         if (action) {
             if (placeholder) action.textContent = t("placeholderPending");
-            else if (done) action.textContent = t("completed");\n            else if (config.kind === "upgrade") action.textContent = t("storageLevel").replace("{level}", String(level)).replace("{max}", "10");
-            else if (config.kind === "upgrade") action.textContent = t("storageLevel").replace("{level}", String(level)).replace("{max}", "10");
+            else if (done) action.textContent = t("completed");
+            else if (active) action.textContent = t("remaining") + " " + formatTime(active.endsAt - Date.now());
             else if (tree.activeNode) action.textContent = t("anotherRunning");
+            else if (config.kind === "upgrade") action.textContent = t("storageLevel").replace("{level}", String(level)).replace("{max}", "10");
             else if (!researchRequirementsMet) action.textContent = t("requires") + " " + config.requires.filter(id => !completed(id)).map(id => t(NODES[id].title)).join(" + ");
             else if (!unitRequirementMet) action.textContent = t("storageRequiresUnit").replace("{number}", String(config.requiresUnitCount)).replace("{unit}", t(config.branch.unitI18n));
             else if (!affordable) action.textContent = t("notEnough");
