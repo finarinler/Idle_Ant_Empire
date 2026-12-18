@@ -90,17 +90,17 @@
     .research-tree-close:hover { background: #49351b; border-color: #b78b49; }
     .research-tree-scroll { flex: 1; min-height: 0; overflow: auto; cursor: grab; user-select: none; overscroll-behavior: contain; }
     .research-tree-scroll.is-panning { cursor: grabbing; }
-    .research-tree-stage { position: relative; width: 3300px; height: 4400px; margin: 0; }
+    .research-tree-stage { position: relative; width: 3900px; height: 6000px; margin: 0; }
     .research-tree-canvas {
         position: absolute;
         left: 0;
         top: 0;
         transform-origin: top left;
         will-change: transform;
-        width: 3300px;
-        min-width: 3300px;
-        height: 4400px;
-        min-height: 4400px;
+        width: 3900px;
+        min-width: 3900px;
+        height: 6000px;
+        min-height: 6000px;
         margin: 0 auto;
         background-image: radial-gradient(rgba(196,158,91,.12) .8px, transparent .8px);
         background-size: 25px 25px;
@@ -122,15 +122,15 @@
         transform: translate(-50%, -50%);
     }
     /* Probierforschung ist der zentrale Anker; der Bildungszweig läuft ausschließlich nach rechts. */
-    .node-trial { left: 1000px; top: 2600px; }
-    .node-students { left: 1250px; top: 2600px; }
-    .node-university { left: 1500px; top: 2600px; }
-    .node-university-students { left: 1750px; top: 2600px; }
-    .node-laboratory { left: 2000px; top: 2600px; }
-    .node-professors { left: 2250px; top: 2600px; }
-    .node-library { left: 2500px; top: 2600px; }
-    .node-librarian { left: 2750px; top: 2450px; }
-    .node-unknown { left: 2750px; top: 2750px; }
+    .node-trial { left: 1800px; top: 3000px; }
+    .node-students { left: 2050px; top: 3000px; }
+    .node-university { left: 2300px; top: 3000px; }
+    .node-university-students { left: 2550px; top: 3000px; }
+    .node-laboratory { left: 2800px; top: 3000px; }
+    .node-professors { left: 3050px; top: 3000px; }
+    .node-library { left: 3300px; top: 3000px; }
+    .node-librarian { left: 3550px; top: 2850px; }
+    .node-unknown { left: 3550px; top: 3150px; }
     .research-node-button {
         position: relative;
         display: flex;
