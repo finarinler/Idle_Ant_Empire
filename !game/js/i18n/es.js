@@ -1028,4 +1028,8 @@ I18N.register("es", {
     "research.tree.storageFinalDesc": "Duplica la capacidad total de almacenamiento de este recurso.",
     "research.tree.storageRequiresUnit": "Requiere haber entrenado: {unit} {number}"
 });
-\n\nI18N.register("es", {\n    "research.tree.storageLevel": "Nivel {level}/{max}"\n});\n
+
+
+I18N.register("es", {
+    "research.tree.storageLevel": "Nivel {level}/{max}"
+});
