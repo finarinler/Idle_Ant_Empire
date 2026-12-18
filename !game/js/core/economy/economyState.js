@@ -276,7 +276,7 @@ const Economy = {
                     for (let unit = 1; unit <= countNumber; unit++) {
                         let level = 0;
                         for (let step = 1; step <= 10; step++) {
-                            if (completedNodes.has(prefix + "Upgrade" + unit + "_" + step)) level++;
+                            if (step <= (Number(GameState.research?.skillTree?.nodeLevels?.[prefix + "Upgrade" + unit]) || 0)) level++;
                         }
                         multiplier = multiplier.mul(Big(1 + efficiency + level * 0.1));
                     }
