@@ -316,84 +316,70 @@
     }
 
     function buildPlannedBranches() {
-        const container=$("research-planned-branches");
-        if(!container||!storageConnectors)return;
-        const ns="http://www.w3.org/2000/svg";
-        const line=d=>{
-            const path=document.createElementNS(ns,"path");
-            path.setAttribute("d",d);
-            path.setAttribute("class","tree-line tree-line-planned");
+        const container = $("research-planned-branches");
+        if (!container || !storageConnectors) return;
+        const ns = "http://www.w3.org/2000/svg";
+        const line = d => {
+            const path = document.createElementNS(ns, "path");
+            path.setAttribute("d", d);
+            path.setAttribute("class", "tree-line tree-line-planned");
             storageConnectors.appendChild(path);
         };
-        const makeNode=(id,x,y,icon)=>{
-            const node=document.createElement("div");
-            node.className="research-tree-node research-planned-node";
-            node.style.left=x+"px";
-            node.style.top=y+"px";
-            const button=document.createElement("button");
-            button.type="button";
-            button.className="research-node-button";
-            button.dataset.researchNode=id;
-            const glyph=document.createElement("span");
-            glyph.className="research-node-icon";
-            glyph.textContent=icon;
-            const title=document.createElement("strong");
-            title.dataset.researchTitle="true";
-            const desc=document.createElement("small");
-            desc.dataset.researchDesc="true";
-            const meta=document.createElement("span");
-            meta.className="research-node-meta";
-            meta.dataset.researchMeta=id;
-            const action=document.createElement("span");
-            action.className="research-node-action";
-            action.dataset.researchAction=id;
-            button.append(glyph,title,desc,meta,action);
+        const makeNode = (id, x, y, icon) => {
+            const node = document.createElement("div");
+            node.className = "research-tree-node research-planned-node";
+            node.style.left = x + "px";
+            node.style.top = y + "px";
+            const button = document.createElement("button");
+            button.type = "button";
+            button.className = "research-node-button";
+            button.dataset.researchNode = id;
+            const glyph = document.createElement("span");
+            glyph.className = "research-node-icon";
+            glyph.textContent = icon;
+            const title = document.createElement("strong");
+            title.dataset.researchTitle = "true";
+            const desc = document.createElement("small");
+            desc.dataset.researchDesc = "true";
+            const meta = document.createElement("span");
+            meta.className = "research-node-meta";
+            meta.dataset.researchMeta = id;
+            const action = document.createElement("span");
+            action.className = "research-node-action";
+            action.dataset.researchAction = id;
+            button.append(glyph, title, desc, meta, action);
             node.appendChild(button);
             container.appendChild(node);
         };
 
-        // Wie in der Skizze: Baukammer als eigene Säule links neben den drei Lagerzweigen.
-        // Der unterste Baukammerknoten sitzt auf derselben Höhe wie die untersten Lagerknoten.
-        const constructionX=1360;
-        const constructionBaseY=3930;
-        const constructionGap=330;
-        for(let level=1;level<=9;level++){
-            const y=constructionBaseY-(level-1)*constructionGap;
-            makeNode("constructionChamberLevel"+level,constructionX,y,"⚒");
-            if(level>1) line("M "+(constructionX+95)+" "+(y+220)+" V "+(y+270));
+        // Neun Baukammer-Forschungen als eigene, großzügig getrennte Säule.
+        const constructionX = 1360;
+        const constructionBaseY = 3930;
+        const constructionGap = 330;
+        for (let level = 1; level <= 9; level++) {
+            const y = constructionBaseY - (level - 1) * constructionGap;
+            makeNode("constructionChamberLevel" + level, constructionX, y, "⚒");
+            if (level > 1) {
+                const lowerNodeTop = constructionBaseY - (level - 2) * constructionGap - 110;
+                line("M " + constructionX + " " + lowerNodeTop + " V " + (y + 110));
+            }
         }
 
-        // Der zentrale Struktur-Freischaltungsknoten liegt links von der Baukammer.
-        const unlockX=1000;
-        const unlockY=3930;
-        makeNode("structureUpgradesUnlock",unlockX,unlockY,"⌂");
+        // Der Struktur-Hub ist direkt mit Baukammer +1 verbunden.
+        const unlockX = 1000;
+        const unlockY = 3930;
+        makeNode("structureUpgradesUnlock", unlockX, unlockY, "⌂");
+        line("M " + (unlockX + 95) + " " + unlockY + " H " + (constructionX - 95));
 
-        // Verbindung: Baukammer +1 -> Strukturfreischaltung -> Probierforschung.
-        line("M "+(unlockX+190)+" "+(unlockY+110)+" H "+(constructionX-95));
-        line("M "+(unlockX+95)+" "+(unlockY-110)+" V 3510");
-        line("M "+(unlockX-95)+" "+unlockY+" L 745 3760");
-        line("M "+(unlockX-95)+" "+unlockY+" H 595");
-        line("M "+(unlockX-95)+" "+(unlockY+110)+" L 745 4210");
-        line("M "+(unlockX+95)+" "+(unlockY+110)+" L 2105 4890");
+        // Vier Strukturzweige docken sichtbar an den Kanten des zentralen Hubs an.
+        PLANNED_UPGRADES.forEach(upgrade => makeNode(upgrade.id, upgrade.x, upgrade.y, upgrade.icon));
+        line("M " + unlockX + " " + (unlockY - 110) + " V 3510");
+        line("M " + (unlockX - 95) + " " + (unlockY - 40) + " L 745 3650");
+        line("M " + (unlockX - 95) + " " + unlockY + " H 595");
+        line("M " + (unlockX - 95) + " " + (unlockY + 40) + " L 745 4210");
 
-        // Vier Strukturupgrade-Forschungen strahlen in den vier Richtungen aus.
-        PLANNED_UPGRADES.forEach(upgrade=>{
-            makeNode(upgrade.id,upgrade.x,upgrade.y,upgrade.icon);
-            const centerY=upgrade.y+110;
-            if(upgrade.id==="housingChamberUpgrade"){
-                // nach oben
-                line("M "+unlockX+" "+(unlockY-110)+" V "+(upgrade.y+110));
-            } else if(upgrade.id==="storageChamberUpgrade"){
-                // nach links oben
-                line("M "+(unlockX-95)+" "+(unlockY-40)+" L "+(upgrade.x+95)+" "+(upgrade.y+110));
-            } else if(upgrade.id==="broodChamberUpgrade"){
-                // nach links
-                line("M "+(unlockX-95)+" "+unlockY+" H "+(upgrade.x+95));
-            } else {
-                // nach links unten
-                line("M "+(unlockX-95)+" "+(unlockY+40)+" L "+(upgrade.x+95)+" "+(upgrade.y+110));
-            }
-        });
+        // Der Hub-Zweig führt zurück zum zentralen Einstieg der Probierforschung.
+        line("M " + (unlockX + 95) + " " + (unlockY + 110) + " L 2105 4890");
     }
 
     function render() {
