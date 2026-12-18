@@ -1033,3 +1033,15 @@ I18N.register("it", {
 I18N.register("it", {
     "research.tree.storageLevel": "Livello {level}/{max}"
 });
+
+
+/* Planned research tree branches */
+I18N.register("it", {
+    "research.tree.housingChamber": "Potenziamento camera abitativa",
+    "research.tree.storageChamber": "Potenziamento camera di stoccaggio",
+    "research.tree.broodChamber": "Potenziamento camera di covata",
+    "research.tree.woodChamber": "Potenziamento camera del legno",
+    "research.tree.constructionChamber": "Camera di costruzione",
+    "research.tree.plannedResearchDesc": "Questa ricerca sarà definita in seguito, inclusi costo ed effetto.",
+    "research.tree.structureUpgradesUnlockTitle": "Sblocca potenziamenti strutturali"
+});
