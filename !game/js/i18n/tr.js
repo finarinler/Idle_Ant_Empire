@@ -1028,3 +1028,8 @@ I18N.register("tr", {
     "research.tree.storageFinalDesc": "Bu kaynağın toplam depo kapasitesini ikiye katlar.",
     "research.tree.storageRequiresUnit": "Eğitilmiş olması gerekir: {unit} {number}"
 });
+
+
+I18N.register("tr", {
+    "research.tree.storageLevel": "Seviye {level}/{max}"
+});
