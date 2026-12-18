@@ -11,7 +11,10 @@ UnitRegistry.register({
     store: { kind: "number", section: "eliteUnits", key: "woodWardenCount" },
     housing: 10,
     maxCount: BALANCE.carriedOver.woodWarden.maxCount,
-    unlockedCount: () => BALANCE.provisional.unlockedByResearch.woodWarden,
+    unlockedCount: () => {
+        const completed = GameState.research?.skillTree?.completedNodes || [];
+        return 1 + [2, 3, 4, 5].filter(number => completed.includes("woodWardenUnlock" + number)).length;
+    },
 
     consumption: [
         { resource: "food", rate: BALANCE.upkeep["wood-warden"], kind: "survival" },
