@@ -369,7 +369,7 @@
         const unlockX = 1000;
         const unlockY = 3930;
         makeNode("structureUpgradesUnlock", unlockX, unlockY, "⌂");
-        line("M " + (unlockX + 95) + " " + unlockY + " H " + (constructionX - 95));
+        line("M " + constructionX + " " + (constructionBaseY + 110) + " H " + (unlockX + 190) + " " + (unlockY + 110));
 
         // Vier Strukturzweige docken sichtbar an den Kanten des zentralen Hubs an.
         PLANNED_UPGRADES.forEach(upgrade => makeNode(upgrade.id, upgrade.x, upgrade.y, upgrade.icon));
