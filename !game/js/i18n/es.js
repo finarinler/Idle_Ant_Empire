@@ -1045,3 +1045,12 @@ I18N.register("es", {
     "research.tree.plannedResearchDesc": "Esta investigación se definirá más adelante, incluidos su coste y efecto.",
     "research.tree.structureUpgradesUnlockTitle": "Desbloquear mejoras estructurales"
 });
+
+
+/* Missing tooltip and statistics translations */
+I18N.register("es", {
+    "tooltip.preview.production.wood": "Producción de madera",
+    "tooltip.preview.consumption.wood": "Consumo de madera",
+    "statistics.unit.hour": "hora",
+    "statistics.unit.day": "día"
+});
