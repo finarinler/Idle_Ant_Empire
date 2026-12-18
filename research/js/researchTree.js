@@ -228,7 +228,7 @@
     function buildStorageBranches() {
         if (!storageContainer || !storageConnectors) return;
         const svgNS = "http://www.w3.org/2000/svg";
-        const startY = 2540;
+        const startY = 2430;
         const rowGap = 270;
         const trunk = document.createElementNS(svgNS, "path");
         trunk.setAttribute("d", "M 1850 2890 V 2700 H 1500 V 2540 M 1850 2700 V 2540 M 1850 2700 H 2200 V 2540");
