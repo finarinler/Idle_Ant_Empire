@@ -141,7 +141,6 @@
             if (placeholder) action.textContent = t("placeholderPending");
             else if (done) action.textContent = t("completed");\n            else if (config.kind === "upgrade") action.textContent = t("storageLevel").replace("{level}", String(level)).replace("{max}", "10");
             else if (config.kind === "upgrade") action.textContent = t("storageLevel").replace("{level}", String(level)).replace("{max}", "10");
-            else if (active) action.textContent = t("remaining") + " " + formatTime(active.endsAt - Date.now());
             else if (tree.activeNode) action.textContent = t("anotherRunning");
             else if (!researchRequirementsMet) action.textContent = t("requires") + " " + config.requires.filter(id => !completed(id)).map(id => t(NODES[id].title)).join(" + ");
             else if (!unitRequirementMet) action.textContent = t("storageRequiresUnit").replace("{number}", String(config.requiresUnitCount)).replace("{unit}", t(config.branch.unitI18n));
@@ -221,8 +220,8 @@
     function buildStorageBranches() {
         if (!storageContainer || !storageConnectors) return;
         const svgNS = "http://www.w3.org/2000/svg";
-        const startY = 850;
-        const rowGap = 66;
+        const startY = 820;
+        const rowGap = 155;
         STORAGE_BRANCHES.forEach(branch => {
             const heading = document.createElement("div");
             heading.className = "research-storage-heading";
@@ -258,8 +257,8 @@
                 storageContainer.appendChild(node);
 
                 const path = document.createElementNS(svgNS, "path");
-                const fromY = index === 0 ? 430 : startY + (index - 1) * rowGap + 28;
-                const toY = startY + index * rowGap - 28;
+                const fromY = index === 0 ? 500 : startY + (index - 1) * rowGap + 87;
+                const toY = startY + index * rowGap - 87;
                 const fromX = branch.x;
                 const d = index === 0
                     ? "M 950 340 C 950 430, " + fromX + " 430, " + fromX + " " + toY
