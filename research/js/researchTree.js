@@ -380,7 +380,7 @@
 
         // Der Hub-Zweig führt zurück zum zentralen Einstieg der Probierforschung.
         // Baukammer +1 wird direkt durch die Probierforschung freigeschaltet.
-        line("M " + (constructionX + 95) + " " + (constructionBaseY + 220) + " L 2295 5000");
+        line("M " + constructionX + " " + (constructionBaseY + 110) + " L 2200 4890");
     }
 
     function render() {
