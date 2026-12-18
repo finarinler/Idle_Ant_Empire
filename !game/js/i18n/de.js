@@ -1010,3 +1010,23 @@ I18N.register("de", {
     "research.tree.costPending": "Kosten noch offen",
     "research.tree.placeholderPending": "Wird später festgelegt",
 });
+
+/* ---------- Storage keeper research branches ---------- */
+I18N.register("de", {
+    "research.tree.storageKeeper": "Vorratshüterin",
+    "research.tree.grandNurse": "Groß-Amme",
+    "research.tree.woodWarden": "Holzwart",
+    "research.tree.food": "Nahrung",
+    "research.tree.larvae": "Larven",
+    "research.tree.wood": "Holz",
+    "research.tree.storageBranchstorageKeeper": "Nahrung · Vorratshüterin",
+    "research.tree.storageBranchgrandNurse": "Larven · Groß-Amme",
+    "research.tree.storageBranchwoodWarden": "Holz · Holzwart",
+    "research.tree.storageUpgradeTitle": "{unit} {number} – Verbesserung {level}/10",
+    "research.tree.storageUpgradeDesc": "+10 % Lagerkapazität für diese Einheit.",
+    "research.tree.storageUnlockTitle": "{unit} {number} freischalten",
+    "research.tree.storageUnlockDesc": "Schaltet die Ausbildung einer weiteren Einheit frei.",
+    "research.tree.storageFinalTitle": "{resource}lager verdoppeln",
+    "research.tree.storageFinalDesc": "Verdoppelt die gesamte Lagerkapazität dieses Bereichs.",
+    "research.tree.storageRequiresUnit": "Benötigt: {number}. {unit} ausgebildet"
+});
