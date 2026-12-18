@@ -331,7 +331,7 @@
             makeNode(id,x,y,"⚒");
             if(level>1)line("M "+x+" "+(y+110)+" V "+(y+160));
         }
-        line("M 1300 3110 V 3200 H 1550");
+        line("M 1300 3110 V 3200 H 1550 V 3110");
     }
 
     function render() {
