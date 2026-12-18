@@ -90,7 +90,7 @@
     .research-tree-close:hover { background: #49351b; border-color: #b78b49; }
     .research-tree-scroll { flex: 1; min-height: 0; overflow: auto; cursor: grab; user-select: none; overscroll-behavior: contain; }
     .research-tree-scroll.is-panning { cursor: grabbing; }
-    .research-tree-stage { position: relative; width: 1900px; height: 4600px; margin: 0; }
+    .research-tree-stage { position: relative; width: 1900px; height: 2600px; margin: 0; }
     .research-tree-canvas {
         position: absolute;
         left: 0;
@@ -99,8 +99,8 @@
         will-change: transform;
         width: 1900px;
         min-width: 1900px;
-        height: 4600px;
-        min-height: 4600px;
+        height: 2600px;
+        min-height: 2600px;
         margin: 0 auto;
         background-image: radial-gradient(rgba(196,158,91,.12) .8px, transparent .8px);
         background-size: 25px 25px;
@@ -293,4 +293,13 @@
     .node-library { top: 340px; }
     .node-librarian,
     .node-unknown { top: 602px; }
+}
+@media (min-width: 801px) {
+    .research-storage-heading {
+        width: 230px;
+        font-size: 1rem;
+    }
+    .research-storage-node .research-node-icon {
+        display: grid;
+    }
 }
