@@ -1008,3 +1008,23 @@ I18N.register("es", {
     "research.tree.costPending": "Coste pendiente",
     "research.tree.placeholderPending": "Se definirá más adelante",
 });
+
+/* ---------- Storage keeper research branches ---------- */
+I18N.register("es", {
+    "research.tree.storageKeeper": "Guardiana de reservas",
+    "research.tree.grandNurse": "Gran nodriza",
+    "research.tree.woodWarden": "Guardián de la madera",
+    "research.tree.food": "alimentos",
+    "research.tree.larvae": "larvas",
+    "research.tree.wood": "madera",
+    "research.tree.storageBranchstorageKeeper": "Alimentos · Guardiana de reservas",
+    "research.tree.storageBranchgrandNurse": "Larvas · Gran nodriza",
+    "research.tree.storageBranchwoodWarden": "Madera · Guardián de la madera",
+    "research.tree.storageUpgradeTitle": "{unit} {number} – Mejora {level}/10",
+    "research.tree.storageUpgradeDesc": "+10 % de capacidad de almacenamiento para esta unidad.",
+    "research.tree.storageUnlockTitle": "Desbloquear {unit} {number}",
+    "research.tree.storageUnlockDesc": "Permite entrenar una unidad adicional.",
+    "research.tree.storageFinalTitle": "Duplicar todo el almacén de {resource}",
+    "research.tree.storageFinalDesc": "Duplica la capacidad total de almacenamiento de este recurso.",
+    "research.tree.storageRequiresUnit": "Requiere haber entrenado: {unit} {number}"
+});
