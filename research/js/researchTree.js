@@ -139,7 +139,7 @@
         if (meta) meta.textContent = config.cost === null ? t("costPending") : config.cost + " RP · " + Math.round(config.duration / 60_000) + " min";
         if (action) {
             if (placeholder) action.textContent = t("placeholderPending");
-            else if (done) action.textContent = t("completed");
+            else if (done) action.textContent = t("completed");\n            else if (config.kind === "upgrade") action.textContent = t("storageLevel").replace("{level}", String(level)).replace("{max}", "10");
             else if (config.kind === "upgrade") action.textContent = t("storageLevel").replace("{level}", String(level)).replace("{max}", "10");
             else if (active) action.textContent = t("remaining") + " " + formatTime(active.endsAt - Date.now());
             else if (tree.activeNode) action.textContent = t("anotherRunning");
@@ -262,7 +262,7 @@
                 const toY = startY + index * rowGap - 28;
                 const fromX = branch.x;
                 const d = index === 0
-                    ? "M 110 340 C " + fromX + " 420, " + fromX + " 500, " + fromX + " " + toY
+                    ? "M 950 340 C 950 430, " + fromX + " 430, " + fromX + " " + toY
                     : "M " + fromX + " " + fromY + " V " + toY;
                 path.setAttribute("d", d);
                 path.setAttribute("class", "tree-line tree-line-storage");
