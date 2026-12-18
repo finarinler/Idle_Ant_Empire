@@ -1008,3 +1008,23 @@ I18N.register("fr", {
     "research.tree.costPending": "Coût à définir",
     "research.tree.placeholderPending": "À définir plus tard",
 });
+
+/* ---------- Storage keeper research branches ---------- */
+I18N.register("fr", {
+    "research.tree.storageKeeper": "Gardienne des réserves",
+    "research.tree.grandNurse": "Grande nourrice",
+    "research.tree.woodWarden": "Gardien du bois",
+    "research.tree.food": "nourriture",
+    "research.tree.larvae": "larves",
+    "research.tree.wood": "bois",
+    "research.tree.storageBranchstorageKeeper": "Nourriture · Gardienne des réserves",
+    "research.tree.storageBranchgrandNurse": "Larves · Grande nourrice",
+    "research.tree.storageBranchwoodWarden": "Bois · Gardien du bois",
+    "research.tree.storageUpgradeTitle": "{unit} {number} – Amélioration {level}/10",
+    "research.tree.storageUpgradeDesc": "+10 % de capacité de stockage pour cette unité.",
+    "research.tree.storageUnlockTitle": "Débloquer {unit} {number}",
+    "research.tree.storageUnlockDesc": "Débloque la formation d’une unité supplémentaire.",
+    "research.tree.storageFinalTitle": "Doubler tout le stockage de {resource}",
+    "research.tree.storageFinalDesc": "Double la capacité totale de stockage de cette ressource.",
+    "research.tree.storageRequiresUnit": "Nécessite d’avoir formé : {unit} {number}"
+});
