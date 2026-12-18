@@ -1,6 +1,6 @@
 /* =========================
     Groß-Amme (Definition)
-    Einzige Wirkung: verdoppelt die dann geltende Larvenlagerkapazität.
+    Basiswirkung: verdoppelt die dann geltende Larvenlagerkapazität.
     Verbraucht 5 Nahrung/s (Überlebensressource) und 10 Wohnraum. Maximal 5.
     Die Freischaltung weiterer Exemplare erfolgt stufenweise über den Forschungsbaum.
 ========================= */
