@@ -115,6 +115,8 @@
         filter: drop-shadow(0 0 5px rgba(181,137,64,.25));
     }
     .tree-line-branch { stroke: rgba(130,113,80,.48); }
+    .tree-line-planned { stroke: rgba(165,127,66,.48); }
+    .research-planned-node, .research-planned-hub { width:190px; }
     .research-tree-node {
         position: absolute;
         z-index: 2;
