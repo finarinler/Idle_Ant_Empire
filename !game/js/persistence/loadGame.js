@@ -228,6 +228,13 @@ function sanitizeLoadedState()
 
     const skillTree = research.skillTree && typeof research.skillTree === "object" ? research.skillTree : {};
     const validResearchNodes = new Set(["trialResearch", "students", "university", "universityStudents", "laboratory", "professors", "library", "librarian"]);
+    ["foodKeeper", "grandNurse", "woodWarden"].forEach(prefix => {
+        for (let unit = 1; unit <= 5; unit++) {
+            for (let level = 1; level <= 10; level++) validResearchNodes.add(prefix + "Upgrade" + unit + "_" + level);
+            if (unit < 5) validResearchNodes.add(prefix + "Unlock" + (unit + 1));
+        }
+        validResearchNodes.add(prefix + "StorageDouble");
+    });
     skillTree.completedNodes = Array.isArray(skillTree.completedNodes)
         ? [...new Set(skillTree.completedNodes.filter(id => validResearchNodes.has(id)))]
         : [];
