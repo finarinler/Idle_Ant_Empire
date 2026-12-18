@@ -1030,3 +1030,4 @@ I18N.register("de", {
     "research.tree.storageFinalDesc": "Verdoppelt die gesamte Lagerkapazität dieses Bereichs.",
     "research.tree.storageRequiresUnit": "Benötigt: {number}. {unit} ausgebildet"
 });
+\n\nI18N.register("de", {\n    "research.tree.storageLevel": "Stufe {level}/{max}"\n});\n
