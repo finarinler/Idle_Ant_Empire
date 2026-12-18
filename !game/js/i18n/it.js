@@ -1045,3 +1045,12 @@ I18N.register("it", {
     "research.tree.plannedResearchDesc": "Questa ricerca sarà definita in seguito, inclusi costo ed effetto.",
     "research.tree.structureUpgradesUnlockTitle": "Sblocca potenziamenti strutturali"
 });
+
+
+/* Missing tooltip and statistics translations */
+I18N.register("it", {
+    "tooltip.preview.production.wood": "Produzione di legno",
+    "tooltip.preview.consumption.wood": "Consumo di legno",
+    "statistics.unit.hour": "ora",
+    "statistics.unit.day": "giorno"
+});
