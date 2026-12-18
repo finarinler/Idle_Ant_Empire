@@ -1033,3 +1033,15 @@ I18N.register("tr", {
 I18N.register("tr", {
     "research.tree.storageLevel": "Seviye {level}/{max}"
 });
+
+
+/* Planned research tree branches */
+I18N.register("tr", {
+    "research.tree.housingChamber": "Yaşam odası yükseltmesi",
+    "research.tree.storageChamber": "Depo odası yükseltmesi",
+    "research.tree.broodChamber": "Kuluçka odası yükseltmesi",
+    "research.tree.woodChamber": "Odun odası yükseltmesi",
+    "research.tree.constructionChamber": "İnşaat odası",
+    "research.tree.plannedResearchDesc": "Bu araştırma, maliyeti ve etkisiyle birlikte daha sonra tanımlanacaktır.",
+    "research.tree.structureUpgradesUnlockTitle": "Yapı geliştirmelerini aç"
+});
