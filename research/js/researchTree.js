@@ -311,10 +311,14 @@
         }
         if (!overlay.hidden) {
             const points = GameState.resources.researchPoints.toString();
-            if (researchCompleted || points !== lastRenderedPoints) render();
-            else if (active) {
+            if (researchCompleted) {
+                render();
+            } else if (active) {
                 $("research-tree-points").textContent = points + " RP";
+                lastRenderedPoints = points;
                 renderNode(active.id);
+            } else if (points !== lastRenderedPoints) {
+                render();
             }
         }
     }
