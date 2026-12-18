@@ -17,6 +17,44 @@
         unknown: { cost: null, duration: null, requires: ["students", "professors"], title: "unknownTitle", desc: "unknownDesc", placeholder: true }
     };
 
+    const STORAGE_BRANCHES = [
+        { id: "foodKeeper", unitKey: "storageKeeper", unitI18n: "storageKeeper", resourceKey: "food", resourceI18n: "food", x: 300 },
+        { id: "grandNurse", unitKey: "grandNurse", unitI18n: "grandNurse", resourceKey: "larvae", resourceI18n: "larvae", x: 950 },
+        { id: "woodWarden", unitKey: "woodWarden", unitI18n: "woodWarden", resourceKey: "wood", resourceI18n: "wood", x: 1600 }
+    ];
+    const STORAGE_NODE_IDS = [];
+    STORAGE_BRANCHES.forEach(branch => {
+        let previous = "trialResearch";
+        for (let unit = 1; unit <= 5; unit++) {
+            for (let level = 1; level <= 10; level++) {
+                const id = branch.id + "Upgrade" + unit + "_" + level;
+                NODES[id] = {
+                    cost: 25, duration: 60_000, requires: [previous],
+                    title: "storageUpgradeTitle", desc: "storageUpgradeDesc",
+                    branch, unit, level, kind: "upgrade"
+                };
+                STORAGE_NODE_IDS.push(id);
+                previous = id;
+            }
+            if (unit < 5) {
+                const id = branch.id + "Unlock" + (unit + 1);
+                NODES[id] = {
+                    cost: 25, duration: 60_000, requires: [previous],
+                    title: "storageUnlockTitle", desc: "storageUnlockDesc",
+                    branch, unit: unit + 1, kind: "unlock"
+                };
+                STORAGE_NODE_IDS.push(id);
+                previous = id;
+            }
+        }
+        const finalId = branch.id + "StorageDouble";
+        NODES[finalId] = {
+            cost: 25, duration: 60_000, requires: [previous],
+            title: "storageFinalTitle", desc: "storageFinalDesc",
+            branch, kind: "final"
+        };
+        STORAGE_NODE_IDS.push(finalId);
+    });
     const DESKTOP_QUERY = "(min-width: 801px)";
     const $ = id => document.getElementById(id);
     const t = key => I18N.t("research.tree." + key);
@@ -28,6 +66,8 @@
     const viewport = $("research-tree-scroll");
     const stage = $("research-tree-stage");
     const canvas = $("research-tree-canvas");
+    const storageContainer = $("research-storage-branches");
+    const storageConnectors = $("research-storage-connectors");
     const zoomLabel = $("research-tree-zoom-level");
     const zoomIn = $("research-tree-zoom-in");
     const zoomOut = $("research-tree-zoom-out");
@@ -35,7 +75,7 @@
     const MIN_ZOOM = 0.4;
     const MAX_ZOOM = 1.8;
     const BASE_WIDTH = 1900;
-    const BASE_HEIGHT = 700;
+    const BASE_HEIGHT = 4300;
     let zoom = 0.85;
     let panState = null;
     const completed = id => getTree().completedNodes.includes(id);
@@ -72,6 +112,16 @@
         const affordable = config.cost === null || hasEnoughRP(config.cost);
         const placeholder = config.placeholder === true;
         const meta = overlay.querySelector('[data-research-meta="' + id + '"]');
+        const titleElement = button.querySelector("[data-research-title]");
+        const descElement = button.querySelector("[data-research-desc]");
+        if (titleElement && config.branch) {
+            const unitName = t(config.branch.unitI18n);
+            const resourceName = t(config.branch.resourceI18n);
+            let title = t(config.title).replace("{unit}", unitName).replace("{number}", String(config.unit || "")).replace("{level}", String(config.level || ""));
+            if (config.kind === "final") title = t(config.title).replace("{resource}", resourceName);
+            titleElement.textContent = title;
+        }
+        if (descElement && config.branch) descElement.textContent = t(config.desc).replace("{unit}", t(config.branch.unitI18n)).replace("{number}", String(config.unit || "")).replace("{level}", String(config.level || ""));
         const action = overlay.querySelector('[data-research-action="' + id + '"]');
 
         button.disabled = placeholder || done || Boolean(active) || Boolean(tree.activeNode) || !requirementsMet || !affordable;
@@ -161,6 +211,59 @@
         viewport.addEventListener("lostpointercapture", stopPan);
     }
 
+    function buildStorageBranches() {
+        if (!storageContainer || !storageConnectors) return;
+        const svgNS = "http://www.w3.org/2000/svg";
+        const startY = 650;
+        const rowGap = 66;
+        STORAGE_BRANCHES.forEach(branch => {
+            const heading = document.createElement("div");
+            heading.className = "research-storage-heading";
+            heading.style.left = branch.x + "px";
+            heading.style.top = (startY - 72) + "px";
+            heading.textContent = t("storageBranch" + branch.unitI18n);
+            storageContainer.appendChild(heading);
+
+            const ids = STORAGE_NODE_IDS.filter(id => NODES[id].branch === branch);
+            ids.forEach((id, index) => {
+                const config = NODES[id];
+                const node = document.createElement("div");
+                node.className = "research-tree-node research-storage-node";
+                node.style.left = branch.x + "px";
+                node.style.top = (startY + index * rowGap) + "px";
+                const button = document.createElement("button");
+                button.type = "button";
+                button.className = "research-node-button";
+                button.dataset.researchNode = id;
+                const title = document.createElement("strong");
+                title.dataset.researchTitle = "true";
+                const desc = document.createElement("small");
+                desc.dataset.researchDesc = "true";
+                const meta = document.createElement("span");
+                meta.className = "research-node-meta";
+                meta.dataset.researchMeta = id;
+                const action = document.createElement("span");
+                action.className = "research-node-action";
+                action.dataset.researchAction = id;
+                button.append(title, desc, meta, action);
+                node.appendChild(button);
+                storageContainer.appendChild(node);
+                button.addEventListener("click", () => startResearch(id));
+
+                const path = document.createElementNS(svgNS, "path");
+                const fromY = index === 0 ? 430 : startY + (index - 1) * rowGap + 28;
+                const toY = startY + index * rowGap - 28;
+                const fromX = branch.x;
+                const d = index === 0
+                    ? "M 110 340 C " + fromX + " 420, " + fromX + " 500, " + fromX + " " + toY
+                    : "M " + fromX + " " + fromY + " V " + toY;
+                path.setAttribute("d", d);
+                path.setAttribute("class", "tree-line tree-line-storage");
+                storageConnectors.appendChild(path);
+            });
+        });
+    }
+
     function render() {
         if (overlay.hidden) return;
         const points = GameState.resources.researchPoints;
@@ -192,13 +295,14 @@
             tree.activeNode = null;
             tree.branches.research = completed("trialResearch");
             tree.branches.researchSpecializations = completed("students");
-            tree.branches.colonyDevelopment = false;
+            tree.branches.colonyDevelopment = completed("students");
             if (typeof saveGame === "function") saveGame();
             if (typeof updateResources === "function") updateResources();
         }
         if (!overlay.hidden) render();
     }
 
+    buildStorageBranches();
     overlay.querySelectorAll("[data-research-node]").forEach(button => {
         button.addEventListener("click", () => startResearch(button.dataset.researchNode));
     });
