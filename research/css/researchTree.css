@@ -90,15 +90,15 @@
     .research-tree-close:hover { background: #49351b; border-color: #b78b49; }
     .research-tree-scroll { flex: 1; min-height: 0; overflow: auto; cursor: grab; user-select: none; overscroll-behavior: contain; }
     .research-tree-scroll.is-panning { cursor: grabbing; }
-    .research-tree-stage { position: relative; width: 3700px; height: 6000px; margin: 0; }
+    .research-tree-stage { position: relative; width: 4200px; height: 6000px; margin: 0; }
     .research-tree-canvas {
         position: absolute;
         left: 0;
         top: 0;
         transform-origin: top left;
         will-change: transform;
-        width: 3700px;
-        min-width: 3700px;
+        width: 4200px;
+        min-width: 4200px;
         height: 6000px;
         min-height: 6000px;
         margin: 0 auto;
@@ -123,14 +123,14 @@
     }
     /* Probierforschung ist der zentrale Anker; der Bildungszweig läuft ausschließlich nach rechts. */
     .node-trial { left: 1850px; top: 3000px; }
-    .node-students { left: 2100px; top: 3000px; }
-    .node-university { left: 2350px; top: 3000px; }
-    .node-university-students { left: 2600px; top: 3000px; }
-    .node-laboratory { left: 2850px; top: 3000px; }
-    .node-professors { left: 3100px; top: 3000px; }
-    .node-library { left: 3350px; top: 3000px; }
-    .node-librarian { left: 3600px; top: 2850px; }
-    .node-unknown { left: 3600px; top: 3150px; }
+    .node-students { left: 2390px; top: 3000px; }
+    .node-university { left: 2640px; top: 3000px; }
+    .node-university-students { left: 2890px; top: 3000px; }
+    .node-laboratory { left: 3140px; top: 3000px; }
+    .node-professors { left: 3390px; top: 3000px; }
+    .node-library { left: 3640px; top: 3000px; }
+    .node-librarian { left: 3890px; top: 2850px; }
+    .node-unknown { left: 3890px; top: 3150px; }
     .research-node-button {
         position: relative;
         display: flex;
