@@ -282,3 +282,15 @@
         padding: 0;
     }
 }
+@media (min-width: 801px) {
+    /* Die ursprüngliche Bildungs-Kette bleibt trotz der verlängerten Zeichenfläche auf ihrer bisherigen Höhe. */
+    .node-trial,
+    .node-students,
+    .node-university,
+    .node-university-students,
+    .node-laboratory,
+    .node-professors,
+    .node-library { top: 340px; }
+    .node-librarian,
+    .node-unknown { top: 602px; }
+}
