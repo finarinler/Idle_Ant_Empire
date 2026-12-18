@@ -84,7 +84,7 @@
     // Die Freischaltung benötigt sowohl die Probierforschung als auch Baukammer +1.
     NODES.structureUpgradesUnlock={
         cost:null, duration:null,
-        requires:["trialResearch","constructionChamberLevel1"],
+        requires:["constructionChamberLevel1"],
         placeholder:true, alwaysReveal:true,
         title:"structureUpgradesUnlockTitle", desc:"plannedResearchDesc"
     };
