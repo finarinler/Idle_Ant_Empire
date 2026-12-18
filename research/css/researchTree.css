@@ -90,17 +90,17 @@
     .research-tree-close:hover { background: #49351b; border-color: #b78b49; }
     .research-tree-scroll { flex: 1; min-height: 0; overflow: auto; cursor: grab; user-select: none; overscroll-behavior: contain; }
     .research-tree-scroll.is-panning { cursor: grabbing; }
-    .research-tree-stage { position: relative; width: 1900px; height: 2600px; margin: 0; }
+    .research-tree-stage { position: relative; width: 3300px; height: 4400px; margin: 0; }
     .research-tree-canvas {
         position: absolute;
         left: 0;
         top: 0;
         transform-origin: top left;
         will-change: transform;
-        width: 1900px;
-        min-width: 1900px;
-        height: 2600px;
-        min-height: 2600px;
+        width: 3300px;
+        min-width: 3300px;
+        height: 4400px;
+        min-height: 4400px;
         margin: 0 auto;
         background-image: radial-gradient(rgba(196,158,91,.12) .8px, transparent .8px);
         background-size: 25px 25px;
@@ -121,15 +121,16 @@
         width: 170px;
         transform: translate(-50%, -50%);
     }
-    .node-trial { left: 5.8%; top: 48.6%; }
-    .node-students { left: 17.9%; top: 48.6%; }
-    .node-university { left: 30%; top: 48.6%; }
-    .node-university-students { left: 42.1%; top: 48.6%; }
-    .node-laboratory { left: 54.2%; top: 48.6%; }
-    .node-professors { left: 66.3%; top: 48.6%; }
-    .node-library { left: 78.4%; top: 48.6%; }
-    .node-librarian { left: 78.4%; top: 86%; }
-    .node-unknown { left: 66.3%; top: 86%; }
+    /* Probierforschung ist der zentrale Anker; der Bildungszweig läuft ausschließlich nach rechts. */
+    .node-trial { left: 1000px; top: 2600px; }
+    .node-students { left: 1250px; top: 2600px; }
+    .node-university { left: 1500px; top: 2600px; }
+    .node-university-students { left: 1750px; top: 2600px; }
+    .node-laboratory { left: 2000px; top: 2600px; }
+    .node-professors { left: 2250px; top: 2600px; }
+    .node-library { left: 2500px; top: 2600px; }
+    .node-librarian { left: 2750px; top: 2450px; }
+    .node-unknown { left: 2750px; top: 2750px; }
     .research-node-button {
         position: relative;
         display: flex;
@@ -261,18 +262,6 @@
         height: 174px;
         padding: 0;
     }
-}
-@media (min-width: 801px) {
-    /* Die ursprüngliche Bildungs-Kette bleibt trotz der verlängerten Zeichenfläche auf ihrer bisherigen Höhe. */
-    .node-trial,
-    .node-students,
-    .node-university,
-    .node-university-students,
-    .node-laboratory,
-    .node-professors,
-    .node-library { top: 340px; }
-    .node-librarian,
-    .node-unknown { top: 602px; }
 }
 @media (min-width: 801px) {
     .research-storage-heading {
