@@ -1056,3 +1056,10 @@ I18N.register("de", {
     "statistics.unit.hour": "Stunde",
     "statistics.unit.day": "Tag"
 });
+
+
+/* Plural forms for statistics duration */
+I18N.register("de", {
+    "statistics.unit.hourPlural": "Stunden",
+    "statistics.unit.dayPlural": "Tage"
+});
