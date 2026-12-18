@@ -18,9 +18,9 @@
     };
 
     const STORAGE_BRANCHES = [
-        { id: "foodKeeper", unitI18n: "storageKeeper", unitId: "storage-keeper", resourceI18n: "food", x: 1200 },
-        { id: "grandNurse", unitI18n: "grandNurse", unitId: "grand-nurse", resourceI18n: "larvae", x: 1800 },
-        { id: "woodWarden", unitI18n: "woodWarden", unitId: "wood-warden", resourceI18n: "wood", x: 2400 }
+        { id: "foodKeeper", unitI18n: "storageKeeper", unitId: "storage-keeper", resourceI18n: "food", x: 1250 },
+        { id: "grandNurse", unitI18n: "grandNurse", unitId: "grand-nurse", resourceI18n: "larvae", x: 1850 },
+        { id: "woodWarden", unitI18n: "woodWarden", unitId: "wood-warden", resourceI18n: "wood", x: 2450 }
     ];
     const STORAGE_NODE_IDS = [];
     STORAGE_BRANCHES.forEach(branch => {
@@ -72,7 +72,7 @@
     const zoomReset = $("research-tree-zoom-reset");
     const MIN_ZOOM = 0.4;
     const MAX_ZOOM = 1.8;
-    const BASE_WIDTH = 3900;
+    const BASE_WIDTH = 3700;
     const BASE_HEIGHT = 6000;
     let zoom = 0.85;
     let panState = null;
@@ -231,7 +231,7 @@
         const startY = 2750;
         const rowGap = 220;
         const trunk = document.createElementNS(svgNS, "path");
-        trunk.setAttribute("d", "M 1800 2913 V 2860 H 1200 M 1800 2860 H 2400");
+        trunk.setAttribute("d", "M 1850 2913 V 2860 H 1250 M 1850 2860 H 2450");
         trunk.setAttribute("class", "tree-line tree-line-storage");
         storageConnectors.appendChild(trunk);
 
@@ -355,7 +355,7 @@
             overlay.hidden = false;
             render();
             requestAnimationFrame(() => {
-                const rootX = 1800 * zoom;
+                const rootX = 1850 * zoom;
                 const rootY = 3000 * zoom;
                 viewport.scrollLeft = Math.max(0, rootX - viewport.clientWidth / 2);
                 viewport.scrollTop = Math.max(0, rootY - viewport.clientHeight / 2);
