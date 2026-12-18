@@ -1,6 +1,6 @@
 /* =========================
     Vorratshüterin (Definition)
-    Einzige Wirkung: verdoppelt die dann geltende Nahrungslagerkapazität.
+    Basiswirkung: verdoppelt die dann geltende Nahrungslagerkapazität.
     Verbraucht 5 Nahrung/s (Überlebensressource) und 10 Wohnraum. Maximal 5.
     Die Freischaltung weiterer Exemplare erfolgt stufenweise über den Forschungsbaum.
     
