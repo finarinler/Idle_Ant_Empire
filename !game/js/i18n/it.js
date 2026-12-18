@@ -1028,3 +1028,8 @@ I18N.register("it", {
     "research.tree.storageFinalDesc": "Raddoppia la capacità totale di stoccaggio di questa risorsa.",
     "research.tree.storageRequiresUnit": "Richiede l'addestramento di: {unit} {number}"
 });
+
+
+I18N.register("it", {
+    "research.tree.storageLevel": "Livello {level}/{max}"
+});
