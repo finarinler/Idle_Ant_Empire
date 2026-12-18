@@ -253,7 +253,6 @@
                 button.append(title, desc, meta, action);
                 node.appendChild(button);
                 storageContainer.appendChild(node);
-                button.addEventListener("click", () => startResearch(id));
 
                 const path = document.createElementNS(svgNS, "path");
                 const fromY = index === 0 ? 430 : startY + (index - 1) * rowGap + 28;
