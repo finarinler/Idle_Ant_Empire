@@ -18,9 +18,9 @@
     };
 
     const STORAGE_BRANCHES = [
-        { id: "foodKeeper", unitI18n: "storageKeeper", unitId: "storage-keeper", resourceI18n: "food", x: 1500 },
-        { id: "grandNurse", unitI18n: "grandNurse", unitId: "grand-nurse", resourceI18n: "larvae", x: 1850 },
-        { id: "woodWarden", unitI18n: "woodWarden", unitId: "wood-warden", resourceI18n: "wood", x: 2200 }
+        { id: "foodKeeper", unitI18n: "storageKeeper", unitId: "storage-keeper", resourceI18n: "food", x: 1780 },
+        { id: "grandNurse", unitI18n: "grandNurse", unitId: "grand-nurse", resourceI18n: "larvae", x: 2200 },
+        { id: "woodWarden", unitI18n: "woodWarden", unitId: "wood-warden", resourceI18n: "wood", x: 2620 }
     ];
     const STORAGE_NODE_IDS = [];
     STORAGE_BRANCHES.forEach(branch => {
@@ -56,10 +56,10 @@
 
     // Strukturupgrades: vier einzelne Forschungsknoten mit je zehn Forschungsstufen.
     const PLANNED_UPGRADES = [
-        { id:"housingChamberUpgrade", labelKey:"housingChamber", x:850, y:2050, icon:"⌂" },
-        { id:"storageChamberUpgrade", labelKey:"storageChamber", x:550, y:2180, icon:"▤" },
-        { id:"broodChamberUpgrade", labelKey:"broodChamber", x:400, y:2320, icon:"♡" },
-        { id:"woodChamberUpgrade", labelKey:"woodChamber", x:550, y:2460, icon:"⚒" }
+        { id:"housingChamberUpgrade", labelKey:"housingChamber", x:1000, y:3400, icon:"⌂" },
+        { id:"storageChamberUpgrade", labelKey:"storageChamber", x:650, y:3650, icon:"▤" },
+        { id:"broodChamberUpgrade", labelKey:"broodChamber", x:500, y:3930, icon:"♡" },
+        { id:"woodChamberUpgrade", labelKey:"woodChamber", x:650, y:4210, icon:"⚒" }
     ];
     PLANNED_UPGRADES.forEach(upgrade => {
         NODES[upgrade.id] = {
@@ -105,11 +105,11 @@
     const zoomIn = $("research-tree-zoom-in");
     const zoomOut = $("research-tree-zoom-out");
     const zoomReset = $("research-tree-zoom-reset");
-    const MIN_ZOOM = 0.4;
+    const MIN_ZOOM = 0.35;
     const MAX_ZOOM = 1.8;
-    const BASE_WIDTH = 4200;
-    const BASE_HEIGHT = 6000;
-    let zoom = 0.85;
+    const BASE_WIDTH = 5200;
+    const BASE_HEIGHT = 8000;
+    let zoom = 0.7;
     let panState = null;
     const completed = id => getTree().completedNodes.includes(id);
     let lastRenderedPoints = null;
@@ -233,7 +233,7 @@
         zoomIn?.addEventListener("click", () => applyZoom(zoom + 0.1));
         zoomOut?.addEventListener("click", () => applyZoom(zoom - 0.1));
         zoomReset?.addEventListener("click", () => {
-            applyZoom(0.85);
+            applyZoom(0.7);
             viewport.scrollLeft = 0;
             viewport.scrollTop = 0;
         });
@@ -267,10 +267,10 @@
     function buildStorageBranches() {
         if (!storageContainer || !storageConnectors) return;
         const svgNS = "http://www.w3.org/2000/svg";
-        const startY = 2430;
-        const rowGap = 270;
+        const startY = 3930;
+        const rowGap = 330;
         const trunk = document.createElementNS(svgNS, "path");
-        trunk.setAttribute("d", "M 1850 2890 V 2700 H 1500 V 2540 M 1850 2700 V 2540 M 1850 2700 H 2200 V 2540");
+        trunk.setAttribute("d", "M 2200 4890 V 4200 H 1780 V 4040 M 2200 4200 V 4040 M 2200 4200 H 2620 V 4040");
         trunk.setAttribute("class", "tree-line tree-line-storage");
         storageConnectors.appendChild(trunk);
 
@@ -354,9 +354,9 @@
 
         // Wie in der Skizze: Baukammer als eigene Säule links neben den drei Lagerzweigen.
         // Der unterste Baukammerknoten sitzt auf derselben Höhe wie die untersten Lagerknoten.
-        const constructionX=1150;
-        const constructionBaseY=2430;
-        const constructionGap=270;
+        const constructionX=1360;
+        const constructionBaseY=3930;
+        const constructionGap=330;
         for(let level=1;level<=9;level++){
             const y=constructionBaseY-(level-1)*constructionGap;
             makeNode("constructionChamberLevel"+level,constructionX,y,"⚒");
@@ -364,13 +364,17 @@
         }
 
         // Der zentrale Struktur-Freischaltungsknoten liegt links von der Baukammer.
-        const unlockX=850;
-        const unlockY=2430;
+        const unlockX=1000;
+        const unlockY=3930;
         makeNode("structureUpgradesUnlock",unlockX,unlockY,"⌂");
 
         // Verbindung: Baukammer +1 -> Strukturfreischaltung -> Probierforschung.
-        line("M "+constructionX+" "+(unlockY+110)+" H "+(unlockX+190));
-        line("M "+(unlockX+190)+" "+(unlockY+110)+" H 1755");
+        line("M "+(unlockX+190)+" "+(unlockY+110)+" H "+(constructionX-95));
+        line("M "+(unlockX+95)+" "+(unlockY-110)+" V 3510");
+        line("M "+(unlockX-95)+" "+unlockY+" L 745 3760");
+        line("M "+(unlockX-95)+" "+unlockY+" H 595");
+        line("M "+(unlockX-95)+" "+(unlockY+110)+" L 745 4210");
+        line("M "+(unlockX+95)+" "+(unlockY+110)+" L 2105 4890");
 
         // Vier Strukturupgrade-Forschungen strahlen in den vier Richtungen aus.
         PLANNED_UPGRADES.forEach(upgrade=>{
@@ -378,16 +382,16 @@
             const centerY=upgrade.y+110;
             if(upgrade.id==="housingChamberUpgrade"){
                 // nach oben
-                line("M "+(unlockX+95)+" "+unlockY+" V "+(upgrade.y+220));
+                line("M "+unlockX+" "+(unlockY-110)+" V "+(upgrade.y+110));
             } else if(upgrade.id==="storageChamberUpgrade"){
                 // nach links oben
-                line("M "+unlockX+" "+(unlockY+55)+" L "+(upgrade.x+190)+" "+centerY);
+                line("M "+(unlockX-95)+" "+(unlockY-40)+" L "+(upgrade.x+95)+" "+(upgrade.y+110));
             } else if(upgrade.id==="broodChamberUpgrade"){
                 // nach links
-                line("M "+unlockX+" "+(unlockY+110)+" H "+(upgrade.x+190));
+                line("M "+(unlockX-95)+" "+unlockY+" H "+(upgrade.x+95));
             } else {
                 // nach links unten
-                line("M "+unlockX+" "+(unlockY+165)+" L "+(upgrade.x+190)+" "+centerY);
+                line("M "+(unlockX-95)+" "+(unlockY+40)+" L "+(upgrade.x+95)+" "+(upgrade.y+110));
             }
         });
     }
@@ -465,8 +469,8 @@
             overlay.hidden = false;
             render();
             requestAnimationFrame(() => {
-                const rootX = 1850 * zoom;
-                const rootY = 3000 * zoom;
+                const rootX = 2200 * zoom;
+                const rootY = 5000 * zoom;
                 viewport.scrollLeft = Math.max(0, rootX - viewport.clientWidth / 2);
                 viewport.scrollTop = Math.max(0, rootY - viewport.clientHeight / 2);
             });
