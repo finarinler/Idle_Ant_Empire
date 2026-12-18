@@ -14,7 +14,10 @@ UnitRegistry.register({
     store: { kind: "number", section: "eliteUnits", key: "storageGuardianCount" },
     housing: 10,
     maxCount: BALANCE.carriedOver.storageKeeper.maxCount,
-    unlockedCount: () => BALANCE.provisional.unlockedByResearch.storageKeeper,
+    unlockedCount: () => {
+        const completed = GameState.research?.skillTree?.completedNodes || [];
+        return 1 + [2, 3, 4, 5].filter(number => completed.includes("foodKeeperUnlock" + number)).length;
+    },
 
     consumption: [
         { resource: "food", rate: BALANCE.upkeep["storage-keeper"], kind: "survival" },
