@@ -76,8 +76,7 @@ const BALANCE = {
             throw new Error("Unbekanntes Forschungsgebäude: " + id);
         }
 
-        // Die vereinbarte Bauzeit enthält bereits einen Baumeister. Weitere Baumeister
-        // reduzieren diese Zeit später in Economy.getProjectInfo jeweils um 5 %.
+        // Bauzeit für einen Baumeister.
         const firstBuilderSeconds = config.firstBuildSeconds + steps * config.additionalSecondsPerBuilding;
         return { cost, seconds: firstBuilderSeconds };
     },
@@ -261,7 +260,7 @@ const BALANCE = {
             multiplier: { ants: 2, food: 1.75, larvae: 1.5, queens: 2 },
             maxCount: 5
         },
-        // Vorläufige Platzhalterwerte; Balance wird später festgelegt.
+        // Vorläufige Werte für den Holzwart.
         woodWarden: {
             baseCost: { ants: 150, food: 7500, larvae: 2000, queens: 1 },
             multiplier: { ants: 2, food: 1.75, larvae: 1.5, queens: 2 },
@@ -273,9 +272,7 @@ const BALANCE = {
     },
 
     researchBuildings: {
-        // Zukunftsplanung: Schule 1 ist frei; Schulen 2–20 benötigen später je eine eigene
-        // Forschungsstufe (19 Forschungen). Forschungsstufe 20 verdoppelt später die Schülerplätze.
-        // Die Freischaltungen selbst werden bewusst noch nicht implementiert.
+        // Forschungsgebäude mit aktuellen Kapazitäten und Bauzeiten.
         school: { maxCount: 20, slotsPerBuilding: 10, researchPointsPerSecond: 0, firstBuildSeconds: 600, additionalSecondsPerBuilding: 300 },
         university: { maxCount: 10, slotsPerBuilding: 15, researchPointsPerSecond: 0.1, firstBuildSeconds: 1800, additionalSecondsPerBuilding: 600 },
         laboratory: { maxCount: 5, slotsPerBuilding: 20, researchPointsPerSecond: 0.3, firstBuildSeconds: 3600, additionalSecondsPerBuilding: 900 }
