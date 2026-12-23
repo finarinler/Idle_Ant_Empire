@@ -96,13 +96,13 @@ const GameState = {
 
     research: {
         housingUpgrade: false,
-        // Stufe 1 = Grundgebäude; spätere Forschung schaltet die Ausbaustufen 2–10 frei.
+        // Aktuelle Ausbaustufe der Lagergebäude.
         storageRoomUpgradeLevel: 1,
         broodChamberUpgradeLevel: 1,
         woodChamberUpgradeLevel: 1,
-        // Schaltet die gesamte Kategorie „Strukturupgrades“ frei.
+        // Freischaltung der Strukturupgrades.
         structureUpgradesUnlocked: false,
-        // Höchste freigeschaltete Baukammer; Forschung erhöht diesen Wert später stufenweise.
+        // Aktuelle Baukammerstufe.
         constructionChamberLevel: 1,
         universityUnlocked: false,
         laboratoryUnlocked: false,
