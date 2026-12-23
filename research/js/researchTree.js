@@ -352,7 +352,7 @@
             container.appendChild(node);
         };
 
-        // Neun Baukammer-Forschungen als eigene, großzügig getrennte Säule.
+        // Baukammer-Forschungen.
         const constructionX = 1360;
         const constructionBaseY = 3930;
         const constructionGap = 330;
@@ -371,15 +371,14 @@
         makeNode("structureUpgradesUnlock", unlockX, unlockY, "⌂");
         line("M " + constructionX + " " + (constructionBaseY + 110) + " H " + (unlockX + 190));
 
-        // Vier Strukturzweige docken sichtbar an den Kanten des zentralen Hubs an.
+        // Verbindungen zu den vier Strukturupgrade-Zweigen.
         PLANNED_UPGRADES.forEach(upgrade => makeNode(upgrade.id, upgrade.x, upgrade.y, upgrade.icon));
         line("M " + unlockX + " " + (unlockY - 110) + " V 3510");
         line("M " + (unlockX - 95) + " " + (unlockY - 40) + " L 745 3650");
         line("M " + (unlockX - 95) + " " + unlockY + " H 595");
         line("M " + (unlockX - 95) + " " + (unlockY + 40) + " L 745 4210");
 
-        // Der Hub-Zweig führt zurück zum zentralen Einstieg der Probierforschung.
-        // Baukammer +1 wird direkt durch die Probierforschung freigeschaltet.
+        // Verbindung von Baukammer +1 zur Probierforschung.
         line("M " + constructionX + " " + (constructionBaseY + 110) + " L 2200 4890");
     }
 
