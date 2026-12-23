@@ -1,7 +1,7 @@
 /**
  * =========================
  * CSS-Loader
- * Wird direkt im <head> der index.html eingebunden,
+ * Wird im <head> der Spielseite eingebunden,
  * damit die Styles vor dem ersten Rendern geladen sind.
  * Die Reihenfolge entspricht der Kaskade (spätere überschreiben frühere).
  * =========================
