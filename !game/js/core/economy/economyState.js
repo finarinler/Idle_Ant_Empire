@@ -10,7 +10,6 @@
 const Economy = {
     EPS: 1e-9,
 
-    // Haken für spätere Forschungsboni. Heute neutral.
     //  - Effizienzfaktor wirkt multiplikativ zur Effizienz (50 % × 1,20 = 60 %)
     //  - Produktionsboni gleicher Art werden ADDIERT (+20 % und +10 % = +30 %)
     modifiers: {
