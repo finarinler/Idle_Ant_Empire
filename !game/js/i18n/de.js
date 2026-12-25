@@ -260,7 +260,7 @@ I18N.register("de", {
     "achievement.queenColonyTwentyFive.title": "Wachsende Königinnenkolonie",
     "achievement.queenColonyTwentyFive.locked": "{goal} Königinnen in deiner Kolonie halten",
     "achievement.queenColonyTwentyFive.unlocked": "{goal} Königinnen in deiner Kolonie halten",
-    "achievement.queenColonyTwentyFive.reward": "Belohnung: +10 % Larvenproduktion",
+    "achievement.queenColonyTwentyFive.reward": "Belohnung: +15 % Larvenproduktion",
 
     "achievement.queenColonyHundred.title": "Königinnen-Dynastie",
     "achievement.queenColonyHundred.locked": "{goal} Königinnen in deiner Kolonie halten",
