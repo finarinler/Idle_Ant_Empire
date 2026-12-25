@@ -1,12 +1,24 @@
-/* =========================
-    Königinnenkammer (Definition) – vorbereiteter Platzhalter
-    Die spätere Königinnenproduktion ist NICHT Teil dieser Implementierung.
-    Der bisherige Königinnenkauf bleibt bestehen.
-========================= */
+/* Königinnenkammer */
 
 StructureRegistry.register({
     id: "queen-chamber",
     nameKey: "structure.royalChamber.name",
     store: { section: "structures", key: "queenChamberCount" },
-    placeholder: true
+    maxCount: 1,
+
+    build: {
+        requiresBuilder: true,
+        getInfo: () => BALANCE.getQueenChamberInfo(1)
+    },
+
+    upgrade: {
+        configured: true,
+        requiresBuilder: true,
+        levelKey: "queenChamberLevel",
+        maxLevel: BALANCE.queenChamber.maxLevel,
+        getUnlockedLevel: () => BALANCE.queenChamber.maxLevel,
+        getInfo: targetLevel => BALANCE.getQueenChamberInfo(
+            Math.max(1, Math.min(BALANCE.queenChamber.maxLevel, Math.floor(Number(targetLevel) || GameState.structures.queenChamberLevel + 1)))
+        )
+    }
 });
