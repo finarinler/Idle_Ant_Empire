@@ -61,7 +61,6 @@ const STRUCTURE_PROGRESS_BARS = {
     "storage-room": { build: "progress-storage" },
     "brood-chamber": { build: "progress-nursery" },
     "wood-chamber": { build: "progress-wood-chamber" },
-    "queen-chamber": { build: "progress-queen-chamber", upgrade: "progress-queen-chamber-upgrade" },
     "construction-chamber": { build: "progress-construction" }
 };
 
