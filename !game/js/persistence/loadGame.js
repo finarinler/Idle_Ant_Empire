@@ -224,7 +224,7 @@ function sanitizeLoadedState()
         return Number.isFinite(number) ? Math.floor(number) : fallback;
     };
 
-    ["storageCount", "nurseryCount", "woodChamberCount", "housingCount", "mushroomFarmCount", "woodcuttersHutCount", "researchSchoolCount", "researchUniversityCount", "researchLaboratoryCount", "housingLevel", "constructionLevel"]
+    ["storageCount", "nurseryCount", "woodChamberCount", "housingCount", "mushroomFarmCount", "woodcuttersHutCount", "researchSchoolCount", "researchUniversityCount", "researchLaboratoryCount", "housingLevel", "constructionLevel", "queenChamberCount", "queenChamberLevel"]
         .forEach(key => { structures[key] = integerOr(structures[key], key === "housingCount" || key === "housingLevel" ? 1 : 0); });
 
     structures.hasStorage = structures.storageCount > 0;
