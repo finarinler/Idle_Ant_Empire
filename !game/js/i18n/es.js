@@ -260,7 +260,7 @@ I18N.register("es", {
     "achievement.queenColonyTwentyFive.title": "Colonia de reinas en crecimiento",
     "achievement.queenColonyTwentyFive.locked": "{goal} reinas entrenadas",
     "achievement.queenColonyTwentyFive.unlocked": "{goal} reinas entrenadas",
-    "achievement.queenColonyTwentyFive.reward": "Recompensa: +10% de producción de larvas",
+    "achievement.queenColonyTwentyFive.reward": "Recompensa: +15% de producción de larvas",
 
     "achievement.queenColonyHundred.title": "Dinastía de reinas",
     "achievement.queenColonyHundred.locked": "{goal} reinas entrenadas",
