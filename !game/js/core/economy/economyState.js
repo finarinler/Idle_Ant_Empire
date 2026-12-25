@@ -110,7 +110,9 @@ const Economy = {
     {
         const eco = GameState.economy;
         eco.queenPurchases = Math.max(0, Math.floor(Number(eco.queenPurchases) || 0)) + 1;
-        training.starterBonus = eco.queenPurchases === 1 ? 0.10 : eco.queenPurchases === 2 ? 0.05 : 0;
+        training.starterBonus = eco.queenPurchases <= 10
+            ? (11 - eco.queenPurchases) / 100
+            : 0;
     };
 
     Economy._addUnits = function (id, amount, pool)
