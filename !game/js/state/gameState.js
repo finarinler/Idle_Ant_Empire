@@ -43,7 +43,9 @@ const GameState = {
         researchSchoolCount: 0,
         researchUniversityCount: 0,
         researchLaboratoryCount: 0,
-        constructionLevel: 0
+        constructionLevel: 0,
+        queenChamberCount: 0,
+        queenChamberLevel: 0
     },
 
     eliteUnits: {
