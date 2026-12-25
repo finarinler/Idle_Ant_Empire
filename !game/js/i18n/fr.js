@@ -1069,3 +1069,13 @@ I18N.register("fr", {
     "statistics.unit.hourPlural": "heures",
     "statistics.unit.dayPlural": "jours"
 });
+
+
+I18N.register("fr", {
+    "structure.royalChamber.desc": "Augmente la production de larves des reines. La consommation de bois dépend uniquement du niveau actuel.",
+    "structure.royalChamber.special": "Produit 1 reine toutes les 5 minutes si un logement est disponible.",
+    "card.stat.queenProductionBonus": "Bonus de production de larves",
+    "card.stat.woodUpkeep": "Consommation de bois",
+    "card.stat.specialBonus": "Bonus spécial",
+    "button.develop": "Améliorer"
+});
