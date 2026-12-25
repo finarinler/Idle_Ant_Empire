@@ -1071,3 +1071,13 @@ I18N.register("de", {
     "statistics.unit.hourPlural": "Stunden",
     "statistics.unit.dayPlural": "Tage"
 });
+
+
+I18N.register("de", {
+    "structure.royalChamber.desc": "Steigert die Larvenproduktion der Königinnen. Der Holzverbrauch richtet sich ausschließlich nach der aktuellen Stufe.",
+    "structure.royalChamber.special": "Erzeugt alle 5 Minuten 1 Königin, sofern Wohnraum frei ist.",
+    "card.stat.queenProductionBonus": "Larvenproduktionsbonus",
+    "card.stat.woodUpkeep": "Holzverbrauch",
+    "card.stat.specialBonus": "Besonderer Bonus",
+    "button.develop": "Ausbauen"
+});
