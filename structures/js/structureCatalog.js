@@ -69,6 +69,11 @@
         return Math.min(BALANCE.housing.maxLevel, GameState.structures.housingLevel + 1);
     }
 
+    function getNextQueenChamberLevel()
+    {
+        return Math.min(BALANCE.queenChamber.maxLevel, Math.max(1, GameState.structures.queenChamberLevel + 1));
+    }
+
     // Karten für Kapazitäts-Upgrades von Vorrats- und Brutkammer.
     function createCapacityUpgradeCard(config)
     {
@@ -147,16 +152,6 @@
             action: buildAction("woodcutters-hut"),
             status: () => projectStatus("woodcutters-hut", "build")
         },
-        {
-            id: "royal-chamber",
-            icon: "♕",
-            type: { key: "card.type.structureBasic" },
-            name: { key: "structure.royalChamber.name" },
-            desc: { key: "structure.royalChamber.desc" },
-            cost: "???",
-            action: { label: { key: "button.locked" } },
-            status: () => ({ state: "soon", hint: { key: "card.hint.soon" } })
-        }
     ]);
 
     CardBuilder.register("structures-elite", [
@@ -245,6 +240,57 @@
             cost: buildCost("wood-chamber"),
             action: buildAction("wood-chamber"),
             status: () => projectStatus("wood-chamber", "build")
+        },
+        {
+            id: "royal-chamber",
+            icon: "♕",
+            type: { key: "card.type.structureElite" },
+            name: { key: "structure.royalChamber.name" },
+            desc: { key: "structure.royalChamber.desc" },
+            count: { value: () => GameState.structures.queenChamberLevel, max: BALANCE.queenChamber.maxLevel },
+            stats: [
+                {
+                    label: { key: "card.stat.queenProductionBonus" },
+                    value: () => `+${formatDecimal((GameState.structures.queenChamberCount > 0 ? BALANCE.getQueenChamberInfo(GameState.structures.queenChamberLevel).larvaeBonus : 0) * 100, 0)} %`,
+                    tone: "positive"
+                },
+                {
+                    label: { key: "card.stat.woodUpkeep" },
+                    value: () => `${GameState.structures.queenChamberCount > 0 ? formatDecimal(BALANCE.getQueenChamberInfo(GameState.structures.queenChamberLevel).woodUpkeep, 0) : "0"} [[W]]/s`,
+                    tone: "negative"
+                },
+                {
+                    label: { key: "card.stat.buildTime" },
+                    value: () => formatDuration(Economy.getProjectInfo(
+                        "queen-chamber",
+                        GameState.structures.queenChamberCount > 0 ? "upgrade" : "build",
+                        GameState.structures.queenChamberCount > 0 ? getNextQueenChamberLevel() : undefined
+                    ).seconds)
+                },
+                {
+                    label: { key: "card.stat.specialBonus" },
+                    value: () => GameState.structures.queenChamberLevel >= BALANCE.queenChamber.maxLevel
+                        ? I18N.t("structure.royalChamber.special")
+                        : "—"
+                }
+            ],
+            cost: () => {
+                const built = GameState.structures.queenChamberCount > 0;
+                const info = Economy.getProjectInfo("queen-chamber", built ? "upgrade" : "build", built ? getNextQueenChamberLevel() : undefined);
+                return { values: info.cost, order: ["food", "ants", "queens", "larvae", "wood"].filter(resource => info.cost[resource] && Big(info.cost[resource]).isPositive()) };
+            },
+            action: {
+                label: { key: "button.develop" },
+                missingLabel: { key: "button.develop" },
+                run: () => GameState.structures.queenChamberCount > 0
+                    ? startStructureProject("queen-chamber", "upgrade", getNextQueenChamberLevel())
+                    : startStructureProject("queen-chamber", "build")
+            },
+            status: () => {
+                if (GameState.structures.queenChamberCount <= 0) return projectStatus("queen-chamber", "build");
+                if (GameState.structures.queenChamberLevel >= BALANCE.queenChamber.maxLevel) return { state: "max", hint: { key: "status.elite.maxReached" } };
+                return projectStatus("queen-chamber", "upgrade", getNextQueenChamberLevel());
+            }
         }
     ]);
 
