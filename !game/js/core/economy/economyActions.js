@@ -520,7 +520,7 @@
             const nextLevel = kind === "upgrade"
                 ? Math.max(1, Math.floor(Number(targetLevel) || GameState.structures.queenChamberLevel + 1))
                 : 1;
-            requiredBuilders = Math.ceil(nextLevel / 10);
+            requiredBuilders = Math.max(1, Math.floor(nextLevel / 10));
         }
 
         let requiresBuilder = requiredBuilders > 0;
