@@ -323,6 +323,10 @@
                     const progress = isBatch && eco.trainingQueueProgress && eco.trainingQueueProgress[candidate.id];
                     if (progress) progress.completed = Math.min(progress.total, progress.completed + 1);
                     Economy._addUnits(candidate.id, 1);
+                    if (candidate.id === "queen")
+                    {
+                        GameState.economy.queenRoster.push({ starterBonus: Number(training.starterBonus) || 0 });
+                    }
                     Economy._startQueuedTraining(candidate.id);
 
                     if (candidate.id === "scout")
