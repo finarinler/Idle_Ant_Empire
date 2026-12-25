@@ -75,6 +75,13 @@ function handleEconomyResult(result)
             return;
         }
 
+        if (event.type === "queenChamberQueen")
+        {
+            updateStatus("status.queenChamber.queenProduced", "success");
+            needsSpecialSave = true;
+            return;
+        }
+
         if (event.type !== "build") { return; }
 
         if (event.queueBatch)
