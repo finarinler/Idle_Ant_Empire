@@ -260,7 +260,7 @@ I18N.register("en", {
     "achievement.queenColonyTwentyFive.title": "Growing Queen Colony",
     "achievement.queenColonyTwentyFive.locked": "Keep {goal} queens in your colony",
     "achievement.queenColonyTwentyFive.unlocked": "Keep {goal} queens in your colony",
-    "achievement.queenColonyTwentyFive.reward": "Reward: +10% larvae production",
+    "achievement.queenColonyTwentyFive.reward": "Reward: +15% larvae production",
 
     "achievement.queenColonyHundred.title": "Queen Dynasty",
     "achievement.queenColonyHundred.locked": "Keep {goal} queens in your colony",
