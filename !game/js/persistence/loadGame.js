@@ -74,6 +74,7 @@ function loadSavedEconomy(saved)
         eco.legacyQueenCount = GameState.resources.queens.toNumber();
         eco.queenRoster = [];
         eco.queenPurchases = 0;
+        eco.queenChamberQueenTimer = 0;
         return;
     }
 
