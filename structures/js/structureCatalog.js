@@ -272,7 +272,8 @@
                     value: () => GameState.structures.queenChamberLevel >= BALANCE.queenChamber.maxLevel
                         ? I18N.t("structure.royalChamber.special")
                         : "—"
-                }
+                },
+                { label: { key: "card.stat.needsBuilder" }, value: { key: "card.value.yes" } }
             ],
             cost: () => {
                 const built = GameState.structures.queenChamberCount > 0;
