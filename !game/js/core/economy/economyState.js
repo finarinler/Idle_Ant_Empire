@@ -53,11 +53,17 @@ const Economy = {
             const achievements = GameState.achievements || {};
 
             if (resource === "larvae") {
+                const queenCount = Math.max(0, GameState.resources.queens.toNumber() || 0);
+                const roster = GameState.economy.queenRoster || [];
+                const starterBonus = targetId === "queen" && queenCount > 0
+                    ? roster.reduce((sum, queen) => sum + (Number(queen.starterBonus) || 0), 0) / queenCount
+                    : 0;
                 return (achievements.smallColony ? 0.05 : 0)
                     + (achievements.queenColonyTen ? 0.10 : 0)
                     + (achievements.queenColonyTwentyFive ? 0.15 : 0)
                     + (achievements.queenColonyFifty ? 0.20 : 0)
-                    + (achievements.queenColonyHundred ? 0.25 : 0);
+                    + (achievements.queenColonyHundred ? 0.25 : 0)
+                    + starterBonus;
             }
 
             if (targetId !== "mushroom-farm" || resource !== "food") { return 0; }
@@ -100,6 +106,13 @@ const Economy = {
     };
 
     // Intern: Einheiten hinzufügen. pool nur für Ameisen: "ants" | "antsFound" | "bredAnts"
+    Economy.registerQueenPurchase = function (training)
+    {
+        const eco = GameState.economy;
+        eco.queenPurchases = Math.max(0, Math.floor(Number(eco.queenPurchases) || 0)) + 1;
+        training.starterBonus = eco.queenPurchases === 1 ? 0.10 : eco.queenPurchases === 2 ? 0.05 : 0;
+    };
+
     Economy._addUnits = function (id, amount, pool)
     {
         const store = UnitRegistry.get(id).store;
@@ -166,6 +179,15 @@ const Economy = {
         const current = GameState[store.section][store.key] || 0;
 
         if (current < remove.toNumber()) { return false; }
+        if (id === "queen")
+        {
+            let remaining = remove.toNumber();
+            const eco = GameState.economy;
+            const legacyLoss = Math.min(Math.max(0, Number(eco.legacyQueenCount) || 0), remaining);
+            eco.legacyQueenCount -= legacyLoss;
+            remaining -= legacyLoss;
+            if (remaining > 0) { eco.queenRoster.splice(0, remaining); }
+        }
         GameState[store.section][store.key] = current - remove.toNumber();
         return true;
     };
