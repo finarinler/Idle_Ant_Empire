@@ -282,6 +282,11 @@
             action: {
                 label: { key: "button.develop" },
                 missingLabel: { key: "button.develop" },
+                queueProgress: () => {
+                    const kind = GameState.structures.queenChamberCount > 0 ? "upgrade" : "build";
+                    const project = Economy.getProject("queen-chamber", kind);
+                    return project ? { fraction: Economy.getProjectProgress("queen-chamber", kind), key: "button.develop" } : null;
+                },
                 run: () => GameState.structures.queenChamberCount > 0
                     ? startStructureProject("queen-chamber", "upgrade", getNextQueenChamberLevel())
                     : startStructureProject("queen-chamber", "build")
