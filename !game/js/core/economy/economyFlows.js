@@ -120,6 +120,7 @@
         // 1. Nominale Produktion (alle Einheiten bei 100 %) und Bedarf
         const nominal = zeros();
         const survivalDemand = zeros();
+        const fixedDemand = zeros();
         const workDemand = zeros();
         const full = () => 1;
 
@@ -141,9 +142,10 @@
 
         consumption.forEach(entry =>
         {
-            if (entry.kind === "survival")
-            {
+            if (entry.kind === "survival") {
                 survivalDemand[entry.resource] = survivalDemand[entry.resource].add(entry.n.mul(entry.rate));
+            } else {
+                fixedDemand[entry.resource] = fixedDemand[entry.resource].add(entry.n.mul(entry.rate));
             }
         });
 
@@ -245,7 +247,7 @@
         {
             net[id] = produced[id].sub(consumed[id]);
             // Theoretical net rate at full unit efficiency, independent of current stock caps.
-            maxNet[id] = nominal[id].sub(survivalDemand[id]).sub(workDemand[id]);
+            maxNet[id] = nominal[id].sub(survivalDemand[id]).sub(workDemand[id]).sub(fixedDemand[id]);
             capacity[id] = Economy.computeCapacity(id, effOf);
         });
 
