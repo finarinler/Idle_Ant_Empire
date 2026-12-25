@@ -186,7 +186,7 @@ I18N.register("es", {
     "structure.storage.desc": "Perfecciona el almacenamiento\nAumenta el límite de comida",
     "structure.nursery.name": "Sala de cría",
     "structure.royalChamber.name": "Cámara real",
-    "structure.royalChamber.desc": "Centro del poder.\nProduce reinas",
+    "structure.royalChamber.desc": "Aumenta la producción de larvas de las reinas. El consumo de madera depende únicamente del nivel actual.",
 
     /* ---------- Paneles ---------- */
     "panel.achievements.title": "Logros",
@@ -1072,7 +1072,6 @@ I18N.register("es", {
 
 
 I18N.register("es", {
-    "structure.royalChamber.desc": "Aumenta la producción de larvas de las reinas. El consumo de madera depende únicamente del nivel actual.",
     "structure.royalChamber.special": "Produce 1 reina cada 5 minutos si hay alojamiento disponible.",
     "card.stat.queenProductionBonus": "Bonus de producción de larvas",
     "card.stat.woodUpkeep": "Consumo de madera",
