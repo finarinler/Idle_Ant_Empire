@@ -298,6 +298,7 @@
 
                     if (Economy._removeUnits(candidate.id, 1))
                     {
+                        if (candidate.id === "queen") { Economy._removeQueenIdentity(1); }
                         const refund = (UnitRegistry.get(candidate.id).refund || {}).food || 0;
                         refunds.food = refunds.food.add(refund);
                         result.deaths.push({ unit: candidate.id });
