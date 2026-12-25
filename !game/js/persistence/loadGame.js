@@ -74,6 +74,17 @@ function loadSavedEconomy(saved)
 
     const eco = GameState.economy;
 
+    eco.queenPurchases = Number.isSafeInteger(saved.queenPurchases) && saved.queenPurchases >= 0
+        ? saved.queenPurchases : 0;
+    eco.legacyQueenCount = Number.isFinite(saved.legacyQueenCount) && saved.legacyQueenCount >= 0
+        ? Math.min(GameState.resources.queens.toNumber(), saved.legacyQueenCount)
+        : GameState.resources.queens.toNumber();
+    eco.queenRoster = Array.isArray(saved.queenRoster)
+        ? saved.queenRoster.slice(0, Math.max(0, Math.floor(GameState.resources.queens.toNumber() - eco.legacyQueenCount)))
+            .filter(queen => queen && Number.isFinite(queen.starterBonus) && queen.starterBonus >= 0 && queen.starterBonus <= 0.10)
+            .map(queen => ({ starterBonus: queen.starterBonus }))
+        : [];
+
     if (typeof saved.broodExpertEnabled === "boolean")
     {
         eco.broodExpertEnabled = saved.broodExpertEnabled;
