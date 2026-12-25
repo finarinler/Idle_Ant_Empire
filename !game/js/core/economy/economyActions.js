@@ -40,11 +40,13 @@
         }
 
         const resources = GameState.resources;
+        const queenCost = amountOf(cost, "queens");
 
         Economy._removeAnts(amountOf(cost, "ants"));
         resources.food = resources.food.sub(amountOf(cost, "food"));
         resources.larvae = resources.larvae.sub(amountOf(cost, "larvae"));
-        resources.queens = resources.queens.sub(amountOf(cost, "queens"));
+        resources.queens = resources.queens.sub(queenCost);
+        if (queenCost.gt(0)) { Economy._removeQueenIdentity(queenCost); }
         resources.wood = resources.wood.sub(amountOf(cost, "wood"));
         resources.researchPoints = resources.researchPoints.sub(amountOf(cost, "researchPoints"));
 
