@@ -384,6 +384,7 @@
         const duration = Economy.getTrainingSeconds(id) * job.factor;
         if (!Number.isFinite(duration) || duration <= 0 || !Economy._spend(Economy.getRecruitCost(id))) { return false; }
         eco.trainings[id] = { duration, remaining: duration, batchFactor: job.factor, queueBatch: true };
+        if (id === "queen") { Economy.registerQueenPurchase(eco.trainings[id]); }
         job.count--;
         if (job.count <= 0) { queue.shift(); }
         if (!queue.length) { delete eco.trainingQueues[id]; }
@@ -415,6 +416,7 @@
         }
 
         GameState.economy.trainings[id] = { duration, remaining: duration };
+        if (id === "queen") { Economy.registerQueenPurchase(GameState.economy.trainings[id]); }
 
         // Nur tatsächlich bezahlte Käufe normaler Ameisen zählen – unabhängig davon,
         // wann die Ausbildung endet oder ob die Ameise später stirbt.
