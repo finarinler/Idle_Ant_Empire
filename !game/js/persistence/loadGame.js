@@ -127,7 +127,10 @@ function loadSavedEconomy(saved)
             eco.trainings[unitId] = {
                 duration: training.duration,
                 remaining: Math.min(training.remaining, training.duration),
-                ...(training.queueBatch ? { queueBatch: true } : {})
+                ...(training.queueBatch ? { queueBatch: true } : {}),
+                ...(unitId === "queen" && Number.isFinite(training.starterBonus)
+                    && training.starterBonus >= 0 && training.starterBonus <= 0.10
+                    ? { starterBonus: training.starterBonus } : {})
             };
         });
     }
