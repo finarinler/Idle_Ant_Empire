@@ -53,12 +53,11 @@ const Economy = {
             const achievements = GameState.achievements || {};
 
             if (resource === "larvae") {
-                if (achievements.queenColonyHundred) { return 0.25; }
-                if (achievements.queenColonyFifty) { return 0.20; }
-                if (achievements.queenColonyTwentyFive) { return 0.15; }
-                if (achievements.queenColonyTen) { return 0.10; }
-                if (achievements.smallColony) { return 0.05; }
-                return 0;
+                return (achievements.smallColony ? 0.05 : 0)
+                    + (achievements.queenColonyTen ? 0.10 : 0)
+                    + (achievements.queenColonyTwentyFive ? 0.15 : 0)
+                    + (achievements.queenColonyFifty ? 0.20 : 0)
+                    + (achievements.queenColonyHundred ? 0.25 : 0);
             }
 
             if (targetId !== "mushroom-farm" || resource !== "food") { return 0; }
