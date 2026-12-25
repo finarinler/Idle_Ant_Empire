@@ -1071,3 +1071,13 @@ I18N.register("en", {
     "statistics.unit.hourPlural": "hours",
     "statistics.unit.dayPlural": "days"
 });
+
+
+I18N.register("en", {
+    "structure.royalChamber.desc": "Increases queen larva production. Wood upkeep is determined by the current level only.",
+    "structure.royalChamber.special": "Produces 1 queen every 5 minutes while housing is available.",
+    "card.stat.queenProductionBonus": "Queen larva production bonus",
+    "card.stat.woodUpkeep": "Wood upkeep",
+    "card.stat.specialBonus": "Special bonus",
+    "button.develop": "Develop"
+});
