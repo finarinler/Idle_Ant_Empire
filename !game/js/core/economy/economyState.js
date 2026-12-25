@@ -54,7 +54,9 @@ const Economy = {
 
             if (resource === "larvae") {
                 if (achievements.queenColonyHundred) { return 0.25; }
-                if (achievements.queenColonyTwentyFive) { return 0.10; }
+                if (achievements.queenColonyFifty) { return 0.20; }
+                if (achievements.queenColonyTwentyFive) { return 0.15; }
+                if (achievements.queenColonyTen) { return 0.10; }
                 if (achievements.smallColony) { return 0.05; }
                 return 0;
             }
