@@ -398,6 +398,22 @@
                     }
                 });
 
+                if (fired.some(candidate => candidate.kind === "queenChamberQueen"))
+                {
+                    if (GameState.structures.queenChamberCount > 0
+                        && GameState.structures.queenChamberLevel >= BALANCE.queenChamber.maxLevel
+                        && Economy.getHousingFree().gte(1))
+                    {
+                        Economy._addUnits("queen", 1);
+                        eco.queenRoster.push({ starterBonus: 0 });
+                        eco.queenChamberQueenTimer = 300;
+                    }
+                    else
+                    {
+                        eco.queenChamberQueenTimer = 0;
+                    }
+                }
+
                 // 4. Rückerstattungen gemeinsam, unter Beachtung der (neuen) Lagergrenze
                 if (refunds.food.isPositive())
                 {
