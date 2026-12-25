@@ -88,6 +88,8 @@ function loadSavedEconomy(saved)
             .filter(queen => queen && Number.isFinite(queen.starterBonus) && queen.starterBonus >= 0 && queen.starterBonus <= 0.10)
             .map(queen => ({ starterBonus: queen.starterBonus }))
         : [];
+    eco.queenChamberQueenTimer = Number.isFinite(saved.queenChamberQueenTimer)
+        ? Math.max(0, Math.min(300, saved.queenChamberQueenTimer)) : 0;
 
     if (typeof saved.broodExpertEnabled === "boolean")
     {
