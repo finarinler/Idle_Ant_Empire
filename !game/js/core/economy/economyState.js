@@ -159,6 +159,16 @@ const Economy = {
         return true;
     };
 
+    Economy._removeQueenIdentity = function (amount)
+    {
+        let remaining = Math.max(0, Math.floor(Big(amount).toNumber()));
+        const eco = GameState.economy;
+        const legacyLoss = Math.min(Math.max(0, Number(eco.legacyQueenCount) || 0), remaining);
+        eco.legacyQueenCount -= legacyLoss;
+        remaining -= legacyLoss;
+        if (remaining > 0) { eco.queenRoster.splice(0, remaining); }
+    };
+
     Economy._removeUnits = function (id, amount)
     {
         const store = UnitRegistry.get(id).store;
@@ -179,15 +189,6 @@ const Economy = {
         const current = GameState[store.section][store.key] || 0;
 
         if (current < remove.toNumber()) { return false; }
-        if (id === "queen")
-        {
-            let remaining = remove.toNumber();
-            const eco = GameState.economy;
-            const legacyLoss = Math.min(Math.max(0, Number(eco.legacyQueenCount) || 0), remaining);
-            eco.legacyQueenCount -= legacyLoss;
-            remaining -= legacyLoss;
-            if (remaining > 0) { eco.queenRoster.splice(0, remaining); }
-        }
         GameState[store.section][store.key] = current - remove.toNumber();
         return true;
     };
