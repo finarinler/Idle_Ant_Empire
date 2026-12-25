@@ -5,6 +5,11 @@ StructureRegistry.register({
     nameKey: "structure.royalChamber.name",
     store: { section: "structures", key: "queenChamberCount" },
     maxCount: 1,
+    consumption: [{
+        resource: "wood",
+        rate: () => BALANCE.getQueenChamberInfo(GameState.structures.queenChamberLevel).woodUpkeep,
+        enabled: () => GameState.structures.queenChamberCount > 0
+    }],
 
     build: {
         requiresBuilder: true,
