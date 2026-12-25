@@ -407,6 +407,7 @@
                         Economy._addUnits("queen", 1);
                         eco.queenRoster.push({ starterBonus: 0 });
                         eco.queenChamberQueenTimer = 300;
+                        result.completed.push({ type: "queenChamberQueen" });
                     }
                     else
                     {
