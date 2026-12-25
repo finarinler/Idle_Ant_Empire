@@ -39,6 +39,9 @@ function serializeEconomy()
         trainings: Object.assign({}, eco.trainings || {}),
         trainingQueues: JSON.parse(JSON.stringify(eco.trainingQueues || {})),
         trainingQueueProgress: JSON.parse(JSON.stringify(eco.trainingQueueProgress || {})),
+        queenPurchases: eco.queenPurchases || 0,
+        legacyQueenCount: eco.legacyQueenCount || 0,
+        queenRoster: JSON.parse(JSON.stringify(eco.queenRoster || [])),
         unmet
     };
 }
