@@ -1069,3 +1069,13 @@ I18N.register("tr", {
     "statistics.unit.hourPlural": "saat",
     "statistics.unit.dayPlural": "gün"
 });
+
+
+I18N.register("tr", {
+    "structure.royalChamber.desc": "Kraliçelerin larva üretimini artırır. Odun tüketimi yalnızca mevcut seviyeye göre belirlenir.",
+    "structure.royalChamber.special": "Barınma alanı varsa her 5 dakikada 1 kraliçe üretir.",
+    "card.stat.queenProductionBonus": "Larva üretim bonusu",
+    "card.stat.woodUpkeep": "Odun tüketimi",
+    "card.stat.specialBonus": "Özel bonus",
+    "button.develop": "Geliştir"
+});
