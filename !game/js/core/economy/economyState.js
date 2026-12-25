@@ -163,8 +163,10 @@ const Economy = {
     {
         let remaining = Math.max(0, Math.floor(Big(amount).toNumber()));
         const eco = GameState.economy;
-        const legacyLoss = Math.min(Math.max(0, Number(eco.legacyQueenCount) || 0), remaining);
-        eco.legacyQueenCount -= legacyLoss;
+        if (!Array.isArray(eco.queenRoster)) { eco.queenRoster = []; }
+        const legacyCount = Math.max(0, Math.floor(Number(eco.legacyQueenCount) || 0));
+        const legacyLoss = Math.min(legacyCount, remaining);
+        eco.legacyQueenCount = legacyCount - legacyLoss;
         remaining -= legacyLoss;
         if (remaining > 0) { eco.queenRoster.splice(0, remaining); }
     };
