@@ -42,6 +42,7 @@ function serializeEconomy()
         queenPurchases: eco.queenPurchases || 0,
         legacyQueenCount: eco.legacyQueenCount || 0,
         queenRoster: JSON.parse(JSON.stringify(eco.queenRoster || [])),
+        queenChamberQueenTimer: Number(eco.queenChamberQueenTimer) || 0,
         unmet
     };
 }
