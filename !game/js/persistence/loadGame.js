@@ -236,6 +236,12 @@ function sanitizeLoadedState()
     structures.broodChamberLevel = Math.max(1, Math.min(BROOD_CHAMBER_UPGRADE_MAX_LEVEL, integerOr(structures.broodChamberLevel, 1)));
     structures.woodChamberLevel = Math.max(1, Math.min(WOOD_CHAMBER_UPGRADE_MAX_LEVEL, integerOr(structures.woodChamberLevel, 1)));
     structures.constructionLevel = Math.max(0, Math.min(BALANCE.builder.maxBuilders, structures.constructionLevel));
+    structures.queenChamberCount = Math.max(0, Math.min(1, structures.queenChamberCount));
+    structures.queenChamberLevel = structures.queenChamberCount > 0
+        ? Math.max(1, Math.min(BALANCE.queenChamber.maxLevel, structures.queenChamberLevel || 1))
+        : 0;
+    state.economy.queenChamberQueenTimer = Math.max(0, Math.min(300, Number(state.economy.queenChamberQueenTimer) || 0));
+    if (structures.queenChamberLevel < BALANCE.queenChamber.maxLevel) state.economy.queenChamberQueenTimer = 0;
 
     if (!state.research || typeof state.research !== "object") state.research = {};
     const research = state.research;
