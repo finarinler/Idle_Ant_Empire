@@ -791,6 +791,9 @@
 
         const store = def.store;
         GameState[store.section][store.key] = (GameState[store.section][store.key] || 0) + 1;
+        if (project.structureId === "queen-chamber") {
+            GameState.structures.queenChamberLevel = 1;
+        }
 
         if (def.flagKey)
         {
