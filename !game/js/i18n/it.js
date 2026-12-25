@@ -186,7 +186,7 @@ I18N.register("it", {
     "structure.storage.desc": "Perfeziona l’immagazzinamento\nAumenta il limite di cibo",
     "structure.nursery.name": "Camera della covata",
     "structure.royalChamber.name": "Camera reale",
-    "structure.royalChamber.desc": "Centro del potere.\nProduce regine",
+    "structure.royalChamber.desc": "Aumenta la produzione di larve delle regine. Il consumo di legno dipende esclusivamente dal livello attuale.",
 
     /* ---------- Pannelli ---------- */
     "panel.achievements.title": "Obiettivi",
@@ -1072,7 +1072,6 @@ I18N.register("it", {
 
 
 I18N.register("it", {
-    "structure.royalChamber.desc": "Aumenta la produzione di larve delle regine. Il consumo di legno dipende esclusivamente dal livello attuale.",
     "structure.royalChamber.special": "Produce 1 regina ogni 5 minuti se c'è spazio abitativo disponibile.",
     "card.stat.queenProductionBonus": "Bonus produzione larve",
     "card.stat.woodUpkeep": "Consumo di legno",
