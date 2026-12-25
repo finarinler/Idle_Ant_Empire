@@ -100,6 +100,23 @@
             });
         });
 
+        structures.forEach(structure =>
+        {
+            const count = Economy.getStructureNumber(structure.id);
+            if (count.isZero() || !structure.consumption) { return; }
+            structure.consumption.forEach(entry =>
+            {
+                if (entry.enabled && !entry.enabled()) { return; }
+                consumption.push({
+                    unit: structure,
+                    resource: entry.resource,
+                    rate: typeof entry.rate === "function" ? entry.rate(count) : entry.rate,
+                    kind: entry.kind || "fixed",
+                    n: count
+                });
+            });
+        });
+
         // 1. Nominale Produktion (alle Einheiten bei 100 %) und Bedarf
         const nominal = zeros();
         const survivalDemand = zeros();
