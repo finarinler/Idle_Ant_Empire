@@ -226,11 +226,15 @@
 
         consumption.forEach(entry =>
         {
-            if (entry.kind !== "survival") { return; }
-
-            // Sinkt die Effizienz, steigt der Überlebensverbrauch im gleichen Umfang: 50 % → +50 %
-            const surcharge = 2 - effOf(entry.unit.id);
-            consumed[entry.resource] = consumed[entry.resource].add(entry.n.mul(entry.rate).mul(surcharge));
+            if (entry.kind === "survival")
+            {
+                const surcharge = 2 - effOf(entry.unit.id);
+                consumed[entry.resource] = consumed[entry.resource].add(entry.n.mul(entry.rate).mul(surcharge));
+            }
+            else
+            {
+                consumed[entry.resource] = consumed[entry.resource].add(entry.n.mul(entry.rate));
+            }
         });
 
         const net = {};
