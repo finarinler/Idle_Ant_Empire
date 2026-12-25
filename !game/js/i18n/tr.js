@@ -1078,3 +1078,8 @@ I18N.register("tr", {
     "card.stat.specialBonus": "Özel bonus",
     "button.develop": "Geliştir"
 });
+
+
+I18N.register("tr", {
+    "status.queenChamber.queenProduced": "Kraliçe Odası bir kraliçe üretti!"
+});
