@@ -1080,3 +1080,8 @@ I18N.register("de", {
     "card.stat.specialBonus": "Besonderer Bonus",
     "button.develop": "Ausbauen"
 });
+
+
+I18N.register("de", {
+    "status.queenChamber.queenProduced": "Die Königinnenkammer hat eine Königin hervorgebracht!"
+});
