@@ -133,7 +133,16 @@
                 Object.keys(GameState.construction.queues || {}).forEach(id => Economy._startQueuedProject(id));
 
                 const flows = Economy.computeFlows();
+                const queenChamberActive = GameState.structures.queenChamberCount > 0
+                    && GameState.structures.queenChamberLevel >= BALANCE.queenChamber.maxLevel;
+                if (queenChamberActive && !(eco.queenChamberQueenTimer > 0)) {
+                    eco.queenChamberQueenTimer = 300;
+                }
+                const queenChamberCanProduce = queenChamberActive && Economy.getHousingFree().gte(1);
                 const candidates = [];
+                if (queenChamberCanProduce) {
+                    candidates.push({ t: eco.queenChamberQueenTimer, kind: "queenChamberQueen", id: "queen-chamber" });
+                }
 
                 // Lager voll / Ressource leer
                 RESOURCE_IDS.forEach(id =>
