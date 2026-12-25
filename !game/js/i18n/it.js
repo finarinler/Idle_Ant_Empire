@@ -1078,3 +1078,8 @@ I18N.register("it", {
     "card.stat.specialBonus": "Bonus speciale",
     "button.develop": "Migliora"
 });
+
+
+I18N.register("it", {
+    "status.queenChamber.queenProduced": "La camera reale ha prodotto una regina!"
+});
