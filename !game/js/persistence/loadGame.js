@@ -67,12 +67,15 @@ function loadSavedResources(saved)
 
 function loadSavedEconomy(saved)
 {
+    const eco = GameState.economy;
+
     if (!saved || typeof saved !== "object")
     {
+        eco.legacyQueenCount = GameState.resources.queens.toNumber();
+        eco.queenRoster = [];
+        eco.queenPurchases = 0;
         return;
     }
-
-    const eco = GameState.economy;
 
     eco.queenPurchases = Number.isSafeInteger(saved.queenPurchases) && saved.queenPurchases >= 0
         ? saved.queenPurchases : 0;
