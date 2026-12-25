@@ -273,7 +273,14 @@
                         ? I18N.t("structure.royalChamber.special")
                         : "—"
                 },
-                { label: { key: "card.stat.needsBuilder" }, value: { key: "card.value.yes" } }
+                {
+                    label: { key: "card.stat.needsBuilder" },
+                    value: () => {
+                        const built = GameState.structures.queenChamberCount > 0;
+                        const info = Economy.getProjectInfo("queen-chamber", built ? "upgrade" : "build", built ? getNextQueenChamberLevel() : undefined);
+                        return formatGameNumber(info.requiredBuilders);
+                    }
+                }
             ],
             cost: () => {
                 const built = GameState.structures.queenChamberCount > 0;
