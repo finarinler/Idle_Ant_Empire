@@ -25,8 +25,8 @@ const BALANCE = {
         const stage = Math.max(1, Math.min(BALANCE.queenChamber.maxLevel, Math.floor(Number(level) || 1)));
         const row = BALANCE.queenChamber.upgradeCosts[stage - 1];
         const bonusPercent = stage <= 50 ? stage : 50 + 2 * (stage - 50);
-        const buildMinutes = stage === 100 ? 60 : stage <= 9 ? 5 : Math.ceil(stage / 10) * 5;
-        const woodUpkeep = stage === 100 ? 15 : Math.ceil(stage / 10);
+        const buildMinutes = stage === 100 ? 60 : stage <= 9 ? 5 : (Math.floor(stage / 10) + 1) * 5;
+        const woodUpkeep = stage === 100 ? 15 : stage <= 9 ? 1 : Math.floor(stage / 10) + 1;
         return {
             cost: { food: row[0], ants: row[1], queens: row[2], larvae: row[3], wood: row[4] },
             seconds: buildMinutes * 60,
