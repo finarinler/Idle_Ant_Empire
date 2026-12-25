@@ -1080,3 +1080,8 @@ I18N.register("en", {
     "card.stat.specialBonus": "Special bonus",
     "button.develop": "Develop"
 });
+
+
+I18N.register("en", {
+    "status.queenChamber.queenProduced": "The Royal Chamber has produced a queen!"
+});
