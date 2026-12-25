@@ -186,7 +186,7 @@ I18N.register("en", {
     "structure.storage.desc": "Perfects storage\nRaises the food limit",
     "structure.nursery.name": "Nursery",
     "structure.royalChamber.name": "Royal Chamber",
-    "structure.royalChamber.desc": "Center of power.\nProduces queens",
+    "structure.royalChamber.desc": "Increases queen larva production. Wood upkeep is determined by the current level only.",
 
     /* ---------- Panels ---------- */
     "panel.achievements.title": "Achievements",
@@ -1074,7 +1074,6 @@ I18N.register("en", {
 
 
 I18N.register("en", {
-    "structure.royalChamber.desc": "Increases queen larva production. Wood upkeep is determined by the current level only.",
     "structure.royalChamber.special": "Produces 1 queen every 5 minutes while housing is available.",
     "card.stat.queenProductionBonus": "Queen larva production bonus",
     "card.stat.woodUpkeep": "Wood upkeep",
