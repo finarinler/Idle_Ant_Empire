@@ -786,6 +786,9 @@
             const requestedLevel = Number(project.targetLevel);
             const nextLevel = Math.max(currentLevel + 1, Number.isFinite(requestedLevel) ? Math.floor(requestedLevel) : 0);
             GameState.structures[def.upgrade.levelKey] = Math.min(def.upgrade.maxLevel || nextLevel, nextLevel);
+            if (project.structureId === "queen-chamber" && nextLevel >= BALANCE.queenChamber.maxLevel) {
+                GameState.economy.queenChamberQueenTimer = 300;
+            }
             return;
         }
 
