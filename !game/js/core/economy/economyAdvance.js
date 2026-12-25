@@ -292,6 +292,9 @@
                     const project = GameState.construction[slot];
                     if (project) { project.remaining -= dt; }
                 });
+                if (queenChamberCanProduce) {
+                    eco.queenChamberQueenTimer = Math.max(0, eco.queenChamberQueenTimer - dt);
+                }
 
                 remaining -= dt;
                 result.elapsed += dt;
