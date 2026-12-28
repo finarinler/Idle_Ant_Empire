@@ -186,7 +186,7 @@ I18N.register("de", {
     "structure.storage.desc": "Perfektioniert die Lagerung\nErhöht das Nahrungslimit",
     "structure.nursery.name": "Brutkammer",
     "structure.royalChamber.name": "Königinnenkammer",
-    "structure.royalChamber.desc": "Steigert die Larvenproduktion der Königinnen. Der Holzverbrauch richtet sich ausschließlich nach der aktuellen Stufe.",
+    "structure.royalChamber.desc": "Steigert die Larvenproduktion der Königinnen.",
 
     /* ---------- Panels ---------- */
     "panel.achievements.title": "Erfolge",
