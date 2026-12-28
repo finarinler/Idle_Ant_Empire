@@ -186,7 +186,7 @@ I18N.register("fr", {
     "structure.storage.desc": "Perfectionne le stockage\nAugmente la limite de nourriture",
     "structure.nursery.name": "Nurserie",
     "structure.royalChamber.name": "Chambre royale",
-    "structure.royalChamber.desc": "Augmente la production de larves des reines. La consommation de bois dépend uniquement du niveau actuel.",
+    "structure.royalChamber.desc": "Augmente la production de larves des reines.",
 
     /* ---------- Panneaux ---------- */
     "panel.achievements.title": "Succès",
