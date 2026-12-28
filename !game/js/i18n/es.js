@@ -186,7 +186,7 @@ I18N.register("es", {
     "structure.storage.desc": "Perfecciona el almacenamiento\nAumenta el límite de comida",
     "structure.nursery.name": "Sala de cría",
     "structure.royalChamber.name": "Cámara real",
-    "structure.royalChamber.desc": "Aumenta la producción de larvas de las reinas. El consumo de madera depende únicamente del nivel actual.",
+    "structure.royalChamber.desc": "Aumenta la producción de larvas de las reinas.",
 
     /* ---------- Paneles ---------- */
     "panel.achievements.title": "Logros",
