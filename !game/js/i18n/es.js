@@ -1051,6 +1051,7 @@ I18N.register("es", {
     "research.tree.woodChamber": "Mejora de cámara de madera",
     "research.tree.constructionChamber": "Cámara de construcción",
     "research.tree.plannedResearchDesc": "Esta investigación se definirá más adelante, incluidos su coste y efecto.",
+    "research.tree.constructionChamberResearchDesc": "Desbloquea una cámara de construcción adicional y, por tanto, un puesto más para un constructor.",
     "research.tree.structureUpgradesUnlockTitle": "Desbloquear mejoras estructurales"
 });
 
