@@ -1054,6 +1054,8 @@ I18N.register("de", {
     "research.tree.constructionChamber": "Baukammer",
     "research.tree.plannedResearchDesc": "Dieser Forschungsplatz wird später mit Kosten und Wirkung festgelegt.",
     "research.tree.constructionChamberResearchDesc": "Schaltet eine weitere Baukammer und damit einen weiteren Baumeisterplatz frei.",
+    "research.tree.builderEfficiency": "Baumeister-Effizienz",
+    "research.tree.builderEfficiencyResearchDesc": "Erhöht die Bauzeitreduktion je Baumeister um 0,1 Prozentpunkte pro Stufe (maximal 7,5 %).",
     "research.tree.structureUpgradesUnlockTitle": "Strukturupgrades freischalten"
 });
 
