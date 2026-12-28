@@ -450,6 +450,14 @@
 
     /* ---------- Bauprojekte ---------- */
 
+    Economy.getBuilderReductionPerUnit = function ()
+    {
+        const researchLevel = Math.max(0, Math.min(25,
+            Number(GameState.research?.skillTree?.nodeLevels?.builderEfficiencyUpgrade) || 0
+        ));
+        return Math.min(0.075, BALANCE.builder.reductionPerBuilder + researchLevel * 0.001);
+    };
+
     Economy.getBuildTimeFactor = function (assignedBuilders)
     {
         const available = Economy.getUnitNumber("builder");
@@ -457,7 +465,7 @@
             assignedBuilders === undefined ? available : assignedBuilders,
             BALANCE.builder.maxBuilders
         );
-        return 1 - BALANCE.builder.reductionPerBuilder * builders;
+        return 1 - Economy.getBuilderReductionPerUnit() * builders;
     };
 
     function getStructureMaxCount(def)
@@ -543,7 +551,7 @@
         // Die Basiszeit der Forschungsgebäude enthält bereits einen Baumeister.
         // Daher reduziert erst jeder weitere Baumeister die Zeit um zusätzliche 5 %.
         const buildTimeFactor = isResearchBuilding
-            ? 1 - BALANCE.builder.reductionPerBuilder * (requiredBuilders - 1)
+            ? 1 - Economy.getBuilderReductionPerUnit() * (requiredBuilders - 1)
             : Economy.getBuildTimeFactor(requiresBuilder ? requiredBuilders : 0);
 
         return {
