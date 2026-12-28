@@ -1052,6 +1052,8 @@ I18N.register("es", {
     "research.tree.constructionChamber": "Cámara de construcción",
     "research.tree.plannedResearchDesc": "Esta investigación se definirá más adelante, incluidos su coste y efecto.",
     "research.tree.constructionChamberResearchDesc": "Desbloquea una cámara de construcción adicional y, por tanto, un puesto más para un constructor.",
+    "research.tree.builderEfficiency": "Eficiencia de constructores",
+    "research.tree.builderEfficiencyResearchDesc": "Aumenta la reducción del tiempo de construcción por constructor en 0,1 puntos porcentuales por nivel (hasta un 7,5 %).",
     "research.tree.structureUpgradesUnlockTitle": "Desbloquear mejoras estructurales"
 });
 
