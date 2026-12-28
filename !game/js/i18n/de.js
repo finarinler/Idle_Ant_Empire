@@ -1053,6 +1053,7 @@ I18N.register("de", {
     "research.tree.woodChamber": "Holzkammer-Ausbau",
     "research.tree.constructionChamber": "Baukammer",
     "research.tree.plannedResearchDesc": "Dieser Forschungsplatz wird später mit Kosten und Wirkung festgelegt.",
+    "research.tree.constructionChamberResearchDesc": "Schaltet eine weitere Baukammer und damit einen weiteren Baumeisterplatz frei.",
     "research.tree.structureUpgradesUnlockTitle": "Strukturupgrades freischalten"
 });
 
