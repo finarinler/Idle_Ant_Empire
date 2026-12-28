@@ -69,15 +69,18 @@
         };
     });
 
-    // Jede Baukammer-Stufe ist ein eigener Forschungsknoten.
+    // Die erste Baukammer ist bereits verfügbar. Diese neun Forschungen
+    // schalten nacheinander die Baukammern 2 bis 10 und damit weitere
+    // Baumeisterplätze frei.
     for (let level=1; level<=9; level++) {
         const id="constructionChamberLevel"+level;
         NODES[id]={
-            cost:null, duration:null,
+            cost:25, duration:60_000,
             requires:[level===1 ? "trialResearch" : "constructionChamberLevel"+(level-1)],
-            placeholder:true, alwaysReveal:true,
-            title:"plannedResearchTitle", desc:"plannedResearchDesc",
-            branchLabelKey:"constructionChamber", level
+            alwaysReveal:true,
+            title:"plannedResearchTitle", desc:"constructionChamberResearchDesc",
+            branchLabelKey:"constructionChamber", level,
+            constructionChamberUnlock:true
         };
     }
 
@@ -418,6 +421,12 @@
                 tree.nodeLevels[active.id] = Math.min(10, (Number(tree.nodeLevels[active.id]) || 0) + 1);
                 if (tree.nodeLevels[active.id] >= 10 && !tree.completedNodes.includes(active.id)) tree.completedNodes.push(active.id);
             } else if (!tree.completedNodes.includes(active.id)) tree.completedNodes.push(active.id);
+            if (activeConfig.constructionChamberUnlock) {
+                GameState.research.constructionChamberLevel = Math.max(
+                    Number(GameState.research.constructionChamberLevel) || 1,
+                    activeConfig.level + 1
+                );
+            }
             tree.activeNode = null;
             tree.branches.research = completed("trialResearch");
             tree.branches.researchSpecializations = completed("students");
