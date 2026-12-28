@@ -186,7 +186,7 @@ I18N.register("en", {
     "structure.storage.desc": "Perfects storage\nRaises the food limit",
     "structure.nursery.name": "Nursery",
     "structure.royalChamber.name": "Royal Chamber",
-    "structure.royalChamber.desc": "Increases queen larva production. Wood upkeep is determined by the current level only.",
+    "structure.royalChamber.desc": "Increases the queens' larva production.",
 
     /* ---------- Panels ---------- */
     "panel.achievements.title": "Achievements",
