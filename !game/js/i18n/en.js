@@ -1053,6 +1053,7 @@ I18N.register("en", {
     "research.tree.woodChamber": "Wood Chamber Upgrade",
     "research.tree.constructionChamber": "Construction Chamber",
     "research.tree.plannedResearchDesc": "This research will be defined later, including its cost and effect.",
+    "research.tree.constructionChamberResearchDesc": "Unlocks one additional construction chamber and therefore one additional builder slot.",
     "research.tree.structureUpgradesUnlockTitle": "Unlock Structure Upgrades"
 });
 
