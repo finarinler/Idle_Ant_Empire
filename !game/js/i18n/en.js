@@ -1054,6 +1054,8 @@ I18N.register("en", {
     "research.tree.constructionChamber": "Construction Chamber",
     "research.tree.plannedResearchDesc": "This research will be defined later, including its cost and effect.",
     "research.tree.constructionChamberResearchDesc": "Unlocks one additional construction chamber and therefore one additional builder slot.",
+    "research.tree.builderEfficiency": "Builder Efficiency",
+    "research.tree.builderEfficiencyResearchDesc": "Increases the build-time reduction per builder by 0.1 percentage points per level (up to 7.5%).",
     "research.tree.structureUpgradesUnlockTitle": "Unlock Structure Upgrades"
 });
 
