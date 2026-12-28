@@ -186,7 +186,7 @@ I18N.register("it", {
     "structure.storage.desc": "Perfeziona l’immagazzinamento\nAumenta il limite di cibo",
     "structure.nursery.name": "Camera della covata",
     "structure.royalChamber.name": "Camera reale",
-    "structure.royalChamber.desc": "Aumenta la produzione di larve delle regine. Il consumo di legno dipende esclusivamente dal livello attuale.",
+    "structure.royalChamber.desc": "Aumenta la produzione di larve delle regine.",
 
     /* ---------- Pannelli ---------- */
     "panel.achievements.title": "Obiettivi",
