@@ -520,7 +520,9 @@
             const nextLevel = kind === "upgrade"
                 ? Math.max(1, Math.floor(Number(targetLevel) || GameState.structures.queenChamberLevel + 1))
                 : 1;
-            requiredBuilders = Math.max(1, Math.floor(nextLevel / 10));
+            // Zielstufen 1–9 benötigen keinen Baumeister; ab jeder Zehnerstufe
+            // steigt der Bedarf bis auf 10 Baumeister bei Stufe 100.
+            requiredBuilders = Math.floor(nextLevel / 10);
         }
 
         let requiresBuilder = requiredBuilders > 0;
