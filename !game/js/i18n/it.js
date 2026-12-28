@@ -1051,6 +1051,7 @@ I18N.register("it", {
     "research.tree.woodChamber": "Potenziamento camera del legno",
     "research.tree.constructionChamber": "Camera di costruzione",
     "research.tree.plannedResearchDesc": "Questa ricerca sarà definita in seguito, inclusi costo ed effetto.",
+    "research.tree.constructionChamberResearchDesc": "Sblocca un'ulteriore camera di costruzione e quindi un posto aggiuntivo per un costruttore.",
     "research.tree.structureUpgradesUnlockTitle": "Sblocca potenziamenti strutturali"
 });
 
