@@ -248,6 +248,40 @@
             name: { key: "structure.royalChamber.name" },
             desc: { key: "structure.royalChamber.desc" },
             count: { value: () => GameState.structures.queenChamberLevel, max: BALANCE.queenChamber.maxLevel },
+            stats: [
+                {
+                    label: { key: "card.stat.queenProductionBonus" },
+                    value: () => `+${formatDecimal((GameState.structures.queenChamberCount > 0 ? BALANCE.getQueenChamberInfo(GameState.structures.queenChamberLevel).larvaeBonus : 0) * 100, 0)} %`,
+                    tone: "positive"
+                },
+                {
+                    label: { key: "card.stat.woodUpkeep" },
+                    value: () => `${GameState.structures.queenChamberCount > 0 ? formatDecimal(BALANCE.getQueenChamberInfo(GameState.structures.queenChamberLevel).woodUpkeep, 0) : "0"} [[W]]/s`,
+                    tone: "negative"
+                },
+                {
+                    label: { key: "card.stat.buildTime" },
+                    value: () => formatDuration(Economy.getProjectInfo(
+                        "queen-chamber",
+                        GameState.structures.queenChamberCount > 0 ? "upgrade" : "build",
+                        GameState.structures.queenChamberCount > 0 ? getNextQueenChamberLevel() : undefined
+                    ).seconds)
+                },
+                {
+                    label: { key: "card.stat.specialBonus" },
+                    value: () => GameState.structures.queenChamberLevel >= BALANCE.queenChamber.maxLevel
+                        ? I18N.t("structure.royalChamber.special")
+                        : "—"
+                },
+                {
+                    label: { key: "card.stat.needsBuilder" },
+                    value: () => {
+                        const built = GameState.structures.queenChamberCount > 0;
+                        const info = Economy.getProjectInfo("queen-chamber", built ? "upgrade" : "build", built ? getNextQueenChamberLevel() : undefined);
+                        return formatGameNumber(info.requiredBuilders);
+                    }
+                }
+            ],
             cost: () => {
                 const built = GameState.structures.queenChamberCount > 0;
                 const info = Economy.getProjectInfo("queen-chamber", built ? "upgrade" : "build", built ? getNextQueenChamberLevel() : undefined);
