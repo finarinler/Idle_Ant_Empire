@@ -1052,6 +1052,8 @@ I18N.register("fr", {
     "research.tree.constructionChamber": "Chambre de construction",
     "research.tree.plannedResearchDesc": "Cette recherche sera définie ultérieurement, avec son coût et son effet.",
     "research.tree.constructionChamberResearchDesc": "Débloque une chambre de construction supplémentaire et donc une place de bâtisseur supplémentaire.",
+    "research.tree.builderEfficiency": "Efficacité des bâtisseurs",
+    "research.tree.builderEfficiencyResearchDesc": "Augmente la réduction du temps de construction par bâtisseur de 0,1 point de pourcentage par niveau (jusqu’à 7,5 %).",
     "research.tree.structureUpgradesUnlockTitle": "Débloquer les améliorations structurelles"
 });
 
