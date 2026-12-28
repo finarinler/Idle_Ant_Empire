@@ -84,6 +84,15 @@
         };
     }
 
+    // Die zehnte Forschung in dieser Reihe verbessert die Bauzeitreduktion.
+    // Ein einzelner Knoten mit 25 wiederholbaren Stufen: +0,1 Prozentpunkte je Baumeister.
+    NODES.builderEfficiencyUpgrade={
+        cost:25, duration:60_000, requires:["constructionChamberLevel9"],
+        alwaysReveal:true, kind:"upgrade", maxLevel:25,
+        title:"builderEfficiency", desc:"builderEfficiencyResearchDesc",
+        branchLabelKey:"builderEfficiency"
+    };
+
     // Die Freischaltung benötigt sowohl die Probierforschung als auch Baukammer +1.
     NODES.structureUpgradesUnlock={
         cost:null, duration:null,
@@ -145,8 +154,9 @@
 
         const tree = getTree();
         const active = tree.activeNode && tree.activeNode.id === id ? tree.activeNode : null;
-        const level = config.kind === "upgrade" ? Math.max(0, Math.min(10, Number(tree.nodeLevels[id]) || 0)) : 0;
-        const done = config.kind === "upgrade" ? level >= 10 : completed(id);
+        const maxLevel = config.maxLevel || 10;
+        const level = config.kind === "upgrade" ? Math.max(0, Math.min(maxLevel, Number(tree.nodeLevels[id]) || 0)) : 0;
+        const done = config.kind === "upgrade" ? level >= maxLevel : completed(id);
         const researchRequirementsMet = config.requires.every(completed);
         const unitRequirementMet = !config.requiresUnitCount || Economy.getUnitNumber(config.unitId) >= config.requiresUnitCount;
         const requirementsMet = researchRequirementsMet && unitRequirementMet;
@@ -193,7 +203,7 @@
                 }
                 if (!affordable) blockers.push(t("notEnough"));
                 if (blockers.length) action.textContent = blockers.join(" · ");
-                else if (config.kind === "upgrade") action.textContent = t("storageLevel").replace("{level}", String(level)).replace("{max}", "10");
+                else if (config.kind === "upgrade") action.textContent = t("storageLevel").replace("{level}", String(level)).replace("{max}", String(maxLevel));
                 else action.textContent = t("startResearch");
             }
         }
@@ -367,6 +377,9 @@
                 line("M " + constructionX + " " + lowerNodeTop + " V " + (y + 110));
             }
         }
+        const efficiencyY = constructionBaseY - 9 * constructionGap;
+        makeNode("builderEfficiencyUpgrade", constructionX, efficiencyY, "⏱");
+        line("M " + constructionX + " " + (efficiencyY + constructionGap - 110) + " V " + (efficiencyY + 110));
 
         // Der Struktur-Hub ist direkt mit Baukammer +1 verbunden.
         const unlockX = 1000;
@@ -398,7 +411,7 @@
         const tree = getTree();
         if (!config || config.placeholder || config.cost === null || tree.activeNode || completed(id)) return;
         if (!config.requires.every(completed)) return;
-        if (config.kind === "upgrade" && (Number(tree.nodeLevels[id]) || 0) >= 10) return;
+        if (config.kind === "upgrade" && (Number(tree.nodeLevels[id]) || 0) >= (config.maxLevel || 10)) return;
         if (config.requiresUnitCount && Economy.getUnitNumber(config.unitId) < config.requiresUnitCount) return;
         const cost = Big(config.cost);
         if (GameState.resources.researchPoints.lt(cost)) return;
@@ -418,8 +431,9 @@
         if (active && NODES[active.id] && Date.now() >= active.endsAt) {
             const activeConfig = NODES[active.id];
             if (activeConfig?.kind === "upgrade") {
-                tree.nodeLevels[active.id] = Math.min(10, (Number(tree.nodeLevels[active.id]) || 0) + 1);
-                if (tree.nodeLevels[active.id] >= 10 && !tree.completedNodes.includes(active.id)) tree.completedNodes.push(active.id);
+                const maxLevel = activeConfig.maxLevel || 10;
+                tree.nodeLevels[active.id] = Math.min(maxLevel, (Number(tree.nodeLevels[active.id]) || 0) + 1);
+                if (tree.nodeLevels[active.id] >= maxLevel && !tree.completedNodes.includes(active.id)) tree.completedNodes.push(active.id);
             } else if (!tree.completedNodes.includes(active.id)) tree.completedNodes.push(active.id);
             if (activeConfig.constructionChamberUnlock) {
                 GameState.research.constructionChamberLevel = Math.max(
