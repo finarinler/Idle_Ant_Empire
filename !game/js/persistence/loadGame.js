@@ -254,6 +254,7 @@ function sanitizeLoadedState()
 
     const skillTree = research.skillTree && typeof research.skillTree === "object" ? research.skillTree : {};
     const validResearchNodes = new Set(["trialResearch", "students", "university", "universityStudents", "laboratory", "professors", "library", "librarian"]);
+    for (let level = 1; level <= 9; level++) validResearchNodes.add("constructionChamberLevel" + level);
     ["foodKeeper", "grandNurse", "woodWarden"].forEach(prefix => {
         for (let unit = 1; unit <= 5; unit++) {
             validResearchNodes.add(prefix + "Upgrade" + unit);
@@ -279,7 +280,19 @@ function sanitizeLoadedState()
         ? { id: active.id, startedAt: active.startedAt, endsAt: active.endsAt }
         : null;
     research.skillTree = skillTree;
-    research.constructionChamberLevel = Math.max(1, Math.min(BALANCE.builder.maxBuilders, integerOr(research.constructionChamberLevel, 1)));
+    const researchedConstructionLevel = (() => {
+        let level = 1;
+        for (let step = 1; step <= 9; step++) {
+            if (!completed.has("constructionChamberLevel" + step)) break;
+            level = step + 1;
+        }
+        return level;
+    })();
+    research.constructionChamberLevel = Math.max(
+        researchedConstructionLevel,
+        1,
+        Math.min(BALANCE.builder.maxBuilders, integerOr(research.constructionChamberLevel, 1))
+    );
 
     Object.keys(state.eliteUnits).forEach(key => { state.eliteUnits[key] = Math.floor(state.eliteUnits[key]); });
     state.eliteUnits.scoutCount = Math.min(state.eliteUnits.scoutCount, BALANCE.carriedOver.scout.maxCount);
