@@ -255,6 +255,7 @@ function sanitizeLoadedState()
     const skillTree = research.skillTree && typeof research.skillTree === "object" ? research.skillTree : {};
     const validResearchNodes = new Set(["trialResearch", "students", "university", "universityStudents", "laboratory", "professors", "library", "librarian"]);
     for (let level = 1; level <= 9; level++) validResearchNodes.add("constructionChamberLevel" + level);
+    validResearchNodes.add("builderEfficiencyUpgrade");
     ["foodKeeper", "grandNurse", "woodWarden"].forEach(prefix => {
         for (let unit = 1; unit <= 5; unit++) {
             validResearchNodes.add(prefix + "Upgrade" + unit);
@@ -262,7 +263,7 @@ function sanitizeLoadedState()
         }
         validResearchNodes.add(prefix + "StorageDouble");
     });
-    skillTree.nodeLevels = skillTree.nodeLevels && typeof skillTree.nodeLevels === "object" ? Object.fromEntries(Object.entries(skillTree.nodeLevels).filter(([id, level]) => validResearchNodes.has(id) && /Upgrade[1-5]$/.test(id) && Number.isInteger(level) && level >= 0 && level <= 10)) : {};
+    skillTree.nodeLevels = skillTree.nodeLevels && typeof skillTree.nodeLevels === "object" ? Object.fromEntries(Object.entries(skillTree.nodeLevels).filter(([id, level]) => validResearchNodes.has(id) && Number.isInteger(level) && level >= 0 && (id === "builderEfficiencyUpgrade" ? level <= 25 : /Upgrade[1-5]$/.test(id) && level <= 10))) : {};
     skillTree.completedNodes = Array.isArray(skillTree.completedNodes)
         ? [...new Set(skillTree.completedNodes.filter(id => validResearchNodes.has(id)))]
         : [];
