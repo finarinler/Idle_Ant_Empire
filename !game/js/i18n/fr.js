@@ -1051,6 +1051,7 @@ I18N.register("fr", {
     "research.tree.woodChamber": "Amélioration de la chambre à bois",
     "research.tree.constructionChamber": "Chambre de construction",
     "research.tree.plannedResearchDesc": "Cette recherche sera définie ultérieurement, avec son coût et son effet.",
+    "research.tree.constructionChamberResearchDesc": "Débloque une chambre de construction supplémentaire et donc une place de bâtisseur supplémentaire.",
     "research.tree.structureUpgradesUnlockTitle": "Débloquer les améliorations structurelles"
 });
 
