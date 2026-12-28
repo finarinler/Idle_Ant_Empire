@@ -1051,6 +1051,7 @@ I18N.register("tr", {
     "research.tree.woodChamber": "Odun odası yükseltmesi",
     "research.tree.constructionChamber": "İnşaat odası",
     "research.tree.plannedResearchDesc": "Bu araştırma, maliyeti ve etkisiyle birlikte daha sonra tanımlanacaktır.",
+    "research.tree.constructionChamberResearchDesc": "Bir ek inşaat odasının ve dolayısıyla bir ek inşaatçı kontenjanının kilidini açar.",
     "research.tree.structureUpgradesUnlockTitle": "Yapı geliştirmelerini aç"
 });
 
