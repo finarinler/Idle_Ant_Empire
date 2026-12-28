@@ -186,7 +186,7 @@ I18N.register("tr", {
     "structure.storage.desc": "Depolamayı mükemmelleştirir\nYiyecek sınırını artırır",
     "structure.nursery.name": "Kuluçka Odası",
     "structure.royalChamber.name": "Kraliçe Odası",
-    "structure.royalChamber.desc": "Kraliçelerin larva üretimini artırır. Odun tüketimi yalnızca mevcut seviyeye göre belirlenir.",
+    "structure.royalChamber.desc": "Kraliçelerin larva üretimini artırır.",
 
     /* ---------- Paneller ---------- */
     "panel.achievements.title": "Başarımlar",
