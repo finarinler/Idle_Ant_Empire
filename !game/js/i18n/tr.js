@@ -1052,6 +1052,8 @@ I18N.register("tr", {
     "research.tree.constructionChamber": "İnşaat odası",
     "research.tree.plannedResearchDesc": "Bu araştırma, maliyeti ve etkisiyle birlikte daha sonra tanımlanacaktır.",
     "research.tree.constructionChamberResearchDesc": "Bir ek inşaat odasının ve dolayısıyla bir ek inşaatçı kontenjanının kilidini açar.",
+    "research.tree.builderEfficiency": "İnşaatçı Verimliliği",
+    "research.tree.builderEfficiencyResearchDesc": "Her seviyede inşaatçı başına inşaat süresi azaltımını 0,1 yüzde puanı artırır (en fazla %7,5).",
     "research.tree.structureUpgradesUnlockTitle": "Yapı geliştirmelerini aç"
 });
 
