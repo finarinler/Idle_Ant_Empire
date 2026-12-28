@@ -86,11 +86,6 @@
             name: { key: config.nameKey },
             desc: { key: config.descKey },
             count: { value: () => Math.max(0, getLevel() - 1), max: config.maxLevel - 1 },
-            stats: [
-                { label: { key: config.capacityLabel }, value: () => { const def = StructureRegistry.get(config.structureId); return formatGameNumber(def.capacityAtLevel(getLevel())) + " → " + formatGameNumber(def.capacityAtLevel(getTarget())); }, tone: "positive" },
-                { label: { key: "card.stat.buildTime" }, value: () => formatDuration(Economy.getProjectInfo(config.structureId, "upgrade", getTarget()).seconds) },
-                { label: { key: "card.stat.needsBuilder" }, value: { key: "card.value.yes" } }
-            ],
             cost: () => { const values = Economy.getProjectInfo(config.structureId, "upgrade", getTarget()).cost; return { values, order: COST_ORDER.filter(resource => values[resource] && Big(values[resource]).isPositive()) }; },
             action: {
                 label: { key: "button.upgrade" },
