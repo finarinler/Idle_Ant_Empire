@@ -4,6 +4,12 @@ Welcome to the public reference for **Idle Ant Empire**. This wiki documents the
 
 > **Version scope:** This documentation is based on the `work` branch at the time this wiki was created. The live game may differ until changes are released.
 
+## Website
+
+Open [index.html](index.html) to use the browser-based wiki. It provides responsive navigation, in-page articles and a search across the Markdown reference pages. The Markdown files remain the editable source of each article.
+
+The website is static and requires no build step or server-side framework. When published through GitHub Pages, the wiki is available from the repository's `/wiki/` path.
+
 ## Contents
 
 - [Units](units.md)
