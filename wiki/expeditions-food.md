@@ -1,5 +1,8 @@
 # Food Expedition Rewards
 
+## Starting and duration
+Starting a Food Expedition has no resource cost. The reward is added to Food when the expedition finishes.
+
 ## Duration and automation
 - Normal duration: 10 seconds.
 - After **Swift Paws** (500 completed expeditions): 5 seconds.
