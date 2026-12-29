@@ -4,7 +4,7 @@
 
 ## Unlock and construction
 Requires **Small Ant State**, earned by keeping 5 queens in the colony.
-- **Cost:** 1,500 food, 100 ants, 75 larvae and 200 wood.
+- **Cost:** 1,500 food, 75 ants, 75 larvae and 200 wood.
 - **Construction time:** 15 minutes.
 - **Builder requirement:** 1.
 
