@@ -1,12 +1,10 @@
 # Expedition Veteran
 
+**Requirement:** Complete 50 Food Expeditions.
+
 **Achievement Points:** 0 EP
 
-## Requirement
-Complete 50 expeditions.
+## Reward
+Increases critical-success chance on Food Expeditions from 5% to 10%.
 
-## Reward and effect
-Doubles the chance of very successful expeditions.
-
-## Interpretation
-The achievement is awarded once when its registered requirement is met. EP are lifetime rewards; gameplay effects are documented separately from the point value.
+The bonus changes the critical-success probability; it does not change the normal food reward table or expedition duration.
