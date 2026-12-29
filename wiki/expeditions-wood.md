@@ -5,7 +5,7 @@ A Wood Expedition requires:
 - **Woodcutter Settlement:** build 10 Woodcutter's Huts.
 - **Wood Ranger:** train the unique Wood Ranger unit.
 
-Each Wood Expedition takes **5 minutes**. It is started manually and is independent of Food Expeditions and Scout automation. Wood Expeditions do not progress offline.
+Each Wood Expedition takes **5 minutes** and has no start cost. It is started manually and is independent of Food Expeditions and Scout automation. Wood Expeditions do not progress offline.
 
 ## Main outcome
 Each expedition rolls one of three outcomes:
