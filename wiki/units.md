@@ -15,6 +15,9 @@ The colony has ten recruitable unit types. Costs that depend on the current unit
 | [Scout](unit-scout.md) | 5 | Automates Food Expeditions | 0.3 food/s enabled; 0.1 disabled | 1 |
 | [Wood Ranger](unit-wood-ranger.md) | 5 | Unlocks manual Wood Expeditions | 5 food/s + 0.5 larvae/s | 1 |
 
+## Elite-unit visibility and unlocks
+The Elite Units category is visible from the start. Each elite unit remains individually gated by its own requirements. Storage Keeper, Grand Nurse and Wood Warden additionally require the **Building the Colony** achievement, which is earned by constructing all three storage buildings.
+
 ## Recruitment rules
 - Recruitment costs are deducted when training begins.
 - The next training action is blocked if the required resources or housing are unavailable.
