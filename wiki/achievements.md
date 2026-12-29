@@ -19,7 +19,7 @@ This page lists the achievement requirements, Achievement Point (EP) rewards and
 | Small Ant State | Keep 5 queens in the colony. | 5 | +5% queen larva production. Also unlocks the Storage Room, Brood Chamber and Wood Chamber access. |
 | Building the Colony | Build the Storage Room, Brood Chamber and Wood Chamber. | 10 | Unlocks the special-unit interface. |
 | Knowledge Is Power | Own at least one Storage Keeper, one Grand Nurse and one Wood Warden. | 10 | Unlocks research. |
-| The Golden Age | Reach all three conditions: 250 very successful expeditions, 300 ants found on expeditions and 25 queens. | 50 | Normal ants no longer consume food. |
+| The Golden Age | Reach all three conditions: 250 critical Food Expeditions, 300 found ants and 25 queens. The found-ant counter also includes the ant granted by Small Collector when housing is available. | 50 | Normal ants no longer consume food. |
 
 ## Queen-colony achievements
 
