@@ -6,6 +6,7 @@
 - [Woodcutter's Hut](building-woodcutters-hut.md)
 - [Housing Chamber](building-housing-chamber.md)
 - [Queen Chamber](building-queen-chamber.md)
+- [Complete shared capacity-upgrade table](building-capacity-upgrades.md)
 - [Storage Room](building-storage-room.md)
 - [Brood Chamber](building-brood-chamber.md)
 - [Wood Chamber](building-wood-chamber.md)
