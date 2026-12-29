@@ -21,6 +21,15 @@ This page lists the achievement requirements, Achievement Point (EP) rewards and
 | Knowledge Is Power | Own at least one Storage Keeper, one Grand Nurse and one Wood Warden. | 10 | Unlocks research. |
 | The Golden Age | Reach all three conditions: 250 critical Food Expeditions, 300 found ants and 25 queens. The found-ant counter also includes the ant granted by Small Collector when housing is available. | 50 | Normal ants no longer consume food. |
 
+## Resource reserve achievements
+
+| Achievement | Requirement | EP | Reward |
+|---|---|---:|---|
+| [A Well-Stocked Pantry](achievement-a-well-stocked-pantry.md) | Hold 1,000 food at once. | 10 | EP only |
+| [The Food Store Overflows](achievement-the-food-store-overflows.md) | Hold 10,000 food at once. | 15 | EP only |
+| [A Small Larval Reserve](achievement-a-small-larval-reserve.md) | Hold 100 larvae at once. | 10 | EP only |
+| [A Sea of Larvae](achievement-a-sea-of-larvae.md) | Hold 500 larvae at once. | 15 | EP only |
+
 ## Queen-colony achievements
 
 These requirements use the current number of queens in the colony.
