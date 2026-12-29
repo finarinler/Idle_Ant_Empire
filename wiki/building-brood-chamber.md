@@ -1,22 +1,23 @@
 # Brood Chamber
 
-**Category:** Storage building · **Maximum:** 1 · **Capacity:** larvae
+**Category:** Storage building · **Maximum:** 1
 
 ## Unlock and construction
-Requires the **Small Ant State** achievement (5 queens). One Brood Chamber can be built.
-- Cost: 1,500 food, 75 larvae, 100 ants and 200 wood.
-- Construction time: 900 seconds.
-- Requires a Builder.
+Requires **Small Ant State**, earned by keeping 5 queens in the colony.
+- **Cost:** 1,500 food, 100 ants, 75 larvae and 200 wood.
+- **Construction time:** 15 minutes.
+- **Builder requirement:** 1.
 
-## Capacity
-- Initial total capacity: 2,500 larvae.
-- Each completed upgrade level adds 2,500 larvae.
-- Maximum: 10 levels / 25,000 base larvae capacity before Grand Nurse effects.
-- Each Grand Nurse doubles the current larva capacity.
+## Larva capacity
+The Brood Chamber sets total base larva capacity to **2,500 larvae**.
+- Initial level: 2,500 larvae.
+- Each completed chamber upgrade adds 2,500 larvae.
+- Level 10: 25,000 larvae before Grand Nurse effects.
 
 ## Upgrades
-Research unlocks levels individually. The Brood Chamber uses the shared capacity-upgrade cost/time table. Upgrades require a Builder. It is also a prerequisite for the Brood Expert and storage-specialist elite units.
+There are nine further upgrade levels. Each requires a Builder; the required number rises from 2 Builders at the first upgrade to 10 at the ninth. Costs and base times are listed in [Shared Capacity Upgrade Costs](building-capacity-upgrades.md).
 
-## Upgrade cost reference
+The Brood Chamber upgrade branch is currently locked. The structure-upgrade research nodes are placeholders, not startable research actions.
 
-See the [complete shared capacity-upgrade cost and time table](building-capacity-upgrades.md).
+## Related unit
+The Brood Chamber is required to recruit Brood Experts and, together with the other two storage chambers, the Storage Keeper, Grand Nurse and Wood Warden.
