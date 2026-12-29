@@ -7,6 +7,5 @@ registerAchievement({
     getProgress: () => ({
         current: (GameState.structures.hasStorage ? 1 : 0) + (GameState.structures.hasNursery ? 1 : 0) + (GameState.structures.hasWoodChamber ? 1 : 0),
         goal: 3
-    }),
-    onUnlock: (restored) => unlockEliteUI(restored)
+    })
 });
