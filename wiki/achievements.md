@@ -198,3 +198,7 @@ These achievements track lifetime EP earned. They do not award EP themselves.
 - [A Big Step](achievement-a-big-step.md)
 - [Achievement Collector](achievement-achievement-collector.md)
 - [Legendary Status](achievement-legendary-status.md)
+- [A Well-Stocked Pantry](achievement-a-well-stocked-pantry.md)
+- [The Food Store Overflows](achievement-the-food-store-overflows.md)
+- [A Small Larval Reserve](achievement-a-small-larval-reserve.md)
+- [A Sea of Larvae](achievement-a-sea-of-larvae.md)
