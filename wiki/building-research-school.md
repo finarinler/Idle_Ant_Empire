@@ -5,6 +5,9 @@
 ## Role
 A Research School provides 10 slots for the first research training tier. It does not generate Research Points by itself.
 
+## Unlock and availability
+The first Research School is available when the Research area is unlocked. Building it awards **Initial Education** and grants 100 RP. The maximum is 20 Schools, but only the first School slot is currently unlocked.
+
 ## Construction cost
 For School number n (starting at 1):
 - Larvae: 10 × 1.25^(n−1).
@@ -17,6 +20,3 @@ Costs are calculated independently for each resource using the listed growth fac
 
 ## Construction time
 10 minutes for the first School, then +5 minutes for each additional School. A Builder is required; all available Builders (at least one) are assigned. Additional assigned Builders reduce time.
-
-## Achievement
-Building the first Research School unlocks **Initial Education** and grants 100 Research Points.
