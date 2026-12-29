@@ -37,6 +37,7 @@ Farms #1–25 require no Builder. Farm #26–75 requires 1; #76–150 requires 2
 ## Production bonuses
 The total farm output receives additive bonuses:
 - Mushroom Farm achievements: the highest unlocked farm milestone applies (5%, 10%, 15%, 20% or 25%).
+- Collectors: each currently owned Collector adds +0.01%, scaled by Collector efficiency; 100 fully efficient Collectors provide +1%.
 - Collector achievements: all five milestones add together, up to +30%.
 - Rare mushrooms: each rare mushroom found on a Wood Expedition adds +0.01%.
 
@@ -44,4 +45,4 @@ The total production is:
 
 **Farm count × 1 food/s × (1 + all active farm bonuses).**
 
-Collectors do not have a passive per-collector farm bonus.
+The per-Collector bonus is separate from the Collector's direct production of 1 food/s.
