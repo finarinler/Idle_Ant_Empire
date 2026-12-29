@@ -1,6 +1,6 @@
 # Achievements
 
-This page lists the achievement requirements, Achievement Point (EP) rewards and documented gameplay effects currently registered in the `work` branch. Requirements are checked continuously by the game. Unless stated otherwise, a threshold means the current owned amount or current accumulated statistic shown in the requirement.
+This page lists the achievement requirements, Achievement Point (EP) rewards and gameplay effects. Requirements are checked continuously. A current-stock or current-ownership requirement must be met at the same time; cumulative achievements use lifetime statistics.
 
 ## How achievement rewards work
 
@@ -9,7 +9,6 @@ This page lists the achievement requirements, Achievement Point (EP) rewards and
 - Some rewards are permanent modifiers; others unlock a menu, unit or system.
 - The eight EP milestone achievements are progress markers only and grant no additional EP.
 - Several newer reserve/collection milestones currently have no gameplay reward beyond their listed EP.
-- Values and localized reward wording are based on the current achievement registry and English translation file.
 
 ## Colony and basic achievements
 
@@ -69,7 +68,7 @@ These count **total paid normal-ant training actions**, not the current living a
 
 ## Collector achievements
 
-The first five milestones below check the **current number of Collectors**. Their translation describes a total Mushroom Farm bonus at each milestone.
+The first five milestones below check the **current number of Collectors**.
 
 | Achievement | Requirement | EP | Reward / effect |
 |---|---|---:|---|
@@ -81,7 +80,7 @@ The first five milestones below check the **current number of Collectors**. Thei
 | Diligent Harvesters | Hold 500 Collectors at once. | 15 | No additional gameplay reward currently defined. |
 | The Great Harvest | Hold 1,000 Collectors at once. | 20 | No additional gameplay reward currently defined. |
 
-The five collector achievement bonuses are additive in the current economy implementation: each unlocked milestone contributes its listed percentage to the total Mushroom Farm bonus. The Collector's own configured per-unit bonus is a separate value (currently 0% base, with research upgrades defined separately).
+The five collector achievement bonuses add together, for a total of +30% Mushroom Farm production when all five milestones are unlocked. Collectors do not provide an additional per-unit Mushroom Farm bonus.
 
 ## Expedition achievements
 
@@ -126,8 +125,7 @@ These achievements track lifetime EP earned. They do not award EP themselves.
 
 - **Current amount vs. lifetime total:** requirements such as “keep 25 queens” or “hold 1,000 food” check the current stock. Requirements such as “train 1,000 ants” or “complete 500 expeditions” check cumulative statistics.
 - **Milestone reward wording:** where the game describes a “total bonus”, the table records that total value rather than adding the milestone values together.
-- **No invented rewards:** a dash in the source translation or a missing gameplay callback is documented as “no additional gameplay reward currently defined”.
-- **Source files:** `achievements/js/core/achievementRegistry.js`, `achievementPoints.js`, category definitions under `achievements/js/`, and `!game/js/i18n/en.js`.
+- Some achievements award EP only and do not add a separate gameplay modifier.
 
 
 ## Individual achievement pages
