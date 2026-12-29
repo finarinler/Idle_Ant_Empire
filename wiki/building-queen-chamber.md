@@ -14,7 +14,7 @@ The cost is fixed for each target stage. Resource order: food, ants, queens, lar
 
 ## Complete level cost table
 
-Every row is the cost for upgrading to that target level. Values are read directly from the current balance configuration.
+Every row is the cost for upgrading to that target level. 
 
 | Target level | Food | Ants | Queens | Larvae | Wood |
 |---:|---:|---:|---:|---:|---:|
