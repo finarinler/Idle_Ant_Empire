@@ -14,7 +14,7 @@ For University number n (starting at 1):
 - Food: 500 × 1.20^(n−1).
 - Wood: 600 × 1.15^(n−1).
 
-Each resource is rounded up when paid.
+Costs are calculated independently for each resource using the listed growth factors.
 
 ## Construction time
 30 minutes for the first University, then +10 minutes for each additional University. A Builder is required; all available Builders (at least one) are assigned, and additional Builders reduce construction time.
