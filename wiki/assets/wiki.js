@@ -16,6 +16,7 @@
     {id:"building-woodcutters-hut", title:"Woodcutter's Hut", file:"building-woodcutters-hut.md", group:"BUILDINGS"},
     {id:"building-housing-chamber", title:"Housing Chamber", file:"building-housing-chamber.md", group:"BUILDINGS"},
     {id:"building-queen-chamber", title:"Queen Chamber", file:"building-queen-chamber.md", group:"BUILDINGS"},
+    {id:"building-capacity-upgrades", title:"Shared capacity upgrade costs", file:"building-capacity-upgrades.md", group:"BUILDINGS"},
     {id:"building-storage-room", title:"Storage Room", file:"building-storage-room.md", group:"BUILDINGS"},
     {id:"building-brood-chamber", title:"Brood Chamber", file:"building-brood-chamber.md", group:"BUILDINGS"},
     {id:"building-wood-chamber", title:"Wood Chamber", file:"building-wood-chamber.md", group:"BUILDINGS"},
