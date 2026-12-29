@@ -28,7 +28,7 @@ A provisional value is the current implemented value, but it may be rebalanced. 
 
 ## Remaining verification and extraction work
 The following areas still need a deeper source-level audit before the wiki can be called fully exhaustive:
-- Every row of the shared capacity-upgrade table should be reproduced on each affected building page or in a single linked reference table.
+- The complete 100-level Queen Chamber cost table and the shared nine-level capacity-upgrade table are now transcribed from the balance configuration.
 - Full dynamic cost schedules for normal ants, collectors, research buildings and all elite units, including rounding and count-based training details.
 - Regular and wood expedition reward tables, odds, duration rules, failure/success modifiers and exact costs.
 - Exact effect text and completion behavior for every storage-specialization research node, checked against the research effect application code.
