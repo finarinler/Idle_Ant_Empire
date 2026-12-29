@@ -7,7 +7,7 @@ Each completed Construction Chamber unlocks one Builder slot. The number of actu
 
 ## Construction cost
 The first chamber costs 1,000 food, 75 larvae, 50 ants, 100 wood and 1 queen.
-For each subsequent chamber, food, larvae, ants and wood are multiplied by 1.5 for every previous chamber. Each resource is rounded up. Queen cost equals the chamber number.
+For each subsequent chamber, food, larvae, ants and wood are multiplied by 1.5 for every previous chamber. Queen cost equals the chamber number.
 
 ## Construction time
 | Chamber number | Base time |
