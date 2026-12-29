@@ -1,13 +1,18 @@
-# Structure upgrade research
+# Structure Upgrade Research
 
-**Branch:** Structure upgrades · **Current status:** Placeholder
+The technology tree includes a Structure Upgrades hub and four planned branches:
+- Housing Chamber Upgrade
+- Storage Room Upgrade
+- Brood Chamber Upgrade
+- Wood Chamber Upgrade
 
-The current research tree displays a structure-upgrade hub and four planned branches:
-- Housing Chamber
-- Storage Room
-- Brood Chamber
-- Wood Chamber
+These entries are placeholders: they have no RP cost or research duration and cannot be started. They do not unlock chamber upgrades.
 
-In the current source, the hub and these four upgrade nodes are placeholders, with no RP cost or duration. They are not startable research actions and do not unlock upgrade effects by themselves.
+The chamber upgrade rules, costs, Builder requirements and capacity gains are documented in:
+- [Housing Chamber](building-housing-chamber.md)
+- [Storage Room](building-storage-room.md)
+- [Brood Chamber](building-brood-chamber.md)
+- [Wood Chamber](building-wood-chamber.md)
+- [Shared Capacity Upgrade Costs](building-capacity-upgrades.md)
 
-Do not confuse these placeholders with the active capacity-upgrade system already defined for Storage Room, Brood Chamber and Wood Chamber. Those building definitions currently read their unlocked upgrade level from the corresponding research state; the tree nodes shown here are not the active unlock implementation.
+The visible structure-upgrade category and its planned technology nodes should not be confused with the active storage-specialist research branches. Those branches are available from Trial Research and improve the capacity effects of Storage Keepers, Grand Nurses and Wood Wardens.
