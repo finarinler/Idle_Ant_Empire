@@ -1,19 +1,31 @@
-# Food storage specialization
+# Food Storage Specialization
 
-**Branch:** Storage specialization · **Unit:** Storage Keeper
+This research branch improves the Storage Keeper's food-capacity effect and unlocks additional Storage Keepers.
 
-The branch starts from Trial Research and alternates unit-effect upgrades with sequential unlocks for additional Storage Keeper slots. Each configured node costs 25 RP and takes 60 seconds.
+## Sequence
+The branch begins at Trial Research and proceeds in this order:
+1. Storage Keeper #1 Upgrade.
+2. Unlock Storage Keeper #2.
+3. Storage Keeper #2 Upgrade.
+4. Unlock Storage Keeper #3.
+5. Storage Keeper #3 Upgrade.
+6. Unlock Storage Keeper #4.
+7. Storage Keeper #4 Upgrade.
+8. Unlock Storage Keeper #5.
+9. Storage Keeper #5 Upgrade.
+10. Double total food storage.
 
-Sequence:
-1. Food Keeper Upgrade 1 (requires at least 1 Storage Keeper).
-2. Unlock Storage Keeper 2.
-3. Upgrade 2 (requires 2 Keepers).
-4. Unlock Keeper 3.
-5. Upgrade 3 (requires 3 Keepers).
-6. Unlock Keeper 4.
-7. Upgrade 4 (requires 4 Keepers).
-8. Unlock Keeper 5.
-9. Upgrade 5 (requires 5 Keepers).
-10. Final food-storage doubling node.
+## Costs and prerequisites
+- Every upgrade node has 10 repeatable levels.
+- Each upgrade level costs 25 RP and takes 60 seconds.
+- Each unit unlock node costs 25 RP and takes 60 seconds.
+- An upgrade node requires the corresponding numbered Storage Keeper to be trained.
+- Each unlock node requires the preceding upgrade node to be completed.
 
-Each Storage Keeper independently doubles current food storage capacity. The branch also progressively unlocks the five Keeper slots. The precise in-game text for the per-level upgrade effect is sourced from the localized research tree.
+## Effect
+Each Storage Keeper has its own upgrade level. Every level adds 0.1 to that Keeper's capacity multiplier:
+**multiplier = 1 + Keeper efficiency + (0.1 × that Keeper's upgrade level).**
+- At full efficiency and level 0: ×2.
+- At full efficiency and level 10: ×3.
+
+The final node doubles total food storage again after all individual Keeper multipliers have been applied. Storage Keepers require all three storage buildings and consume 5 food/s plus 0.1 larvae/s each.
