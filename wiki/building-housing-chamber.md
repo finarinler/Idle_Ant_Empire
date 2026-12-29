@@ -17,6 +17,21 @@ The first chamber is free. Additional chambers use the shared basic-structure co
 - Construction time uses the standard building-number bands: 10s for #1–10, then +5s per ten buildings, reaching 60s from #101.
 - Chambers #1–25 require no Builder; #26–75 require 1; #76–150 require 2; #151 onward require 3.
 
+Construction time by chamber number:
+| Chamber number | Base time |
+|---:|---:|
+| 1–10 | 10s |
+| 11–20 | 15s |
+| 21–30 | 20s |
+| 31–40 | 25s |
+| 41–50 | 30s |
+| 51–60 | 35s |
+| 61–70 | 40s |
+| 71–80 | 45s |
+| 81–90 | 50s |
+| 91–100 | 55s |
+| 101+ | 60s |
+
 ## Global housing upgrades
 There are 10 upgrade levels. Each completed level adds +5 housing places per chamber. Upgrade food costs by target level:
 | Upgrade | Food | Base time | Required Builders |
