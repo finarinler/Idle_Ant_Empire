@@ -1,0 +1,77 @@
+(() => {
+  "use strict";
+  const pages = [
+    {id:"units", title:"Units", file:"units.md", group:"THE COLONY"},
+    {id:"buildings", title:"Buildings", file:"buildings.md", group:"THE COLONY"},
+    {id:"research", title:"Research", file:"research.md", group:"THE COLONY"},
+    {id:"achievements", title:"Achievements", file:"achievements.md", group:"THE COLONY"},
+    {id:"resources", title:"Resources", file:"resources.md", group:"REFERENCE"},
+    {id:"expeditions", title:"Expeditions", file:"expeditions.md", group:"REFERENCE"},
+    {id:"mechanics", title:"Game mechanics", file:"mechanics.md", group:"REFERENCE"},
+    {id:"accuracy", title:"Accuracy & version notes", file:"accuracy.md", group:"REFERENCE"}
+  ];
+  const content = document.getElementById("content");
+  const hero = document.getElementById("hero");
+  const search = document.getElementById("search");
+  const results = document.getElementById("search-results");
+  const nav = document.getElementById("navigation");
+  const sidebar = document.getElementById("sidebar");
+  const cache = new Map();
+  const escapeHtml = value => String(value).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  function inline(text) {
+    let s = escapeHtml(text);
+    s = s.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, label, href) => {
+      const safe = href.startsWith("http") ? href : href.replace(/\.md(?=([#?]|$))/, match => match);
+      return '<a href="' + escapeHtml(safe) + '">' + label + '</a>';
+    });
+    s = s.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/\*(.+?)\*/g, "<em>$1</em>").replace(/`([^`]+)`/g, "<code>$1</code>");
+    return s;
+  }
+  function markdown(md) {
+    const lines = md.replace(/\r/g,"").split("\n");
+    let html="", paragraph=[], list="", table=[];
+    const flushP=()=>{if(paragraph.length){html+="<p>"+inline(paragraph.join(" "))+"</p>";paragraph=[];}};
+    const flushL=()=>{if(list){html+="</"+list+">";list="";}};
+    const flushT=()=>{if(table.length){const rows=table.filter(row=>!/^\s*\|?\s*:?-{3,}/.test(row));if(rows.length){html+="<table>";rows.forEach((row,i)=>{const cells=row.trim().replace(/^\||\|$/g,"").split("|").map(x=>x.trim());html+=i===0?"<thead><tr>":"<tbody><tr>";cells.forEach(cell=>html+=(i===0?"<th>":"<td>")+inline(cell)+(i===0?"</th>":"</td>"));html+="</tr>";if(i===0)html+="</thead><tbody>";});html+="</tbody></table>";}table=[];}};
+    for(let i=0;i<lines.length;i++){
+      const line=lines[i], t=line.trim();
+      if(!t){flushP();flushL();flushT();continue;}
+      if(t.startsWith("```")){flushP();flushL();flushT();let code=[];i++;while(i<lines.length&&!lines[i].trim().startsWith("```"))code.push(lines[i++]);html+="<pre><code>"+escapeHtml(code.join("\n"))+"</code></pre>";continue;}
+      if(t.startsWith("|")){flushP();flushL();table.push(t);continue;}
+      flushT();
+      const heading=t.match(/^(#{1,4})\s+(.+)$/);if(heading){flushP();flushL();const level=heading[1].length;const text=heading[2].replace(/\s+#+$/,"");const id=text.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");html+="<h"+level+" id=\""+id+"\">"+inline(text)+"</h"+level+">";continue;}
+      if(t==="---"){flushP();flushL();html+="<hr>";continue;}
+      if(t.startsWith(">")){flushP();flushL();html+="<blockquote>"+inline(t.replace(/^>\s?/,""))+"</blockquote>";continue;}
+      const ul=t.match(/^[-*]\s+(.+)$/), ol=t.match(/^\d+\.\s+(.+)$/);
+      if(ul||ol){flushP();const wanted=ul?"ul":"ol";if(list!==wanted){flushL();list=wanted;html+="<"+list+">";}html+="<li>"+inline((ul||ol)[1])+"</li>";continue;}
+      flushL();paragraph.push(t);
+    }
+    flushP();flushL();flushT();return html;
+  }
+  async function getPage(page){if(cache.has(page.id))return cache.get(page.id);const res=await fetch(page.file);if(!res.ok)throw new Error("Could not load "+page.file);const text=await res.text();cache.set(page.id,text);return text;}
+  function active(id){nav.querySelectorAll("a[data-page]").forEach(a=>a.classList.toggle("active",a.dataset.page===id));}
+  async function render(){
+    const id=location.hash.slice(1)||"home";
+    if(id==="home"){hero.hidden=false;results.hidden=true;content.innerHTML=document.querySelector(".welcome-grid")?"":"";content.innerHTML='<div class="welcome-grid">'+[
+      ["♟","Units","Recruitment, upkeep, housing, abilities and limits."],["⌂","Buildings","Construction costs, timers, production and capacity."],["⚗","Research","Prerequisites, RP costs, duration and upgrade effects."],["✧","Achievements","Exact requirements, EP rewards and gameplay effects."],["◈","Resources","Production, consumption, storage and capacity bonuses."],["⌘","Game mechanics","Formulas and rules behind the colony economy."]
+    ].map((v,i)=>'<a class="feature-card" href="#'+["units","buildings","research","achievements","resources","mechanics"][i]+'"><span class="feature-icon">'+v[0]+'</span><span class="feature-title">'+v[1]+'</span><span>'+v[2]+'</span><b>Explore →</b></a>').join("")+'</div><section class="notice"><strong>About this reference</strong><p>The current <code>work</code> branch is the documentation source. The live game may be behind it. Values marked <b>Provisional</b> are implemented but subject to balancing.</p></section>';active("");return;}
+    const page=pages.find(p=>p.id===id);if(!page){location.hash="#home";return;}
+    hero.hidden=true;results.hidden=true;active(id);content.innerHTML='<p class="empty">Loading reference…</p>';
+    try{const md=await getPage(page);content.innerHTML=markdown(md);document.title=page.title+" · Idle Ant Empire Wiki";}catch(err){content.innerHTML='<p class="empty">This article could not be loaded. Open the wiki source to inspect the Markdown file.</p>';}
+    sidebar.classList.remove("open");
+  }
+  let searchTimer;
+  search.addEventListener("input",()=>{
+    clearTimeout(searchTimer);searchTimer=setTimeout(async()=>{
+      const q=search.value.trim().toLowerCase();if(!q){results.hidden=true;return;}
+      hero.hidden=true;results.hidden=false;results.innerHTML="<h2>Search results</h2>";
+      const docs=await Promise.all(pages.map(async p=>({page:p,text:await getPage(p).catch(()=> "")})));
+      const hits=docs.map(d=>({page:d.page,text:d.text,idx:d.text.toLowerCase().indexOf(q)})).filter(d=>d.idx>=0).sort((a,b)=>a.idx-b.idx);
+      if(!hits.length){results.innerHTML+='<p class="empty">No matches found.</p>';return;}
+      results.innerHTML+=hits.map(h=>{const excerpt=h.text.slice(Math.max(0,h.idx-75),Math.min(h.text.length,h.idx+180)).replace(/\s+/g," ");return '<a class="search-hit" href="#'+h.page.id+'"><strong>'+h.page.title+'</strong><span>'+escapeHtml(excerpt)+'</span></a>';}).join("");
+    },180);
+  });
+  document.getElementById("menu-toggle").addEventListener("click",()=>sidebar.classList.toggle("open"));
+  window.addEventListener("hashchange",render);
+  render();
+})();
