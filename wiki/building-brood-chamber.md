@@ -16,3 +16,7 @@ Requires the **Small Ant State** achievement (5 queens). One Brood Chamber can b
 
 ## Upgrades
 Research unlocks levels individually. The Brood Chamber uses the shared capacity-upgrade cost/time table. Upgrades require a Builder. It is also a prerequisite for the Brood Expert and storage-specialist elite units.
+
+## Upgrade cost reference
+
+See the [complete shared capacity-upgrade cost and time table](building-capacity-upgrades.md).
