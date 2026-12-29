@@ -86,18 +86,18 @@ The five collector achievement bonuses add together, for a total of +30% Mushroo
 
 | Achievement | Requirement | EP | Reward / effect |
 |---|---|---:|---|
-| Expedition Veteran | Complete 50 expeditions. | 0 | Doubles the chance of very successful expeditions. |
+| Expedition Veteran | Complete 50 expeditions. | 0 | Doubles critical-success chance from 5% to 10%. |
 | Swift Paws | Complete 500 expeditions. | 5 | Expedition duration is permanently reduced to 5 seconds. |
 | Expedition Command | Complete 1,000 expeditions. | 10 | Unlocks Scout recruitment. |
-| Expedition Master | Complete 250 very successful expeditions. | 10 | Very successful expeditions are guaranteed to find an ant and bring 50% more food. |
+| Expedition Master | Complete 250 very successful expeditions. | 10 | Critical expeditions award 50% more food (rounded up) and guarantee a stray-ant find attempt when housing is available. |
 | Ant Rescuer | Find 10 stray ants on expeditions. | 5 | Doubles the chance to find a stray ant. |
 | Unlucky Bird | Experience 50 failed expeditions. | 5 | Reduces expedition failure chance by 50%. |
 | Master of Misfortune | Experience 100 failed expeditions. | 10 | Reduces failure chance further. |
-| Unlucky Legend | Experience 150 failed expeditions. | 15 | Expeditions can no longer fail; chance of very successful expeditions increases by 50%. |
+| Unlucky Legend | Experience 150 failed expeditions. | 15 | Expeditions can no longer fail; critical-success chance rises to 15%. |
 | A Well-Travelled Colony | Complete 2,500 expeditions. | 20 | No additional gameplay reward currently defined. |
 | World-Spanning Exploration | Complete 5,000 expeditions. | 25 | No additional gameplay reward currently defined. |
-| Master of Good Fortune | Complete 500 very successful expeditions. | 20 | No additional gameplay reward currently defined. |
-| Unbelievable Luck | Complete 1,000 very successful expeditions. | 30 | No additional gameplay reward currently defined. |
+| Master of Good Fortune | Complete 500 critical expeditions. | 20 | No additional gameplay reward currently defined. |
+| Unbelievable Luck | Complete 1,000 critical expeditions. | 30 | No additional gameplay reward currently defined. |
 | Colony Rescuer | Find 25 stray ants on expeditions in total. | 15 | No additional gameplay reward currently defined. |
 
 ## Research achievements
