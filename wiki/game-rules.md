@@ -6,6 +6,7 @@ The colony begins with:
 - 0 normal ants, 0 Queens and 0 Collectors.
 - 1 free Housing Chamber with 10 housing places.
 - No Mushroom Farms, Woodcutter's Huts, storage buildings, Construction Chambers or Queen Chamber.
+- Manual Food Expeditions are available immediately and have no start cost; their first rewards provide the colony's initial food.
 
 The base storage limits are 1,500 food, 150 larvae and 250 wood. Research Points have unlimited storage.
 
