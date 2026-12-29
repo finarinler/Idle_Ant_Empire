@@ -97,6 +97,7 @@
     {id:"expeditions", title:"Expeditions", file:"expeditions.md", group:"REFERENCE"},
     {id:"mechanics", title:"Game mechanics", file:"mechanics.md", group:"REFERENCE"},
     {id:"game-rules", title:"Game Rules", file:"game-rules.md", group:"REFERENCE"},
+    {id:"bonuses", title:"Production and Capacity Bonuses", file:"bonuses.md", group:"REFERENCE"},
     {id:"game-features", title:"Game Features", file:"game-features.md", group:"REFERENCE"},
     {id:"prestige", title:"Prestige", file:"prestige.md", group:"REFERENCE"},
     {id:"expeditions-food", title:"Food Expedition Rewards", file:"expeditions-food.md", group:"EXPEDITIONS"},
