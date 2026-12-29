@@ -6,7 +6,12 @@
 - [Queen](unit-queen.md)
 - [Collector](unit-collector.md)
 - [Builder](unit-builder.md)
-- Elite unit detail pages are being added in the next documentation pass.
+- [Brood Expert](unit-brood-expert.md)
+- [Storage Keeper](unit-storage-keeper.md)
+- [Grand Nurse](unit-grand-nurse.md)
+- [Scout](unit-scout.md)
+- [Wood Ranger](unit-wood-ranger.md)
+- [Wood Warden](unit-wood-warden.md)
 
 
 All rates below are per second. Housing is the number of housing places occupied by one unit.
