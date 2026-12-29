@@ -1,0 +1,30 @@
+# Wood Expedition Rewards
+
+## Unlock and duration
+A Wood Expedition requires:
+- **Woodcutter Settlement:** build 10 Woodcutter's Huts.
+- **Wood Ranger:** train the unique Wood Ranger unit.
+
+Each Wood Expedition takes **5 minutes**. It is started manually and is independent of Food Expeditions and Scout automation. Wood Expeditions do not progress offline.
+
+## Main outcome
+Each expedition rolls one of three outcomes:
+| Outcome | Probability | Base wood reward |
+|---|---:|---:|
+| Success | 70% | 10–20 wood |
+| Very successful | 20% | 30–40 wood |
+| Misfortune | 10% | 5–10 wood |
+
+Success and very-success rewards are uniformly selected whole numbers within their range. Misfortune takes a separately rolled 10–20 wood amount and awards half, rounded down.
+
+## Additional finds
+Additional finds are checked only after success or very success:
+- **Hidden wood stash:** 2% chance to find an additional 5–10 wood.
+- **Rare mushroom:** 0.1% chance to find one rare mushroom.
+
+Each rare mushroom permanently adds **+0.01%** to total Mushroom Farm food production. The bonus is additive with Mushroom Farm and Collector achievement bonuses.
+
+No additional finds are possible on a misfortune result.
+
+## Wood storage
+All wood rewards are added subject to the Wood Chamber capacity and any Wood Warden effects. If the store is full, overflow is lost.
