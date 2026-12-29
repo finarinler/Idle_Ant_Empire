@@ -2,24 +2,30 @@
 
 **Category:** Elite unit · **Housing:** 3 · **Maximum:** 5
 
-## Unlock and requirements
-Requires a completed Brood Chamber. The unit can be toggled on or off.
+## Unlock
+Requires a completed Brood Chamber.
 
-## Recruitment
-Base cost: 100 ants, 1,000 food, 250 larvae and 1 queen. Cost factor by Brood Expert number: #1 ×1; #2 ×5; #3 ×10; #4 ×17.5; #5 ×35. Training time: 300 seconds. Death refund: 15 food.
-
-## Upkeep
-- Enabled: 5 food/s per expert.
-- Disabled: 2.5 food/s per expert.
-
-## Hatching ability
-Converts larvae into ants, one at a time:
-| Experts owned | Time per ant |
+## Training
+Base cost is 100 ants, 1,000 food, 250 larvae and 1 queen. The cost factor by Brood Expert number is:
+| Expert | Cost factor |
 |---:|---:|
-| 1 | 10s |
-| 2 | 9s |
-| 3 | 7s |
-| 4 | 5s |
-| 5 | 3s |
+| 1 | ×1 |
+| 2 | ×5 |
+| 3 | ×10 |
+| 4 | ×17.5 |
+| 5 | ×35 |
 
-Hatching cost is currently configured as 5 larvae per ant. Hatching pauses when there is no free housing. This is a separate conversion process; it does not count as a paid normal-ant training action.
+Each resource is rounded up after applying the factor. Training takes 300 seconds. Death refund: 15 food.
+
+## Upkeep and toggle
+- Enabled: 5 food/s per Expert.
+- Disabled: 2.5 food/s per Expert.
+- The toggle pauses or resumes automatic hatching; it does not remove the unit.
+
+## Hatching
+- **Cost:** 5 larvae per ant.
+- **Only one ant hatches at a time.**
+- **Time by number of Experts:** 1: 10s; 2: 9s; 3: 7s; 4: 5s; 5: 3s.
+- Hatching reserves one housing place. If no place is free, hatching waits.
+- If the required larvae are unavailable, hatching waits until the cost can be paid.
+- A completed hatch adds one bred ant. It is not a paid normal-ant purchase and does not receive the manually trained ant food-production bonus.
