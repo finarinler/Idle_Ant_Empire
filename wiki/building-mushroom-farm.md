@@ -43,6 +43,6 @@ The total farm output receives additive bonuses:
 
 The total production is:
 
-**Farm count × 1 food/s × (1 + all active farm bonuses).**
+**Farm count × 1 food/s × (1 + all active farm bonuses, including the efficiency-scaled bonus from currently owned Collectors).**
 
 The per-Collector bonus is separate from the Collector's direct production of 1 food/s.
