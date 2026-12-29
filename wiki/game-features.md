@@ -57,10 +57,10 @@ The Options area includes:
 - **Delete save:** delete the current colony after confirmation. The language preference is kept.
 - **Community:** open the Idle Ant Empire Discord community.
 
-Music is enabled by default at 25% volume and alternates between two theme tracks. A 12-second pause separates the tracks. If the browser blocks automatic playback, pressing Play or interacting with the game can start it.
+Music is enabled by default at 25% volume and alternates between two theme tracks. A 12-second pause separates the tracks. Music on/off and volume preferences are remembered separately from the colony save. If the browser blocks automatic playback, pressing Play or interacting with the game can start it.
 
 ## Military
 The Military area is a preview section. It currently shows a development status and a link back to Units. No recruitable soldiers, combat values, battles or defense bonuses are available yet.
 
 ## Research area
-Research contains the technology tree, Research Point balance and research-building cards. The tree allows one active research at a time. Research continues according to its real-time timer while the game is closed. See [Research](research.md) for node costs and effects.
+Research contains the technology tree, Research Point balance and research-building cards. The tree allows one active research at a time. Research continues according to its real-time timer while the game is closed. The desktop skill-tree canvas can be panned and zoomed from 35% to 180% (default 70%); Ctrl/Cmd + mouse wheel also changes zoom. The large tree overlay is shown on screens wider than 800 pixels. See [Research](research.md) for node costs and effects.
