@@ -12,10 +12,11 @@ The website is static and requires no build step or server-side framework. When 
 
 ## Contents
 
-- [Units](units.md)
+- [Units](units.md) — 10 individual unit articles
+- [Buildings](buildings.md) — 11 individual building articles
 - [Buildings](buildings.md)
-- [Research](research.md)
-- [Achievements](achievements.md)
+- [Research](research.md) — 7 research-topic articles
+- [Achievements](achievements.md) — 59 individual achievement articles
 - [Resources](resources.md)
 - [Expeditions](expeditions.md)
 - [Game mechanics](mechanics.md)
