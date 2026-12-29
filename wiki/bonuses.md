@@ -44,10 +44,12 @@ The active starter bonuses are summed and divided by the current Queen count. Th
 
 Mushroom Farm bonuses are additive:
 - **Mushroom Farm achievements:** only the highest unlocked tier applies: +5% at 10 farms, +10% at 25, +15% at 50, +20% at 100 or +25% at 250.
+- **Collectors:** each currently owned Collector adds +0.01% to total Mushroom Farm production. The bonus scales with Collector efficiency and is additive; 100 fully efficient Collectors provide +1%.
+- **Collector achievements:** all five milestones add together: +5%, +2.5%, +5%, +7.5% and +10%, for +30% total.
 - **Collector achievements:** all five milestones add together: +5%, +2.5%, +5%, +7.5% and +10%, for +30% total.
 - **Rare mushrooms:** each rare mushroom found on a Wood Expedition adds +0.01% permanently.
 
-Collectors do not add a per-unit Mushroom Farm bonus. The Collector itself produces 1 food/s; its production is separate from Mushroom Farm production.
+The Collector itself also produces 1 food/s; this direct production is separate from Mushroom Farm production.
 
 **Final formula:**
 
