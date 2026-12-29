@@ -11,7 +11,7 @@ Idle Ant Empire uses six primary resources: Food, Larvae, Wood, Ants, Queens and
 | Wood | 250 | Wood Chamber: 7,500 |
 | Research Points | Unlimited | No storage building |
 
-Storage buildings set the total base capacity for their resource. Their upgrades add fixed amounts. Specialist units multiply the resulting capacity. Excess production and rewards above the cap are lost.
+Storage buildings set the total base capacity for their resource. Their upgrades add fixed amounts. Specialist units multiply the resulting capacity. Excess production and rewards above the cap are lost. Ants, Queens and Collectors have no separate storage cap; their population is limited by available housing.
 
 ## Food (F)
 Food is the primary survival and construction resource.
