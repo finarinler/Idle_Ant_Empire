@@ -1,12 +1,9 @@
 # Mushroom Collector Apprentice
 
+**Requirement:** Keep at least 10 Collectors.
+
 **Achievement Points:** 0 EP
 
-## Requirement
-Keep 10 Collectors.
-
-## Reward and effect
-Total Mushroom Farm bonus: +5%.
-
-## Interpretation
-The achievement is awarded once when its registered requirement is met. EP are lifetime rewards; gameplay effects are documented separately from the point value.
+## Reward
+Adds **+5 percentage points** to total Mushroom Farm production. Collector achievement bonuses are additive.
+- Cumulative Collector bonus after this milestone: +5%.
