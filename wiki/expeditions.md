@@ -1,19 +1,29 @@
 # Expeditions
 
-Idle Ant Empire currently has two expedition tracks: the regular ant expedition system and the separate wood expedition system.
+The colony has two separate expedition systems: Food Expeditions and Wood Expeditions. Each has its own timer, results and rewards.
 
-## Regular expeditions
-- Scouts can automate the existing expedition system when automation is enabled.
-- Scout upkeep is 0.3 food/s while enabled and 0.1 food/s while disabled.
-- Expeditions do not progress offline.
-- Expedition-related achievements track expedition count, critical expeditions, ants found, speed and misfortune milestones.
+## Food Expeditions
+Food Expeditions explore the surroundings for food and stray ants. They can be started manually or automated by a Scout.
+- Normal duration: 10 seconds.
+- After **Swift Paws** (500 completed expeditions): 5 seconds.
+- Food Expedition rewards are added to the Food stock, subject to the food storage cap.
+- A failed expedition cannot find an ant.
+- A successful or critical expedition may find a stray ant if the relevant achievement bonuses are active and housing is available.
+- A Scout can automate starts. Manual starts are disabled while Scout automation is on.
+- Only Scout-started expeditions trigger the 5-second recovery pause.
+- Food Expeditions do not progress offline.
 
-## Wood expeditions
-- Wood expeditions are a separate system; they are not the regular food/ant expedition system with a different reward.
-- The Wood Ranger unlocks after the Woodcutters Hut Ten achievement.
-- Wood expeditions are started manually.
-- Wood Ranger upkeep: 5 food/s and 0.5 larvae/s.
+See [Food Expedition Rewards](expeditions-food.md) for all reward bands and probabilities.
 
-## Exact expedition values
+## Wood Expeditions
+Wood Expeditions are a separate activity started manually by the Wood Ranger.
+- Requires the **Woodcutter Settlement** achievement (10 Woodcutter's Huts) and a trained Wood Ranger.
+- Duration: 5 minutes.
+- Possible outcomes: success, very successful or misfortune.
+- Successful expeditions can also find hidden wood or a rare mushroom.
+- Rare mushrooms permanently increase Mushroom Farm food production.
 
-Reward tables, duration ranges, probabilities and costs are maintained in the expedition implementation. They are intentionally not summarized here until each active configuration has been checked and extracted, so this page does not publish guessed odds or stale values.
+See [Wood Expedition Rewards](expeditions-wood.md) for the full odds and reward ranges.
+
+## Expedition achievements
+Expedition achievements improve duration, failure chance, critical chance, food rewards and stray-ant discovery. Their complete requirements and effects are listed in [Achievements](achievements.md).
