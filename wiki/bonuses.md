@@ -53,7 +53,7 @@ The Collector itself also produces 1 food/s; this direct production is separate 
 
 **Final formula:**
 
-`Mushroom Farms × 1 food/s × (1 + highest farm milestone + all Collector milestones + rare mushroom bonus)`
+`Mushroom Farms × 1 food/s × (1 + highest farm milestone + all Collector milestones + current Collector bonus + rare mushroom bonus)`
 
 ## Purchased normal-ant cost discount
 
