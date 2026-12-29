@@ -97,3 +97,7 @@ Research Points are used to start research.
 
 ## Achievement Points (EP)
 EP are awarded when achievements are unlocked. The game tracks current EP and lifetime EP earned. EP milestones use lifetime EP earned and do not award extra EP themselves. EP are used by the Prestige conversion preview.
+
+## Bonus calculations
+
+See [Production and Capacity Bonuses](bonuses.md) for all additive production bonuses, cost discounts, Builder reductions and storage multipliers.
