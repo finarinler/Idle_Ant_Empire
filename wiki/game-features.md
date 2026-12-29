@@ -57,7 +57,7 @@ The Options area includes:
 - **Delete save:** delete the current colony after confirmation. The language preference is kept.
 - **Community:** open the Idle Ant Empire Discord community.
 
-Music alternates between two theme tracks. A 12-second pause separates the tracks. If the browser blocks automatic playback, pressing Play or interacting with the game can start it.
+Music is enabled by default at 25% volume and alternates between two theme tracks. A 12-second pause separates the tracks. If the browser blocks automatic playback, pressing Play or interacting with the game can start it.
 
 ## Military
 The Military area is a preview section. It currently shows a development status and a link back to Units. No recruitable soldiers, combat values, battles or defense bonuses are available yet.
