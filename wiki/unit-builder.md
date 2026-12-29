@@ -1,20 +1,21 @@
 # Builder
 
-**Category:** Basic / specialist unit · **Housing:** 0 · **Maximum:** 10
+**Category:** Specialist unit · **Housing:** 0 · **Maximum:** 10
 
 ## Unlock and limit
-At least one Construction Chamber must be built. The number of built Construction Chambers limits the number of recruitable Builders; the global cap is 10.
+At least one Construction Chamber must be built. The number of actually completed Construction Chambers determines the Builder limit. Research may unlock the ability to build additional chambers, but does not build them automatically.
 
-## Recruitment
-- First Builder: 750 food, 100 larvae, 25 ants and 1 queen.
-- Further recruitment uses the provisional scaled-cost configuration: base 1,500 food, 150 larvae, 25 ants and 1 queen; each resource multiplier is ×1.5 per additional Builder.
-- **Training times by Builder number:** 300, 450, 600, 750, 900, 1,050, 1,200, 1,350, 1,500 and 1,800 seconds.
-- Death refund: 5 food.
+## Training
+- **Builder #1:** 750 food, 100 larvae, 25 ants and 1 queen.
+- **From Builder #2:** base cost 1,500 food, 150 larvae, 25 ants and 1 queen, multiplied by 1.5 for each resource for every previously trained Builder. Each resource is rounded up.
+- **Training duration by Builder number:** 1: 300s; 2: 450s; 3: 600s; 4: 750s; 5: 900s; 6: 1,050s; 7: 1,200s; 8: 1,350s; 9: 1,500s; 10: 1,800s.
+- **Death refund:** 5 food.
 
-## Upkeep and effect
-- Upkeep: 5 food/s and 1 larva/s per Builder.
-- Base construction-time reduction: 5% per assigned Builder.
-- Builder Efficiency research adds 0.1 percentage points per Builder per level, up to 25 levels.
-- Maximum reduction: 7.5% per Builder; with 10 Builders the maximum is 75%.
+## Upkeep and construction speed
+- **Upkeep:** 5 food/s and 1 larva/s per Builder.
+- **Base construction-time reduction:** 5% per assigned Builder.
+- **Builder Efficiency research:** +0.1 percentage points per Builder and research level, up to 25 levels.
+- **Maximum per Builder:** 7.5% reduction.
+- **Maximum with 10 Builders:** 75% shorter construction time.
 
-Builders do not occupy housing. The number assigned to a project and project-specific builder requirements are handled by the construction/economy system.
+Builders do not use housing. Assigned Builders remain bound to their project until it completes. The reduction is fixed when the project starts.
