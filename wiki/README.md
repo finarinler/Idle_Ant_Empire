@@ -16,6 +16,7 @@ The website is static and requires no build step or server-side framework. When 
 - [Expeditions](expeditions.md)
 - [Game Mechanics](mechanics.md)
 - [Game Rules](game-rules.md)
+- [Production and Capacity Bonuses](bonuses.md)
 - [Game Features](game-features.md)
 - [Prestige](prestige.md)
 
