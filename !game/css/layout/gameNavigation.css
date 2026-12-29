@@ -820,3 +820,15 @@
     font-size: .72em;
     vertical-align: baseline;
 }
+
+
+/* Wiki-Link: Browser- und globale Link-Dekoration zuverlässig überschreiben. */
+.game-navigation-items a.game-nav-button,
+.game-navigation-items a.game-nav-button:link,
+.game-navigation-items a.game-nav-button:visited,
+.game-navigation-items a.game-nav-button:hover,
+.game-navigation-items a.game-nav-button:focus,
+.game-navigation-items a.game-nav-button:active {
+    text-decoration: none !important;
+    text-decoration-line: none !important;
+}
