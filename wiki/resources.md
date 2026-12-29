@@ -1,6 +1,6 @@
 # Resources
 
-Idle Ant Empire uses five primary resources: Food, Larvae, Wood, Ants, Queens and Research Points. Achievement Points are a separate progression currency.
+Idle Ant Empire uses six primary resources: Food, Larvae, Wood, Ants, Queens and Research Points. Achievement Points are a separate progression currency.
 
 ## Starting storage limits
 
