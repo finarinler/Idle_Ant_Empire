@@ -161,7 +161,8 @@
       ["✦","Bonuses","Production boosts, discounts and storage multipliers.","bonuses"],
       ["➶","Expeditions","Food and Wood Expedition rewards, odds and rare finds.","expeditions"],
       ["◇","Prestige","Achievement Point conversion and progression.","prestige"],
-      ["⚙","Game Features","Statistics, Logbook, Options and progression gates.","game-features"]
+      ["⚙","Game Features","Statistics, Logbook, Options and progression gates.","game-features"],
+      ["▤","Game Rules","Starting colony, offline progress, housing and batch rules.","game-rules"]
     ].map(v=>'<a class="feature-card" href="#'+v[3]+'"><span class="feature-icon">'+v[0]+'</span><span class="feature-title">'+v[1]+'</span><span>'+v[2]+'</span><b>Explore →</b></a>').join("")+'</div>';active("");return;}
     const page=pages.find(p=>p.id===id);if(!page){location.hash="#home";return;}
     hero.hidden=true;results.hidden=true;active(id);content.innerHTML='<p class="empty">Loading reference…</p>';
