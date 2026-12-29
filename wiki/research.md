@@ -1,5 +1,16 @@
 # Research
 
+## Individual research pages
+
+- [Research foundations and core progression](research-foundations.md)
+- [Construction Chamber unlock chain](research-construction-chambers.md)
+- [Builder Efficiency](research-builder-efficiency.md)
+- [Food storage specialization](research-food-storage.md)
+- [Larva storage specialization](research-larva-storage.md)
+- [Wood storage specialization](research-wood-storage.md)
+- [Structure upgrade research and placeholders](research-structure-upgrades.md)
+
+
 Research consumes Research Points (RP) and takes real time. The research tree defines prerequisites and unlocks. Only one research node can be active at a time.
 
 ## Research buildings and RP production
