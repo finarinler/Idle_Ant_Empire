@@ -1,43 +1,91 @@
-# Game mechanics
+# Game Mechanics
 
-## Production and upkeep
+This page explains the shared rules used by recruitment, production, construction, survival, storage and time progression.
 
-Production and consumption rates are expressed per second. Unit survival upkeep is generally charged continuously while the unit is present and the relevant ability is enabled. Some units have toggle-dependent upkeep.
+## Time and simulation
+- The game loop updates every 100 milliseconds.
+- The economy calculates using actual elapsed time, not a fixed amount per visual tick.
+- Production, consumption, training, construction and starvation timers continue while the game is open.
+- Offline economy progress is limited to the last 2 hours.
+- Food expeditions and Wood Expeditions do not progress while the game is closed.
 
-## Queen larva production
+## Resource storage
+- Food, larvae and wood have independent storage limits.
+- Research Points have no storage cap.
+- The starting capacities are 1,500 food, 150 larvae and 250 wood.
+- A Storage Room sets total food capacity to 10,000; a Brood Chamber sets total larva capacity to 2,500; a Wood Chamber sets total wood capacity to 7,500.
+- Capacity upgrades add fixed amounts to the relevant chamber.
+- Storage Keepers, Grand Nurses and Wood Wardens multiply the corresponding total capacity.
+- Any production or reward that would exceed a full storage is lost. Resources never become negative.
 
-- Base production: 0.1 larvae/s per living queen.
-- Queen Chamber bonus is additive with the other queen-production bonuses.
-- Queen Chamber level 1–50 adds 1 percentage point per level.
-- Level 51–100 adds 2 percentage points per level.
-- Level 100 therefore grants +150% (2.5× base output before other bonuses).
-- Achievement and first-queen starter bonuses can add further production bonuses.
-- The level-100 Queen Chamber special effect creates one queen every five minutes when free queen housing exists; the timer pauses when housing is unavailable.
+## Production and bonuses
+Production rates are per second. The general unit production formula is:
 
-## Builder time reduction
+**Unit count × base rate × unit efficiency × (1 + additive production bonuses).**
 
-- Each builder reduces construction time by 5% by default.
-- Up to 10 builders can be recruited, limited by built Construction Chambers.
-- Builder Efficiency research adds 0.1 percentage points per level per builder, up to 25 levels.
-- Maximum reduction: 7.5% × 10 = 75%.
-- Research and construction times are reduced according to the number of builders assigned to the project. Actual assignment and project rules are handled by the economy system.
+Production bonuses of the same kind are added together before being applied. Unit efficiency and production bonuses are separate modifiers.
+- Mushroom Farms produce 1 food/s each.
+- Collectors produce 1 food/s each.
+- Woodcutter's Huts produce 0.1 wood/s each.
+- Queens produce 0.1 larvae/s each before bonuses.
+- Universities produce 0.1 RP/s each.
+- Research Laboratories produce 0.3 RP/s each.
 
-## Storage capacity effects
+Buildings retain their full base production during unit shortages. Unit production and unit abilities scale with the unit's efficiency.
 
-Storage specialist effects are multiplicative capacity effects: each Storage Keeper doubles food capacity, each Grand Nurse doubles larva capacity, and each Wood Warden doubles wood capacity. They do not directly increase production.
+## Survival, efficiency and starvation
+A unit's efficiency is determined by the worst supply ratio among the survival resources it consumes.
+- If a required survival resource has a positive stock, its supply ratio is 100% until that stock is exhausted.
+- If the stock is empty, the supply ratio is available nominal production divided by total survival demand, capped at 100%.
+- A unit that consumes more than one survival resource uses the lowest of its resource ratios.
 
-## Brood Expert hatching
+When a unit's efficiency falls below 100%:
+- Its production and efficiency-based abilities are reduced.
+- Its survival consumption rises according to **base upkeep × (2 − efficiency)**.
+- At 100% efficiency it consumes normal upkeep; at 0% efficiency it consumes twice normal upkeep.
 
-A Brood Expert converts one larva into one ant. Only one ant hatches at a time. Hatching waits if there is no free housing. Hatching time decreases with the number of Brood Experts, down to 3 seconds at five experts.
+If a survival resource is empty and its supply ratio is below 100%, the affected unit starts a 10-second starvation timer. If the shortage remains when the timer expires, the unit dies and its configured food refund is returned. Storage Keepers, Grand Nurses and Wood Wardens are immune to starvation death, but their efficiency can still affect their storage multiplier.
 
-## Construction and upgrades
+## Housing
+- The colony starts with 10 housing places.
+- A normal ant uses 1 place; a queen uses 5; a Collector uses 3; a Brood Expert uses 3; a Scout uses 5; a Wood Ranger uses 5; each storage specialist uses 10.
+- Builders use no housing.
+- An active training reserves the unit's housing before completion.
+- An active Brood Expert hatch reserves one housing place.
+- Found ants are only added if enough housing is free.
+- The Queen Chamber's automatic Queen production pauses when no housing is free.
 
-Many construction costs and times are dynamic:
-- Building number can affect basic building costs and build time.
-- Builder count affects construction time.
-- Upgrade costs may sum several intervening levels when levels are skipped.
-- The Queen Chamber uses a fixed cost row for the target level; its upkeep changes only when the upgrade completes and the new level becomes active.
+## Training and construction payments
+- Recruitment and construction costs are paid in full when the action starts.
+- An action cannot start unless every required resource is available.
+- Training and construction are not partially paid.
+- Unit death returns the food amount listed on that unit's page.
+- A queen spent on recruitment or construction loses her identity and any attached starter bonus.
 
-## Offline behaviour
+## Batch queues
+Batch training and building can reduce duration:
+| Batch quantity | Time factor | Time saved |
+|---:|---:|---:|
+| 1–9 | ×1.00 | 0% |
+| 10–24 | ×0.90 | 10% |
+| 25 | ×0.85 | 15% |
+| 26–1,000 | ×0.80 | 20% |
 
-Regular expeditions do not progress offline. Other offline progression rules should be documented only after checking the relevant game-loop and persistence implementation.
+The discount applies to time, not resource costs. Dynamic prices are calculated separately for every queued unit or building. Batch queues can contain up to 1,000 items and respect resource, housing, maximum-count and research-unlock limits.
+
+## Construction slots and Builders
+There are two independent project slots:
+- **Free slot:** for projects that do not require a Builder.
+- **Builder slot:** for projects that require one or more Builders.
+
+One project can run in each slot at the same time. Assigned Builders remain occupied until the project completes. The required Builder count and resulting duration are fixed when the project starts.
+
+Each Builder reduces time by 5% by default. Builder Efficiency research adds 0.1 percentage points per level, up to 7.5% per Builder. The maximum reduction with 10 Builders is 75%.
+
+Research buildings always require at least one Builder and assign all available Builders. Their listed base time already includes one Builder, so only additional Builders reduce that base time.
+
+## Autosave and offline progression
+- The game saves automatically every 60 seconds and when the page is left.
+- Offline production and upkeep are simulated for up to 2 hours.
+- Offline economy uses the same production, consumption, training, construction and starvation rules as active play.
+- Expeditions are paused while offline. Their saved progress resumes when the game is opened again.
