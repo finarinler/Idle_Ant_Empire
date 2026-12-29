@@ -1,7 +1,7 @@
 /* =========================
     Sammler (Definition)
     - produziert direkt 1 Nahrung/s
-    - erhöht die GESAMTE Pilzfarmproduktion um 1 % (additiv, nicht multiplikativ)
+    - erhöht die GESAMTE Pilzfarmproduktion um 0,01 % je Sammler (additiv, effizienzabhängig)
     Alle Sammler besitzen dieselbe Effizienz; die Effizienz wirkt auf beide Fähigkeiten.
     Kein Maximum. Wohnraum: 1.
 
