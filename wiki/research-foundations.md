@@ -15,9 +15,9 @@ Research Points (RP) are spent when a research node starts. Only one research no
 | Library | 25 | 60s | Professors |
 | Librarian | 25 | 60s | Professors and Library |
 
-These nodes form the core technology progression and prerequisites for the specialization branches. The University and Laboratory research nodes do not themselves unlock the corresponding research buildings.
+These nodes form the central technology progression. The three storage-specialist branches start directly from Trial Research; they do not require the later core-chain nodes. The University and Laboratory research nodes do not themselves unlock the corresponding research buildings.
 
-The Unknown node is a visible placeholder. It has no RP cost, no duration and cannot be started.
+The Unknown node is a visible placeholder. It requires Students and Professors but has no RP cost, no duration and cannot be started.
 
 ## Research buildings
 
