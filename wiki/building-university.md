@@ -5,6 +5,9 @@
 ## Role
 Each completed University generates 0.1 Research Points per second and provides 15 research slots for the student tier.
 
+## Unlock and availability
+University construction requires its building unlock level. The core research node named **University** is a technology prerequisite but does not itself unlock University construction. The University building is currently locked.
+
 ## Construction cost
 For University number n (starting at 1):
 - Research Points: 5 + 10 × (n−1).
@@ -18,5 +21,3 @@ Costs are calculated independently for each resource using the listed growth fac
 
 ## Construction time
 30 minutes for the first University, then +10 minutes for each additional University. A Builder is required; all available Builders (at least one) are assigned, and additional Builders reduce construction time.
-
-University construction requires its corresponding research unlock.
