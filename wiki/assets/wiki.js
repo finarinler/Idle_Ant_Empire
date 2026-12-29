@@ -2,6 +2,14 @@
   "use strict";
   const pages = [
     {id:"units", title:"Units", file:"units.md", group:"THE COLONY"},
+    {id:"unit-normal-ant", title:"Normal Ant", file:"unit-normal-ant.md", group:"UNITS"},
+    {id:"unit-queen", title:"Queen", file:"unit-queen.md", group:"UNITS"},
+    {id:"unit-collector", title:"Collector", file:"unit-collector.md", group:"UNITS"},
+    {id:"unit-builder", title:"Builder", file:"unit-builder.md", group:"UNITS"},
+    {id:"building-mushroom-farm", title:"Mushroom Farm", file:"building-mushroom-farm.md", group:"BUILDINGS"},
+    {id:"building-woodcutters-hut", title:"Woodcutter's Hut", file:"building-woodcutters-hut.md", group:"BUILDINGS"},
+    {id:"building-housing-chamber", title:"Housing Chamber", file:"building-housing-chamber.md", group:"BUILDINGS"},
+    {id:"building-queen-chamber", title:"Queen Chamber", file:"building-queen-chamber.md", group:"BUILDINGS"},
     {id:"buildings", title:"Buildings", file:"buildings.md", group:"THE COLONY"},
     {id:"research", title:"Research", file:"research.md", group:"THE COLONY"},
     {id:"achievements", title:"Achievements", file:"achievements.md", group:"THE COLONY"},
