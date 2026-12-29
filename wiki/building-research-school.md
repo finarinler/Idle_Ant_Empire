@@ -13,7 +13,7 @@ For School number n (starting at 1):
 - Food: 250 × 1.20^(n−1).
 - Wood: 300 × 1.15^(n−1).
 
-Each resource is rounded up when paid.
+Costs are calculated independently for each resource using the listed growth factors.
 
 ## Construction time
 10 minutes for the first School, then +5 minutes for each additional School. A Builder is required; all available Builders (at least one) are assigned. Additional assigned Builders reduce time.
