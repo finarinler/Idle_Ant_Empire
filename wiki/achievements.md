@@ -81,7 +81,7 @@ The first five milestones below check the **current number of Collectors**. Thei
 | Diligent Harvesters | Hold 500 Collectors at once. | 15 | No additional gameplay reward currently defined. |
 | The Great Harvest | Hold 1,000 Collectors at once. | 20 | No additional gameplay reward currently defined. |
 
-> Note: The translated milestone rewards are recorded as stated in the current game text. The underlying collector base bonus is configured separately in the balance configuration; see [Units](units.md#collector) and [Accuracy notes](accuracy.md) before interpreting these achievement bonuses as a stacking formula.
+The five collector achievement bonuses are additive in the current economy implementation: each unlocked milestone contributes its listed percentage to the total Mushroom Farm bonus. The Collector's own configured per-unit bonus is a separate value (currently 0% base, with research upgrades defined separately).
 
 ## Expedition achievements
 
