@@ -5,6 +5,9 @@
 ## Role
 Each completed Research Laboratory generates 0.3 Research Points per second and provides 20 research slots for the professor tier.
 
+## Unlock and availability
+Laboratory construction requires its building unlock level. The core research node named **Laboratory** is a technology prerequisite but does not itself unlock Laboratory construction. The Research Laboratory building is currently locked.
+
 ## Construction cost
 For Laboratory number n (starting at 1):
 - Research Points: 50 × 2^(n−1).
@@ -18,5 +21,3 @@ Costs are calculated independently for each resource using the listed growth fac
 
 ## Construction time
 60 minutes for the first Laboratory, then +15 minutes for each additional Laboratory. A Builder is required; all available Builders (at least one) are assigned, and additional Builders reduce construction time.
-
-Laboratory construction requires its corresponding research unlock.
