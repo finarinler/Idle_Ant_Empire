@@ -59,6 +59,7 @@
     font-size: .9rem;
     font-weight: 650;
     text-align: left;
+    text-decoration: none;
     cursor: pointer;
     transition: color .18s ease, background .18s ease, border-color .18s ease;
 }
