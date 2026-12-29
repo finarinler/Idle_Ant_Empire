@@ -1,10 +1,10 @@
-# Construction Chamber unlock research
+# Construction Chamber Research
 
-**Branch:** Construction progression · **Nodes:** 9 sequential unlocks
+The first Construction Chamber is available from the beginning. Nine sequential research nodes unlock the ability to build chambers 2 through 10.
 
-| Node | RP cost | Duration | Prerequisite | Unlock |
+| Research node | RP cost | Duration | Prerequisite | Unlock |
 |---|---:|---:|---|---|
-| Construction Chamber +1 | 25 | 60s | Trial Research | Chamber 2 becomes research-unlocked |
+| Construction Chamber +1 | 25 | 60s | Trial Research | Chamber 2 |
 | Construction Chamber +2 | 25 | 60s | +1 | Chamber 3 |
 | Construction Chamber +3 | 25 | 60s | +2 | Chamber 4 |
 | Construction Chamber +4 | 25 | 60s | +3 | Chamber 5 |
@@ -14,4 +14,6 @@
 | Construction Chamber +8 | 25 | 60s | +7 | Chamber 9 |
 | Construction Chamber +9 | 25 | 60s | +8 | Chamber 10 |
 
-Research unlocks the ability to build the next chamber; it does not construct it. Each chamber must still be paid for and built. The first chamber is available from the start.
+Each completed node increases the maximum number of Construction Chambers that can be built by one. Research does not construct the chamber or recruit a Builder. Each chamber must still be paid for and completed as a construction project.
+
+The number of completed chambers controls the Builder recruitment limit, up to 10.
