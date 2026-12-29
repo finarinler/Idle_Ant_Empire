@@ -1,9 +1,10 @@
-# Research foundations
+# Research Foundations
 
-**System:** Core progression · **Concurrency:** one active research at a time
+Research Points (RP) are spent when a research node starts. Only one research node can be active at a time. Every active node takes its listed real-time duration; leaving the game does not complete research instantly.
 
-## Core research chain
-| Node | RP cost | Duration | Prerequisite |
+## Core progression chain
+
+| Research | RP cost | Duration | Prerequisite |
 |---|---:|---:|---|
 | Trial Research | 50 | 60s | None |
 | Students | 25 | 60s | Trial Research |
@@ -12,13 +13,27 @@
 | Laboratory | 25 | 60s | University Students |
 | Professors | 25 | 60s | Laboratory |
 | Library | 25 | 60s | Professors |
-| Librarian | 25 | 60s | Professors + Library |
+| Librarian | 25 | 60s | Professors and Library |
 
-The Unknown node is a placeholder: it has no configured RP cost or duration and is not an available research action.
+The Unknown node is a visible placeholder. It has no RP cost, no duration and cannot be started.
 
 ## Research buildings
-Research Schools provide 10 slots each but generate 0 RP/s. Universities provide 15 slots and 0.1 RP/s each. Laboratories provide 20 slots and 0.3 RP/s each. Building limits: 20 schools, 10 universities and 5 laboratories.
 
-The Initial Education achievement for building the first Research School grants 100 RP immediately.
+| Building | Maximum | Slots per building | RP production |
+|---|---:|---:|---:|
+| Research School | 20 | 10 | 0 RP/s |
+| University | 10 | 15 | 0.1 RP/s |
+| Research Laboratory | 5 | 20 | 0.3 RP/s |
 
-Research buildings require Builders. Their building-number cost curves and times are documented on their individual building pages.
+All research buildings require a Builder. The first School is available when the Research area is accessible. Building it unlocks **Initial Education** and grants 100 RP. University and Laboratory cards require their respective building unlock levels.
+
+## Research training tiers
+The Research School, University and Laboratory provide 10, 15 and 20 slots per building for their respective tiers. Pupil, Student and Professor unit cards are currently non-recruitable placeholders; they do not produce RP.
+
+## Related branches
+- [Construction Chamber unlocks](research-construction-chambers.md)
+- [Builder Efficiency](research-builder-efficiency.md)
+- [Food storage specialization](research-food-storage.md)
+- [Larva storage specialization](research-larva-storage.md)
+- [Wood storage specialization](research-wood-storage.md)
+- [Structure upgrade research](research-structure-upgrades.md)
