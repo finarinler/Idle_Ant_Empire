@@ -1,5 +1,14 @@
 # Buildings
 
+## Individual building pages
+
+- [Mushroom Farm](building-mushroom-farm.md)
+- [Woodcutter's Hut](building-woodcutters-hut.md)
+- [Housing Chamber](building-housing-chamber.md)
+- [Queen Chamber](building-queen-chamber.md)
+- Storage, brood, wood, construction and research building detail pages are being added in the next documentation pass.
+
+
 Building prices and times may depend on the building number, target level and assigned builders. Resource rates are per second.
 
 ## Production buildings
