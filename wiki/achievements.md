@@ -1,54 +1,130 @@
 # Achievements
 
-Achievements are tracked by the achievement registry. Unlocking an achievement grants Achievement Points (EP), updates the achievement UI and may unlock game content or trigger a gameplay effect.
+This page lists the achievement requirements, Achievement Point (EP) rewards and documented gameplay effects currently registered in the `work` branch. Requirements are checked continuously by the game. Unless stated otherwise, a threshold means the current owned amount or current accumulated statistic shown in the requirement.
 
-## Achievement point rewards
+## How achievement rewards work
 
-The current registry includes the following EP rewards (0 means the achievement grants no EP directly):
+- EP are awarded once when an achievement is unlocked.
+- **EP = 0** means the achievement has no direct EP reward.
+- Some rewards are permanent modifiers; others unlock a menu, unit or system.
+- The eight EP milestone achievements are progress markers only and grant no additional EP.
+- Several newer reserve/collection milestones currently have no gameplay reward beyond their listed EP.
+- Values and localized reward wording are based on the current achievement registry and English translation file.
 
-| Achievement ID | EP |
-|---|---:|
-| firstSteps | 5 |
-| goldenAge | 50 |
-| knowledgeIsPower | 10 |
-| smallCollector | 5 |
-| buildColony | 10 |
-| mushroomFarmTen | 5 |
-| woodcuttersHutOne | 5 |
-| woodcuttersHutTen | 5 |
-| mushroomFarmTwentyFive | 5 |
-| mushroomFarmFifty | 10 |
-| mushroomFarmHundred | 15 |
-| mushroomFarmTwoFifty | 20 |
-| purchasedAnts50 | 5 |
-| purchasedAnts100 | 10 |
-| purchasedAnts250 | 10 |
-| purchasedAnts500 | 15 |
-| purchasedAnts1000 | 20 |
-| smallColony | 5 |
-| queenColonyTwentyFive | 5 |
-| queenColonyHundred | 10 |
-| collector25 | 5 |
-| collector50 | 5 |
-| collector100 | 10 |
-| collector250 | 15 |
-| speedExpeditions | 5 |
-| expeditionCommander | 10 |
-| criticalMastery | 10 |
-| foundTenAnts | 5 |
-| expeditionMisfortune | 5 |
-| expeditionMisfortuneMaster | 10 |
-| expeditionMisfortuneLegend | 15 |
+## Colony and basic achievements
 
-Additional achievements and milestone entries exist in the registry. Some older entries grant 0 EP. EP milestone achievements are permanent tracking achievements and grant no additional EP.
+| Achievement | Requirement | EP | Reward / effect |
+|---|---|---:|---|
+| First Steps | Complete 5 expeditions. | 5 | Unlocks the Achievements menu. |
+| Small Collector | Hold at least 150 food at once. | 5 | Enables a chance to find a stray ant on expeditions. When unlocked, the game also attempts to grant one ant immediately if housing is available. |
+| Small Ant State | Keep 5 queens in the colony. | 5 | +5% queen larva production. Also unlocks the Storage Room, Brood Chamber and Wood Chamber access. |
+| Building the Colony | Build the Storage Room, Brood Chamber and Wood Chamber. | 10 | Unlocks the special-unit interface. |
+| Knowledge Is Power | Own at least one Storage Keeper, one Grand Nurse and one Wood Warden. | 10 | Unlocks research. |
+| The Golden Age | Reach all three conditions: 250 very successful expeditions, 300 ants found on expeditions and 25 queens. | 50 | Normal ants no longer consume food. |
 
-## Important achievement effects
+## Queen-colony achievements
 
-- **Golden Age:** disables normal-ant food upkeep.
-- **Small Colony:** unlocks the Storage Room, Brood Chamber and Wood Chamber.
-- **Expedition Commander:** unlocks Scout recruitment.
-- **Woodcutters Hut Ten:** unlocks Wood Ranger recruitment.
-- **Knowledge Is Power:** unlocks access to research.
-- **Woodcutter/farm and collector milestones:** grant progression rewards; consult the in-game achievement text for the exact reward currently attached to each milestone.
+These requirements use the current number of queens in the colony.
 
-Achievement goals and localized descriptions are defined in the achievement definitions and translation files. This page lists reward values and verified unlock effects; it does not invent thresholds where they are not yet extracted into this reference.
+| Achievement | Requirement | EP | Reward / effect |
+|---|---|---:|---|
+| Queen Colony | 10 queens | 0 | +10% queen larva production. |
+| Growing Queen Colony | 25 queens | 5 | +15% queen larva production. |
+| Queen Dominion | 50 queens | 0 | +20% queen larva production. |
+| Queen Dynasty | 100 queens | 10 | +25% queen larva production. |
+| Royal Court | Hold 250 queens at once. | 20 | No additional gameplay reward currently defined. |
+| A Realm of Queens | Hold 500 queens at once. | 25 | No additional gameplay reward currently defined. |
+
+The queen-production achievement bonuses are additive percentage bonuses. They are separate from the Queen Chamber bonus and the starter bonuses attached to the first queen purchases.
+
+## Building achievements
+
+| Achievement | Requirement | EP | Reward / effect |
+|---|---|---:|---|
+| Mushroom Farm Pioneer | Build 10 Mushroom Farms. | 5 | Total Mushroom Farm production bonus becomes +5%. |
+| Mushroom Farm Empire | Build 25 Mushroom Farms. | 5 | Total Mushroom Farm production bonus becomes +10%. |
+| Mushroom Farm Master | Build 50 Mushroom Farms. | 10 | Total Mushroom Farm production bonus becomes +15%. |
+| Mushroom Farm Tycoon | Build 100 Mushroom Farms. | 15 | Total Mushroom Farm production bonus becomes +20%. |
+| Mushroom Farm Legend | Build 250 Mushroom Farms. | 20 | Total Mushroom Farm production bonus becomes +25%. |
+| First Lumberjack | Build 1 Woodcutter's Hut. | 5 | First milestone toward wood production; no separate numerical bonus is defined. |
+| Woodcutter Settlement | Build 10 Woodcutter's Huts. | 5 | Unlocks the Wood Ranger. |
+| Mushroom Farm Settlement | Build a total of 500 Mushroom Farms. | 20 | No additional gameplay reward currently defined. |
+| Mushroom Farm Metropolis | Build a total of 1,000 Mushroom Farms. | 25 | No additional gameplay reward currently defined. |
+
+## Ant-training achievements
+
+These count **total paid normal-ant training actions**, not the current living ant population. Found ants and ants hatched by Brood Experts do not count toward this statistic.
+
+| Achievement | Requirement | EP | Reward / effect |
+|---|---|---:|---|
+| First Ant Trained | Train 1 normal ant. | 0 | Total normal-ant training cost discount becomes 2%. |
+| Ten Trained Ants | Train 10 normal ants in total. | 0 | Total discount becomes 5%. |
+| Fifty Trained Ants | Train 50 normal ants in total. | 5 | Total discount becomes 7.5%. |
+| One Hundred Trained Ants | Train 100 normal ants in total. | 10 | Total discount becomes 10%. |
+| Two Hundred Fifty Trained Ants | Train 250 normal ants in total. | 10 | Total discount becomes 15%. |
+| Five Hundred Trained Ants | Train 500 normal ants in total. | 15 | Total discount becomes 25%. |
+| A Thousand Trained Ants | Train 1,000 normal ants in total. | 20 | Each currently owned manually trained normal ant produces +0.1 food/s. |
+| A Whole Swarm | Train 2,000 normal ants in total. | 20 | No additional gameplay reward currently defined. |
+| An Unstoppable Colony | Train 5,000 normal ants in total. | 25 | No additional gameplay reward currently defined. |
+
+## Collector achievements
+
+The first five milestones below check the **current number of Collectors**. Their translation describes a total Mushroom Farm bonus at each milestone.
+
+| Achievement | Requirement | EP | Reward / effect |
+|---|---|---:|---|
+| Mushroom Collector Apprentice | Keep 10 Collectors. | 0 | Total Mushroom Farm bonus: +5%. |
+| Mushroom Collector Specialist | Keep 25 Collectors. | 5 | Total Mushroom Farm bonus: +2.5%. |
+| Mushroom Collector Master | Keep 50 Collectors. | 5 | Total Mushroom Farm bonus: +5%. |
+| Mushroom Collector Expert | Keep 100 Collectors. | 10 | Total Mushroom Farm bonus: +7.5%. |
+| Mushroom Collector Legend | Keep 250 Collectors. | 15 | Total Mushroom Farm bonus: +10%. |
+| Diligent Harvesters | Hold 500 Collectors at once. | 15 | No additional gameplay reward currently defined. |
+| The Great Harvest | Hold 1,000 Collectors at once. | 20 | No additional gameplay reward currently defined. |
+
+> Note: The translated milestone rewards are recorded as stated in the current game text. The underlying collector base bonus is configured separately in the balance configuration; see [Units](units.md#collector) and [Accuracy notes](accuracy.md) before interpreting these achievement bonuses as a stacking formula.
+
+## Expedition achievements
+
+| Achievement | Requirement | EP | Reward / effect |
+|---|---|---:|---|
+| Expedition Veteran | Complete 50 expeditions. | 0 | Doubles the chance of very successful expeditions. |
+| Swift Paws | Complete 500 expeditions. | 5 | Expedition duration is permanently reduced to 5 seconds. |
+| Expedition Command | Complete 1,000 expeditions. | 10 | Unlocks Scout recruitment. |
+| Expedition Master | Complete 250 very successful expeditions. | 10 | Very successful expeditions are guaranteed to find an ant and bring 50% more food. |
+| Ant Rescuer | Find 10 stray ants on expeditions. | 5 | Doubles the chance to find a stray ant. |
+| Unlucky Bird | Experience 50 failed expeditions. | 5 | Reduces expedition failure chance by 50%. |
+| Master of Misfortune | Experience 100 failed expeditions. | 10 | Reduces failure chance further. |
+| Unlucky Legend | Experience 150 failed expeditions. | 15 | Expeditions can no longer fail; chance of very successful expeditions increases by 50%. |
+| A Well-Travelled Colony | Complete 2,500 expeditions. | 20 | No additional gameplay reward currently defined. |
+| World-Spanning Exploration | Complete 5,000 expeditions. | 25 | No additional gameplay reward currently defined. |
+| Master of Good Fortune | Complete 500 very successful expeditions. | 20 | No additional gameplay reward currently defined. |
+| Unbelievable Luck | Complete 1,000 very successful expeditions. | 30 | No additional gameplay reward currently defined. |
+| Colony Rescuer | Find 25 stray ants on expeditions in total. | 15 | No additional gameplay reward currently defined. |
+
+## Research achievements
+
+| Achievement | Requirement | EP | Reward / effect |
+|---|---|---:|---|
+| Initial Education | Build the first Research School. | 10 | Grants 100 Research Points immediately. |
+
+## Achievement Point milestones
+
+These achievements track lifetime EP earned. They do not award EP themselves.
+
+| Achievement | Lifetime EP requirement | EP reward |
+|---|---:|---:|
+| The First Spark | 5 | 0 |
+| More to Come | 10 | 0 |
+| On Track | 25 | 0 |
+| A Small Treasure | 50 | 0 |
+| Successful | 100 | 0 |
+| A Big Step | 250 | 0 |
+| Achievement Collector | 500 | 0 |
+| Legendary Status | 1,000 | 0 |
+
+## Important interpretation notes
+
+- **Current amount vs. lifetime total:** requirements such as “keep 25 queens” or “hold 1,000 food” check the current stock. Requirements such as “train 1,000 ants” or “complete 500 expeditions” check cumulative statistics.
+- **Milestone reward wording:** where the game describes a “total bonus”, the table records that total value rather than adding the milestone values together.
+- **No invented rewards:** a dash in the source translation or a missing gameplay callback is documented as “no additional gameplay reward currently defined”.
+- **Source files:** `achievements/js/core/achievementRegistry.js`, `achievementPoints.js`, category definitions under `achievements/js/`, and `!game/js/i18n/en.js`.
