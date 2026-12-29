@@ -152,11 +152,20 @@
     const rawHash=location.hash.slice(1)||"home";
     const [id,anchor]=rawHash.split("#",2);
     if(id==="home"){hero.hidden=false;results.hidden=true;content.innerHTML=document.querySelector(".welcome-grid")?"":"";content.innerHTML='<div class="welcome-grid">'+[
-      ["♟","Units","Recruitment, upkeep, housing, abilities and limits."],["⌂","Buildings","Construction costs, timers, production and capacity."],["⚗","Research","Prerequisites, RP costs, duration and upgrade effects."],["✧","Achievements","Exact requirements, EP rewards and gameplay effects."],["◈","Resources","Production, consumption, storage and capacity bonuses."],["⌘","Game mechanics","Formulas and rules behind the colony economy."]
-    ].map((v,i)=>'<a class="feature-card" href="#'+["units","buildings","research","achievements","resources","mechanics"][i]+'"><span class="feature-icon">'+v[0]+'</span><span class="feature-title">'+v[1]+'</span><span>'+v[2]+'</span><b>Explore →</b></a>').join("")+'</div><section class="notice"><strong>About this reference</strong><p>The current <code>work</code> branch is the documentation source. The live game may be behind it. Values marked <b>Provisional</b> are implemented but subject to balancing.</p></section>';active("");return;}
+      ["♟","Units","Recruitment, upkeep, housing, abilities and limits.","units"],
+      ["⌂","Buildings","Construction costs, timers, production and capacity.","buildings"],
+      ["⚗","Research","Prerequisites, RP costs, duration and upgrade effects.","research"],
+      ["✧","Achievements","Requirements, EP rewards and gameplay effects.","achievements"],
+      ["◈","Resources","Production, consumption, storage and capacity.","resources"],
+      ["⌘","Game mechanics","Formulas and rules behind the colony economy.","mechanics"],
+      ["✦","Bonuses","Production boosts, discounts and storage multipliers.","bonuses"],
+      ["➶","Expeditions","Food and Wood Expedition rewards, odds and rare finds.","expeditions"],
+      ["◇","Prestige","Achievement Point conversion and progression.","prestige"],
+      ["⚙","Game Features","Statistics, Logbook, Options and progression gates.","game-features"]
+    ].map(v=>'<a class="feature-card" href="#'+v[3]+'"><span class="feature-icon">'+v[0]+'</span><span class="feature-title">'+v[1]+'</span><span>'+v[2]+'</span><b>Explore →</b></a>').join("")+'</div>';active("");return;}
     const page=pages.find(p=>p.id===id);if(!page){location.hash="#home";return;}
     hero.hidden=true;results.hidden=true;active(id);content.innerHTML='<p class="empty">Loading reference…</p>';
-    try{const md=await getPage(page);content.innerHTML=markdown(md);document.title=page.title+" · Idle Ant Empire";if(anchor){const target=document.getElementById(decodeURIComponent(anchor));if(target)target.scrollIntoView({block:"start"});}}catch(err){content.innerHTML='<p class="empty">This article could not be loaded. Open the wiki source to inspect the Markdown file.</p>';}
+    try{const md=await getPage(page);content.innerHTML=markdown(md);document.title=page.title+" · Idle Ant Empire";if(anchor){const target=document.getElementById(decodeURIComponent(anchor));if(target)target.scrollIntoView({block:"start"});}}catch(err){content.innerHTML='<p class="empty">This article could not be loaded. Return to the Wiki overview and try again.</p>';}
     sidebar.classList.remove("open");
   }
   let searchTimer;
