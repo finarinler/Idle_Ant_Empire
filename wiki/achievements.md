@@ -55,7 +55,7 @@ The queen-production achievement bonuses are additive percentage bonuses. They a
 | Mushroom Farm Tycoon | Build 100 Mushroom Farms. | 15 | Total Mushroom Farm production bonus becomes +20%. |
 | Mushroom Farm Legend | Build 250 Mushroom Farms. | 20 | Total Mushroom Farm production bonus becomes +25%. |
 | First Lumberjack | Build 1 Woodcutter's Hut. | 5 | First milestone toward wood production; no separate numerical bonus is defined. |
-| Woodcutter Settlement | Build 10 Woodcutter's Huts. | 5 | Unlocks the Wood Ranger. |
+| Woodcutter Settlement | Build 10 Woodcutter's Huts. | 5 | Unlocks the Wood Ranger and the Wood Expedition system. |
 | Mushroom Farm Settlement | Build a total of 500 Mushroom Farms. | 20 | No additional gameplay reward currently defined. |
 | Mushroom Farm Metropolis | Build a total of 1,000 Mushroom Farms. | 25 | No additional gameplay reward currently defined. |
 
@@ -100,8 +100,8 @@ The five collector achievement bonuses add together, for a total of +30% Mushroo
 | Expedition Command | Complete 1,000 expeditions. | 10 | Unlocks Scout recruitment. |
 | Expedition Master | Complete 250 very successful expeditions. | 10 | Critical expeditions award 50% more food (rounded up) and guarantee a stray-ant find attempt when housing is available. |
 | Ant Rescuer | Find 10 stray ants on expeditions. | 5 | Doubles the chance to find a stray ant. |
-| Unlucky Bird | Experience 50 failed expeditions. | 5 | Reduces expedition failure chance by 50%. |
-| Master of Misfortune | Experience 100 failed expeditions. | 10 | Reduces failure chance further. |
+| Unlucky Bird | Experience 50 failed expeditions. | 5 | Reduces Food Expedition failure chance from 5% to 2.5%. |
+| Master of Misfortune | Experience 100 failed expeditions. | 10 | Reduces Food Expedition failure chance to 1%. |
 | Unlucky Legend | Experience 150 failed expeditions. | 15 | Expeditions can no longer fail; critical-success chance rises to 15%. |
 | A Well-Travelled Colony | Complete 2,500 expeditions. | 20 | No additional gameplay reward currently defined. |
 | World-Spanning Exploration | Complete 5,000 expeditions. | 25 | No additional gameplay reward currently defined. |
