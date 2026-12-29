@@ -6,7 +6,7 @@ This page explains the shared rules used by recruitment, production, constructio
 - The game loop updates every 100 milliseconds.
 - The economy calculates using actual elapsed time, not a fixed amount per visual tick.
 - Production, consumption, training, construction and starvation timers continue while the game is open.
-- Offline economy progress is limited to the last 2 hours.
+- Offline economy progress is limited to the last 2 hours. Research completion uses real-time timestamps and can finish while the game is closed.
 - Food expeditions and Wood Expeditions do not progress while the game is closed.
 
 ## Resource storage
