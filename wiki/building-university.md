@@ -1,13 +1,22 @@
 # University
 
-**Category:** Research building · **Maximum:** 10 · **Production:** 0.1 RP/s
+**Category:** Research building · **Maximum:** 10 · **Research slots:** 15 per University · **Production:** 0.1 RP/s
 
 ## Role
-Each completed University generates 0.1 Research Points per second and provides 15 research slots.
+Each completed University generates 0.1 Research Points per second and provides 15 research slots for the student tier.
 
-## Construction
-Requires a Builder. Building number determines cost and time.
-- Building #1: 5 RP, 20 larvae, 20 ants, 2 queens, 500 food and 600 wood; 30 minutes.
-- From #2 onward: RP increases by 10 per building; larvae and ants ×1.25; queen cost is 2 × building number; food ×1.20; wood ×1.15.
-- Base time: 30 minutes, then +10 minutes per additional University.
-- Maximum: 10 Universities.
+## Construction cost
+For University number n (starting at 1):
+- Research Points: 5 + 10 × (n−1).
+- Larvae: 20 × 1.25^(n−1).
+- Ants: 20 × 1.25^(n−1).
+- Queens: 2n.
+- Food: 500 × 1.20^(n−1).
+- Wood: 600 × 1.15^(n−1).
+
+Each resource is rounded up when paid.
+
+## Construction time
+30 minutes for the first University, then +10 minutes for each additional University. A Builder is required; all available Builders (at least one) are assigned, and additional Builders reduce construction time.
+
+University construction requires its corresponding research unlock.
