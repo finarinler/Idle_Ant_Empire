@@ -1,5 +1,14 @@
 # Units
 
+## Individual unit pages
+
+- [Normal Ant](unit-normal-ant.md)
+- [Queen](unit-queen.md)
+- [Collector](unit-collector.md)
+- [Builder](unit-builder.md)
+- Elite unit detail pages are being added in the next documentation pass.
+
+
 All rates below are per second. Housing is the number of housing places occupied by one unit.
 
 ## Normal ant
