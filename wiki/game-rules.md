@@ -13,7 +13,8 @@ The base storage limits are 1,500 food, 150 larvae and 250 wood. Research Points
 - The game simulation updates every 100 milliseconds.
 - The economy uses actual elapsed time for production, consumption, training and construction.
 - Autosave runs every 60 seconds and when the page is left.
-- Up to 2 hours of offline economy progress are simulated when the game is reopened.
+- Up to 2 hours of offline economy progress are simulated when the game is reopened. This covers production, upkeep, training, construction, hatching and the Queen Chamber timer.
+- Research uses real-time start and end timestamps and can finish while the game is closed.
 - Food and Wood Expeditions do not progress offline.
 
 ## Costs and actions
