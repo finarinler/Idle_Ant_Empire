@@ -1,4 +1,4 @@
-# Mushroom Collector
+# Collector
 
 **Category:** Basic unit · **Housing:** 3 · **Maximum:** Unlimited
 
