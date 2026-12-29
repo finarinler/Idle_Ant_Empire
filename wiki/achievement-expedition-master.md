@@ -1,12 +1,12 @@
 # Expedition Master
 
+**Requirement:** Complete 250 critical Food Expeditions.
+
 **Achievement Points:** 10 EP
 
-## Requirement
-Complete 250 very successful expeditions.
+## Reward
+- Critical Food Expeditions award 50% more food, rounded up.
+- Every critical expedition guarantees a stray-ant find attempt.
+- The ant joins the colony only if at least one housing place is free.
 
-## Reward and effect
-Very successful expeditions are guaranteed to find an ant and bring 50% more food.
-
-## Interpretation
-The achievement is awarded once when its registered requirement is met. EP are lifetime rewards; gameplay effects are documented separately from the point value.
+This bonus does not increase the chance of a critical expedition.
