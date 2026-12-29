@@ -5,7 +5,8 @@ This page covers the game areas that sit alongside the colony economy.
 ## Progression gates
 - **Achievements menu:** unlocked after completing 5 Food Expeditions (**First Steps**).
 - **Storage buildings:** available after keeping 5 Queens (**Small Ant State**).
-- **Special-unit interface:** unlocked after building the Storage Room, Brood Chamber and Wood Chamber (**Building the Colony**).
+- **Elite Units category:** visible from the start. Individual elite units retain their own requirements.
+- **Storage specialists:** Storage Keeper, Grand Nurse and Wood Warden become recruitable after building the Storage Room, Brood Chamber and Wood Chamber (**Building the Colony**).
 - **Research area:** unlocked after training at least one Storage Keeper, one Grand Nurse and one Wood Warden (**Knowledge Is Power**).
 - **Scout:** unlocked after 1,000 completed Food Expeditions (**Expedition Command**).
 - **Wood Ranger and Wood Expeditions:** unlocked after building 10 Woodcutter's Huts (**Woodcutter Settlement**) and training the Wood Ranger.
