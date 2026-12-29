@@ -1,12 +1,10 @@
 # Ant Rescuer
 
+**Requirement:** Find 10 stray ants on Food Expeditions.
+
 **Achievement Points:** 5 EP
 
-## Requirement
-Find 10 stray ants on expeditions.
+## Reward
+Raises the stray-ant chance from 5% to 10% on non-failed Food Expeditions, provided Small Collector is unlocked.
 
-## Reward and effect
-Doubles the chance to find a stray ant.
-
-## Interpretation
-The achievement is awarded once when its registered requirement is met. EP are lifetime rewards; gameplay effects are documented separately from the point value.
+Critical expeditions with Expedition Master already guarantee a stray-ant find attempt. All found ants still require free housing.
