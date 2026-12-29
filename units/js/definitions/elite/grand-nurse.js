@@ -27,6 +27,9 @@ UnitRegistry.register({
 
     requirement: () =>
     {
+        if (!GameState.achievements.buildColony) {
+            return { key: "status.scout.needAchievement", params: { achievement: { key: "achievement.buildColony.title" } } };
+        }
         const missing = [];
         if (!(GameState.structures.storageCount > 0)) { missing.push("structure.storage.name"); }
         if (!(GameState.structures.nurseryCount > 0)) { missing.push("structure.nursery.name"); }
