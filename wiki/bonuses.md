@@ -6,7 +6,7 @@ Bonuses are calculated separately for each system. Some milestones replace lower
 
 All Queen larva-production bonuses are additive percentage points applied to the base rate of 0.1 larvae/s per Queen.
 
-| Source | Bonus |
+| Bonus category | Bonus |
 |---|---:|
 | Small Ant State (5 Queens) | +5% |
 | Queen Colony (10 Queens) | +10% |
@@ -65,9 +65,8 @@ The highest unlocked purchased-ant milestone applies to both food and larvae tra
 | 100 | 10% |
 | 250 | 15% |
 | 500 | 25% |
-| 1,000 | +0.1 food/s per currently owned purchased normal ant |
 
-The 1,000-ant milestone adds food production; it does not increase the recruitment discount beyond 25%. Found and bred ants do not receive this production.
+**A Thousand Trained Ants (1,000 purchases):** each currently owned manually purchased normal ant produces +0.1 food/s. Found and bred ants do not receive this production.
 
 ## Builder construction speed
 
