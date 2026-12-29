@@ -21,7 +21,8 @@
   function inline(text) {
     let s = escapeHtml(text);
     s = s.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, label, href) => {
-      const safe = href.startsWith("http") ? href : href.replace(/\.md(?=([#?]|$))/, match => match);
+      const internal = href.match(/^([a-z-]+)\.md(#.*)?$/i);
+      const safe = href.startsWith("http") ? href : internal ? "#" + internal[1] + (internal[2] || "") : href;
       return '<a href="' + escapeHtml(safe) + '">' + label + '</a>';
     });
     s = s.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/\*(.+?)\*/g, "<em>$1</em>").replace(/`([^`]+)`/g, "<code>$1</code>");
@@ -51,13 +52,14 @@
   async function getPage(page){if(cache.has(page.id))return cache.get(page.id);const res=await fetch(page.file);if(!res.ok)throw new Error("Could not load "+page.file);const text=await res.text();cache.set(page.id,text);return text;}
   function active(id){nav.querySelectorAll("a[data-page]").forEach(a=>a.classList.toggle("active",a.dataset.page===id));}
   async function render(){
-    const id=location.hash.slice(1)||"home";
+    const rawHash=location.hash.slice(1)||"home";
+    const [id,anchor]=rawHash.split("#",2);
     if(id==="home"){hero.hidden=false;results.hidden=true;content.innerHTML=document.querySelector(".welcome-grid")?"":"";content.innerHTML='<div class="welcome-grid">'+[
       ["♟","Units","Recruitment, upkeep, housing, abilities and limits."],["⌂","Buildings","Construction costs, timers, production and capacity."],["⚗","Research","Prerequisites, RP costs, duration and upgrade effects."],["✧","Achievements","Exact requirements, EP rewards and gameplay effects."],["◈","Resources","Production, consumption, storage and capacity bonuses."],["⌘","Game mechanics","Formulas and rules behind the colony economy."]
     ].map((v,i)=>'<a class="feature-card" href="#'+["units","buildings","research","achievements","resources","mechanics"][i]+'"><span class="feature-icon">'+v[0]+'</span><span class="feature-title">'+v[1]+'</span><span>'+v[2]+'</span><b>Explore →</b></a>').join("")+'</div><section class="notice"><strong>About this reference</strong><p>The current <code>work</code> branch is the documentation source. The live game may be behind it. Values marked <b>Provisional</b> are implemented but subject to balancing.</p></section>';active("");return;}
     const page=pages.find(p=>p.id===id);if(!page){location.hash="#home";return;}
     hero.hidden=true;results.hidden=true;active(id);content.innerHTML='<p class="empty">Loading reference…</p>';
-    try{const md=await getPage(page);content.innerHTML=markdown(md);document.title=page.title+" · Idle Ant Empire Wiki";}catch(err){content.innerHTML='<p class="empty">This article could not be loaded. Open the wiki source to inspect the Markdown file.</p>';}
+    try{const md=await getPage(page);content.innerHTML=markdown(md);document.title=page.title+" · Idle Ant Empire";if(anchor){const target=document.getElementById(decodeURIComponent(anchor));if(target)target.scrollIntoView({block:"start"});}}catch(err){content.innerHTML='<p class="empty">This article could not be loaded. Open the wiki source to inspect the Markdown file.</p>';}
     sidebar.classList.remove("open");
   }
   let searchTimer;
