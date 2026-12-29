@@ -16,3 +16,7 @@ Requires the **Small Ant State** achievement (5 queens). One Storage Room can be
 
 ## Upgrades
 Research unlocks upgrade levels individually. Each level uses the shared capacity-upgrade cost/time table documented on the [Research](research.md) and [Buildings](buildings.md) overview pages. Upgrades require a Builder. The shared upgrade rows use food, ants, larvae, wood and, at higher levels, queens.
+
+## Upgrade cost reference
+
+See the [complete shared capacity-upgrade cost and time table](building-capacity-upgrades.md).
