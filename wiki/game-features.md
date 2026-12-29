@@ -33,13 +33,13 @@ The status bar previews the current status and the latest two Logbook entries.
 The Statistics area displays persistent colony figures:
 - Total active playtime.
 - Current purchased normal ants.
-- Total found ants.
-- Total bred ants.
+- Current found-ant population.
+- Current bred-ant population.
 - Current Queen population.
 - Lifetime Achievement Points earned.
 - Buildings counted by the statistics panel.
 - Completed Food Expeditions.
-- Ants found on Food Expeditions.
+- Cumulative found ants (including the Small Collector reward when it grants an ant).
 - Critical Food Expeditions.
 - Failed Food Expeditions.
 
