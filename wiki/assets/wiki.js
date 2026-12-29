@@ -96,7 +96,11 @@
     {id:"resources", title:"Resources", file:"resources.md", group:"REFERENCE"},
     {id:"expeditions", title:"Expeditions", file:"expeditions.md", group:"REFERENCE"},
     {id:"mechanics", title:"Game mechanics", file:"mechanics.md", group:"REFERENCE"},
-    {id:"accuracy", title:"Accuracy & version notes", file:"accuracy.md", group:"REFERENCE"}
+    {id:"game-rules", title:"Game Rules", file:"game-rules.md", group:"REFERENCE"},
+    {id:"game-features", title:"Game Features", file:"game-features.md", group:"REFERENCE"},
+    {id:"prestige", title:"Prestige", file:"prestige.md", group:"REFERENCE"},
+    {id:"expeditions-food", title:"Food Expedition Rewards", file:"expeditions-food.md", group:"EXPEDITIONS"},
+    {id:"expeditions-wood", title:"Wood Expedition Rewards", file:"expeditions-wood.md", group:"EXPEDITIONS"}
   ];
   const content = document.getElementById("content");
   const hero = document.getElementById("hero");
