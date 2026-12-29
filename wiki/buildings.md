@@ -6,7 +6,13 @@
 - [Woodcutter's Hut](building-woodcutters-hut.md)
 - [Housing Chamber](building-housing-chamber.md)
 - [Queen Chamber](building-queen-chamber.md)
-- Storage, brood, wood, construction and research building detail pages are being added in the next documentation pass.
+- [Storage Room](building-storage-room.md)
+- [Brood Chamber](building-brood-chamber.md)
+- [Wood Chamber](building-wood-chamber.md)
+- [Construction Chamber](building-construction-chamber.md)
+- [Research School](building-research-school.md)
+- [University](building-university.md)
+- [Research Laboratory](building-research-laboratory.md)
 
 
 Building prices and times may depend on the building number, target level and assigned builders. Resource rates are per second.
