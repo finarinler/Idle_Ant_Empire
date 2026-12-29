@@ -83,7 +83,7 @@ The first five milestones below check the **current number of Collectors**.
 |---|---|---:|---|
 | Mushroom Collector Apprentice | Keep 10 Collectors. | 0 | Adds +5 percentage points to total Mushroom Farm production. |
 | Mushroom Collector Specialist | Keep 25 Collectors. | 5 | Adds +2.5 percentage points to total Mushroom Farm production. |
-| Mushroom Collector Master | Keep 50 Collectors. | 5 | Total Mushroom Farm bonus: +5%. |
+| Mushroom Collector Master | Keep 50 Collectors. | 5 | Adds +5 percentage points to total Mushroom Farm production. |
 | Mushroom Collector Expert | Keep 100 Collectors. | 10 | Adds +7.5 percentage points to total Mushroom Farm production. |
 | Mushroom Collector Legend | Keep 250 Collectors. | 15 | Adds +10 percentage points to total Mushroom Farm production. |
 | Diligent Harvesters | Hold 500 Collectors at once. | 15 | No additional gameplay reward currently defined. |
