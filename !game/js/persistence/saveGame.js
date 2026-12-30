@@ -148,7 +148,13 @@ window.addEventListener("pageshow", event =>
 {
     if (!event.persisted) return;
     window.__IDLE_ANT_GAME_UNLOADING__ = false;
-    if (typeof restartAutosaveTimer === "function") restartAutosaveTimer();
+    const ownsSave = acquireSaveOwnership();
+    if (!ownsSave)
+    {
+        saveWritesEnabled = false;
+        return;
+    }
+    if (saveWritesEnabled && typeof restartAutosaveTimer === "function") restartAutosaveTimer();
 });
 
 function saveGame()
