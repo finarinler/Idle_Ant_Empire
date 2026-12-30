@@ -11,6 +11,9 @@ let autoSaveTimer = null;
 // Autosave: 60 s nach dem letzten Speichern (jedes Speichern setzt den Zähler zurück)
 function restartAutosaveTimer()
 {
+    if (typeof saveWritesEnabled !== "undefined" && !saveWritesEnabled) return;
+    if (typeof saveTabIsOwner !== "undefined" && !saveTabIsOwner) return;
+
     if (autoSaveTimer !== null)
     {
         clearTimeout(autoSaveTimer);
