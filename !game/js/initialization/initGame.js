@@ -81,6 +81,9 @@ function initGame()
     // Wirtschaftsgebäude (Wohnkammer, Pilzfarm) sind von Beginn an verfügbar
     unlockStructuresUI(true);
 
+    // Vor dem Laden genau einen schreibenden Tab bestimmen.
+    const ownsSave = acquireSaveOwnership();
+
     // Gespeicherten Spielstand laden
     loadGame();
     if (typeof updateStructureUpgradeCategoryVisibility === "function") updateStructureUpgradeCategoryVisibility();
@@ -98,6 +101,14 @@ function initGame()
     updateResources();
 
     window.__IDLE_ANT_GAME_READY__ = true;
-    saveGame();
     startGameLoop();
+    if (ownsSave)
+    {
+        // Erst nach einer stabilen Initialisierungsphase den ersten neuen Stand schreiben.
+        scheduleInitialSave();
+    }
+    else
+    {
+        console.warn("[Speicherung] Dieser Tab läuft ohne Schreibrechte, damit ein anderer Spielstand nicht überschrieben wird.");
+    }
 }
