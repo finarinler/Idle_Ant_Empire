@@ -150,12 +150,28 @@ const CardBuilder = (function ()
     function hidePreview(nodes)
     {
         if (!nodes.preview) { return; }
+        if (nodes.previewHideTimer)
+        {
+            clearTimeout(nodes.previewHideTimer);
+            nodes.previewHideTimer = null;
+        }
         nodes.preview.hidden = true;
         if (nodes.previewMoveHandler)
         {
             document.removeEventListener("mousemove", nodes.previewMoveHandler);
             nodes.previewMoveHandler = null;
         }
+    }
+
+    function scheduleHidePreview(nodes)
+    {
+        if (!nodes.preview) { return; }
+        if (nodes.previewHideTimer) { clearTimeout(nodes.previewHideTimer); }
+        // Kurze Übergangszeit erlaubt den Weg vom Button in den frei positionierten Tooltip.
+        nodes.previewHideTimer = setTimeout(() => {
+            nodes.previewHideTimer = null;
+            if (!nodes.preview.matches(":hover")) { hidePreview(nodes); }
+        }, 180);
     }
 
     function showPreview(entry, nodes, requested, event)
@@ -500,7 +516,28 @@ const CardBuilder = (function ()
         {
             nodes.preview = create("div", "iae-card-preview", document.body, { role: "tooltip", "aria-live": "polite" });
             nodes.preview.hidden = true;
-            card.addEventListener("mouseleave", () => hidePreview(nodes));
+            nodes.preview.addEventListener("pointerenter", () => {
+                if (nodes.previewHideTimer)
+                {
+                    clearTimeout(nodes.previewHideTimer);
+                    nodes.previewHideTimer = null;
+                }
+                // Nicht mehr dem Mauszeiger folgen, damit Scrollen im Tooltip möglich ist.
+                if (nodes.previewMoveHandler)
+                {
+                    document.removeEventListener("mousemove", nodes.previewMoveHandler);
+                    nodes.previewMoveHandler = null;
+                }
+            });
+            nodes.preview.addEventListener("pointerleave", event => {
+                if (!card.contains(event.relatedTarget)) { scheduleHidePreview(nodes); }
+            });
+            card.addEventListener("mouseleave", event => {
+                if (event.relatedTarget !== nodes.preview && !nodes.preview.contains(event.relatedTarget))
+                {
+                    scheduleHidePreview(nodes);
+                }
+            });
         }
 
         nodes.hint = create("p", "iae-card-hint", card);
