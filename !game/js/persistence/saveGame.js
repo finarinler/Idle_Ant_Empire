@@ -133,7 +133,12 @@ window.addEventListener("pagehide", () =>
     window.__IDLE_ANT_GAME_UNLOADING__ = true;
     // Vor Abschluss des Ladens darf ein pagehide den alten Offline-Zeitanker
     // nicht überschreiben.
-    if (window.__IDLE_ANT_GAME_READY__ && saveWritesEnabled && saveTabIsOwner && typeof saveGame === "function") saveGame();
+    if (window.__IDLE_ANT_GAME_READY__ && saveTabIsOwner && typeof saveGame === "function")
+    {
+        // Auch beim Schließen innerhalb der 30-s-Startphase den fertig geladenen Stand sichern.
+        saveWritesEnabled = true;
+        saveGame();
+    }
     const lock = readSaveTabLock();
     if (lock && lock.owner === SAVE_TAB_ID)
     {
