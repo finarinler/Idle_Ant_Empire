@@ -126,6 +126,43 @@ function serializeEconomy()
 }
 
 let saveInProgress = false;
+let saveStatusTimer = null;
+
+function updateSaveStatus(state)
+{
+    const indicator = document.getElementById("save-status");
+    if (!indicator) return;
+
+    if (saveStatusTimer !== null)
+    {
+        window.clearTimeout(saveStatusTimer);
+        saveStatusTimer = null;
+    }
+
+    const states = {
+        saving: { icon: "◌", label: "Speichert …", className: "is-saving" },
+        saved: { icon: "✓", label: "Gespeichert", className: "is-saved" },
+        error: { icon: "!", label: "Speichern fehlgeschlagen", className: "is-error" }
+    };
+    const status = states[state];
+    if (!status) return;
+
+    indicator.hidden = false;
+    indicator.className = "save-status " + status.className;
+    indicator.textContent = status.icon + " " + status.label;
+    indicator.setAttribute("aria-label", status.label);
+
+    if (state !== "saving")
+    {
+        saveStatusTimer = window.setTimeout(() =>
+        {
+            indicator.hidden = true;
+            indicator.textContent = "";
+            indicator.className = "save-status";
+            saveStatusTimer = null;
+        }, state === "error" ? 3500 : 1600);
+    }
+}
 
 // Vor der nativen Browser-Nachfrage synchron speichern. Der Browser zeigt danach
 // seinen eigenen Dialog; sowohl Abbrechen als auch Verlassen haben damit bereits
@@ -189,6 +226,7 @@ function saveGame()
     }
 
     saveInProgress = true;
+    updateSaveStatus("saving");
 
     try
     {
@@ -259,11 +297,13 @@ function saveGame()
             catch (_) { /* Einen bereits beschädigten alten Stand nicht als Backup übernehmen. */ }
         }
         localStorage.setItem(CORE_CONFIG.SAVE_KEY, serialized);
+        updateSaveStatus("saved");
         return true;
     }
     catch (e)
     {
         console.error("Fehler beim Speichern:", e);
+        updateSaveStatus("error");
         return false;
     }
     finally
