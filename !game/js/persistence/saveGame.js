@@ -127,6 +127,25 @@ function serializeEconomy()
 
 let saveInProgress = false;
 
+// Vor der nativen Browser-Nachfrage synchron speichern. Der Browser zeigt danach
+// seinen eigenen Dialog; sowohl Abbrechen als auch Verlassen haben damit bereits
+// einen abgeschlossenen Speicherversuch ausgelöst.
+window.addEventListener("beforeunload", event =>
+{
+    if (!window.__IDLE_ANT_GAME_READY__ || !saveTabIsOwner || (typeof GameState !== "undefined" && GameState.ui && GameState.ui.isResetting))
+    {
+        return;
+    }
+
+    // Auch während der 30-s-Startphase den aktuellen, fertig geladenen Stand sichern.
+    saveWritesEnabled = true;
+    saveGame();
+
+    // Moderne Browser zeigen nur einen eigenen, nicht frei formulierbaren Dialog.
+    event.preventDefault();
+    event.returnValue = "";
+});
+
 // Ein einziger, vom Statistikmodul unabhängiger Sicherungspunkt beim Verlassen der Seite.
 window.addEventListener("pagehide", () =>
 {
