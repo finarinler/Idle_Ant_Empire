@@ -25,7 +25,7 @@
 
     const buildAction = (structureId) => ({
         label: { key: "button.build" },
-        missingLabel: { key: "button.build" },
+        missingLabel: { key: "button.missingResources" },
         preview: { kind: "structure", id: structureId },
         batchOptions: () => Economy.getProjectBatchOptions(structureId),
         batchRun: amount => startStructureProjectBatch(structureId, amount),
@@ -94,7 +94,7 @@
             cost: () => { const values = Economy.getProjectInfo(config.structureId, "upgrade", getTarget()).cost; return { values, order: COST_ORDER.filter(resource => values[resource] && Big(values[resource]).isPositive()) }; },
             action: {
                 label: { key: "button.upgrade" },
-                missingLabel: { key: "button.upgrade" },
+                missingLabel: { key: "button.missingResources" },
                 preview: { kind: "upgrade", id: config.structureId, targetLevel: getTarget },
                 run: () => startStructureProject(config.structureId, "upgrade", getTarget())
             },
@@ -294,7 +294,7 @@
             },
             action: {
                 label: { key: "button.develop" },
-                missingLabel: { key: "button.develop" },
+                missingLabel: { key: "button.missingResources" },
                 queueProgress: () => {
                     const kind = GameState.structures.queenChamberCount > 0 ? "upgrade" : "build";
                     const project = Economy.getProject("queen-chamber", kind);
@@ -339,7 +339,7 @@
             }),
             action: {
                 label: { key: "button.upgrade" },
-                missingLabel: { key: "button.upgrade" },
+                missingLabel: { key: "button.missingResources" },
                 preview: { kind: "upgrade", id: "housing-chamber", targetLevel: getNextHousingUpgradeTarget },
                 run: () => startStructureProject("housing-chamber", "upgrade", getNextHousingUpgradeTarget())
             },
