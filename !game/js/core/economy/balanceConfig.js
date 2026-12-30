@@ -265,18 +265,18 @@ const BALANCE = {
         scout: { cost: { ants: 50, food: 5000, larvae: 1000, queens: 1 }, maxCount: 1 },
         broodExpert: { baseCost: { ants: 100, food: 1000, larvae: 250, queens: 1 }, maxCount: 5 },
         storageKeeper: {
-            baseCost: { ants: 150, food: 7500, larvae: 2000, queens: 1 },
+            baseCost: { ants: 100, food: 7500, larvae: 1500, queens: 2 },
             multiplier: { ants: 2, food: 1.75, larvae: 1.5, queens: 2 },
             maxCount: 5
         },
         grandNurse: {
-            baseCost: { ants: 150, food: 7500, larvae: 2000, queens: 1 },
+            baseCost: { ants: 100, food: 7500, larvae: 1500, queens: 2 },
             multiplier: { ants: 2, food: 1.75, larvae: 1.5, queens: 2 },
             maxCount: 5
         },
         // Vorläufige Werte für den Holzwart.
         woodWarden: {
-            baseCost: { ants: 150, food: 7500, larvae: 2000, queens: 1 },
+            baseCost: { ants: 100, food: 7500, larvae: 1500, queens: 2 },
             multiplier: { ants: 2, food: 1.75, larvae: 1.5, queens: 2 },
             maxCount: 5
         },
