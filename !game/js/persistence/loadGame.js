@@ -364,6 +364,7 @@ function wipeAllSaveData()
         localStorage.removeItem(CORE_CONFIG.SAVE_KEY);
         localStorage.removeItem(SAVE_BACKUP_KEY_V1);
         localStorage.removeItem(SAVE_BACKUP_KEY_CORRUPT);
+        localStorage.removeItem(SAVE_BACKUP_KEY_PREVIOUS);
     }
     catch (e)
     {
