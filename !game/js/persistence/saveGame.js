@@ -12,6 +12,84 @@
 ========================= */
 
 const SAVE_VERSION = 3;
+const SAVE_BACKUP_KEY_PREVIOUS = "ant_empire_save_previous";
+const SAVE_TAB_LOCK_KEY = "ant_empire_save_tab_lock";
+const SAVE_TAB_LOCK_TTL_MS = 60000;
+const SAVE_TAB_LOCK_HEARTBEAT_MS = 10000;
+const INITIAL_SAVE_DELAY_MS = 30000;
+
+const SAVE_TAB_ID = `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+let saveTabIsOwner = false;
+let saveWritesEnabled = false;
+let saveOwnershipHeartbeat = null;
+let initialSaveTimer = null;
+
+function readSaveTabLock()
+{
+    try
+    {
+        const raw = localStorage.getItem(SAVE_TAB_LOCK_KEY);
+        return raw ? JSON.parse(raw) : null;
+    }
+    catch (_) { return null; }
+}
+
+function acquireSaveOwnership()
+{
+    try
+    {
+        const current = readSaveTabLock();
+        if (current && current.owner !== SAVE_TAB_ID && Number(current.expiresAt) > Date.now())
+        {
+            saveTabIsOwner = false;
+            console.warn("[Speicherung] Ein anderer Spieltab besitzt bereits die Schreibrechte. Dieser Tab bleibt schreibgeschützt.");
+            return false;
+        }
+
+        localStorage.setItem(SAVE_TAB_LOCK_KEY, JSON.stringify({ owner: SAVE_TAB_ID, expiresAt: Date.now() + SAVE_TAB_LOCK_TTL_MS }));
+        saveTabIsOwner = readSaveTabLock()?.owner === SAVE_TAB_ID;
+        if (!saveTabIsOwner) return false;
+
+        saveOwnershipHeartbeat = window.setInterval(() =>
+        {
+            const lock = readSaveTabLock();
+            if (!lock || lock.owner !== SAVE_TAB_ID)
+            {
+                saveTabIsOwner = false;
+                if (saveOwnershipHeartbeat !== null) window.clearInterval(saveOwnershipHeartbeat);
+                saveOwnershipHeartbeat = null;
+                console.warn("[Speicherung] Schreibrechte gingen an einen anderen Tab über. Dieser Tab speichert nicht mehr.");
+                return;
+            }
+            try
+            {
+                localStorage.setItem(SAVE_TAB_LOCK_KEY, JSON.stringify({ owner: SAVE_TAB_ID, expiresAt: Date.now() + SAVE_TAB_LOCK_TTL_MS }));
+            }
+            catch (_) { saveTabIsOwner = false; }
+        }, SAVE_TAB_LOCK_HEARTBEAT_MS);
+
+        return true;
+    }
+    catch (error)
+    {
+        console.error("[Speicherung] Tab-Schutz konnte nicht initialisiert werden:", error);
+        saveTabIsOwner = false;
+        return false;
+    }
+}
+
+function scheduleInitialSave()
+{
+    if (!saveTabIsOwner) return;
+    if (initialSaveTimer !== null) window.clearTimeout(initialSaveTimer);
+    initialSaveTimer = window.setTimeout(() =>
+    {
+        initialSaveTimer = null;
+        if (!saveTabIsOwner || window.__IDLE_ANT_GAME_UNLOADING__) return;
+        saveWritesEnabled = true;
+        saveGame();
+    }, INITIAL_SAVE_DELAY_MS);
+}
 
 function serializeResources()
 {
@@ -55,7 +133,13 @@ window.addEventListener("pagehide", () =>
     window.__IDLE_ANT_GAME_UNLOADING__ = true;
     // Vor Abschluss des Ladens darf ein pagehide den alten Offline-Zeitanker
     // nicht überschreiben.
-    if (window.__IDLE_ANT_GAME_READY__ && typeof saveGame === "function") saveGame();
+    if (window.__IDLE_ANT_GAME_READY__ && saveWritesEnabled && saveTabIsOwner && typeof saveGame === "function") saveGame();
+    const lock = readSaveTabLock();
+    if (lock && lock.owner === SAVE_TAB_ID)
+    {
+        try { localStorage.removeItem(SAVE_TAB_LOCK_KEY); } catch (_) { /* ignorieren */ }
+    }
+    if (saveOwnershipHeartbeat !== null) window.clearInterval(saveOwnershipHeartbeat);
 });
 
 // Wird eine Seite aus dem Back/Forward-Cache wiederhergestellt, muss Autosave
@@ -69,7 +153,7 @@ window.addEventListener("pageshow", event =>
 
 function saveGame()
 {
-    if (typeof GameState === "undefined" || !GameState.ui || GameState.ui.isResetting || saveInProgress)
+    if (!saveWritesEnabled || !saveTabIsOwner || typeof GameState === "undefined" || !GameState.ui || GameState.ui.isResetting || saveInProgress)
     {
         return;
     }
@@ -124,11 +208,33 @@ function saveGame()
             construction: GameState.construction
         };
 
-        localStorage.setItem(CORE_CONFIG.SAVE_KEY, JSON.stringify(saveData));
+        const serialized = JSON.stringify(saveData);
+        const verified = JSON.parse(serialized);
+        if (!verified || verified.resetEpoch !== RESET_EPOCH || !verified.resources || !verified.structures || !verified.eliteUnits)
+        {
+            throw new Error("Der neue Spielstand hat die interne Vollständigkeitsprüfung nicht bestanden.");
+        }
+
+        const previous = localStorage.getItem(CORE_CONFIG.SAVE_KEY);
+        if (previous)
+        {
+            try
+            {
+                const previousData = JSON.parse(previous);
+                if (previousData && previousData.resetEpoch === RESET_EPOCH && previousData.resources && previousData.structures && previousData.eliteUnits)
+                {
+                    localStorage.setItem(SAVE_BACKUP_KEY_PREVIOUS, previous);
+                }
+            }
+            catch (_) { /* Einen bereits beschädigten alten Stand nicht als Backup übernehmen. */ }
+        }
+        localStorage.setItem(CORE_CONFIG.SAVE_KEY, serialized);
+        return true;
     }
     catch (e)
     {
         console.error("Fehler beim Speichern:", e);
+        return false;
     }
     finally
     {
