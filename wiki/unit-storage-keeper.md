@@ -6,7 +6,7 @@
 Requires the **Building the Colony** achievement, earned by constructing all three storage buildings: Storage Room, Brood Chamber and Wood Chamber. Research unlocks the second through fifth slots sequentially.
 
 ## Training
-Base cost: 150 ants, 7,500 food, 2,000 larvae and 1 queen. For each additional Keeper, the previous base cost is multiplied by:
+Base cost: 100 ants, 7,500 food, 1,500 larvae and 2 queens. For each additional Keeper, the previous base cost is multiplied by:
 - Ants ×2
 - Food ×1.75
 - Larvae ×1.5
