@@ -165,7 +165,9 @@
     box-shadow: 0 12px 34px rgba(0, 0, 0, .62), inset 0 1px rgba(255, 232, 190, .07);
     font-size: .76rem;
     line-height: 1.6;
-    pointer-events: none;
+    pointer-events: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
 }
 .iae-card-preview[hidden] { display: none; }
 .iae-card-preview-heading {
