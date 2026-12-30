@@ -125,3 +125,27 @@
     font-size: 0.68rem;
     font-weight: 500;
 }
+
+
+/* Dezente Rückmeldung für erfolgreiche und fehlgeschlagene Speicherungen. */
+.save-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin-left: 9px;
+    color: var(--text-muted);
+    font-size: .68rem;
+    font-weight: 700;
+    letter-spacing: .01em;
+    vertical-align: middle;
+    white-space: nowrap;
+}
+.save-status[hidden] { display: none !important; }
+.save-status.is-saving { color: var(--game-gold-bright, #d6b36f); }
+.save-status.is-saving::first-letter { animation: save-status-pulse .8s ease-in-out infinite; }
+.save-status.is-saved { color: #9acb91; }
+.save-status.is-error { color: #e28b78; }
+@keyframes save-status-pulse {
+    0%, 100% { opacity: .45; }
+    50% { opacity: 1; }
+}
