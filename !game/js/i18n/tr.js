@@ -1101,3 +1101,39 @@ I18N.register("tr", {
 I18N.register("tr", {
     "status.queenChamber.queenProduced": "Kraliçe Odası bir kraliçe üretti!"
 });
+
+/* Collector achievement milestones: rewards apply to Mushroom Farm production. */
+I18N.register("tr", {
+    "achievement.collector5.title": "Mantar Toplayıcı Acemisi",
+    "achievement.collector5.locked": "5 mantar toplayıcı bulundur",
+    "achievement.collector5.unlocked": "5 mantar toplayıcı bulundur",
+    "achievement.collector5.reward": "Mantar çiftliği üretimine kalıcı olarak +%2,5 ekler; diğer toplayıcı başarılarıyla birikir.",
+    "achievement.collector10.title": "Mantar Toplayıcı Öncüsü",
+    "achievement.collector10.locked": "10 mantar toplayıcı bulundur",
+    "achievement.collector10.unlocked": "10 mantar toplayıcı bulundur",
+    "achievement.collector10.reward": "Mantar çiftliği üretimine kalıcı olarak +%2,5 ekler; diğer toplayıcı başarılarıyla birikir.",
+    "achievement.collector15.title": "Toplayıcı Genişlemesi",
+    "achievement.collector15.locked": "15 mantar toplayıcı bulundur",
+    "achievement.collector15.unlocked": "15 mantar toplayıcı bulundur",
+    "achievement.collector15.reward": "Mantar çiftliği üretimine kalıcı olarak +%5 ekler; diğer toplayıcı başarılarıyla birikir.",
+    "achievement.collector25.title": "Mantar Toplayıcı Uzmanı",
+    "achievement.collector25.locked": "25 mantar toplayıcı bulundur",
+    "achievement.collector25.unlocked": "25 mantar toplayıcı bulundur",
+    "achievement.collector25.reward": "Mantar çiftliği üretimine kalıcı olarak +%5 ekler; diğer toplayıcı başarılarıyla birikir.",
+    "achievement.collector50.title": "Mantar Toplayıcı Ustası",
+    "achievement.collector50.locked": "50 mantar toplayıcı bulundur",
+    "achievement.collector50.unlocked": "50 mantar toplayıcı bulundur",
+    "achievement.collector50.reward": "Mantar çiftliği üretimine kalıcı olarak +%7,5 ekler; diğer toplayıcı başarılarıyla birikir.",
+    "achievement.collector75.title": "Büyük Toplayıcı Ustası",
+    "achievement.collector75.locked": "75 mantar toplayıcı bulundur",
+    "achievement.collector75.unlocked": "75 mantar toplayıcı bulundur",
+    "achievement.collector75.reward": "Mantar çiftliği üretimine kalıcı olarak +%7,5 ekler; diğer toplayıcı başarılarıyla birikir.",
+    "achievement.collector100.title": "Mantar Toplayıcı Uzmanı",
+    "achievement.collector100.locked": "100 mantar toplayıcı bulundur",
+    "achievement.collector100.unlocked": "100 mantar toplayıcı bulundur",
+    "achievement.collector100.reward": "Mantar çiftliği üretimine kalıcı olarak +%10 ekler; diğer toplayıcı başarılarıyla birikir.",
+    "achievement.collector250.title": "Mantar Toplayıcı Efsanesi",
+    "achievement.collector250.locked": "250 mantar toplayıcı bulundur",
+    "achievement.collector250.unlocked": "250 mantar toplayıcı bulundur",
+    "achievement.collector250.reward": "Mantar çiftliği üretimine kalıcı olarak +%10 ekler; diğer toplayıcı başarılarıyla birikir."
+});
