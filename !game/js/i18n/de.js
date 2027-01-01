@@ -1036,6 +1036,8 @@ I18N.register("de", {
     "research.tree.points": "Verfügbare Forschungspunkte",
     "research.tree.trialTitle": "Probierforschung",
     "research.tree.trialDesc": "Der erste Schritt in die Welt der Forschung.",
+    "research.tree.betterEducationTitle": "Bessere Bildung",
+    "research.tree.betterEducationDesc": "Schaltet alle weiteren Schulen für den Bau frei.",
     "research.tree.studentsTitle": "Schüler",
     "research.tree.studentsDesc": "Der Anfang einer wissenschaftlichen Gemeinschaft.",
     "research.tree.footer": "Weitere Technologien werden nach und nach im Forschungsbaum ergänzt.",
