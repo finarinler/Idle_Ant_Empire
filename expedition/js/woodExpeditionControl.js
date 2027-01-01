@@ -12,7 +12,7 @@ function canBeginWoodExpedition()
 
 function startWoodExpedition()
 {
-    if (!GameState.achievements.woodcuttersHutTen)
+    if (!GameState.achievements.woodcuttersHutTwentyFive)
     {
         updateStatus("status.woodExpedition.needAchievement", "warning");
         return false;
