@@ -17,7 +17,14 @@ const BUILD_ACHIEVEMENT_MODULES = [
     "achievements/js/build/mushroomFarmHundred.js",
     "achievements/js/build/mushroomFarmTwoFifty.js",
     "achievements/js/build/woodcuttersHutOne.js",
-    "achievements/js/build/woodcuttersHutTen.js"
+    "achievements/js/build/woodcuttersHutTen.js",
+    "achievements/js/build/queenChamberFive.js",
+    "achievements/js/build/queenChamberTen.js",
+    "achievements/js/build/queenChamberTwenty.js",
+    "achievements/js/build/queenChamberThirty.js",
+    "achievements/js/build/queenChamberFifty.js",
+    "achievements/js/build/queenChamberSeventyFive.js",
+    "achievements/js/build/queenChamberHundred.js"
 ];
 
 async function loadBuildAchievements()
