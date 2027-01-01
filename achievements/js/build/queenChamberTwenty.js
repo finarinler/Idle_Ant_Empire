@@ -3,7 +3,7 @@
 registerAchievement({
     category: "build",
     id: "queenChamberTwenty",
-    order: 422,
+    order: 426,
     getProgress: () => ({
         current: GameState.structures.queenChamberLevel,
         goal: 20
