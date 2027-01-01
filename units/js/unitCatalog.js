@@ -20,7 +20,7 @@
             const flows = Economy.computeFlows();
             const unitFlows = flows.unitProduced[id] || {};
             const total = (unitFlows[resource] || BigNum.ZERO).roundTo(1);
-            const abbreviation = resource === "food" ? "F" : "L";
+            const abbreviation = resource === "food" ? "F" : resource === "researchPoints" ? "RP" : "L";
             return `${total.isPositive() ? "+" : ""}${formatRate(total)} [[${abbreviation}]]/s`;
         },
         tone: "positive"
@@ -179,6 +179,24 @@
             cost: () => ({ values: Economy.getRecruitCost("collector"), order: ["ants", "food", "larvae"] }),
             action: trainAction(buyCollector, "collector"),
             status: statusOf("collector")
+        },
+        {
+            id: "student",
+            trainingProgressId: "training-student-progress",
+            icon: "🎓",
+            type: { key: "card.type.unitBasic" },
+            name: { key: "unit.student.name" },
+            desc: { key: "unit.student.desc" },
+            count: countOf("student", () => formatGameNumber(Economy.getUnitMaxCount(UnitRegistry.get("student")))),
+            stats: [
+                { label: { key: "card.stat.foodProduction" }, value: () => rate("+", 0.1, 1, "RP"), tone: "positive" },
+                totalProductionStat("student", "researchPoints"),
+                { label: { key: "card.stat.upkeep" }, value: () => rate("−", 0.1, 1, "F") },
+                trainingStat("student")
+            ],
+            cost: () => ({ values: Economy.getRecruitCost("student"), order: ["ants", "food"] }),
+            action: trainAction(buyStudent, "student"),
+            status: statusOf("student")
         },
         {
             id: "builder",
