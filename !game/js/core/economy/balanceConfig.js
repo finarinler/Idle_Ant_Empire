@@ -145,6 +145,7 @@ const BALANCE = {
         "normal-ant": 5,
         "queen": 15,
         "collector": 30,
+        "student": 45,
         "storage-keeper": 150,
         "grand-nurse": 150,
         "wood-warden": 150,
