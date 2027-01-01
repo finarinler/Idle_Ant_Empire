@@ -61,15 +61,17 @@ function completeWoodExpedition()
             }));
         }
 
-        if (Math.random() * 100 < 2.5)
-        {
-            expedition.woodcuttersHutFinds++;
-            const totalBonus = formatDecimal(expedition.woodcuttersHutFinds * 0.1, 1);
-            finds.push(I18N.tPlain("status.woodExpedition.woodcuttersHutUpgrade", {
-                count: expedition.woodcuttersHutFinds,
-                bonus: totalBonus
-            }));
-        }
+    }
+
+    // Dieser Fund wird unabhängig vom Expeditionsergebnis mit 2,5 % geprüft.
+    if (Math.random() * 100 < 2.5)
+    {
+        expedition.woodcuttersHutFinds++;
+        const totalBonus = formatDecimal(expedition.woodcuttersHutFinds * 0.1, 1);
+        finds.push(I18N.tPlain("status.woodExpedition.woodcuttersHutUpgrade", {
+            count: expedition.woodcuttersHutFinds,
+            bonus: totalBonus
+        }));
     }
 
     updateStatus(statusKey, tone, false, {
