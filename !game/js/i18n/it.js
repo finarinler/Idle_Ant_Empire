@@ -446,6 +446,8 @@ I18N.register("it", {
     "status.scout.automationOff": "Automazione dell'esploratrice disattivata. Le spedizioni tornano manuali.",
     "status.builder.trained": "Costruttore addestrato!",
     "unit.collector.name": "Raccoglitore di funghi",
+    "unit.student.name": "Studente",
+    "unit.student.desc": "Produce 0,1 punti ricerca al secondo e consuma 0,1 cibo al secondo.",
     "unit.collector.desc": "Raccoglie cibo e aumenta la produzione delle fungaie.",
     "unit.builder.name": "Costruttore",
     "unit.builder.desc": "Riduce i tempi di costruzione.\nRichiede la camera di costruzione.",
