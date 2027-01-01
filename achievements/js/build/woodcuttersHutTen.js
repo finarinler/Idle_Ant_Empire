@@ -1,4 +1,4 @@
-/* Erfolg: Holzfäller-Siedlung – schaltet den Waldläufer frei */
+/* Erfolg: Zehn Holzfällerhütten */
 
 registerAchievement({
     category: "build",
