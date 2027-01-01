@@ -1103,3 +1103,39 @@ I18N.register("de", {
 I18N.register("de", {
     "status.queenChamber.queenProduced": "Die Königinnenkammer hat eine Königin hervorgebracht!"
 });
+
+/* Collector achievement milestones: rewards apply to Mushroom Farm production. */
+I18N.register("de", {
+    "achievement.collector5.title": "Pilzsammler-Neuling",
+    "achievement.collector5.locked": "5 Pilzsammler besitzen",
+    "achievement.collector5.unlocked": "5 Pilzsammler besitzen",
+    "achievement.collector5.reward": "Erhöht die Pilzfarm-Produktion dauerhaft um +2,5 %; addiert sich mit weiteren Sammler-Erfolgen.",
+    "achievement.collector10.title": "Pilzsammler-Pionier",
+    "achievement.collector10.locked": "10 Pilzsammler besitzen",
+    "achievement.collector10.unlocked": "10 Pilzsammler besitzen",
+    "achievement.collector10.reward": "Erhöht die Pilzfarm-Produktion dauerhaft um +2,5 %; addiert sich mit weiteren Sammler-Erfolgen.",
+    "achievement.collector15.title": "Pilzsammler-Ausbau",
+    "achievement.collector15.locked": "15 Pilzsammler besitzen",
+    "achievement.collector15.unlocked": "15 Pilzsammler besitzen",
+    "achievement.collector15.reward": "Erhöht die Pilzfarm-Produktion dauerhaft um +5 %; addiert sich mit weiteren Sammler-Erfolgen.",
+    "achievement.collector25.title": "Pilzsammler-Spezialist",
+    "achievement.collector25.locked": "25 Pilzsammler besitzen",
+    "achievement.collector25.unlocked": "25 Pilzsammler besitzen",
+    "achievement.collector25.reward": "Erhöht die Pilzfarm-Produktion dauerhaft um +5 %; addiert sich mit weiteren Sammler-Erfolgen.",
+    "achievement.collector50.title": "Pilzsammler-Meister",
+    "achievement.collector50.locked": "50 Pilzsammler besitzen",
+    "achievement.collector50.unlocked": "50 Pilzsammler besitzen",
+    "achievement.collector50.reward": "Erhöht die Pilzfarm-Produktion dauerhaft um +7,5 %; addiert sich mit weiteren Sammler-Erfolgen.",
+    "achievement.collector75.title": "Pilzsammler-Großmeister",
+    "achievement.collector75.locked": "75 Pilzsammler besitzen",
+    "achievement.collector75.unlocked": "75 Pilzsammler besitzen",
+    "achievement.collector75.reward": "Erhöht die Pilzfarm-Produktion dauerhaft um +7,5 %; addiert sich mit weiteren Sammler-Erfolgen.",
+    "achievement.collector100.title": "Pilzsammler-Experte",
+    "achievement.collector100.locked": "100 Pilzsammler besitzen",
+    "achievement.collector100.unlocked": "100 Pilzsammler besitzen",
+    "achievement.collector100.reward": "Erhöht die Pilzfarm-Produktion dauerhaft um +10 %; addiert sich mit weiteren Sammler-Erfolgen.",
+    "achievement.collector250.title": "Pilzsammler-Legende",
+    "achievement.collector250.locked": "250 Pilzsammler besitzen",
+    "achievement.collector250.unlocked": "250 Pilzsammler besitzen",
+    "achievement.collector250.reward": "Erhöht die Pilzfarm-Produktion dauerhaft um +10 %; addiert sich mit weiteren Sammler-Erfolgen."
+});
