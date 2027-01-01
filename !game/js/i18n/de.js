@@ -445,6 +445,8 @@ I18N.register("de", {
     "status.scout.automationOff": "Automatik der Kundschafterin ausgeschaltet. Expeditionen starten wieder manuell.",
     "status.builder.trained": "Baumeister ausgebildet!",
     "unit.collector.name": "Pilzsammler",
+    "unit.student.name": "Schüler",
+    "unit.student.desc": "Erzeugt 0,1 Forschungspunkte pro Sekunde und verbraucht 0,1 Nahrung pro Sekunde.",
     "unit.collector.desc": "Sammelt Nahrung und steigert die Produktion der Pilzfarmen.",
     "unit.builder.name": "Baumeister",
     "unit.builder.desc": "Verkürzt Bauzeiten.\nBenötigt die Baukammer.",
