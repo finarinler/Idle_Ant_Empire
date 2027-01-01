@@ -66,13 +66,21 @@ const Economy = {
                     ? Number(GameState.structures.queenChamberLevel) || 0
                     : 0;
                 const chamberBonus = chamberLevel > 0 ? BALANCE.getQueenChamberInfo(chamberLevel).larvaeBonus : 0;
+                const chamberAchievementBonus = (achievements.queenChamberFive ? 0.05 : 0)
+                    + (achievements.queenChamberTen ? 0.05 : 0)
+                    + (achievements.queenChamberTwenty ? 0.10 : 0)
+                    + (achievements.queenChamberThirty ? 0.10 : 0)
+                    + (achievements.queenChamberFifty ? 0.15 : 0)
+                    + (achievements.queenChamberSeventyFive ? 0.15 : 0)
+                    + (achievements.queenChamberHundred ? 0.15 : 0);
                 return (achievements.smallColony ? 0.05 : 0)
                     + (achievements.queenColonyTen ? 0.10 : 0)
                     + (achievements.queenColonyTwentyFive ? 0.15 : 0)
                     + (achievements.queenColonyFifty ? 0.20 : 0)
                     + (achievements.queenColonyHundred ? 0.25 : 0)
                     + starterBonus
-                    + chamberBonus;
+                    + chamberBonus
+                    + chamberAchievementBonus;
             }
 
             if (targetId !== "mushroom-farm" || resource !== "food") { return 0; }
