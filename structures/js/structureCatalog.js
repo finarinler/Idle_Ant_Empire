@@ -160,6 +160,7 @@
     ]);
 
     CardBuilder.register("structures-elite", [
+
         {
             id: "construction",
             icon: "⚒",
@@ -197,54 +198,6 @@
 
                 return projectStatus("construction-chamber", "build");
             }
-        },
-        {
-            id: "storage",
-            icon: "⌂",
-            type: { key: "card.type.structureElite" },
-            name: { key: "structure.storage.name" },
-            desc: { key: "structure.storage.desc" },
-            count: { value: () => GameState.structures.storageCount, max: 1 },
-            stats: [
-                { label: { key: "card.stat.foodLimit" }, value: () => formatGameNumber(BALANCE.carriedOver.storageRoom.totalFoodCapacity), tone: "positive" },
-                buildTimeStat("storage-room", "build")
-            ],
-            progressId: "progress-storage",
-            cost: buildCost("storage-room"),
-            action: buildAction("storage-room"),
-            status: () => projectStatus("storage-room", "build")
-        },
-        {
-            id: "nursery",
-            icon: "⌂",
-            type: { key: "card.type.structureElite" },
-            name: { key: "structure.nursery.name" },
-            desc: { key: "structure.nursery.desc" },
-            count: { value: () => GameState.structures.nurseryCount, max: 1 },
-            stats: [
-                { label: { key: "card.stat.larvaeLimit" }, value: () => formatGameNumber(BALANCE.carriedOver.broodChamber.totalLarvaeCapacity), tone: "positive" },
-                buildTimeStat("brood-chamber", "build")
-            ],
-            progressId: "progress-nursery",
-            cost: buildCost("brood-chamber"),
-            action: buildAction("brood-chamber"),
-            status: () => projectStatus("brood-chamber", "build")
-        },
-        {
-            id: "wood-chamber",
-            icon: "▤",
-            type: { key: "card.type.structureElite" },
-            name: { key: "structure.woodChamber.name" },
-            desc: { key: "structure.woodChamber.desc" },
-            count: { value: () => GameState.structures.woodChamberCount, max: 1 },
-            stats: [
-                { label: { key: "card.stat.woodLimit" }, value: () => formatGameNumber(WOOD_CHAMBER_BASE_CAPACITY), tone: "positive" },
-                buildTimeStat("wood-chamber", "build")
-            ],
-            progressId: "progress-wood-chamber",
-            cost: buildCost("wood-chamber"),
-            action: buildAction("wood-chamber"),
-            status: () => projectStatus("wood-chamber", "build")
         },
         {
             id: "royal-chamber",
@@ -310,6 +263,54 @@
                 return projectStatus("queen-chamber", "upgrade", getNextQueenChamberLevel());
             }
         }
+        {
+            id: "storage",
+            icon: "⌂",
+            type: { key: "card.type.structureElite" },
+            name: { key: "structure.storage.name" },
+            desc: { key: "structure.storage.desc" },
+            count: { value: () => GameState.structures.storageCount, max: 1 },
+            stats: [
+                { label: { key: "card.stat.foodLimit" }, value: () => formatGameNumber(BALANCE.carriedOver.storageRoom.totalFoodCapacity), tone: "positive" },
+                buildTimeStat("storage-room", "build")
+            ],
+            progressId: "progress-storage",
+            cost: buildCost("storage-room"),
+            action: buildAction("storage-room"),
+            status: () => projectStatus("storage-room", "build")
+        },
+        {
+            id: "nursery",
+            icon: "⌂",
+            type: { key: "card.type.structureElite" },
+            name: { key: "structure.nursery.name" },
+            desc: { key: "structure.nursery.desc" },
+            count: { value: () => GameState.structures.nurseryCount, max: 1 },
+            stats: [
+                { label: { key: "card.stat.larvaeLimit" }, value: () => formatGameNumber(BALANCE.carriedOver.broodChamber.totalLarvaeCapacity), tone: "positive" },
+                buildTimeStat("brood-chamber", "build")
+            ],
+            progressId: "progress-nursery",
+            cost: buildCost("brood-chamber"),
+            action: buildAction("brood-chamber"),
+            status: () => projectStatus("brood-chamber", "build")
+        },
+        {
+            id: "wood-chamber",
+            icon: "▤",
+            type: { key: "card.type.structureElite" },
+            name: { key: "structure.woodChamber.name" },
+            desc: { key: "structure.woodChamber.desc" },
+            count: { value: () => GameState.structures.woodChamberCount, max: 1 },
+            stats: [
+                { label: { key: "card.stat.woodLimit" }, value: () => formatGameNumber(WOOD_CHAMBER_BASE_CAPACITY), tone: "positive" },
+                buildTimeStat("wood-chamber", "build")
+            ],
+            progressId: "progress-wood-chamber",
+            cost: buildCost("wood-chamber"),
+            action: buildAction("wood-chamber"),
+            status: () => projectStatus("wood-chamber", "build")
+        },
     ]);
 
     CardBuilder.register("structures-upgrades", [
