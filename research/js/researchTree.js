@@ -150,15 +150,10 @@
     }
 
     function getRepeatLevel(id, tree = getTree()) {
+        // Der Skilltree-Level ist die maßgebliche Forschungsprogression.
+        // Gebäudestufen dürfen eine Forschung nicht vorzeitig auf MAX setzen.
         const savedLevel = Math.max(0, Number(tree.nodeLevels[id]) || 0);
-        const unlockedLevel = id === "betterEducation"
-            ? Math.max(1, Number(GameState.research.researchSchoolLevel) || 1) - 1
-            : id === "continuingEducation"
-                ? Math.max(1, Number(GameState.research.researchUniversityLevel) || 0) - 1
-                : id === "educationExpert"
-                    ? Math.max(1, Number(GameState.research.researchLaboratoryLevel) || 0) - 1
-                    : 0;
-        return Math.min(getRepeatMaxLevel(id), Math.max(savedLevel, unlockedLevel));
+        return Math.min(getRepeatMaxLevel(id), savedLevel);
     }
 
     function isResearchRequirementMet(id) {
