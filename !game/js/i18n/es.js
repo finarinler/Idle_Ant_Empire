@@ -1034,6 +1034,8 @@ I18N.register("es", {
     "research.tree.points": "Puntos de investigación disponibles",
     "research.tree.trialTitle": "Investigación experimental",
     "research.tree.trialDesc": "El primer paso en el mundo de la investigación.",
+    "research.tree.betterEducationTitle": "Mejor educación",
+    "research.tree.betterEducationDesc": "Desbloquea la construcción de todas las escuelas adicionales.",
     "research.tree.studentsTitle": "Alumnos",
     "research.tree.studentsDesc": "El comienzo de una comunidad científica.",
     "research.tree.footer": "Se añadirán más tecnologías al árbol de investigación progresivamente.",
