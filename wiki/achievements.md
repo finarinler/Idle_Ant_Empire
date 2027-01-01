@@ -161,7 +161,7 @@ These achievements track lifetime EP earned. They do not award EP themselves.
 - **Current amount vs. lifetime total:** requirements such as “keep 25 queens” or “hold 1,000 food” check the current stock. Requirements such as “train 1,000 ants” or “complete 500 expeditions” check cumulative statistics.
 - **Additive production milestones:** each Mushroom Farm, Collector and Woodcutter's Hut achievement adds its listed percentage points to the relevant production bonus; the values are not replacement totals.
 - The Woodcutter's Hut achievement chain grants +100% wood production in total. The 25-hut achievement only unlocks the Wood Ranger and does not add a production bonus.
-- Each successful or very successful Wood Expedition has a 2.5% chance to find a woodcraft keepsake, permanently adding +0.1% to Woodcutter's Hut production.
+- Each Wood Expedition has a 2.5% chance to find a woodcraft keepsake, permanently adding +0.1% to Woodcutter's Hut production.
 - Some achievements award EP only and do not add a separate gameplay modifier.
 
 
