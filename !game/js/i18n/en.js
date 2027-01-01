@@ -1041,7 +1041,7 @@ I18N.register("en", {
     "research.tree.remaining": "Remaining:",
     "research.tree.anotherRunning": "Another research is already running",
     "research.tree.requiresTrial": "Requires Trial Research",
-    "research.tree.notEnough": "Not enough RP",
+    "research.tree.notEnough": "Not enough resources",
     "research.tree.startResearch": "Start research",
     "research.tree.close": "Close research tree",
     "research.tree.universityTitle": "University",
