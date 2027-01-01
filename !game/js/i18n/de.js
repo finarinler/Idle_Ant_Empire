@@ -856,6 +856,8 @@ I18N.register("de", {
     "research.science.cost.training": "Ausbildungskosten",
     "research.science.production.building": "Gebäudeproduktion",
     "research.science.freePlaces": "Freie Plätze",
+    "research.science.consumptionLabel": "Verbrauch",
+    "research.science.requiredSchoolPlace": "Benötigter Schulplatz",
     "research.science.school.name": "Schule",
     "research.science.school.desc": "Bildet neue Schüler aus und schafft Ausbildungsplätze.",
     "research.science.school.capacity": "Schülerplätze pro Gebäude",
