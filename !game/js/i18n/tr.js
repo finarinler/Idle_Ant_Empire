@@ -996,7 +996,7 @@ I18N.register("tr", {
     "status.woodExpedition.needRanger": "Odun Keşfi başlatmak için bir Orman İzci gerekir.",
     "status.woodExpedition.success": "Odun keşfi başarılı: {amount} odun kazandın.{finds}",
     "status.woodExpedition.verySuccess": "Odun keşfi çok başarılı: {amount} odun kazandın.{finds}",
-    "status.woodExpedition.misfortune": "Odun keşfinde talihsizlik: Yalnızca {amount} odun kurtarabildin. Ek buluntu yok.",
+    "status.woodExpedition.misfortune": "Odun keşfinde talihsizlik: Yalnızca {amount} odun kurtarabildin.{finds}",
     "status.woodExpedition.hiddenWood": "Gizli odun deposu bulundu: fazladan {amount} odun!",
     "status.woodExpedition.rareMushroom": "Nadir mantar bulundu! Toplam {count} mantar: mantar çiftliklerinin yiyecek üretimine +%{bonus}.",
     "status.woodExpedition.woodcuttersHutUpgrade": "Ahşap işçiliği eşyası bulundu! Toplam {count} adet: Oduncu kulübesi üretimine +%{bonus}."
