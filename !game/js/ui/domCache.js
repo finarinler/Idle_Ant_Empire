@@ -19,6 +19,7 @@ const DOM_IDS = {
     woodMax: "wood-max",
     woodRate: "wood-rate",
     researchPointsCount: "research-points-count",
+    researchPointsMax: "research-points-max",
     researchPointsRate: "research-points-rate",
 
     // Expedition
