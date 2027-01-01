@@ -205,6 +205,7 @@
     ]);
 
     CardBuilder.register("units-elite", [
+
 {
             id: "scout",
             trainingProgressId: "training-scout-progress",
@@ -249,74 +250,7 @@
                 return { state: state.state, hint: state.hint || state.reason, reason: state.reason };
             }
         },
-        {
-            id: "wood-ranger",
-            trainingProgressId: "training-wood-ranger-progress",
-            type: { key: "card.type.unitElite" },
-            name: { key: "unit.woodRanger.name" },
-            desc: { key: "unit.woodRanger.desc" },
-            count: countOf("wood-ranger", BALANCE.woodRanger.maxCount),
-            stats: [
-                combinedUpkeep("wood-ranger", { food: 1, larvae: 1 }),
-                housingStat("wood-ranger"),
-                trainingStat("wood-ranger")
-            ],
-            cost: () => ({ values: Economy.getRecruitCost("wood-ranger") }),
-            action: trainAction(buyWoodRanger, "wood-ranger"),
-            status: statusOf("wood-ranger")
-        },
 
-        {
-            id: "guardian",
-            trainingProgressId: "training-storage-keeper-progress",
-            icon: "⛨",
-            type: { key: "card.type.unitElite" },
-            name: { key: "unit.storageGuardian.name" },
-            desc: { key: "unit.storageGuardian.desc" },
-            count: countOf("storage-keeper", BALANCE.carriedOver.storageKeeper.maxCount),
-            stats: [
-                { label: { key: "card.stat.foodLimit" }, value: "×2", tone: "positive" },
-                combinedUpkeep("storage-keeper", { food: 0, larvae: 1 }),
-                trainingStat("storage-keeper")
-            ],
-            cost: () => ({ values: Economy.getRecruitCost("storage-keeper") }),
-            action: trainAction(buyStorageGuardian, "storage-keeper"),
-            status: statusOf("storage-keeper")
-        },
-        {
-            id: "nurse-matriarch",
-            trainingProgressId: "training-grand-nurse-progress",
-            icon: "❦",
-            type: { key: "card.type.unitElite" },
-            name: { key: "unit.grandNurse.name" },
-            desc: { key: "unit.grandNurse.desc" },
-            count: countOf("grand-nurse", BALANCE.carriedOver.grandNurse.maxCount),
-            stats: [
-                { label: { key: "card.stat.larvaeLimit" }, value: "×2", tone: "positive" },
-                combinedUpkeep("grand-nurse", { food: 0, larvae: 1 }),
-                trainingStat("grand-nurse")
-            ],
-            cost: () => ({ values: Economy.getRecruitCost("grand-nurse") }),
-            action: trainAction(buyGrandNurse, "grand-nurse"),
-            status: statusOf("grand-nurse")
-        },
-        {
-            id: "wood-warden",
-            trainingProgressId: "training-wood-warden-progress",
-            icon: "♜",
-            type: { key: "card.type.unitElite" },
-            name: { key: "unit.woodWarden.name" },
-            desc: { key: "unit.woodWarden.desc" },
-            count: countOf("wood-warden", BALANCE.carriedOver.woodWarden.maxCount),
-            stats: [
-                { label: { key: "card.stat.woodLimit" }, value: "×2", tone: "positive" },
-                combinedUpkeep("wood-warden", { food: 0, larvae: 1 }),
-                trainingStat("wood-warden")
-            ],
-            cost: () => ({ values: Economy.getRecruitCost("wood-warden") }),
-            action: trainAction(buyWoodWarden, "wood-warden"),
-            status: statusOf("wood-warden")
-        },
         {
             id: "brood-expert",
             trainingProgressId: "training-brood-expert-progress",
@@ -361,5 +295,77 @@
             },
             status: statusOf("brood-expert")
         }
+
+        {
+            id: "wood-ranger",
+            trainingProgressId: "training-wood-ranger-progress",
+            type: { key: "card.type.unitElite" },
+            name: { key: "unit.woodRanger.name" },
+            desc: { key: "unit.woodRanger.desc" },
+            count: countOf("wood-ranger", BALANCE.woodRanger.maxCount),
+            stats: [
+                combinedUpkeep("wood-ranger", { food: 1, larvae: 1 }),
+                housingStat("wood-ranger"),
+                trainingStat("wood-ranger")
+            ],
+            cost: () => ({ values: Economy.getRecruitCost("wood-ranger") }),
+            action: trainAction(buyWoodRanger, "wood-ranger"),
+            status: statusOf("wood-ranger")
+        },
+
+        {
+            id: "guardian",
+            trainingProgressId: "training-storage-keeper-progress",
+            icon: "⛨",
+            type: { key: "card.type.unitElite" },
+            name: { key: "unit.storageGuardian.name" },
+            desc: { key: "unit.storageGuardian.desc" },
+            count: countOf("storage-keeper", BALANCE.carriedOver.storageKeeper.maxCount),
+            stats: [
+                { label: { key: "card.stat.foodLimit" }, value: "×2", tone: "positive" },
+                combinedUpkeep("storage-keeper", { food: 0, larvae: 1 }),
+                trainingStat("storage-keeper")
+            ],
+            cost: () => ({ values: Economy.getRecruitCost("storage-keeper") }),
+            action: trainAction(buyStorageGuardian, "storage-keeper"),
+            status: statusOf("storage-keeper")
+        },
+
+        {
+            id: "nurse-matriarch",
+            trainingProgressId: "training-grand-nurse-progress",
+            icon: "❦",
+            type: { key: "card.type.unitElite" },
+            name: { key: "unit.grandNurse.name" },
+            desc: { key: "unit.grandNurse.desc" },
+            count: countOf("grand-nurse", BALANCE.carriedOver.grandNurse.maxCount),
+            stats: [
+                { label: { key: "card.stat.larvaeLimit" }, value: "×2", tone: "positive" },
+                combinedUpkeep("grand-nurse", { food: 0, larvae: 1 }),
+                trainingStat("grand-nurse")
+            ],
+            cost: () => ({ values: Economy.getRecruitCost("grand-nurse") }),
+            action: trainAction(buyGrandNurse, "grand-nurse"),
+            status: statusOf("grand-nurse")
+        },
+
+        {
+            id: "wood-warden",
+            trainingProgressId: "training-wood-warden-progress",
+            icon: "♜",
+            type: { key: "card.type.unitElite" },
+            name: { key: "unit.woodWarden.name" },
+            desc: { key: "unit.woodWarden.desc" },
+            count: countOf("wood-warden", BALANCE.carriedOver.woodWarden.maxCount),
+            stats: [
+                { label: { key: "card.stat.woodLimit" }, value: "×2", tone: "positive" },
+                combinedUpkeep("wood-warden", { food: 0, larvae: 1 }),
+                trainingStat("wood-warden")
+            ],
+            cost: () => ({ values: Economy.getRecruitCost("wood-warden") }),
+            action: trainAction(buyWoodWarden, "wood-warden"),
+            status: statusOf("wood-warden")
+        },
+
     ]);
 })();
