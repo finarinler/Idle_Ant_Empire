@@ -6,14 +6,14 @@
     "use strict";
 
     const NODES = {
-        trialResearch: { cost: 50, duration: 60_000, requires: [], title: "trialTitle", desc: "trialDesc" },
-        students: { cost: 25, duration: 60_000, requires: ["trialResearch"], title: "studentsTitle", desc: "studentsDesc" },
-        university: { cost: 25, duration: 60_000, requires: ["students"], title: "universityTitle", desc: "universityDesc" },
-        universityStudents: { cost: 25, duration: 60_000, requires: ["university"], title: "universityStudentsTitle", desc: "universityStudentsDesc" },
-        laboratory: { cost: 25, duration: 60_000, requires: ["universityStudents"], title: "laboratoryTitle", desc: "laboratoryDesc" },
-        professors: { cost: 25, duration: 60_000, requires: ["laboratory"], title: "professorsTitle", desc: "professorsDesc" },
-        library: { cost: 25, duration: 60_000, requires: ["professors"], title: "libraryTitle", desc: "libraryDesc" },
-        librarian: { cost: 25, duration: 60_000, requires: ["professors", "library"], title: "librarianTitle", desc: "librarianDesc" },
+        trialResearch: { cost: 25, duration: 60_000, requires: [], title: "trialTitle", desc: "trialDesc" },
+        students: { cost: 25, resourceCosts: { food: 5000 }, duration: 60_000, requires: ["trialResearch"], title: "studentsTitle", desc: "studentsDesc" },
+        university: { cost: 50, resourceCosts: { wood: 10000 }, duration: 5 * 60_000, requires: ["students"], title: "universityTitle", desc: "universityDesc" },
+        universityStudents: { cost: 100, resourceCosts: { food: 10000 }, duration: 5 * 60_000, requires: ["university"], title: "universityStudentsTitle", desc: "universityStudentsDesc" },
+        laboratory: { cost: 250, resourceCosts: { wood: 20000 }, duration: 10 * 60_000, requires: ["universityStudents"], title: "laboratoryTitle", desc: "laboratoryDesc" },
+        professors: { cost: 500, resourceCosts: { food: 20000 }, duration: 10 * 60_000, requires: ["laboratory"], title: "professorsTitle", desc: "professorsDesc" },
+        library: { cost: 1500, resourceCosts: { wood: 15000 }, duration: 30 * 60_000, requires: ["professors"], title: "libraryTitle", desc: "libraryDesc" },
+        librarian: { cost: 2000, resourceCosts: { food: 50000 }, duration: 60 * 60_000, requires: ["professors", "library"], title: "librarianTitle", desc: "librarianDesc" },
         unknown: { cost: null, duration: null, requires: ["students", "professors"], title: "unknownTitle", desc: "unknownDesc", placeholder: true }
     };
 
@@ -122,7 +122,7 @@
     let zoom = 0.7;
     let panState = null;
     const completed = id => getTree().completedNodes.includes(id);
-    let lastRenderedPoints = null;
+    let lastRenderedResources = null;
 
     function getTree() {
         const research = GameState.research;
@@ -138,6 +138,20 @@
 
     function hasEnoughRP(cost) {
         return !GameState.resources.researchPoints.lt(Big(cost));
+    }
+
+    function hasEnoughResources(config) {
+        return Object.entries(config.resourceCosts || {}).every(([resource, amount]) =>
+            GameState.resources[resource] && !GameState.resources[resource].lt(Big(amount))
+        );
+    }
+
+    function getResourceSnapshot() {
+        const usedResources = new Set(["researchPoints"]);
+        Object.values(NODES).forEach(config => {
+            Object.keys(config.resourceCosts || {}).forEach(resource => usedResources.add(resource));
+        });
+        return [...usedResources].sort().map(resource => resource + ":" + GameState.resources[resource].toString()).join("|");
     }
 
     function formatTime(milliseconds) {
@@ -158,7 +172,7 @@
         const researchRequirementsMet = config.requires.every(completed);
         const unitRequirementMet = !config.requiresUnitCount || Economy.getUnitNumber(config.unitId) >= config.requiresUnitCount;
         const requirementsMet = researchRequirementsMet && unitRequirementMet;
-        const affordable = config.cost === null || hasEnoughRP(config.cost);
+        const affordable = config.cost === null || (hasEnoughRP(config.cost) && hasEnoughResources(config));
         const placeholder = config.placeholder === true;
         const meta = overlay.querySelector('[data-research-meta="' + id + '"]');
         const titleElement = button.querySelector("[data-research-title]");
@@ -398,9 +412,7 @@
 
     function render() {
         if (overlay.hidden) return;
-        const points = GameState.resources.researchPoints;
-        $("research-tree-points").textContent = points.toString() + " RP";
-        lastRenderedPoints = points.toString();
+        lastRenderedResources = getResourceSnapshot();
         Object.keys(NODES).forEach(renderNode);
     }
 
@@ -412,9 +424,12 @@
         if (config.kind === "upgrade" && (Number(tree.nodeLevels[id]) || 0) >= (config.maxLevel || 10)) return;
         if (config.requiresUnitCount && Economy.getUnitNumber(config.unitId) < config.requiresUnitCount) return;
         const cost = Big(config.cost);
-        if (GameState.resources.researchPoints.lt(cost)) return;
+        if (GameState.resources.researchPoints.lt(cost) || !hasEnoughResources(config)) return;
 
         GameState.resources.researchPoints = GameState.resources.researchPoints.sub(cost);
+        Object.entries(config.resourceCosts || {}).forEach(([resource, amount]) => {
+            GameState.resources[resource] = GameState.resources[resource].sub(Big(amount));
+        });
         const startedAt = Date.now();
         tree.activeNode = { id, startedAt, endsAt: startedAt + config.duration };
         if (typeof updateResources === "function") updateResources();
@@ -449,15 +464,10 @@
             active = null;
         }
         if (!overlay.hidden) {
-            const points = GameState.resources.researchPoints.toString();
-            if (researchCompleted) {
+            if (researchCompleted || getResourceSnapshot() !== lastRenderedResources) {
                 render();
             } else if (active) {
-                $("research-tree-points").textContent = points + " RP";
-                lastRenderedPoints = points;
                 renderNode(active.id);
-            } else if (points !== lastRenderedPoints) {
-                render();
             }
         }
     }
