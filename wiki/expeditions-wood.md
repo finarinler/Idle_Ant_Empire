@@ -27,7 +27,7 @@ Each rare mushroom permanently adds **+0.01%** to total Mushroom Farm food produ
 
 Each woodcraft keepsake permanently adds **+0.1%** to Woodcutter's Hut production. The bonus is additive with the Woodcutter's Hut achievement bonuses.
 
-No additional finds are possible on a misfortune result.
+Hidden wood and rare mushroom finds are not possible on a misfortune result; the woodcraft keepsake can still be found.
 
 ## Wood storage
 All wood rewards are added subject to the Wood Chamber capacity and any Wood Warden effects. If the store is full, overflow is lost.
