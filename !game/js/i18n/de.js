@@ -999,7 +999,7 @@ I18N.register("de", {
     "status.woodExpedition.needRanger": "Für eine Holzexpedition benötigst du einen Waldläufer.",
     "status.woodExpedition.success": "Holzexpedition erfolgreich: Du erhältst {amount} Holz.{finds}",
     "status.woodExpedition.verySuccess": "Holzexpedition sehr erfolgreich: Du erhältst {amount} Holz.{finds}",
-    "status.woodExpedition.misfortune": "Unglück auf der Holzexpedition: Du konntest nur {amount} Holz retten. Es gab keine Zufallsfunde.",
+    "status.woodExpedition.misfortune": "Unglück auf der Holzexpedition: Du konntest nur {amount} Holz retten.{finds}",
     "status.woodExpedition.hiddenWood": "Versteckter Holzvorrat entdeckt: zusätzlich {amount} Holz!",
     "status.woodExpedition.rareMushroom": "Seltener Pilz gefunden! Insgesamt {count} Pilze: +{bonus} % auf die F-Produktion der Pilzfarmen.",
     "status.woodExpedition.woodcuttersHutUpgrade": "Holzveredeltes Fundstück entdeckt! Insgesamt {count} Fundstücke: +{bonus} % auf die Holzproduktion der Holzfällerhütten."
