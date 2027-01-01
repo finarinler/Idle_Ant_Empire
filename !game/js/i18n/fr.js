@@ -1101,3 +1101,39 @@ I18N.register("fr", {
 I18N.register("fr", {
     "status.queenChamber.queenProduced": "La chambre royale a produit une reine !"
 });
+
+/* Collector achievement milestones: rewards apply to Mushroom Farm production. */
+I18N.register("fr", {
+    "achievement.collector5.title": "Débutant cueilleur",
+    "achievement.collector5.locked": "Posséder 5 cueilleurs",
+    "achievement.collector5.unlocked": "Posséder 5 cueilleurs",
+    "achievement.collector5.reward": "Ajoute définitivement +2,5 % à la production des fermes à champignons ; cumulable avec les autres succès de cueilleurs.",
+    "achievement.collector10.title": "Pionnier cueilleur",
+    "achievement.collector10.locked": "Posséder 10 cueilleurs",
+    "achievement.collector10.unlocked": "Posséder 10 cueilleurs",
+    "achievement.collector10.reward": "Ajoute définitivement +2,5 % à la production des fermes à champignons ; cumulable avec les autres succès de cueilleurs.",
+    "achievement.collector15.title": "Expansion des cueilleurs",
+    "achievement.collector15.locked": "Posséder 15 cueilleurs",
+    "achievement.collector15.unlocked": "Posséder 15 cueilleurs",
+    "achievement.collector15.reward": "Ajoute définitivement +5 % à la production des fermes à champignons ; cumulable avec les autres succès de cueilleurs.",
+    "achievement.collector25.title": "Spécialiste cueilleur",
+    "achievement.collector25.locked": "Posséder 25 cueilleurs",
+    "achievement.collector25.unlocked": "Posséder 25 cueilleurs",
+    "achievement.collector25.reward": "Ajoute définitivement +5 % à la production des fermes à champignons ; cumulable avec les autres succès de cueilleurs.",
+    "achievement.collector50.title": "Maître cueilleur",
+    "achievement.collector50.locked": "Posséder 50 cueilleurs",
+    "achievement.collector50.unlocked": "Posséder 50 cueilleurs",
+    "achievement.collector50.reward": "Ajoute définitivement +7,5 % à la production des fermes à champignons ; cumulable avec les autres succès de cueilleurs.",
+    "achievement.collector75.title": "Grand maître cueilleur",
+    "achievement.collector75.locked": "Posséder 75 cueilleurs",
+    "achievement.collector75.unlocked": "Posséder 75 cueilleurs",
+    "achievement.collector75.reward": "Ajoute définitivement +7,5 % à la production des fermes à champignons ; cumulable avec les autres succès de cueilleurs.",
+    "achievement.collector100.title": "Expert cueilleur",
+    "achievement.collector100.locked": "Posséder 100 cueilleurs",
+    "achievement.collector100.unlocked": "Posséder 100 cueilleurs",
+    "achievement.collector100.reward": "Ajoute définitivement +10 % à la production des fermes à champignons ; cumulable avec les autres succès de cueilleurs.",
+    "achievement.collector250.title": "Légende des cueilleurs",
+    "achievement.collector250.locked": "Posséder 250 cueilleurs",
+    "achievement.collector250.unlocked": "Posséder 250 cueilleurs",
+    "achievement.collector250.reward": "Ajoute définitivement +10 % à la production des fermes à champignons ; cumulable avec les autres succès de cueilleurs."
+});
