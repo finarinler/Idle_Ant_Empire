@@ -161,6 +161,13 @@
         return Math.min(getRepeatMaxLevel(id), Math.max(savedLevel, unlockedLevel));
     }
 
+    function isResearchRequirementMet(id) {
+        const config = NODES[id];
+        if (!config) return false;
+        if (config.repeatable) return getRepeatLevel(id) >= getRepeatMaxLevel(id);
+        return completed(id);
+    }
+
     function hasEnoughRP(cost) {
         return !GameState.resources.researchPoints.lt(Big(cost));
     }
@@ -200,7 +207,7 @@
         const done = (config.kind === "upgrade" || config.repeatable) ? level >= maxLevel : completed(id);
         const repeatCost = config.repeatable ? Big(config.cost).mul(Big(1 + config.costGrowth).pow(level)).ceil() : Big(config.cost || 0);
         const repeatDuration = config.repeatable ? config.duration + level * 30_000 : config.duration;
-        const researchRequirementsMet = config.requires.every(completed);
+        const researchRequirementsMet = config.requires.every(isResearchRequirementMet);
         const unitRequirementMet = !config.requiresUnitCount || Economy.getUnitNumber(config.unitId) >= config.requiresUnitCount;
         const requirementsMet = researchRequirementsMet && unitRequirementMet;
         const effectiveConfig = config.repeatable
@@ -272,7 +279,7 @@
             else {
                 const blockers = [];
                 if (!researchRequirementsMet) {
-                    blockers.push(t("requires") + " " + config.requires.filter(id => !completed(id)).map(id => NODES[id].branchLabelKey ? t(NODES[id].branchLabelKey) + " +" + NODES[id].level : t(NODES[id].title)).join(" + "));
+                    blockers.push(t("requires") + " " + config.requires.filter(id => !isResearchRequirementMet(id)).map(id => NODES[id].branchLabelKey ? t(NODES[id].branchLabelKey) + " +" + NODES[id].level : t(NODES[id].title) + (NODES[id].repeatable ? " (MAX)" : "")).join(" + "));
                 }
                 if (!unitRequirementMet) {
                     blockers.push(t("storageRequiresUnit").replace("{number}", String(config.requiresUnitCount)).replace("{unit}", t(config.branch.unitI18n)));
@@ -484,7 +491,7 @@
         const config = NODES[id];
         const tree = getTree();
         if (!config || config.placeholder || config.cost === null || tree.activeNode || (completed(id) && !config.repeatable)) return;
-        if (!config.requires.every(completed)) return;
+        if (!config.requires.every(isResearchRequirementMet)) return;
         const repeatLevel = config.repeatable ? getRepeatLevel(id, tree) : 0;
         const maxRepeatLevel = config.repeatable ? getRepeatMaxLevel(id) : (config.maxLevel || 10);
         if ((config.kind === "upgrade" && repeatLevel >= (config.maxLevel || 10)) || (config.repeatable && repeatLevel >= maxRepeatLevel)) return;
