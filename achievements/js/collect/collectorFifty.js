@@ -4,6 +4,6 @@ registerAchievement({
     category: "units",
     unitGroupOrder: 3,
     id: "collector50",
-    order: 212,
+    order: 214,
     getProgress: () => ({ current: GameState.resources.collectors, goal: 50 })
 });
