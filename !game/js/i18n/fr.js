@@ -1052,6 +1052,8 @@ I18N.register("fr", {
     "research.tree.universityDesc": "Un lieu pour approfondir la formation.",
     "research.tree.universityStudentsTitle": "Étudiants",
     "research.tree.universityStudentsDesc": "Les élèves deviennent étudiants.",
+    "research.tree.continuingEducationTitle": "Formation continue",
+    "research.tree.continuingEducationDesc": "Débloque toutes les universités supplémentaires.",
     "research.tree.laboratoryTitle": "Laboratoire",
     "research.tree.laboratoryDesc": "Un lieu dédié à la recherche pratique.",
     "research.tree.professorsTitle": "Professeurs",
