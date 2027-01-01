@@ -83,6 +83,18 @@ const Economy = {
                     + chamberAchievementBonus;
             }
 
+            if (targetId === "woodcutters-hut" && resource === "wood") {
+                const woodcuttersHutAchievementBonus = (achievements.woodcuttersHutOne ? 0.05 : 0)
+                    + (achievements.woodcuttersHutFive ? 0.05 : 0)
+                    + (achievements.woodcuttersHutTen ? 0.10 : 0)
+                    + (achievements.woodcuttersHutFifteen ? 0.10 : 0)
+                    + (achievements.woodcuttersHutFifty ? 0.20 : 0)
+                    + (achievements.woodcuttersHutSeventyFive ? 0.25 : 0)
+                    + (achievements.woodcuttersHutHundred ? 0.25 : 0);
+                const expeditionFindBonus = Math.max(0, Number(GameState.woodExpedition?.woodcuttersHutFinds) || 0) * 0.001;
+                return woodcuttersHutAchievementBonus + expeditionFindBonus;
+            }
+
             if (targetId !== "mushroom-farm" || resource !== "food") { return 0; }
 
             // Seltene Pilze aus Holzexpeditionen verbessern ausschließlich die F-Produktion der Pilzfarmen:
