@@ -9,9 +9,9 @@
         trialResearch: { cost: 25, duration: 60_000, requires: [], title: "trialTitle", desc: "trialDesc" },
         betterEducation: { cost: 100, resourceCosts: { food: 50, wood: 1500 }, duration: 3 * 60_000, requires: ["students"], title: "betterEducationTitle", desc: "betterEducationDesc", researchSchoolUnlock: true },
         students: { cost: 25, resourceCosts: { food: 5000 }, duration: 60_000, requires: ["trialResearch"], title: "studentsTitle", desc: "studentsDesc" },
-        university: { cost: 50, resourceCosts: { wood: 10000 }, duration: 5 * 60_000, requires: ["students"], title: "universityTitle", desc: "universityDesc" },
+        university: { cost: 50, resourceCosts: { wood: 10000 }, duration: 5 * 60_000, requires: ["students"], title: "universityTitle", desc: "universityDesc", researchUniversityUnlock: true },
         universityStudents: { cost: 100, resourceCosts: { food: 10000 }, duration: 5 * 60_000, requires: ["university"], title: "universityStudentsTitle", desc: "universityStudentsDesc" },
-        laboratory: { cost: 250, resourceCosts: { wood: 20000 }, duration: 10 * 60_000, requires: ["universityStudents"], title: "laboratoryTitle", desc: "laboratoryDesc" },
+        laboratory: { cost: 250, resourceCosts: { wood: 20000 }, duration: 10 * 60_000, requires: ["universityStudents"], title: "laboratoryTitle", desc: "laboratoryDesc", researchLaboratoryUnlock: true },
         professors: { cost: 500, resourceCosts: { food: 20000 }, duration: 10 * 60_000, requires: ["laboratory"], title: "professorsTitle", desc: "professorsDesc" },
         library: { cost: 1500, resourceCosts: { wood: 15000 }, duration: 30 * 60_000, requires: ["professors"], title: "libraryTitle", desc: "libraryDesc" },
         librarian: { cost: 2000, resourceCosts: { food: 50000 }, duration: 60 * 60_000, requires: ["professors", "library"], title: "librarianTitle", desc: "librarianDesc" },
@@ -451,6 +451,18 @@
             } else if (!tree.completedNodes.includes(active.id)) tree.completedNodes.push(active.id);
             if (activeConfig.researchSchoolUnlock) {
                 GameState.research.researchSchoolLevel = BALANCE.researchBuildings.school.maxCount;
+            }
+            if (activeConfig.researchUniversityUnlock) {
+                GameState.research.researchUniversityLevel = Math.max(
+                    Number(GameState.research.researchUniversityLevel) || 0,
+                    1
+                );
+            }
+            if (activeConfig.researchLaboratoryUnlock) {
+                GameState.research.researchLaboratoryLevel = Math.max(
+                    Number(GameState.research.researchLaboratoryLevel) || 0,
+                    1
+                );
             }
             if (activeConfig.constructionChamberUnlock) {
                 GameState.research.constructionChamberLevel = Math.max(
