@@ -14,14 +14,16 @@ const Economy = {
     //  - Produktionsboni gleicher Art werden ADDIERT (+20 % und +10 % = +30 %)
     modifiers: {
         getEfficiencyFactor(unitId) { return 1; },
-        // Höchster freigeschalteter Sammler-Erfolgsbonus für die Pilzfarm.
+        // Alle erreichten Sammler-Meilensteine addieren sich dauerhaft für die Pilzfarm.
         getCollectorAchievementBonus() {
             const achievements = GameState.achievements || {};
-            // Alle erreichten Meilensteine bauen aufeinander auf.
-            return (achievements.collector10 ? 0.05 : 0)
-                + (achievements.collector25 ? 0.025 : 0)
-                + (achievements.collector50 ? 0.05 : 0)
-                + (achievements.collector100 ? 0.075 : 0)
+            return (achievements.collector5 ? 0.025 : 0)
+                + (achievements.collector10 ? 0.025 : 0)
+                + (achievements.collector15 ? 0.05 : 0)
+                + (achievements.collector25 ? 0.05 : 0)
+                + (achievements.collector50 ? 0.075 : 0)
+                + (achievements.collector75 ? 0.075 : 0)
+                + (achievements.collector100 ? 0.10 : 0)
                 + (achievements.collector250 ? 0.10 : 0);
         },
         // Alle erreichten Pilzfarm-Meilensteine addieren sich dauerhaft.
@@ -79,8 +81,14 @@ const Economy = {
             // 1 Pilz = +0,01 % (0,0001 als Faktor), dauerhaft und additiv.
             const rareMushroomBonus = Math.max(0, Number(GameState.woodExpedition?.rareMushroomsFound) || 0) * 0.0001;
 
-            // Beide Erfolgsketten und der Expeditionsbonus wirken additiv.
-            return this.getCollectorAchievementBonus() + this.getMushroomFarmAchievementBonus() + rareMushroomBonus;
+            // Jeder aktuell vorhandene Sammler erhöht zusätzlich die Pilzfarmproduktion um 0,01 %.
+            const collectorCountBonus = Math.max(0, GameState.resources.collectors.toNumber() || 0) * 0.0001;
+
+            // Beide Erfolgsketten, der Sammler-Anzahlbonus und der Expeditionsbonus wirken additiv.
+            return this.getCollectorAchievementBonus()
+                + this.getMushroomFarmAchievementBonus()
+                + collectorCountBonus
+                + rareMushroomBonus;
         },
         getCapacityBonus(resource) { return { absolute: 0, percent: 0 }; }
     }
