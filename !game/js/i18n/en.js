@@ -1060,6 +1060,8 @@ I18N.register("en", {
     "research.tree.laboratoryDesc": "A place for practical research.",
     "research.tree.professorsTitle": "Professors",
     "research.tree.professorsDesc": "Experienced researchers lead the science.",
+    "research.tree.educationExpertTitle": "Education Expert",
+    "research.tree.educationExpertDesc": "Unlocks all additional laboratories.",
     "research.tree.libraryTitle": "Library",
     "research.tree.libraryDesc": "Knowledge is collected and preserved.",
     "research.tree.librarianTitle": "Librarian",
