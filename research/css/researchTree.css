@@ -200,7 +200,7 @@
     }
     .research-node-button strong { color: #f0d9aa; font-size: 1rem; }
     .research-node-button small { margin-top: 5px; color: #a99d87; font-size: .76rem; line-height: 1.35; }
-    .research-node-meta { margin-top: 12px; color: #d3b77f; font-size: .75rem; font-weight: 750; }
+    .research-node-meta { max-width: 100%; margin-top: 12px; color: #d3b77f; font-size: .75rem; font-weight: 750; line-height: 1.35; overflow-wrap: anywhere; }
     .research-node-action { margin-top: 6px; color: #9c947f; font-size: .72rem; font-weight: 700; }
     .research-node-button.is-available .research-node-action { color: #e6c27b; }
     .research-node-button.is-complete .research-node-action { color: #9bc48e; }
