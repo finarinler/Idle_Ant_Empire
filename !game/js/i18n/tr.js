@@ -1137,3 +1137,37 @@ I18N.register("tr", {
     "achievement.collector250.unlocked": "250 mantar toplayıcı bulundur",
     "achievement.collector250.reward": "Mantar çiftliği üretimine kalıcı olarak +%10 ekler; diğer toplayıcı başarılarıyla birikir."
 });
+
+
+/* Queen Chamber achievement milestones */
+I18N.register("tr", {
+    "achievements.series.queenChamber": "Kraliçe Odası",
+    "achievement.queenChamberFive.title": "İlk Genişleme",
+    "achievement.queenChamberFive.locked": "Kraliçe Odasını {goal}. seviyeye yükselt",
+    "achievement.queenChamberFive.unlocked": "Kraliçe Odası {goal}. seviyeye yükseltildi",
+    "achievement.queenChamberFive.reward": "Ödül: Larva üretimine +%5 (birikimli).",
+    "achievement.queenChamberTen.title": "Kraliyet Yükseltmesi",
+    "achievement.queenChamberTen.locked": "Kraliçe Odasını {goal}. seviyeye yükselt",
+    "achievement.queenChamberTen.unlocked": "Kraliçe Odası {goal}. seviyeye yükseltildi",
+    "achievement.queenChamberTen.reward": "Ödül: Larva üretimine +%5 (birikimli).",
+    "achievement.queenChamberTwenty.title": "Büyüyen Kraliçe Odası",
+    "achievement.queenChamberTwenty.locked": "Kraliçe Odasını {goal}. seviyeye yükselt",
+    "achievement.queenChamberTwenty.unlocked": "Kraliçe Odası {goal}. seviyeye yükseltildi",
+    "achievement.queenChamberTwenty.reward": "Ödül: Larva üretimine +%10 (birikimli).",
+    "achievement.queenChamberThirty.title": "Kraliyet Odaları",
+    "achievement.queenChamberThirty.locked": "Kraliçe Odasını {goal}. seviyeye yükselt",
+    "achievement.queenChamberThirty.unlocked": "Kraliçe Odası {goal}. seviyeye yükseltildi",
+    "achievement.queenChamberThirty.reward": "Ödül: Larva üretimine +%10 (birikimli).",
+    "achievement.queenChamberFifty.title": "Kraliyet Konutu",
+    "achievement.queenChamberFifty.locked": "Kraliçe Odasını {goal}. seviyeye yükselt",
+    "achievement.queenChamberFifty.unlocked": "Kraliçe Odası {goal}. seviyeye yükseltildi",
+    "achievement.queenChamberFifty.reward": "Ödül: Larva üretimine +%15 (birikimli).",
+    "achievement.queenChamberSeventyFive.title": "Kraliyet Sarayı",
+    "achievement.queenChamberSeventyFive.locked": "Kraliçe Odasını {goal}. seviyeye yükselt",
+    "achievement.queenChamberSeventyFive.unlocked": "Kraliçe Odası {goal}. seviyeye yükseltildi",
+    "achievement.queenChamberSeventyFive.reward": "Ödül: Larva üretimine +%15 (birikimli).",
+    "achievement.queenChamberHundred.title": "Kraliçenin Mabedi",
+    "achievement.queenChamberHundred.locked": "Kraliçe Odasını {goal}. seviyeye yükselt",
+    "achievement.queenChamberHundred.unlocked": "Kraliçe Odası {goal}. seviyeye yükseltildi",
+    "achievement.queenChamberHundred.reward": "Ödül: Larva üretimine +%15 (birikimli).",
+});
