@@ -1034,6 +1034,8 @@ I18N.register("tr", {
     "research.tree.points": "Kullanılabilir araştırma puanları",
     "research.tree.trialTitle": "Deneme Araştırması",
     "research.tree.trialDesc": "Araştırma dünyasına atılan ilk adım.",
+    "research.tree.betterEducationTitle": "Daha İyi Eğitim",
+    "research.tree.betterEducationDesc": "Diğer tüm okulların inşasını açar.",
     "research.tree.studentsTitle": "Öğrenciler",
     "research.tree.studentsDesc": "Bilimsel bir topluluğun başlangıcı.",
     "research.tree.footer": "Araştırma ağacına zamanla yeni teknolojiler eklenecek.",
