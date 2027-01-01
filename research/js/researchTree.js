@@ -64,7 +64,7 @@
     PLANNED_UPGRADES.forEach(upgrade => {
         NODES[upgrade.id] = {
             cost:null, duration:null, requires:["structureUpgradesUnlock"],
-            placeholder:true, alwaysReveal:true, kind:"upgrade",
+            placeholder:true, kind:"upgrade",
             title:upgrade.labelKey, desc:"plannedResearchDesc"
         };
     });
@@ -77,7 +77,6 @@
         NODES[id]={
             cost:25, duration:60_000,
             requires:[level===1 ? "trialResearch" : "constructionChamberLevel"+(level-1)],
-            alwaysReveal:true,
             title:"plannedResearchTitle", desc:"constructionChamberResearchDesc",
             branchLabelKey:"constructionChamber", level,
             constructionChamberUnlock:true
@@ -87,8 +86,7 @@
     // Die zehnte Forschung in dieser Reihe verbessert die Bauzeitreduktion.
     // Ein einzelner Knoten mit 25 wiederholbaren Stufen: +0,1 Prozentpunkte je Baumeister.
     NODES.builderEfficiencyUpgrade={
-        cost:25, duration:60_000, requires:["constructionChamberLevel9"],
-        alwaysReveal:true, kind:"upgrade", maxLevel:25,
+        cost:25, duration:60_000, requires:["constructionChamberLevel9"], kind:"upgrade", maxLevel:25,
         title:"builderEfficiency", desc:"builderEfficiencyResearchDesc",
         branchLabelKey:"builderEfficiency"
     };
@@ -97,7 +95,7 @@
     NODES.structureUpgradesUnlock={
         cost:null, duration:null,
         requires:["constructionChamberLevel1"],
-        placeholder:true, alwaysReveal:true,
+        placeholder:true,
         title:"structureUpgradesUnlockTitle", desc:"plannedResearchDesc"
     };
     const DESKTOP_QUERY = "(min-width: 801px)";
