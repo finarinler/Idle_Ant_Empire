@@ -1137,3 +1137,37 @@ I18N.register("es", {
     "achievement.collector250.unlocked": "Tener 250 recolectores",
     "achievement.collector250.reward": "Añade permanentemente +10% a la producción de las granjas de hongos; se acumula con los demás logros de recolectores."
 });
+
+
+/* Queen Chamber achievement milestones */
+I18N.register("es", {
+    "achievements.series.queenChamber": "Cámara de la reina",
+    "achievement.queenChamberFive.title": "Primera ampliación",
+    "achievement.queenChamberFive.locked": "Mejora la cámara de la reina al nivel {goal}",
+    "achievement.queenChamberFive.unlocked": "Cámara de la reina mejorada al nivel {goal}",
+    "achievement.queenChamberFive.reward": "Recompensa: +5% de producción de larvas (acumulativo).",
+    "achievement.queenChamberTen.title": "Mejora real",
+    "achievement.queenChamberTen.locked": "Mejora la cámara de la reina al nivel {goal}",
+    "achievement.queenChamberTen.unlocked": "Cámara de la reina mejorada al nivel {goal}",
+    "achievement.queenChamberTen.reward": "Recompensa: +5% de producción de larvas (acumulativo).",
+    "achievement.queenChamberTwenty.title": "Cámara de la reina en expansión",
+    "achievement.queenChamberTwenty.locked": "Mejora la cámara de la reina al nivel {goal}",
+    "achievement.queenChamberTwenty.unlocked": "Cámara de la reina mejorada al nivel {goal}",
+    "achievement.queenChamberTwenty.reward": "Recompensa: +10% de producción de larvas (acumulativo).",
+    "achievement.queenChamberThirty.title": "Estancias reales",
+    "achievement.queenChamberThirty.locked": "Mejora la cámara de la reina al nivel {goal}",
+    "achievement.queenChamberThirty.unlocked": "Cámara de la reina mejorada al nivel {goal}",
+    "achievement.queenChamberThirty.reward": "Recompensa: +10% de producción de larvas (acumulativo).",
+    "achievement.queenChamberFifty.title": "Residencia real",
+    "achievement.queenChamberFifty.locked": "Mejora la cámara de la reina al nivel {goal}",
+    "achievement.queenChamberFifty.unlocked": "Cámara de la reina mejorada al nivel {goal}",
+    "achievement.queenChamberFifty.reward": "Recompensa: +15% de producción de larvas (acumulativo).",
+    "achievement.queenChamberSeventyFive.title": "Palacio real",
+    "achievement.queenChamberSeventyFive.locked": "Mejora la cámara de la reina al nivel {goal}",
+    "achievement.queenChamberSeventyFive.unlocked": "Cámara de la reina mejorada al nivel {goal}",
+    "achievement.queenChamberSeventyFive.reward": "Recompensa: +15% de producción de larvas (acumulativo).",
+    "achievement.queenChamberHundred.title": "Santuario de la reina",
+    "achievement.queenChamberHundred.locked": "Mejora la cámara de la reina al nivel {goal}",
+    "achievement.queenChamberHundred.unlocked": "Cámara de la reina mejorada al nivel {goal}",
+    "achievement.queenChamberHundred.reward": "Recompensa: +15% de producción de larvas (acumulativo).",
+});
