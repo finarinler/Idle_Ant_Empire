@@ -1101,3 +1101,39 @@ I18N.register("it", {
 I18N.register("it", {
     "status.queenChamber.queenProduced": "La camera reale ha prodotto una regina!"
 });
+
+/* Collector achievement milestones: rewards apply to Mushroom Farm production. */
+I18N.register("it", {
+    "achievement.collector5.title": "Raccoglitore principiante",
+    "achievement.collector5.locked": "Possiedi 5 raccoglitori",
+    "achievement.collector5.unlocked": "Possiedi 5 raccoglitori",
+    "achievement.collector5.reward": "Aggiunge permanentemente +2,5% alla produzione delle fungaie; si somma agli altri successi dei raccoglitori.",
+    "achievement.collector10.title": "Pioniere raccoglitore",
+    "achievement.collector10.locked": "Possiedi 10 raccoglitori",
+    "achievement.collector10.unlocked": "Possiedi 10 raccoglitori",
+    "achievement.collector10.reward": "Aggiunge permanentemente +2,5% alla produzione delle fungaie; si somma agli altri successi dei raccoglitori.",
+    "achievement.collector15.title": "Espansione dei raccoglitori",
+    "achievement.collector15.locked": "Possiedi 15 raccoglitori",
+    "achievement.collector15.unlocked": "Possiedi 15 raccoglitori",
+    "achievement.collector15.reward": "Aggiunge permanentemente +5% alla produzione delle fungaie; si somma agli altri successi dei raccoglitori.",
+    "achievement.collector25.title": "Specialista raccoglitore",
+    "achievement.collector25.locked": "Possiedi 25 raccoglitori",
+    "achievement.collector25.unlocked": "Possiedi 25 raccoglitori",
+    "achievement.collector25.reward": "Aggiunge permanentemente +5% alla produzione delle fungaie; si somma agli altri successi dei raccoglitori.",
+    "achievement.collector50.title": "Maestro raccoglitore",
+    "achievement.collector50.locked": "Possiedi 50 raccoglitori",
+    "achievement.collector50.unlocked": "Possiedi 50 raccoglitori",
+    "achievement.collector50.reward": "Aggiunge permanentemente +7,5% alla produzione delle fungaie; si somma agli altri successi dei raccoglitori.",
+    "achievement.collector75.title": "Gran maestro raccoglitore",
+    "achievement.collector75.locked": "Possiedi 75 raccoglitori",
+    "achievement.collector75.unlocked": "Possiedi 75 raccoglitori",
+    "achievement.collector75.reward": "Aggiunge permanentemente +7,5% alla produzione delle fungaie; si somma agli altri successi dei raccoglitori.",
+    "achievement.collector100.title": "Esperto raccoglitore",
+    "achievement.collector100.locked": "Possiedi 100 raccoglitori",
+    "achievement.collector100.unlocked": "Possiedi 100 raccoglitori",
+    "achievement.collector100.reward": "Aggiunge permanentemente +10% alla produzione delle fungaie; si somma agli altri successi dei raccoglitori.",
+    "achievement.collector250.title": "Leggenda dei raccoglitori",
+    "achievement.collector250.locked": "Possiedi 250 raccoglitori",
+    "achievement.collector250.unlocked": "Possiedi 250 raccoglitori",
+    "achievement.collector250.reward": "Aggiunge permanentemente +10% alla produzione delle fungaie; si somma agli altri successi dei raccoglitori."
+});
