@@ -245,21 +245,23 @@
             } else if (config.cost === null) {
                 meta.textContent = t("costPending");
             } else {
-                const resourceNames = {
-                    larvae: I18N.t("resource.larvae"),
-                    ants: I18N.t("tooltip.preview.ants"),
-                    queens: I18N.t("tooltip.preview.queens"),
-                    food: I18N.t("resource.food"),
-                    wood: I18N.t("resource.wood")
+                const resourceAbbreviations = {
+                    larvae: "L",
+                    ants: "A",
+                    queens: "Q",
+                    food: "F",
+                    wood: "W"
                 };
                 const costParts = [formatCostNumber(repeatCost) + " RP"];
                 Object.entries(effectiveConfig.resourceCosts || {}).forEach(([resource, amount]) => {
                     if (amount && Big(amount).isPositive()) {
-                        costParts.push(formatCostNumber(amount) + " " + (resourceNames[resource] || resource));
+                        costParts.push(formatCostNumber(amount) + " " + (resourceAbbreviations[resource] || resource));
                     }
                 });
-                meta.textContent = costParts.join(" · ") + " · " + formatTime(repeatDuration)
-                    + (config.repeatable ? " · " + level + "/" + maxLevel : "");
+                const durationText = "Dauer: " + formatTime(repeatDuration) + " Minuten";
+                const levelText = config.repeatable ? "Stufe: " + level + "/" + maxLevel : "";
+                meta.textContent = costParts.join(" · ") + "\\n" + durationText
+                    + (levelText ? "\\n" + levelText : "");
             }
         }
         if (action) {
