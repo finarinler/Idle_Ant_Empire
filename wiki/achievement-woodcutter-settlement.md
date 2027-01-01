@@ -5,4 +5,4 @@
 **Achievement Points:** 5 EP
 
 ## Reward
-Unlocks the unique Wood Ranger and the separate Wood Expedition system. Wood Expeditions take 5 minutes and are started manually.
+Adds +10 percentage points to Woodcutter's Hut production. The Wood Ranger is now unlocked by the separate 25-hut achievement.
