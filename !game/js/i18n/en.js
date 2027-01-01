@@ -1054,6 +1054,8 @@ I18N.register("en", {
     "research.tree.universityDesc": "A place for advanced education.",
     "research.tree.universityStudentsTitle": "Students",
     "research.tree.universityStudentsDesc": "Pupils become students.",
+    "research.tree.continuingEducationTitle": "Further Education",
+    "research.tree.continuingEducationDesc": "Unlocks all additional universities.",
     "research.tree.laboratoryTitle": "Laboratory",
     "research.tree.laboratoryDesc": "A place for practical research.",
     "research.tree.professorsTitle": "Professors",
