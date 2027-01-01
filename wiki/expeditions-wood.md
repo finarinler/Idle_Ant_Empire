@@ -18,7 +18,7 @@ Each expedition rolls one of three outcomes:
 Success and very-success rewards are uniformly selected whole numbers within their range. Misfortune takes a separately rolled 10–20 wood amount and awards half, rounded down.
 
 ## Additional finds
-Additional finds are checked only after success or very success:
+Hidden wood and rare mushroom finds are checked only after success or very success. The woodcraft keepsake chance is checked on every expedition, including misfortune results:
 - **Hidden wood stash:** 2% chance to find an additional 5–10 wood.
 - **Rare mushroom:** 0.1% chance to find one rare mushroom.
 - **Woodcraft keepsake:** 2.5% chance to find one keepsake.
