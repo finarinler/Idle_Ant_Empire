@@ -1,6 +1,6 @@
 /* =========================
     Waldläufer (Definition)
-    Maximal 1. Wird durch den Erfolg für 10 Holzfällerhütten freigeschaltet.
+    Maximal 1. Wird durch den Erfolg für 25 Holzfällerhütten freigeschaltet.
     Ermöglicht später Holzexpeditionen; diese werden ausschließlich manuell gestartet.
     Rekrutierungskosten und Ausbildungszeit entsprechen der Kundschafterin.
 ========================= */
@@ -19,9 +19,9 @@ UnitRegistry.register({
     production: [],
     refund: { food: BALANCE.refunds["wood-ranger"] },
 
-    requirement: () => GameState.achievements.woodcuttersHutTen
+    requirement: () => GameState.achievements.woodcuttersHutTwentyFive
         ? null
-        : { key: "status.scout.needAchievement", params: { achievement: { key: "achievement.woodcuttersHutTen.title" } } },
+        : { key: "status.scout.needAchievement", params: { achievement: { key: "achievement.woodcuttersHutTwentyFive.title" } } },
 
     recruit: {
         getCost: () => BALANCE.carriedOver.scout.cost,
