@@ -12,7 +12,7 @@ const ACHIEVEMENT_SERIES = [
  {id:"larvaeReserves",category:"units",titleKey:"achievements.series.larvaeReserves",icon:"🐛",ids:["larvaeReserve100","larvaeReserve500"]},
  {id:"colonyConstruction",category:"build",titleKey:"achievements.series.colonyConstruction",icon:"🏗️",ids:["buildColony"]},
  {id:"ants",category:"units",titleKey:"achievements.series.ants",icon:"🐜",ids:["purchasedAnts1","purchasedAnts10","purchasedAnts50","purchasedAnts100","purchasedAnts250","purchasedAnts500","purchasedAnts1000","purchasedAnts2000","purchasedAnts5000"]},
- {id:"queens",category:"units",titleKey:"achievements.series.queens",icon:"👑",ids:["smallColony","queenColonyTwentyFive","queenColonyHundred","queenCourt250","queenEmpire500"]},
+ {id:"queens",category:"units",titleKey:"achievements.series.queens",icon:"👑",ids:["smallColony","queenColonyTen","queenColonyTwentyFive","queenColonyFifty","queenColonyHundred"]},
  {id:"collectors",category:"units",titleKey:"achievements.series.collectors",icon:"🍄",ids:["collector10","collector25","collector50","collector100","collector250","collectorHarvest500","collectorHarvest1000"]},
  {id:"farms",category:"build",titleKey:"achievements.series.farms",icon:"🍄",ids:["mushroomFarmTen","mushroomFarmTwentyFive","mushroomFarmFifty","mushroomFarmHundred","mushroomFarmTwoFifty","mushroomFarmSettlement500","mushroomFarmMetropolis1000"]},
  {id:"woodcuttersHuts",category:"build",titleKey:"achievements.series.woodcuttersHuts",icon:"🌲",ids:["woodcuttersHutOne","woodcuttersHutTen"]},
