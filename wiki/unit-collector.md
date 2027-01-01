@@ -20,6 +20,6 @@ Collectors produce food directly and consume larvae. They are separate from Mush
 ## Mushroom Farm bonuses
 Each currently owned Collector additionally increases total Mushroom Farm production by **+0.01%**. This bonus is additive and scales with Collector efficiency; 100 fully efficient Collectors provide +1%.
 
-Collector achievement milestones add further bonuses to total Mushroom Farm production: +5% at 10 Collectors, +2.5% at 25, +5% at 50, +7.5% at 100 and +10% at 250. These milestone bonuses add together, for a total of +30% when all five are unlocked.
+Collector achievement milestones add further bonuses to total Mushroom Farm production: +2.5% at 5 Collectors, +2.5% at 10, +5% at 15, +5% at 25, +7.5% at 50, +7.5% at 75, +10% at 100 and +10% at 250. These milestone bonuses add together, for a total of +50% when all eight are unlocked.
 
 Each collector occupies 3 housing places.
