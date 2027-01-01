@@ -42,6 +42,7 @@ function recruitUnitBatch(id, amount)
 function buyAnt()             { return recruitUnit("normal-ant"); }
 function buyQueen()           { return recruitUnit("queen"); }
 function buyCollector()       { return recruitUnit("collector"); }
+function buyStudent()         { return recruitUnit("student"); }
 function buyBroodExpert()     { return recruitUnit("brood-expert"); }
 
 function isBroodExpertOn()
