@@ -132,7 +132,7 @@
                 },
                 { label: t("research.science.requiredSchoolPlace"), value: "1" },
                 { label: { key: "card.stat.trainingTime" }, value: trainingTime }
-            ],,
+            ],
             costLabel: t("research.science.cost.training"),
             cost: () => ({ values: Economy.getRecruitCost(id), order: ["ants", "food"] }),
             action: {
