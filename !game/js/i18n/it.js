@@ -1039,7 +1039,7 @@ I18N.register("it", {
     "research.tree.remaining": "Rimanente:",
     "research.tree.anotherRunning": "Un’altra ricerca è già in corso",
     "research.tree.requiresTrial": "Richiede Ricerca sperimentale",
-    "research.tree.notEnough": "Punti ricerca insufficienti",
+    "research.tree.notEnough": "Risorse insufficienti",
     "research.tree.startResearch": "Avvia ricerca",
     "research.tree.close": "Chiudi albero della ricerca",
     "research.tree.universityTitle": "Università",
