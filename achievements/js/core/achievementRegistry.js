@@ -29,8 +29,8 @@ const ACHIEVEMENT_POINT_REWARDS = {
     purchasedAnts1: 0, purchasedAnts10: 0, purchasedAnts50: 5,
     purchasedAnts100: 10, purchasedAnts250: 10, purchasedAnts500: 15,
     purchasedAnts1000: 20, smallColony: 5, queenColonyTwentyFive: 5,
-    queenColonyHundred: 10, collector10: 0, collector25: 5,
-    collector50: 5, collector100: 10, collector250: 15,
+    queenColonyHundred: 10, collector5: 0, collector10: 0, collector15: 0,
+    collector25: 5, collector50: 5, collector75: 0, collector100: 10, collector250: 15,
     expeditionVeteran: 0, speedExpeditions: 5, expeditionCommander: 10,
     criticalMastery: 10, foundTenAnts: 5, expeditionMisfortune: 5,
     expeditionMisfortuneMaster: 10, expeditionMisfortuneLegend: 15
