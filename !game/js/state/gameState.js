@@ -162,6 +162,7 @@ const GameState = {
         woodcuttersHutOne: false,
         woodcuttersHutFive: false,
         woodcuttersHutTen: false,
+        woodcuttersHutTenBonus: false,
         woodcuttersHutFifteen: false,
         woodcuttersHutTwentyFive: false,
         woodcuttersHutFifty: false,
