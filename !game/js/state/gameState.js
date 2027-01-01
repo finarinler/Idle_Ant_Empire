@@ -160,7 +160,13 @@ const GameState = {
         mushroomFarmHundred: false,
         mushroomFarmTwoFifty: false,
         woodcuttersHutOne: false,
+        woodcuttersHutFive: false,
         woodcuttersHutTen: false,
+        woodcuttersHutFifteen: false,
+        woodcuttersHutTwentyFive: false,
+        woodcuttersHutFifty: false,
+        woodcuttersHutSeventyFive: false,
+        woodcuttersHutHundred: false,
         knowledgeIsPower: false,
         initialEducation: false,
         foundTenAnts: false,
@@ -217,7 +223,8 @@ const GameState = {
         isActive: false,
         startTime: 0,
         progress: 0,
-        rareMushroomsFound: 0
+        rareMushroomsFound: 0,
+        woodcuttersHutFinds: 0
     },
 
     ui: {
