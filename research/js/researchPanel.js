@@ -120,6 +120,7 @@
             },
             stats: [
                 { label: t(`${base}.productionLabel`), value: () => `+${formatDecimal(0.1, 1)} [[RP]]/s`, tone: "positive" },
+                { label: t("research.science.consumptionLabel"), value: () => `−${formatDecimal(0.1, 1)} [[F]]/s` },
                 {
                     label: { key: "card.stat.totalProduction" },
                     value: () => {
@@ -129,14 +130,9 @@
                     },
                     tone: "positive"
                 },
-                { label: { key: "card.stat.upkeep" }, value: () => `−${formatDecimal(0.1, 1)} [[F]]/s` },
-                { label: { key: "card.stat.trainingTime" }, value: trainingTime },
-                {
-                    label: t("research.science.freePlaces"),
-                    value: () => formatGameNumber(Math.max(0, Economy.getUnitMaxCount(UnitRegistry.get(id)) - Economy.getUnitNumber(id))),
-                    tone: "positive"
-                }
-            ],
+                { label: t("research.science.requiredSchoolPlace"), value: "1" },
+                { label: { key: "card.stat.trainingTime" }, value: trainingTime }
+            ],,
             costLabel: t("research.science.cost.training"),
             cost: () => ({ values: Economy.getRecruitCost(id), order: ["ants", "food"] }),
             action: {
