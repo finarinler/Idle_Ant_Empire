@@ -41,7 +41,7 @@
             count: { value: () => String(Economy.getStructureNumber(structureId)), max: String(config.maxCount) },
             stats: [
                 { label: t("research.science.production.building"), value: t(`${base}.production`) },
-                { label: t(`${base}.capacity`), value: String(config.slotsPerBuilding), tone: "positive" },
+                { label: t(`${base}.capacity`), value: String(BALANCE.getResearchBuildingSlots(id === "lab" ? "laboratory" : id)), tone: "positive" },
                 { label: { key: "card.stat.buildTime" }, value: () => formatDuration(projectInfo().seconds) }
             ],
             costLabel: t("research.science.cost.build"),
