@@ -119,8 +119,8 @@
                 max: () => formatGameNumber(Economy.getUnitMaxCount(UnitRegistry.get(id)))
             },
             stats: [
-                { label: t(`${base}.productionLabel`), value: () => `+${formatDecimal(0.1, 1)} [[RP]]/s`, tone: "positive" },
-                { label: t("research.science.consumptionLabel"), value: () => `−${formatDecimal(0.1, 1)} [[F]]/s` },
+                { label: t(`${base}.productionLabel`), value: () => `+${formatDecimal(0.1, 1)} [[RP]]/s`, tone: "positive", cardOrder: 0 },
+                { label: t("research.science.consumptionLabel"), value: () => `−${formatDecimal(0.1, 1)} [[F]]/s`, cardOrder: 1 },
                 {
                     label: { key: "card.stat.totalProduction" },
                     value: () => {
@@ -128,10 +128,11 @@
                         const produced = (flows.unitProduced[id] || {}).researchPoints || BigNum.ZERO;
                         return `${produced.isPositive() ? "+" : ""}${formatRate(produced.roundTo(1))} [[RP]]/s`;
                     },
-                    tone: "positive"
+                    tone: "positive",
+                    cardOrder: 2
                 },
-                { label: t("research.science.requiredSchoolPlace"), value: "1" },
-                { label: { key: "card.stat.trainingTime" }, value: trainingTime }
+                { label: t("research.science.requiredSchoolPlace"), value: "1", cardOrder: 3 },
+                { label: { key: "card.stat.trainingTime" }, value: trainingTime, cardOrder: 4 }
             ],
             costLabel: t("research.science.cost.training"),
             cost: () => ({ values: Economy.getRecruitCost(id), order: ["ants", "food"] }),
