@@ -446,6 +446,8 @@ I18N.register("fr", {
     "status.scout.automationOff": "Automatisation de l'éclaireuse désactivée. Les expéditions sont à nouveau manuelles.",
     "status.builder.trained": "Bâtisseur formé !",
     "unit.collector.name": "Cueilleur de champignons",
+    "unit.student.name": "Étudiant",
+    "unit.student.desc": "Produit 0,1 point de recherche par seconde et consomme 0,1 nourriture par seconde.",
     "unit.collector.desc": "Récolte de la nourriture et augmente la production des champignonnières.",
     "unit.builder.name": "Bâtisseur",
     "unit.builder.desc": "Réduit les temps de construction.\nNécessite la chambre de construction.",
