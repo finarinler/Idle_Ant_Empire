@@ -853,6 +853,8 @@ I18N.register("es", {
     "research.science.cost.training": "Coste de entrenamiento",
     "research.science.production.building": "Producción del edificio",
     "research.science.freePlaces": "Plazas libres",
+    "research.science.consumptionLabel": "Consumo",
+    "research.science.requiredSchoolPlace": "Plaza escolar necesaria",
     "research.science.school.name": "Escuela",
     "research.science.school.desc": "Forma nuevos alumnos y crea plazas de formación.",
     "research.science.school.capacity": "Plazas para alumnos por edificio",
