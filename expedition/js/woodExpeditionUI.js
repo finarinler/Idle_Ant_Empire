@@ -10,7 +10,7 @@ function hasWoodRanger()
 
 function isWoodExpeditionUnlocked()
 {
-    return GameState.achievements.woodcuttersHutTen === true && hasWoodRanger();
+    return GameState.achievements.woodcuttersHutTwentyFive === true && hasWoodRanger();
 }
 
 function updateWoodExpeditionButtonState()
