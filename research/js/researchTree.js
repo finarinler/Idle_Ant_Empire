@@ -7,7 +7,7 @@
 
     const NODES = {
         trialResearch: { cost: 25, duration: 60_000, requires: [], title: "trialTitle", desc: "trialDesc" },
-        betterEducation: { cost: 100, resourceCosts: { food: 50, wood: 1500 }, duration: 3 * 60_000, requires: ["trialResearch"], title: "betterEducationTitle", desc: "betterEducationDesc", researchSchoolUnlock: true },
+        betterEducation: { cost: 100, resourceCosts: { food: 50, wood: 1500 }, duration: 3 * 60_000, requires: ["students"], title: "betterEducationTitle", desc: "betterEducationDesc", researchSchoolUnlock: true },
         students: { cost: 25, resourceCosts: { food: 5000 }, duration: 60_000, requires: ["trialResearch"], title: "studentsTitle", desc: "studentsDesc" },
         university: { cost: 50, resourceCosts: { wood: 10000 }, duration: 5 * 60_000, requires: ["students"], title: "universityTitle", desc: "universityDesc" },
         universityStudents: { cost: 100, resourceCosts: { food: 10000 }, duration: 5 * 60_000, requires: ["university"], title: "universityStudentsTitle", desc: "universityStudentsDesc" },
