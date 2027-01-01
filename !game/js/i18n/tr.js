@@ -1058,6 +1058,8 @@ I18N.register("tr", {
     "research.tree.laboratoryDesc": "Uygulamalı araştırma için bir yer.",
     "research.tree.professorsTitle": "Profesörler",
     "research.tree.professorsDesc": "Deneyimli araştırmacılar bilime öncülük eder.",
+    "research.tree.educationExpertTitle": "Eğitim Uzmanı",
+    "research.tree.educationExpertDesc": "Diğer tüm laboratuvarların kilidini açar.",
     "research.tree.libraryTitle": "Kütüphane",
     "research.tree.libraryDesc": "Bilgi burada toplanır ve korunur.",
     "research.tree.librarianTitle": "Kütüphaneci",
