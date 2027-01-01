@@ -2,7 +2,7 @@
 
 ## Unlock and duration
 A Wood Expedition requires:
-- **Woodcutter Settlement:** build 10 Woodcutter's Huts.
+- **Wood Ranger's Call:** build 25 Woodcutter's Huts.
 - **Wood Ranger:** train the unique Wood Ranger unit.
 
 Each Wood Expedition takes **5 minutes** and has no start cost. It is started manually and is independent of Food Expeditions and Scout automation. Wood Expeditions do not progress offline.
@@ -21,8 +21,11 @@ Success and very-success rewards are uniformly selected whole numbers within the
 Additional finds are checked only after success or very success:
 - **Hidden wood stash:** 2% chance to find an additional 5–10 wood.
 - **Rare mushroom:** 0.1% chance to find one rare mushroom.
+- **Woodcraft keepsake:** 2.5% chance to find one keepsake.
 
 Each rare mushroom permanently adds **+0.01%** to total Mushroom Farm food production. The bonus is additive with Mushroom Farm and Collector achievement bonuses.
+
+Each woodcraft keepsake permanently adds **+0.1%** to Woodcutter's Hut production. The bonus is additive with the Woodcutter's Hut achievement bonuses.
 
 No additional finds are possible on a misfortune result.
 
