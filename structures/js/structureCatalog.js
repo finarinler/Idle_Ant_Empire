@@ -256,7 +256,7 @@
             stats: [
                 {
                     label: { key: "card.stat.queenProductionBonus" },
-                    value: () => `+${formatDecimal((GameState.structures.queenChamberCount > 0 ? BALANCE.getQueenChamberInfo(GameState.structures.queenChamberLevel).larvaeBonus : 0) * 100, 0)} %`,
+                    value: () => `+${formatDecimal(Economy.modifiers.getProductionBonus("queen", "larvae") * 100, 0)} %`,
                     tone: "positive"
                 },
                 {
