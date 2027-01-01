@@ -24,15 +24,17 @@ const Economy = {
                 + (achievements.collector100 ? 0.075 : 0)
                 + (achievements.collector250 ? 0.10 : 0);
         },
-        // Höchster freigeschalteter Pilzfarm-Erfolgsbonus.
+        // Alle erreichten Pilzfarm-Meilensteine addieren sich dauerhaft.
         getMushroomFarmAchievementBonus() {
             const achievements = GameState.achievements || {};
-            return achievements.mushroomFarmTwoFifty ? 0.25
-                : achievements.mushroomFarmHundred ? 0.20
-                : achievements.mushroomFarmFifty ? 0.15
-                : achievements.mushroomFarmTwentyFive ? 0.10
-                : achievements.mushroomFarmTen ? 0.05
-                : 0;
+            return (achievements.mushroomFarmFive ? 0.025 : 0)
+                + (achievements.mushroomFarmTen ? 0.05 : 0)
+                + (achievements.mushroomFarmFifteen ? 0.075 : 0)
+                + (achievements.mushroomFarmTwentyFive ? 0.10 : 0)
+                + (achievements.mushroomFarmFifty ? 0.125 : 0)
+                + (achievements.mushroomFarmSeventyFive ? 0.15 : 0)
+                + (achievements.mushroomFarmHundred ? 0.20 : 0)
+                + (achievements.mushroomFarmTwoFifty ? 0.25 : 0);
         },
         getPurchasedAntTrainingDiscount() {
             const achievements = GameState.achievements || {};
