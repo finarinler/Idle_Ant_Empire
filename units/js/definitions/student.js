@@ -24,7 +24,7 @@ UnitRegistry.register({
     nameKey: "unit.student.name",
     store: { kind: "resource", key: "students" },
     housing: 0,
-    maxCount: () => Economy.getStructureNumber("research-school") * BALANCE.researchBuildings.school.slotsPerBuilding,
+    maxCount: () => Economy.getStructureNumber("research-school") * BALANCE.getResearchBuildingSlots("school"),
     unlockedCount: () => GameState.research.skillTree.completedNodes.includes("students") ? Infinity : 0,
     consumption: [{ resource: "food", rate: 0.1, kind: "survival" }],
     production: [{ resource: "researchPoints", rate: 0.1 }],
