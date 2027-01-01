@@ -273,30 +273,45 @@ I18N.register("es", {
     "achievement.buildColony.unlocked": "Despensa, sala de cría y cámara de madera construidas",
     "achievement.buildColony.reward": "Recompensa: unidades especiales desbloqueadas",
 
+    "achievement.mushroomFarmFive.title": "Novato de las granjas de hongos",
+    "achievement.mushroomFarmFive.locked": "Construye 5 granjas de hongos",
+    "achievement.mushroomFarmFive.unlocked": "Construye 5 granjas de hongos",
+    "achievement.mushroomFarmFive.reward": "Añade permanentemente +2,5% a la producción de las granjas de hongos; se acumula con los demás logros de granjas.",
+
     "achievement.mushroomFarmTen.title": "Pionero de las granjas de hongos",
     "achievement.mushroomFarmTen.locked": "Construye 10 granjas de hongos",
     "achievement.mushroomFarmTen.unlocked": "Construye 10 granjas de hongos",
-    "achievement.mushroomFarmTen.reward": "Recompensa: +5% de producción de las granjas de hongos",
+    "achievement.mushroomFarmTen.reward": "Añade permanentemente +5% a la producción de las granjas de hongos; se acumula con los demás logros de granjas.",
+
+    "achievement.mushroomFarmFifteen.title": "Expansión de las granjas de hongos",
+    "achievement.mushroomFarmFifteen.locked": "Construye 15 granjas de hongos",
+    "achievement.mushroomFarmFifteen.unlocked": "Construye 15 granjas de hongos",
+    "achievement.mushroomFarmFifteen.reward": "Añade permanentemente +7,5% a la producción de las granjas de hongos; se acumula con los demás logros de granjas.",
 
     "achievement.mushroomFarmTwentyFive.title": "Imperio de las granjas de hongos",
     "achievement.mushroomFarmTwentyFive.locked": "Construye 25 granjas de hongos",
     "achievement.mushroomFarmTwentyFive.unlocked": "Construye 25 granjas de hongos",
-    "achievement.mushroomFarmTwentyFive.reward": "Recompensa: +10% de producción total de las granjas de hongos",
+    "achievement.mushroomFarmTwentyFive.reward": "Añade permanentemente +10% a la producción de las granjas de hongos; se acumula con los demás logros de granjas.",
 
     "achievement.mushroomFarmFifty.title": "Maestro de las granjas de hongos",
     "achievement.mushroomFarmFifty.locked": "Construye 50 granjas de hongos",
     "achievement.mushroomFarmFifty.unlocked": "Construye 50 granjas de hongos",
-    "achievement.mushroomFarmFifty.reward": "Bonificación total: +15% de producción",
+    "achievement.mushroomFarmFifty.reward": "Añade permanentemente +12,5% a la producción de las granjas de hongos; se acumula con los demás logros de granjas.",
+
+    "achievement.mushroomFarmSeventyFive.title": "Gran explotación de hongos",
+    "achievement.mushroomFarmSeventyFive.locked": "Construye 75 granjas de hongos",
+    "achievement.mushroomFarmSeventyFive.unlocked": "Construye 75 granjas de hongos",
+    "achievement.mushroomFarmSeventyFive.reward": "Añade permanentemente +15% a la producción de las granjas de hongos; se acumula con los demás logros de granjas.",
 
     "achievement.mushroomFarmHundred.title": "Magnate de las granjas de hongos",
     "achievement.mushroomFarmHundred.locked": "Construye 100 granjas de hongos",
     "achievement.mushroomFarmHundred.unlocked": "Construye 100 granjas de hongos",
-    "achievement.mushroomFarmHundred.reward": "Bonificación total: +20% de producción",
+    "achievement.mushroomFarmHundred.reward": "Añade permanentemente +20% a la producción de las granjas de hongos; se acumula con los demás logros de granjas.",
 
     "achievement.mushroomFarmTwoFifty.title": "Leyenda de las granjas de hongos",
     "achievement.mushroomFarmTwoFifty.locked": "Construye 250 granjas de hongos",
     "achievement.mushroomFarmTwoFifty.unlocked": "Construye 250 granjas de hongos",
-    "achievement.mushroomFarmTwoFifty.reward": "Bonificación total: +25% de producción",
+    "achievement.mushroomFarmTwoFifty.reward": "Añade permanentemente +25% a la producción de las granjas de hongos; se acumula con los demás logros de granjas.",
 
     "achievement.knowledgeIsPower.title": "El saber es poder",
     "achievement.knowledgeIsPower.locked": "Entrenar una guardiana de la despensa, una gran nodriza y un guardián de la madera",
