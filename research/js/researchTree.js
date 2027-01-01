@@ -208,7 +208,7 @@
             : config;
         const affordable = config.cost === null || (GameState.resources.researchPoints.gte(repeatCost) && hasEnoughResources(effectiveConfig));
         const placeholder = config.placeholder === true;
-        const meta = overlay.querySelector('[data-research-meta="' + id + '"]');
+        let meta = overlay.querySelector('[data-research-meta="' + id + '"]');
         const titleElement = button.querySelector("[data-research-title]");
         const descElement = button.querySelector("[data-research-desc]");
         if (titleElement && config.branchLabelKey) {
@@ -225,6 +225,12 @@
         }
         if (descElement && config.branch) descElement.textContent = t(config.desc).replace("{unit}", t(config.branch.unitI18n)).replace("{number}", String(config.unit || "")).replace("{level}", String(config.level || ""));
         const action = overlay.querySelector('[data-research-action="' + id + '"]');
+        if (!meta) {
+            meta = document.createElement("span");
+            meta.className = "research-node-meta";
+            meta.dataset.researchMeta = id;
+            button.insertBefore(meta, action || null);
+        }
 
         button.disabled = placeholder || done || Boolean(active) || Boolean(tree.activeNode) || !requirementsMet || !affordable;
         const revealed = config.alwaysReveal === true || done || Boolean(active) || researchRequirementsMet;
@@ -233,7 +239,29 @@
         button.classList.toggle("is-running", Boolean(active));
         button.classList.toggle("is-available", !placeholder && !done && !active && requirementsMet && affordable && !tree.activeNode);
 
-        if (meta) meta.textContent = config.cost === null ? t("costPending") : repeatCost.toString() + " RP · " + formatTime(repeatDuration) + (config.repeatable ? " · " + level + "/" + maxLevel : "");
+        if (meta) {
+            if (done) {
+                meta.textContent = "";
+            } else if (config.cost === null) {
+                meta.textContent = t("costPending");
+            } else {
+                const resourceNames = {
+                    larvae: I18N.t("resource.larvae"),
+                    ants: I18N.t("tooltip.preview.ants"),
+                    queens: I18N.t("tooltip.preview.queens"),
+                    food: I18N.t("resource.food"),
+                    wood: I18N.t("resource.wood")
+                };
+                const costParts = [formatCostNumber(repeatCost) + " RP"];
+                Object.entries(effectiveConfig.resourceCosts || {}).forEach(([resource, amount]) => {
+                    if (amount && Big(amount).isPositive()) {
+                        costParts.push(formatCostNumber(amount) + " " + (resourceNames[resource] || resource));
+                    }
+                });
+                meta.textContent = costParts.join(" · ") + " · " + formatTime(repeatDuration)
+                    + (config.repeatable ? " · " + level + "/" + maxLevel : "");
+            }
+        }
         if (action) {
             if (placeholder) action.textContent = t("placeholderPending");
             else if (done) action.textContent = t("completed");
