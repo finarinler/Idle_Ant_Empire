@@ -446,6 +446,8 @@ I18N.register("es", {
     "status.scout.automationOff": "Automatización del explorador desactivada. Las expediciones vuelven a ser manuales.",
     "status.builder.trained": "¡Constructor entrenado!",
     "unit.collector.name": "Recolector de setas",
+    "unit.student.name": "Estudiante",
+    "unit.student.desc": "Produce 0,1 puntos de investigación por segundo y consume 0,1 de comida por segundo.",
     "unit.collector.desc": "Recoge comida y aumenta la producción de las granjas de hongos.",
     "unit.builder.name": "Constructor",
     "unit.builder.desc": "Reduce los tiempos de construcción.\nRequiere la cámara de construcción.",
