@@ -267,7 +267,16 @@ function sanitizeLoadedState()
         }
         validResearchNodes.add(prefix + "StorageDouble");
     });
-    skillTree.nodeLevels = skillTree.nodeLevels && typeof skillTree.nodeLevels === "object" ? Object.fromEntries(Object.entries(skillTree.nodeLevels).filter(([id, level]) => validResearchNodes.has(id) && Number.isInteger(level) && level >= 0 && (id === "builderEfficiencyUpgrade" ? level <= 25 : /Upgrade[1-5]$/.test(id) && level <= 10))) : {};
+    const repeatableResearchMaxLevels = {
+        betterEducation: Math.max(0, BALANCE.researchBuildings.school.maxCount - 1),
+        continuingEducation: Math.max(0, BALANCE.researchBuildings.university.maxCount - 1),
+        educationExpert: Math.max(0, BALANCE.researchBuildings.laboratory.maxCount - 1)
+    };
+    skillTree.nodeLevels = skillTree.nodeLevels && typeof skillTree.nodeLevels === "object" ? Object.fromEntries(Object.entries(skillTree.nodeLevels).filter(([id, level]) => {
+        if (!validResearchNodes.has(id) || !Number.isInteger(level) || level < 0) return false;
+        if (Object.prototype.hasOwnProperty.call(repeatableResearchMaxLevels, id)) return level <= repeatableResearchMaxLevels[id];
+        return id === "builderEfficiencyUpgrade" ? level <= 25 : /Upgrade[1-5]$/.test(id) && level <= 10;
+    })) : {};
     skillTree.completedNodes = Array.isArray(skillTree.completedNodes)
         ? [...new Set(skillTree.completedNodes.filter(id => validResearchNodes.has(id)))]
         : [];
