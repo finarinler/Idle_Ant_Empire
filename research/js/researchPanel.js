@@ -87,6 +87,78 @@
         };
     }
 
+    function studentUnit()
+    {
+        const id = "student";
+        const base = "research.science.student";
+        const trainingSeconds = () => Economy.getTrainingSeconds(id);
+        const trainingTime = () =>
+        {
+            const seconds = trainingSeconds();
+            return seconds < 60
+                ? `${seconds} ${I18N.t("statistics.unit.second")}`
+                : `${Math.floor(seconds / 60)} ${I18N.t("statistics.unit.minute")}`;
+        };
+        const status = () =>
+        {
+            const state = Economy.getRecruitState(id);
+            return { state: state.state, hint: state.hint || state.reason, reason: state.reason };
+        };
+        return {
+            id: "science-student",
+            trainingProgressId: "training-student-progress",
+            icon: "♟",
+            symbolClass: "is-scientist",
+            type: () => I18N.t("research.science.type.unit").replace("{tier}", "II"),
+            name: t(`${base}.name`),
+            desc: t(`${base}.desc`),
+            count: {
+                value: () => formatGameNumber(Economy.getUnitCount(id)),
+                max: () => formatGameNumber(Economy.getUnitMaxCount(UnitRegistry.get(id)))
+            },
+            stats: [
+                { label: t(`${base}.productionLabel`), value: () => `+${formatDecimal(0.1, 1)} [[RP]]/s`, tone: "positive" },
+                {
+                    label: { key: "card.stat.totalProduction" },
+                    value: () => {
+                        const flows = Economy.computeFlows();
+                        const produced = (flows.unitProduced[id] || {}).researchPoints || BigNum.ZERO;
+                        return `${produced.isPositive() ? "+" : ""}${formatRate(produced.roundTo(1))} [[RP]]/s`;
+                    },
+                    tone: "positive"
+                },
+                { label: { key: "card.stat.upkeep" }, value: () => `−${formatDecimal(0.1, 1)} [[F]]/s` },
+                { label: { key: "card.stat.trainingTime" }, value: trainingTime },
+                {
+                    label: t("research.science.freePlaces"),
+                    value: () => formatGameNumber(Math.max(0, Economy.getUnitMaxCount(UnitRegistry.get(id)) - Economy.getUnitNumber(id))),
+                    tone: "positive"
+                }
+            ],
+            costLabel: t("research.science.cost.training"),
+            cost: () => ({ values: Economy.getRecruitCost(id), order: ["ants", "food"] }),
+            action: {
+                label: t(`${base}.action`),
+                missingLabel: { key: "button.missingResources" },
+                maxLabel: { key: "button.alreadyTrained" },
+                keepLabel: true,
+                preview: { kind: "unit", id },
+                batchOptions: () => Economy.getTrainingBatchOptions(id),
+                queueProgress: () => {
+                    const batch = Economy.getTrainingQueueProgress(id);
+                    if (batch) { return { ...batch, key: "queue.progress.training" }; }
+                    const training = GameState.economy.trainings && GameState.economy.trainings[id];
+                    return training && training.duration > 0
+                        ? { fraction: 1 - training.remaining / training.duration, key: "button.train" }
+                        : null;
+                },
+                batchRun: amount => recruitUnitBatch(id, amount),
+                run: buyStudent
+            },
+            status
+        };
+    }
+
     CardBuilder.register("research-structures", [
         building("school", "⌂", "I", "school", "research-school"),
         building("university", "⌂", "II", "university", "research-university"),
@@ -96,7 +168,7 @@
 
     CardBuilder.register("research-units", [
         scientist("pupil", "♙", "I", "pupil"),
-        scientist("student", "♟", "II", "student"),
+        studentUnit(),
         scientist("professor", "♜", "III", "professor")
     ]);
 })();
