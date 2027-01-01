@@ -853,6 +853,8 @@ I18N.register("it", {
     "research.science.cost.training": "Costo di addestramento",
     "research.science.production.building": "Produzione edificio",
     "research.science.freePlaces": "Posti liberi",
+    "research.science.consumptionLabel": "Consumo",
+    "research.science.requiredSchoolPlace": "Posto scolastico necessario",
     "research.science.school.name": "Scuola",
     "research.science.school.desc": "Forma nuovi allievi e crea posti di addestramento.",
     "research.science.school.capacity": "Posti per allievi per edificio",
