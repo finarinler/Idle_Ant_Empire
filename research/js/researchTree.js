@@ -18,9 +18,6 @@
         postgraduateSupport: { cost: 150, resourceCosts: { food: 2500, wood: 5000 }, duration: 30 * 60_000, requires: ["betterEducation"], title: "postgraduateSupportTitle", desc: "postgraduateSupportDesc", capacityResearchBuilding: "school" },
         academicSupport: { cost: 300, resourceCosts: { food: 2500, wood: 7500 }, duration: 45 * 60_000, requires: ["continuingEducation"], title: "academicSupportTitle", desc: "academicSupportDesc", capacityResearchBuilding: "university" },
         scientificSupport: { cost: 750, resourceCosts: { food: 2500, wood: 10000 }, duration: 60 * 60_000, requires: ["educationExpert"], title: "scientificSupportTitle", desc: "scientificSupportDesc", capacityResearchBuilding: "laboratory" },
-        postgraduateSupport: { cost: 150, resourceCosts: { food: 2500, wood: 5000 }, duration: 30 * 60_000, requires: ["betterEducation"], title: "postgraduateSupportTitle", desc: "postgraduateSupportDesc", capacityResearchBuilding: "school" },
-        academicSupport: { cost: 300, resourceCosts: { food: 2500, wood: 7500 }, duration: 45 * 60_000, requires: ["continuingEducation"], title: "academicSupportTitle", desc: "academicSupportDesc", capacityResearchBuilding: "university" },
-        scientificSupport: { cost: 750, resourceCosts: { food: 2500, wood: 10000 }, duration: 60 * 60_000, requires: ["educationExpert"], title: "scientificSupportTitle", desc: "scientificSupportDesc", capacityResearchBuilding: "laboratory" },
         library: { cost: 1500, resourceCosts: { wood: 15000 }, duration: 30 * 60_000, requires: ["professors"], title: "libraryTitle", desc: "libraryDesc" },
         librarian: { cost: 2000, resourceCosts: { food: 50000 }, duration: 60 * 60_000, requires: ["professors", "library"], title: "librarianTitle", desc: "librarianDesc" },
         unknown: { cost: null, duration: null, requires: ["students", "professors"], title: "unknownTitle", desc: "unknownDesc", placeholder: true }
