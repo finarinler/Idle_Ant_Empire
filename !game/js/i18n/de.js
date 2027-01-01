@@ -1054,6 +1054,8 @@ I18N.register("de", {
     "research.tree.universityDesc": "Ein Ort für die vertiefte Ausbildung.",
     "research.tree.universityStudentsTitle": "Studenten",
     "research.tree.universityStudentsDesc": "Die Schüler werden zu Studenten.",
+    "research.tree.continuingEducationTitle": "Fortführende Bildung",
+    "research.tree.continuingEducationDesc": "Schaltet alle weiteren Universitäten frei.",
     "research.tree.laboratoryTitle": "Labor",
     "research.tree.laboratoryDesc": "Einrichtung für praktische Forschung.",
     "research.tree.professorsTitle": "Professoren",
