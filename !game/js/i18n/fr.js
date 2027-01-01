@@ -273,30 +273,45 @@ I18N.register("fr", {
     "achievement.buildColony.unlocked": "Garde-manger, nurserie et chambre à bois construits",
     "achievement.buildColony.reward": "Récompense\u00a0: unités spéciales débloquées",
 
+    "achievement.mushroomFarmFive.title": "Débutant des champignonnières",
+    "achievement.mushroomFarmFive.locked": "Construire 5 champignonnières",
+    "achievement.mushroomFarmFive.unlocked": "Construire 5 champignonnières",
+    "achievement.mushroomFarmFive.reward": "Ajoute définitivement +2,5 % à la production des champignonnières ; se cumule avec les autres succès de champignonnières.",
+
     "achievement.mushroomFarmTen.title": "Pionnier des champignonnières",
     "achievement.mushroomFarmTen.locked": "Construire 10 champignonnières",
     "achievement.mushroomFarmTen.unlocked": "Construire 10 champignonnières",
-    "achievement.mushroomFarmTen.reward": "Récompense : +5 % de production des champignonnières",
+    "achievement.mushroomFarmTen.reward": "Ajoute définitivement +5 % à la production des champignonnières ; se cumule avec les autres succès de champignonnières.",
+
+    "achievement.mushroomFarmFifteen.title": "Expansion des champignonnières",
+    "achievement.mushroomFarmFifteen.locked": "Construire 15 champignonnières",
+    "achievement.mushroomFarmFifteen.unlocked": "Construire 15 champignonnières",
+    "achievement.mushroomFarmFifteen.reward": "Ajoute définitivement +7,5 % à la production des champignonnières ; se cumule avec les autres succès de champignonnières.",
 
     "achievement.mushroomFarmTwentyFive.title": "Empire des champignonnières",
     "achievement.mushroomFarmTwentyFive.locked": "Construire 25 champignonnières",
     "achievement.mushroomFarmTwentyFive.unlocked": "Construire 25 champignonnières",
-    "achievement.mushroomFarmTwentyFive.reward": "Récompense : +10 % de production totale des champignonnières",
+    "achievement.mushroomFarmTwentyFive.reward": "Ajoute définitivement +10 % à la production des champignonnières ; se cumule avec les autres succès de champignonnières.",
 
     "achievement.mushroomFarmFifty.title": "Maître des champignonnières",
     "achievement.mushroomFarmFifty.locked": "Construire 50 champignonnières",
     "achievement.mushroomFarmFifty.unlocked": "Construire 50 champignonnières",
-    "achievement.mushroomFarmFifty.reward": "Bonus total : +15 % de production",
+    "achievement.mushroomFarmFifty.reward": "Ajoute définitivement +12,5 % à la production des champignonnières ; se cumule avec les autres succès de champignonnières.",
+
+    "achievement.mushroomFarmSeventyFive.title": "Grande exploitation de champignons",
+    "achievement.mushroomFarmSeventyFive.locked": "Construire 75 champignonnières",
+    "achievement.mushroomFarmSeventyFive.unlocked": "Construire 75 champignonnières",
+    "achievement.mushroomFarmSeventyFive.reward": "Ajoute définitivement +15 % à la production des champignonnières ; se cumule avec les autres succès de champignonnières.",
 
     "achievement.mushroomFarmHundred.title": "Magnat des champignonnières",
     "achievement.mushroomFarmHundred.locked": "Construire 100 champignonnières",
     "achievement.mushroomFarmHundred.unlocked": "Construire 100 champignonnières",
-    "achievement.mushroomFarmHundred.reward": "Bonus total : +20 % de production",
+    "achievement.mushroomFarmHundred.reward": "Ajoute définitivement +20 % à la production des champignonnières ; se cumule avec les autres succès de champignonnières.",
 
     "achievement.mushroomFarmTwoFifty.title": "Légende des champignonnières",
     "achievement.mushroomFarmTwoFifty.locked": "Construire 250 champignonnières",
     "achievement.mushroomFarmTwoFifty.unlocked": "Construire 250 champignonnières",
-    "achievement.mushroomFarmTwoFifty.reward": "Bonus total : +25 % de production",
+    "achievement.mushroomFarmTwoFifty.reward": "Ajoute définitivement +25 % à la production des champignonnières ; se cumule avec les autres succès de champignonnières.",
 
     "achievement.knowledgeIsPower.title": "Le savoir, c’est le pouvoir",
     "achievement.knowledgeIsPower.locked": "Entraîner une gardienne des réserves, une grande nourrice et un gardien du bois",
