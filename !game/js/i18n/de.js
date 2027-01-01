@@ -273,30 +273,45 @@ I18N.register("de", {
     "achievement.buildColony.unlocked": "Vorratskammer, Brutkammer und Holzkammer errichtet",
     "achievement.buildColony.reward": "Belohnung: Spezialeinheiten freigeschaltet",
 
+    "achievement.mushroomFarmFive.title": "Pilzfarm-Neuling",
+    "achievement.mushroomFarmFive.locked": "5 Pilzfarmen errichtet",
+    "achievement.mushroomFarmFive.unlocked": "5 Pilzfarmen errichtet",
+    "achievement.mushroomFarmFive.reward": "Erhöht die Pilzfarm-Produktion dauerhaft um +2,5 %; addiert sich mit weiteren Pilzfarm-Erfolgen.",
+
     "achievement.mushroomFarmTen.title": "Pilzfarm-Pionier",
     "achievement.mushroomFarmTen.locked": "10 Pilzfarmen errichtet",
     "achievement.mushroomFarmTen.unlocked": "10 Pilzfarmen errichtet",
-    "achievement.mushroomFarmTen.reward": "Belohnung: +5 % Pilzfarm-Produktion",
+    "achievement.mushroomFarmTen.reward": "Erhöht die Pilzfarm-Produktion dauerhaft um +5 %; addiert sich mit weiteren Pilzfarm-Erfolgen.",
+
+    "achievement.mushroomFarmFifteen.title": "Pilzfarm-Ausbau",
+    "achievement.mushroomFarmFifteen.locked": "15 Pilzfarmen errichtet",
+    "achievement.mushroomFarmFifteen.unlocked": "15 Pilzfarmen errichtet",
+    "achievement.mushroomFarmFifteen.reward": "Erhöht die Pilzfarm-Produktion dauerhaft um +7,5 %; addiert sich mit weiteren Pilzfarm-Erfolgen.",
 
     "achievement.mushroomFarmTwentyFive.title": "Pilzfarm-Imperium",
     "achievement.mushroomFarmTwentyFive.locked": "25 Pilzfarmen errichtet",
     "achievement.mushroomFarmTwentyFive.unlocked": "25 Pilzfarmen errichtet",
-    "achievement.mushroomFarmTwentyFive.reward": "Belohnung: +10 % Pilzfarm-Produktion insgesamt",
+    "achievement.mushroomFarmTwentyFive.reward": "Erhöht die Pilzfarm-Produktion dauerhaft um +10 %; addiert sich mit weiteren Pilzfarm-Erfolgen.",
 
     "achievement.mushroomFarmFifty.title": "Pilzfarm-Meister",
     "achievement.mushroomFarmFifty.locked": "50 Pilzfarmen errichtet",
     "achievement.mushroomFarmFifty.unlocked": "50 Pilzfarmen errichtet",
-    "achievement.mushroomFarmFifty.reward": "Belohnung: +15 % Pilzfarm-Produktion",
+    "achievement.mushroomFarmFifty.reward": "Erhöht die Pilzfarm-Produktion dauerhaft um +12,5 %; addiert sich mit weiteren Pilzfarm-Erfolgen.",
+
+    "achievement.mushroomFarmSeventyFive.title": "Pilzfarm-Großbetrieb",
+    "achievement.mushroomFarmSeventyFive.locked": "75 Pilzfarmen errichtet",
+    "achievement.mushroomFarmSeventyFive.unlocked": "75 Pilzfarmen errichtet",
+    "achievement.mushroomFarmSeventyFive.reward": "Erhöht die Pilzfarm-Produktion dauerhaft um +15 %; addiert sich mit weiteren Pilzfarm-Erfolgen.",
 
     "achievement.mushroomFarmHundred.title": "Pilzfarm-Magnat",
     "achievement.mushroomFarmHundred.locked": "100 Pilzfarmen errichtet",
     "achievement.mushroomFarmHundred.unlocked": "100 Pilzfarmen errichtet",
-    "achievement.mushroomFarmHundred.reward": "Belohnung: +20 % Pilzfarm-Produktion",
+    "achievement.mushroomFarmHundred.reward": "Erhöht die Pilzfarm-Produktion dauerhaft um +20 %; addiert sich mit weiteren Pilzfarm-Erfolgen.",
 
     "achievement.mushroomFarmTwoFifty.title": "Pilzfarm-Legende",
     "achievement.mushroomFarmTwoFifty.locked": "250 Pilzfarmen errichtet",
     "achievement.mushroomFarmTwoFifty.unlocked": "250 Pilzfarmen errichtet",
-    "achievement.mushroomFarmTwoFifty.reward": "Belohnung: +25 % Pilzfarm-Produktion",
+    "achievement.mushroomFarmTwoFifty.reward": "Erhöht die Pilzfarm-Produktion dauerhaft um +25 %; addiert sich mit weiteren Pilzfarm-Erfolgen.",
 
     "achievement.knowledgeIsPower.title": "Wissen ist Macht",
     "achievement.knowledgeIsPower.locked": "Eine Vorrats-Hüterin, eine Groß-Amme und einen Holzwart ausbilden",
