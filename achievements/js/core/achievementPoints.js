@@ -52,7 +52,7 @@ EP_MILESTONE_ACHIEVEMENTS.forEach(item =>
         id: item.id,
         category: "ep",
         order: item.order,
-        epReward: 0,
+        epReward: 5,
         permanent: true,
         getProgress: () => ({
             current: GameState.stats.totalAchievementPointsEarned || 0,
