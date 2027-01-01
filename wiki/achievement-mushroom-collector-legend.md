@@ -6,4 +6,4 @@
 
 ## Reward
 Adds **+10 percentage points** to total Mushroom Farm production.
-- Cumulative Collector bonus after this milestone: +30%.
+- Cumulative Collector achievement bonus after this milestone: +50%.
