@@ -446,6 +446,8 @@ I18N.register("tr", {
     "status.scout.automationOff": "Kâşif otomasyonu kapandı. Seferler yine elle başlatılır.",
     "status.builder.trained": "İnşaatçı eğitildi!",
     "unit.collector.name": "Mantar Toplayıcısı",
+    "unit.student.name": "Öğrenci",
+    "unit.student.desc": "Saniyede 0,1 araştırma puanı üretir ve saniyede 0,1 yiyecek tüketir.",
     "unit.collector.desc": "Yiyecek toplar ve mantar çiftliklerinin üretimini artırır.",
     "unit.builder.name": "İnşaatçı",
     "unit.builder.desc": "İnşaat sürelerini kısaltır.\nİnşaat odası gerekir.",
