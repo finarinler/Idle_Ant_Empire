@@ -996,7 +996,7 @@ I18N.register("fr", {
     "status.woodExpedition.needRanger": "Vous avez besoin d’un éclaireur forestier pour lancer une expédition de bois.",
     "status.woodExpedition.success": "Expédition de bois réussie : Vous recevez {amount} bois.{finds}",
     "status.woodExpedition.verySuccess": "Expédition de bois très réussie : Vous recevez {amount} bois.{finds}",
-    "status.woodExpedition.misfortune": "Malchance lors de l’expédition : Vous n’avez pu sauver que {amount} bois. Aucune découverte supplémentaire.",
+    "status.woodExpedition.misfortune": "Malchance lors de l’expédition : Tu n’as pu sauver que {amount} bois.{finds}",
     "status.woodExpedition.hiddenWood": "Réserve de bois cachée découverte : {amount} bois supplémentaires !",
     "status.woodExpedition.rareMushroom": "Champignon rare trouvé ! {count} champignons au total : +{bonus}% à la production de nourriture des fermes à champignons.",
     "status.woodExpedition.woodcuttersHutUpgrade": "Un objet de travail du bois a été découvert ! {count} trouvés au total : +{bonus} % à la production des cabanes de bûcheron."
