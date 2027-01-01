@@ -1052,6 +1052,8 @@ I18N.register("tr", {
     "research.tree.universityDesc": "İleri eğitim için bir yer.",
     "research.tree.universityStudentsTitle": "Üniversite Öğrencileri",
     "research.tree.universityStudentsDesc": "Öğrenciler üniversite öğrencilerine dönüşür.",
+    "research.tree.continuingEducationTitle": "İleri Eğitim",
+    "research.tree.continuingEducationDesc": "Diğer tüm üniversitelerin kilidini açar.",
     "research.tree.laboratoryTitle": "Laboratuvar",
     "research.tree.laboratoryDesc": "Uygulamalı araştırma için bir yer.",
     "research.tree.professorsTitle": "Profesörler",
