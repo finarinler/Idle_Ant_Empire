@@ -445,6 +445,8 @@ I18N.register("en", {
     "status.scout.automationOff": "Scout automation switched off. Expeditions are manual again.",
     "status.builder.trained": "Builder trained!",
     "unit.collector.name": "Mushroom Collector",
+    "unit.student.name": "Student",
+    "unit.student.desc": "Produces 0.1 research points per second and consumes 0.1 food per second.",
     "unit.collector.desc": "Gathers food and boosts mushroom farm output.",
     "unit.builder.name": "Builder",
     "unit.builder.desc": "Shortens construction times.\nRequires the construction chamber.",
