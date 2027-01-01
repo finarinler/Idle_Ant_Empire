@@ -87,10 +87,12 @@
         };
     }
 
-    function studentUnit()
+    function pupilUnit()
     {
+        // Die erforschbare Schüler-Einheit verwendet intern weiterhin die
+        // bestehende Economy-ID "student"; fachlich ist sie die Stufe I (Schüler).
         const id = "student";
-        const base = "research.science.student";
+        const base = "research.science.pupil";
         const trainingSeconds = () => Economy.getTrainingSeconds(id);
         const trainingTime = () =>
         {
@@ -105,11 +107,11 @@
             return { state: state.state, hint: state.hint || state.reason, reason: state.reason };
         };
         return {
-            id: "science-student",
+            id: "science-pupil",
             trainingProgressId: "training-student-progress",
-            icon: "♟",
+            icon: "♙",
             symbolClass: "is-scientist",
-            type: () => I18N.t("research.science.type.unit").replace("{tier}", "II"),
+            type: () => I18N.t("research.science.type.unit").replace("{tier}", "I"),
             name: t(`${base}.name`),
             desc: t(`${base}.desc`),
             count: {
@@ -167,8 +169,8 @@
     ]);
 
     CardBuilder.register("research-units", [
-        scientist("pupil", "♙", "I", "pupil"),
-        studentUnit(),
+        pupilUnit(),
+        scientist("student", "♟", "II", "student"),
         scientist("professor", "♜", "III", "professor")
     ]);
 })();
