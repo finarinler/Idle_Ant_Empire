@@ -253,7 +253,11 @@ function sanitizeLoadedState()
     research.laboratoryUnlocked = research.laboratoryUnlocked === true;
 
     const skillTree = research.skillTree && typeof research.skillTree === "object" ? research.skillTree : {};
-    const validResearchNodes = new Set(["trialResearch", "students", "university", "universityStudents", "laboratory", "professors", "library", "librarian"]);
+    const validResearchNodes = new Set([
+        "trialResearch", "students", "university", "universityStudents", "laboratory", "professors", "library", "librarian",
+        "betterEducation", "continuingEducation", "educationExpert",
+        "postgraduateSupport", "academicSupport", "scientificSupport"
+    ]);
     for (let level = 1; level <= 9; level++) validResearchNodes.add("constructionChamberLevel" + level);
     validResearchNodes.add("builderEfficiencyUpgrade");
     ["foodKeeper", "grandNurse", "woodWarden"].forEach(prefix => {
