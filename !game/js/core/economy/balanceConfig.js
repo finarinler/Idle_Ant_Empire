@@ -65,6 +65,19 @@ const BALANCE = {
         return Math.ceil(config.slotsPerBuilding * (completed ? 1.5 : 1));
     },
 
+    getResearchBuildingSlots(id) {
+        const config = BALANCE.researchBuildings[id];
+        if (!config) return 0;
+        const researchNode = {
+            school: "postgraduateSupport",
+            university: "academicSupport",
+            laboratory: "scientificSupport"
+        }[id];
+        const completed = typeof GameState !== "undefined"
+            && GameState.research?.skillTree?.completedNodes?.includes(researchNode);
+        return Math.ceil(config.slotsPerBuilding * (completed ? 1.5 : 1));
+    },
+
     getResearchBuildingBuildInfo(id, count) {
         const configs = BALANCE.researchBuildings;
         const config = configs[id];
