@@ -52,6 +52,7 @@ function updateResources(options = {})
     if (DOM.woodCount) DOM.woodCount.textContent = formatGameNumber(resources.wood);
     if (DOM.woodMax) DOM.woodMax.textContent = `/ ${formatGameNumber(flows.capacity.wood)}`;
     if (DOM.researchPointsCount) DOM.researchPointsCount.textContent = formatGameNumber(resources.researchPoints);
+    if (DOM.researchPointsMax) DOM.researchPointsMax.textContent = `/ ${formatGameNumber(flows.capacity.researchPoints)}`;
     [
         { element: DOM.woodRate, resource: "wood", abbreviation: "W", currentClass: "wood-rate-current", maxClass: "wood-rate-max" },
         { element: DOM.researchPointsRate, resource: "researchPoints", abbreviation: "RP", currentClass: "research-points-rate-current", maxClass: "research-points-rate-max" }
