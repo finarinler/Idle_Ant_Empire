@@ -84,15 +84,18 @@ The first five milestones below check the **current number of Collectors**.
 
 | Achievement | Requirement | EP | Reward / effect |
 |---|---|---:|---|
-| Mushroom Collector Apprentice | Keep 10 Collectors. | 0 | Adds +5 percentage points to total Mushroom Farm production. |
-| Mushroom Collector Specialist | Keep 25 Collectors. | 5 | Adds +2.5 percentage points to total Mushroom Farm production. |
-| Mushroom Collector Master | Keep 50 Collectors. | 5 | Adds +5 percentage points to total Mushroom Farm production. |
-| Mushroom Collector Expert | Keep 100 Collectors. | 10 | Adds +7.5 percentage points to total Mushroom Farm production. |
+| Mushroom Collector Novice | Keep 5 Collectors. | 0 | Adds +2.5 percentage points to total Mushroom Farm production. |
+| Mushroom Collector Pioneer | Keep 10 Collectors. | 0 | Adds +2.5 percentage points to total Mushroom Farm production. |
+| Mushroom Collector Expansion | Keep 15 Collectors. | 0 | Adds +5 percentage points to total Mushroom Farm production. |
+| Mushroom Collector Specialist | Keep 25 Collectors. | 5 | Adds +5 percentage points to total Mushroom Farm production. |
+| Mushroom Collector Master | Keep 50 Collectors. | 5 | Adds +7.5 percentage points to total Mushroom Farm production. |
+| Mushroom Collector Grandmaster | Keep 75 Collectors. | 0 | Adds +7.5 percentage points to total Mushroom Farm production. |
+| Mushroom Collector Expert | Keep 100 Collectors. | 10 | Adds +10 percentage points to total Mushroom Farm production. |
 | Mushroom Collector Legend | Keep 250 Collectors. | 15 | Adds +10 percentage points to total Mushroom Farm production. |
 | Diligent Harvesters | Hold 500 Collectors at once. | 15 | No additional gameplay reward currently defined. |
 | The Great Harvest | Hold 1,000 Collectors at once. | 20 | No additional gameplay reward currently defined. |
 
-The five collector achievement bonuses add together, for a total of +30% Mushroom Farm production when all five milestones are unlocked. Collectors do not provide an additional per-unit Mushroom Farm bonus.
+The eight collector achievement bonuses add together, for a total of +50% Mushroom Farm production when all eight milestones are unlocked. In addition, each currently owned Collector increases Mushroom Farm production by +0.01%; 250 Collectors therefore provide another +2.5%. This per-Collector bonus is separate from the achievement rewards.
 
 ## Expedition achievements
 
@@ -175,9 +178,12 @@ These achievements track lifetime EP earned. They do not award EP themselves.
 - [A Thousand Trained Ants](achievement-a-thousand-trained-ants.md)
 - [A Whole Swarm](achievement-a-whole-swarm.md)
 - [An Unstoppable Colony](achievement-an-unstoppable-colony.md)
-- [Mushroom Collector Apprentice](achievement-mushroom-collector-apprentice.md)
+- [Mushroom Collector Novice](achievement-mushroom-collector-novice.md)
+- [Mushroom Collector Pioneer](achievement-mushroom-collector-pioneer.md)
+- [Mushroom Collector Expansion](achievement-mushroom-collector-expansion.md)
 - [Mushroom Collector Specialist](achievement-mushroom-collector-specialist.md)
 - [Mushroom Collector Master](achievement-mushroom-collector-master.md)
+- [Mushroom Collector Grandmaster](achievement-mushroom-collector-grandmaster.md)
 - [Mushroom Collector Expert](achievement-mushroom-collector-expert.md)
 - [Mushroom Collector Legend](achievement-mushroom-collector-legend.md)
 - [Diligent Harvesters](achievement-diligent-harvesters.md)
