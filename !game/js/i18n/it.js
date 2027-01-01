@@ -1137,3 +1137,37 @@ I18N.register("it", {
     "achievement.collector250.unlocked": "Possiedi 250 raccoglitori",
     "achievement.collector250.reward": "Aggiunge permanentemente +10% alla produzione delle fungaie; si somma agli altri successi dei raccoglitori."
 });
+
+
+/* Queen Chamber achievement milestones */
+I18N.register("it", {
+    "achievements.series.queenChamber": "Camera reale",
+    "achievement.queenChamberFive.title": "Prima espansione",
+    "achievement.queenChamberFive.locked": "Potenzia la Camera reale al livello {goal}",
+    "achievement.queenChamberFive.unlocked": "Camera reale potenziata al livello {goal}",
+    "achievement.queenChamberFive.reward": "Ricompensa: +5% alla produzione di larve (cumulativo).",
+    "achievement.queenChamberTen.title": "Potenziamento reale",
+    "achievement.queenChamberTen.locked": "Potenzia la Camera reale al livello {goal}",
+    "achievement.queenChamberTen.unlocked": "Camera reale potenziata al livello {goal}",
+    "achievement.queenChamberTen.reward": "Ricompensa: +5% alla produzione di larve (cumulativo).",
+    "achievement.queenChamberTwenty.title": "Camera reale in crescita",
+    "achievement.queenChamberTwenty.locked": "Potenzia la Camera reale al livello {goal}",
+    "achievement.queenChamberTwenty.unlocked": "Camera reale potenziata al livello {goal}",
+    "achievement.queenChamberTwenty.reward": "Ricompensa: +10% alla produzione di larve (cumulativo).",
+    "achievement.queenChamberThirty.title": "Sale reali",
+    "achievement.queenChamberThirty.locked": "Potenzia la Camera reale al livello {goal}",
+    "achievement.queenChamberThirty.unlocked": "Camera reale potenziata al livello {goal}",
+    "achievement.queenChamberThirty.reward": "Ricompensa: +10% alla produzione di larve (cumulativo).",
+    "achievement.queenChamberFifty.title": "Residenza reale",
+    "achievement.queenChamberFifty.locked": "Potenzia la Camera reale al livello {goal}",
+    "achievement.queenChamberFifty.unlocked": "Camera reale potenziata al livello {goal}",
+    "achievement.queenChamberFifty.reward": "Ricompensa: +15% alla produzione di larve (cumulativo).",
+    "achievement.queenChamberSeventyFive.title": "Palazzo reale",
+    "achievement.queenChamberSeventyFive.locked": "Potenzia la Camera reale al livello {goal}",
+    "achievement.queenChamberSeventyFive.unlocked": "Camera reale potenziata al livello {goal}",
+    "achievement.queenChamberSeventyFive.reward": "Ricompensa: +15% alla produzione di larve (cumulativo).",
+    "achievement.queenChamberHundred.title": "Santuario della regina",
+    "achievement.queenChamberHundred.locked": "Potenzia la Camera reale al livello {goal}",
+    "achievement.queenChamberHundred.unlocked": "Camera reale potenziata al livello {goal}",
+    "achievement.queenChamberHundred.reward": "Ricompensa: +15% alla produzione di larve (cumulativo).",
+});
