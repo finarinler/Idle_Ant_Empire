@@ -853,6 +853,8 @@ I18N.register("tr", {
     "research.science.cost.training": "Eğitim maliyeti",
     "research.science.production.building": "Bina üretimi",
     "research.science.freePlaces": "Boş yerler",
+    "research.science.consumptionLabel": "Tüketim",
+    "research.science.requiredSchoolPlace": "Gerekli okul yeri",
     "research.science.school.name": "Okul",
     "research.science.school.desc": "Yeni öğrenciler yetiştirir ve eğitim alanı sağlar.",
     "research.science.school.capacity": "Bina başına öğrenci yeri",
