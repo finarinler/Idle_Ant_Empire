@@ -260,8 +260,8 @@
                 });
                 const durationText = "Dauer: " + formatTime(repeatDuration) + " Minuten";
                 const levelText = config.repeatable ? "Stufe: " + level + "/" + maxLevel : "";
-                meta.textContent = costParts.join(" · ") + "\\n" + durationText
-                    + (levelText ? "\\n" + levelText : "");
+                meta.textContent = costParts.join(" · ") + "\n" + durationText
+                    + (levelText ? "\n" + levelText : "");
             }
         }
         if (action) {
