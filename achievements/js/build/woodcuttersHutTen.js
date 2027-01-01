@@ -2,7 +2,7 @@
 
 registerAchievement({
     category: "build",
-    id: "woodcuttersHutTen",
+    id: "woodcuttersHutTenBonus",
     order: 418,
     getProgress: () => ({
         current: GameState.structures.woodcuttersHutCount,
