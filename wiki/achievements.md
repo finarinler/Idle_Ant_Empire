@@ -71,8 +71,14 @@ These milestones check the current Queen Chamber level. Their permanent bonuses 
 | [Mushroom Farm Enterprise](achievement-mushroom-farm-enterprise.md) | Build 75 Mushroom Farms. | 0 | Adds +15 percentage points to Mushroom Farm production. |
 | [Mushroom Farm Tycoon](achievement-mushroom-farm-tycoon.md) | Build 100 Mushroom Farms. | 15 | Adds +20 percentage points to Mushroom Farm production. |
 | [Mushroom Farm Legend](achievement-mushroom-farm-legend.md) | Build 250 Mushroom Farms. | 20 | Adds +25 percentage points to Mushroom Farm production. |
-| First Lumberjack | Build 1 Woodcutter's Hut. | 5 | First milestone toward wood production; no separate numerical bonus is defined. |
-| Woodcutter Settlement | Build 10 Woodcutter's Huts. | 5 | Unlocks the Wood Ranger and the Wood Expedition system. |
+| [First Lumberjack](achievement-first-lumberjack.md) | Build 1 Woodcutter's Hut. | 5 | +5 percentage points to Woodcutter's Hut production. |
+| [Woodcutter Crew](achievement-woodcutter-crew.md) | Build 5 Woodcutter's Huts. | 0 | +5 percentage points to Woodcutter's Hut production. |
+| [Woodcutter Settlement](achievement-woodcutter-settlement.md) | Build 10 Woodcutter's Huts. | 5 | +10 percentage points to Woodcutter's Hut production. |
+| [Woodcutter Village](achievement-woodcutter-village.md) | Build 15 Woodcutter's Huts. | 0 | +10 percentage points to Woodcutter's Hut production. |
+| [Wood Ranger's Call](achievement-wood-rangers-call.md) | Build 25 Woodcutter's Huts. | 0 | Unlocks the Wood Ranger; no production bonus. |
+| [Woodcutter Community](achievement-woodcutter-community.md) | Build 50 Woodcutter's Huts. | 0 | +20 percentage points to Woodcutter's Hut production. |
+| [Woodland Network](achievement-woodland-network.md) | Build 75 Woodcutter's Huts. | 0 | +25 percentage points to Woodcutter's Hut production. |
+| [Woodcutter Empire](achievement-woodcutter-empire.md) | Build 100 Woodcutter's Huts. | 0 | +25 percentage points to Woodcutter's Hut production. |
 | Mushroom Farm Settlement | Build a total of 500 Mushroom Farms. | 20 | No additional gameplay reward currently defined. |
 | Mushroom Farm Metropolis | Build a total of 1,000 Mushroom Farms. | 25 | No additional gameplay reward currently defined. |
 
@@ -153,7 +159,9 @@ These achievements track lifetime EP earned. They do not award EP themselves.
 ## Important interpretation notes
 
 - **Current amount vs. lifetime total:** requirements such as “keep 25 queens” or “hold 1,000 food” check the current stock. Requirements such as “train 1,000 ants” or “complete 500 expeditions” check cumulative statistics.
-- **Additive production milestones:** each Mushroom Farm and Collector achievement adds its listed percentage points to the production bonus; the values are not replacement totals.
+- **Additive production milestones:** each Mushroom Farm, Collector and Woodcutter's Hut achievement adds its listed percentage points to the relevant production bonus; the values are not replacement totals.
+- The Woodcutter's Hut achievement chain grants +100% wood production in total. The 25-hut achievement only unlocks the Wood Ranger and does not add a production bonus.
+- Each successful or very successful Wood Expedition has a 2.5% chance to find a woodcraft keepsake, permanently adding +0.1% to Woodcutter's Hut production.
 - Some achievements award EP only and do not add a separate gameplay modifier.
 
 
