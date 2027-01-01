@@ -60,7 +60,11 @@ function updateResources(options = {})
         if (!item.element) return;
         let currentRate = flows.net[item.resource];
 
-        if (item.resource === "wood" && resources.wood.gte(flows.capacity.wood) && currentRate.isPositive())
+        if (
+            (item.resource === "wood" && resources.wood.gte(flows.capacity.wood)
+                || item.resource === "researchPoints" && resources.researchPoints.gte(flows.capacity.researchPoints))
+            && currentRate.isPositive()
+        )
         {
             currentRate = BigNum.ZERO;
         }
