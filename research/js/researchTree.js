@@ -397,7 +397,7 @@
         const unlockX = 1000;
         const unlockY = 3930;
         makeNode("structureUpgradesUnlock", unlockX, unlockY, "⌂");
-        line("M " + constructionX + " " + (constructionBaseY + 110) + " H " + (unlockX + 190));
+        line("M " + (constructionX - 95) + " " + constructionBaseY + " H " + (unlockX + 95));
 
         // Verbindungen zu den vier Strukturupgrade-Zweigen.
         PLANNED_UPGRADES.forEach(upgrade => makeNode(upgrade.id, upgrade.x, upgrade.y, upgrade.icon));
