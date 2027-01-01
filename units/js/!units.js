@@ -8,6 +8,7 @@ const UNIT_MODULES = [
     "units/js/definitions/normal-ant.js",
     "units/js/definitions/queen.js",
     "units/js/definitions/collector.js",
+    "units/js/definitions/student.js",
     "units/js/definitions/elite/scout.js",
     "units/js/definitions/elite/wood-ranger.js",
     "units/js/definitions/elite/brood-expert.js",
