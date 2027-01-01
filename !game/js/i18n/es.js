@@ -1058,6 +1058,8 @@ I18N.register("es", {
     "research.tree.laboratoryDesc": "Un espacio para la investigación práctica.",
     "research.tree.professorsTitle": "Profesores",
     "research.tree.professorsDesc": "Investigadores experimentados dirigen la ciencia.",
+    "research.tree.educationExpertTitle": "Experto en educación",
+    "research.tree.educationExpertDesc": "Desbloquea todos los laboratorios adicionales.",
     "research.tree.libraryTitle": "Biblioteca",
     "research.tree.libraryDesc": "El conocimiento se reúne y conserva.",
     "research.tree.librarianTitle": "Bibliotecario",
