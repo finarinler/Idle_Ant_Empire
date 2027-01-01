@@ -14,6 +14,7 @@
         continuingEducation: { cost: 200, resourceCosts: { food: 100, wood: 3000 }, duration: 5 * 60_000, requires: ["universityStudents"], title: "continuingEducationTitle", desc: "continuingEducationDesc", researchUniversityUnlock: "all" },
         laboratory: { cost: 250, resourceCosts: { wood: 20000 }, duration: 10 * 60_000, requires: ["universityStudents"], title: "laboratoryTitle", desc: "laboratoryDesc", researchLaboratoryUnlock: true },
         professors: { cost: 500, resourceCosts: { food: 20000 }, duration: 10 * 60_000, requires: ["laboratory"], title: "professorsTitle", desc: "professorsDesc" },
+        educationExpert: { cost: 500, resourceCosts: { food: 500, wood: 8000 }, duration: 10 * 60_000, requires: ["professors"], title: "educationExpertTitle", desc: "educationExpertDesc", researchLaboratoryUnlock: "all" },
         library: { cost: 1500, resourceCosts: { wood: 15000 }, duration: 30 * 60_000, requires: ["professors"], title: "libraryTitle", desc: "libraryDesc" },
         librarian: { cost: 2000, resourceCosts: { food: 50000 }, duration: 60 * 60_000, requires: ["professors", "library"], title: "librarianTitle", desc: "librarianDesc" },
         unknown: { cost: null, duration: null, requires: ["students", "professors"], title: "unknownTitle", desc: "unknownDesc", placeholder: true }
@@ -464,7 +465,9 @@
             if (activeConfig.researchLaboratoryUnlock) {
                 GameState.research.researchLaboratoryLevel = Math.max(
                     Number(GameState.research.researchLaboratoryLevel) || 0,
-                    1
+                    activeConfig.researchLaboratoryUnlock === "all"
+                        ? BALANCE.researchBuildings.laboratory.maxCount
+                        : 1
                 );
             }
             if (activeConfig.constructionChamberUnlock) {
