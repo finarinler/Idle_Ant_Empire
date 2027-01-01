@@ -856,6 +856,8 @@ I18N.register("en", {
     "research.science.cost.training": "Training cost",
     "research.science.production.building": "Building production",
     "research.science.freePlaces": "Free slots",
+    "research.science.consumptionLabel": "Consumption",
+    "research.science.requiredSchoolPlace": "Required school slot",
     "research.science.school.name": "School",
     "research.science.school.desc": "Trains new pupils and provides training slots.",
     "research.science.school.capacity": "Pupil slots per building",
