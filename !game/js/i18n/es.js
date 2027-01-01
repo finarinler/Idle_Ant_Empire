@@ -1101,3 +1101,39 @@ I18N.register("es", {
 I18N.register("es", {
     "status.queenChamber.queenProduced": "¡La cámara real ha producido una reina!"
 });
+
+/* Collector achievement milestones: rewards apply to Mushroom Farm production. */
+I18N.register("es", {
+    "achievement.collector5.title": "Recolector novato",
+    "achievement.collector5.locked": "Tener 5 recolectores",
+    "achievement.collector5.unlocked": "Tener 5 recolectores",
+    "achievement.collector5.reward": "Añade permanentemente +2,5% a la producción de las granjas de hongos; se acumula con los demás logros de recolectores.",
+    "achievement.collector10.title": "Pionero recolector",
+    "achievement.collector10.locked": "Tener 10 recolectores",
+    "achievement.collector10.unlocked": "Tener 10 recolectores",
+    "achievement.collector10.reward": "Añade permanentemente +2,5% a la producción de las granjas de hongos; se acumula con los demás logros de recolectores.",
+    "achievement.collector15.title": "Expansión de recolectores",
+    "achievement.collector15.locked": "Tener 15 recolectores",
+    "achievement.collector15.unlocked": "Tener 15 recolectores",
+    "achievement.collector15.reward": "Añade permanentemente +5% a la producción de las granjas de hongos; se acumula con los demás logros de recolectores.",
+    "achievement.collector25.title": "Recolector especialista",
+    "achievement.collector25.locked": "Tener 25 recolectores",
+    "achievement.collector25.unlocked": "Tener 25 recolectores",
+    "achievement.collector25.reward": "Añade permanentemente +5% a la producción de las granjas de hongos; se acumula con los demás logros de recolectores.",
+    "achievement.collector50.title": "Maestro recolector",
+    "achievement.collector50.locked": "Tener 50 recolectores",
+    "achievement.collector50.unlocked": "Tener 50 recolectores",
+    "achievement.collector50.reward": "Añade permanentemente +7,5% a la producción de las granjas de hongos; se acumula con los demás logros de recolectores.",
+    "achievement.collector75.title": "Gran maestro recolector",
+    "achievement.collector75.locked": "Tener 75 recolectores",
+    "achievement.collector75.unlocked": "Tener 75 recolectores",
+    "achievement.collector75.reward": "Añade permanentemente +7,5% a la producción de las granjas de hongos; se acumula con los demás logros de recolectores.",
+    "achievement.collector100.title": "Recolector experto",
+    "achievement.collector100.locked": "Tener 100 recolectores",
+    "achievement.collector100.unlocked": "Tener 100 recolectores",
+    "achievement.collector100.reward": "Añade permanentemente +10% a la producción de las granjas de hongos; se acumula con los demás logros de recolectores.",
+    "achievement.collector250.title": "Leyenda recolectora",
+    "achievement.collector250.locked": "Tener 250 recolectores",
+    "achievement.collector250.unlocked": "Tener 250 recolectores",
+    "achievement.collector250.reward": "Añade permanentemente +10% a la producción de las granjas de hongos; se acumula con los demás logros de recolectores."
+});
