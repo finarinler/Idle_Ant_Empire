@@ -273,30 +273,45 @@ I18N.register("en", {
     "achievement.buildColony.unlocked": "Storage Chamber, Nursery and Wood Chamber built",
     "achievement.buildColony.reward": "Reward: Special units unlocked",
 
+    "achievement.mushroomFarmFive.title": "Mushroom Farm Novice",
+    "achievement.mushroomFarmFive.locked": "Build 5 mushroom farms",
+    "achievement.mushroomFarmFive.unlocked": "Build 5 mushroom farms",
+    "achievement.mushroomFarmFive.reward": "Permanently adds +2.5% to Mushroom Farm production; stacks with other Mushroom Farm achievements.",
+
     "achievement.mushroomFarmTen.title": "Mushroom Farm Pioneer",
     "achievement.mushroomFarmTen.locked": "Build 10 mushroom farms",
     "achievement.mushroomFarmTen.unlocked": "Build 10 mushroom farms",
-    "achievement.mushroomFarmTen.reward": "Reward: +5% mushroom farm production",
+    "achievement.mushroomFarmTen.reward": "Permanently adds +5% to Mushroom Farm production; stacks with other Mushroom Farm achievements.",
+
+    "achievement.mushroomFarmFifteen.title": "Mushroom Farm Expansion",
+    "achievement.mushroomFarmFifteen.locked": "Build 15 mushroom farms",
+    "achievement.mushroomFarmFifteen.unlocked": "Build 15 mushroom farms",
+    "achievement.mushroomFarmFifteen.reward": "Permanently adds +7.5% to Mushroom Farm production; stacks with other Mushroom Farm achievements.",
 
     "achievement.mushroomFarmTwentyFive.title": "Mushroom Farm Empire",
     "achievement.mushroomFarmTwentyFive.locked": "Build 25 mushroom farms",
     "achievement.mushroomFarmTwentyFive.unlocked": "Build 25 mushroom farms",
-    "achievement.mushroomFarmTwentyFive.reward": "Reward: +10% total mushroom farm production",
+    "achievement.mushroomFarmTwentyFive.reward": "Permanently adds +10% to Mushroom Farm production; stacks with other Mushroom Farm achievements.",
 
     "achievement.mushroomFarmFifty.title": "Mushroom Farm Master",
     "achievement.mushroomFarmFifty.locked": "Build 50 mushroom farms",
     "achievement.mushroomFarmFifty.unlocked": "Build 50 mushroom farms",
-    "achievement.mushroomFarmFifty.reward": "Total bonus: +15% mushroom farm production",
+    "achievement.mushroomFarmFifty.reward": "Permanently adds +12.5% to Mushroom Farm production; stacks with other Mushroom Farm achievements.",
+
+    "achievement.mushroomFarmSeventyFive.title": "Mushroom Farm Enterprise",
+    "achievement.mushroomFarmSeventyFive.locked": "Build 75 mushroom farms",
+    "achievement.mushroomFarmSeventyFive.unlocked": "Build 75 mushroom farms",
+    "achievement.mushroomFarmSeventyFive.reward": "Permanently adds +15% to Mushroom Farm production; stacks with other Mushroom Farm achievements.",
 
     "achievement.mushroomFarmHundred.title": "Mushroom Farm Tycoon",
     "achievement.mushroomFarmHundred.locked": "Build 100 mushroom farms",
     "achievement.mushroomFarmHundred.unlocked": "Build 100 mushroom farms",
-    "achievement.mushroomFarmHundred.reward": "Total bonus: +20% mushroom farm production",
+    "achievement.mushroomFarmHundred.reward": "Permanently adds +20% to Mushroom Farm production; stacks with other Mushroom Farm achievements.",
 
     "achievement.mushroomFarmTwoFifty.title": "Mushroom Farm Legend",
     "achievement.mushroomFarmTwoFifty.locked": "Build 250 mushroom farms",
     "achievement.mushroomFarmTwoFifty.unlocked": "Build 250 mushroom farms",
-    "achievement.mushroomFarmTwoFifty.reward": "Total bonus: +25% mushroom farm production",
+    "achievement.mushroomFarmTwoFifty.reward": "Permanently adds +25% to Mushroom Farm production; stacks with other Mushroom Farm achievements.",
 
     "achievement.knowledgeIsPower.title": "Knowledge Is Power",
     "achievement.knowledgeIsPower.locked": "Train a Storage Guardian, a Grand Nurse and a Wood Warden",
