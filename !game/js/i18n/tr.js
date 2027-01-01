@@ -1039,7 +1039,7 @@ I18N.register("tr", {
     "research.tree.remaining": "Kalan:",
     "research.tree.anotherRunning": "Başka bir araştırma zaten sürüyor",
     "research.tree.requiresTrial": "Deneme Araştırması gerekli",
-    "research.tree.notEnough": "Yeterli araştırma puanı yok",
+    "research.tree.notEnough": "Yeterli kaynak yok",
     "research.tree.startResearch": "Araştırmayı başlat",
     "research.tree.close": "Araştırma ağacını kapat",
     "research.tree.universityTitle": "Üniversite",
