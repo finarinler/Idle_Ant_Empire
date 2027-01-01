@@ -1137,3 +1137,37 @@ I18N.register("fr", {
     "achievement.collector250.unlocked": "Posséder 250 cueilleurs",
     "achievement.collector250.reward": "Ajoute définitivement +10 % à la production des fermes à champignons ; cumulable avec les autres succès de cueilleurs."
 });
+
+
+/* Queen Chamber achievement milestones */
+I18N.register("fr", {
+    "achievements.series.queenChamber": "Chambre royale",
+    "achievement.queenChamberFive.title": "Première extension",
+    "achievement.queenChamberFive.locked": "Améliorez la chambre royale au niveau {goal}",
+    "achievement.queenChamberFive.unlocked": "Chambre royale améliorée au niveau {goal}",
+    "achievement.queenChamberFive.reward": "Récompense : +5 % de production de larves (cumulatif).",
+    "achievement.queenChamberTen.title": "Amélioration royale",
+    "achievement.queenChamberTen.locked": "Améliorez la chambre royale au niveau {goal}",
+    "achievement.queenChamberTen.unlocked": "Chambre royale améliorée au niveau {goal}",
+    "achievement.queenChamberTen.reward": "Récompense : +5 % de production de larves (cumulatif).",
+    "achievement.queenChamberTwenty.title": "Chambre royale en expansion",
+    "achievement.queenChamberTwenty.locked": "Améliorez la chambre royale au niveau {goal}",
+    "achievement.queenChamberTwenty.unlocked": "Chambre royale améliorée au niveau {goal}",
+    "achievement.queenChamberTwenty.reward": "Récompense : +10 % de production de larves (cumulatif).",
+    "achievement.queenChamberThirty.title": "Quartiers royaux",
+    "achievement.queenChamberThirty.locked": "Améliorez la chambre royale au niveau {goal}",
+    "achievement.queenChamberThirty.unlocked": "Chambre royale améliorée au niveau {goal}",
+    "achievement.queenChamberThirty.reward": "Récompense : +10 % de production de larves (cumulatif).",
+    "achievement.queenChamberFifty.title": "Résidence royale",
+    "achievement.queenChamberFifty.locked": "Améliorez la chambre royale au niveau {goal}",
+    "achievement.queenChamberFifty.unlocked": "Chambre royale améliorée au niveau {goal}",
+    "achievement.queenChamberFifty.reward": "Récompense : +15 % de production de larves (cumulatif).",
+    "achievement.queenChamberSeventyFive.title": "Palais royal",
+    "achievement.queenChamberSeventyFive.locked": "Améliorez la chambre royale au niveau {goal}",
+    "achievement.queenChamberSeventyFive.unlocked": "Chambre royale améliorée au niveau {goal}",
+    "achievement.queenChamberSeventyFive.reward": "Récompense : +15 % de production de larves (cumulatif).",
+    "achievement.queenChamberHundred.title": "Sanctuaire de la reine",
+    "achievement.queenChamberHundred.locked": "Améliorez la chambre royale au niveau {goal}",
+    "achievement.queenChamberHundred.unlocked": "Chambre royale améliorée au niveau {goal}",
+    "achievement.queenChamberHundred.reward": "Récompense : +15 % de production de larves (cumulatif).",
+});
