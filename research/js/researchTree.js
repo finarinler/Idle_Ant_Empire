@@ -202,7 +202,15 @@
         const done = (config.kind === "upgrade" || config.repeatable) ? level >= maxLevel : completed(id);
         const repeatCost = config.repeatable ? Big(config.cost).mul(Big(1 + config.costGrowth).pow(level)).ceil() : Big(config.cost || 0);
         const repeatDuration = config.repeatable ? config.duration + level * 30_000 : config.duration;
-        const researchRequirementsMet = config.requires.every(isResearchRequirementMet);
+        const repeatablePrerequisite = ({
+            postgraduateSupport: "betterEducation",
+            academicSupport: "continuingEducation",
+            scientificSupport: "educationExpert"
+        })[id];
+        const repeatablePrerequisiteMet = !repeatablePrerequisite
+            || getRepeatLevel(repeatablePrerequisite, tree) >= getRepeatMaxLevel(repeatablePrerequisite);
+        const researchRequirementsMet = config.requires.every(isResearchRequirementMet)
+            && repeatablePrerequisiteMet;
         const unitRequirementMet = !config.requiresUnitCount || Economy.getUnitNumber(config.unitId) >= config.requiresUnitCount;
         const requirementsMet = researchRequirementsMet && unitRequirementMet;
         const effectiveConfig = config.repeatable
