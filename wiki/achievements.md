@@ -136,7 +136,7 @@ These achievements track lifetime EP earned. They do not award EP themselves.
 ## Important interpretation notes
 
 - **Current amount vs. lifetime total:** requirements such as “keep 25 queens” or “hold 1,000 food” check the current stock. Requirements such as “train 1,000 ants” or “complete 500 expeditions” check cumulative statistics.
-- **Milestone reward wording:** where the game describes a “total bonus”, the table records that total value rather than adding the milestone values together.
+- **Additive production milestones:** each Mushroom Farm and Collector achievement adds its listed percentage points to the production bonus; the values are not replacement totals.
 - Some achievements award EP only and do not add a separate gameplay modifier.
 
 
