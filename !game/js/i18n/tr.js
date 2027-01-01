@@ -273,30 +273,45 @@ I18N.register("tr", {
     "achievement.buildColony.unlocked": "Erzak Odası, Kuluçka Odası ve Odun Odası inşa edildi",
     "achievement.buildColony.reward": "Ödül: Özel birimler açıldı",
 
+    "achievement.mushroomFarmFive.title": "Mantar Çiftliği Acemisi",
+    "achievement.mushroomFarmFive.locked": "5 mantar çiftliği inşa et",
+    "achievement.mushroomFarmFive.unlocked": "5 mantar çiftliği inşa et",
+    "achievement.mushroomFarmFive.reward": "Mantar çiftliği üretimine kalıcı olarak +%2,5 ekler; diğer mantar çiftliği başarılarıyla birikir.",
+
     "achievement.mushroomFarmTen.title": "Mantar Çiftliği Öncüsü",
     "achievement.mushroomFarmTen.locked": "10 mantar çiftliği inşa et",
     "achievement.mushroomFarmTen.unlocked": "10 mantar çiftliği inşa et",
-    "achievement.mushroomFarmTen.reward": "Ödül: Mantar çiftliği üretimine +%1",
+    "achievement.mushroomFarmTen.reward": "Mantar çiftliği üretimine kalıcı olarak +%5 ekler; diğer mantar çiftliği başarılarıyla birikir.",
+
+    "achievement.mushroomFarmFifteen.title": "Mantar Çiftliği Genişlemesi",
+    "achievement.mushroomFarmFifteen.locked": "15 mantar çiftliği inşa et",
+    "achievement.mushroomFarmFifteen.unlocked": "15 mantar çiftliği inşa et",
+    "achievement.mushroomFarmFifteen.reward": "Mantar çiftliği üretimine kalıcı olarak +%7,5 ekler; diğer mantar çiftliği başarılarıyla birikir.",
 
     "achievement.mushroomFarmTwentyFive.title": "Mantar Çiftliği İmparatorluğu",
     "achievement.mushroomFarmTwentyFive.locked": "25 mantar çiftliği inşa et",
     "achievement.mushroomFarmTwentyFive.unlocked": "25 mantar çiftliği inşa et",
-    "achievement.mushroomFarmTwentyFive.reward": "Ödül: Mantar çiftliği toplam üretimine +%10",
+    "achievement.mushroomFarmTwentyFive.reward": "Mantar çiftliği üretimine kalıcı olarak +%10 ekler; diğer mantar çiftliği başarılarıyla birikir.",
 
     "achievement.mushroomFarmFifty.title": "Mantar Çiftliği Ustası",
     "achievement.mushroomFarmFifty.locked": "50 mantar çiftliği inşa et",
     "achievement.mushroomFarmFifty.unlocked": "50 mantar çiftliği inşa et",
-    "achievement.mushroomFarmFifty.reward": "Toplam bonus: Mantar çiftliği üretimine +%15",
+    "achievement.mushroomFarmFifty.reward": "Mantar çiftliği üretimine kalıcı olarak +%12,5 ekler; diğer mantar çiftliği başarılarıyla birikir.",
+
+    "achievement.mushroomFarmSeventyFive.title": "Mantar Çiftliği Büyük İşletmesi",
+    "achievement.mushroomFarmSeventyFive.locked": "75 mantar çiftliği inşa et",
+    "achievement.mushroomFarmSeventyFive.unlocked": "75 mantar çiftliği inşa et",
+    "achievement.mushroomFarmSeventyFive.reward": "Mantar çiftliği üretimine kalıcı olarak +%15 ekler; diğer mantar çiftliği başarılarıyla birikir.",
 
     "achievement.mushroomFarmHundred.title": "Mantar Çiftliği Zengini",
     "achievement.mushroomFarmHundred.locked": "100 mantar çiftliği inşa et",
     "achievement.mushroomFarmHundred.unlocked": "100 mantar çiftliği inşa et",
-    "achievement.mushroomFarmHundred.reward": "Toplam bonus: Mantar çiftliği üretimine +%20",
+    "achievement.mushroomFarmHundred.reward": "Mantar çiftliği üretimine kalıcı olarak +%20 ekler; diğer mantar çiftliği başarılarıyla birikir.",
 
     "achievement.mushroomFarmTwoFifty.title": "Mantar Çiftliği Efsanesi",
     "achievement.mushroomFarmTwoFifty.locked": "250 mantar çiftliği inşa et",
     "achievement.mushroomFarmTwoFifty.unlocked": "250 mantar çiftliği inşa et",
-    "achievement.mushroomFarmTwoFifty.reward": "Toplam bonus: Mantar çiftliği üretimine +%25",
+    "achievement.mushroomFarmTwoFifty.reward": "Mantar çiftliği üretimine kalıcı olarak +%25 ekler; diğer mantar çiftliği başarılarıyla birikir.",
 
     "achievement.knowledgeIsPower.title": "Bilgi Güçtür",
     "achievement.knowledgeIsPower.locked": "Bir Depo Bekçisi, bir Baş Dadı ve bir Odun Bekçisi eğit",
