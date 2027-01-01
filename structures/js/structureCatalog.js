@@ -161,7 +161,7 @@
 
     CardBuilder.register("structures-elite", [
 
-        {
+{
             id: "construction",
             icon: "⚒",
             type: { key: "card.type.structureElite" },
@@ -199,7 +199,7 @@
                 return projectStatus("construction-chamber", "build");
             }
         },
-        {
+{
             id: "royal-chamber",
             icon: "♕",
             type: { key: "card.type.structureElite" },
@@ -262,8 +262,8 @@
                 if (GameState.structures.queenChamberLevel >= BALANCE.queenChamber.maxLevel) return { state: "max", hint: { key: "status.elite.maxReached" } };
                 return projectStatus("queen-chamber", "upgrade", getNextQueenChamberLevel());
             }
-        }
-        {
+        },
+{
             id: "storage",
             icon: "⌂",
             type: { key: "card.type.structureElite" },
@@ -279,7 +279,7 @@
             action: buildAction("storage-room"),
             status: () => projectStatus("storage-room", "build")
         },
-        {
+{
             id: "nursery",
             icon: "⌂",
             type: { key: "card.type.structureElite" },
@@ -295,7 +295,7 @@
             action: buildAction("brood-chamber"),
             status: () => projectStatus("brood-chamber", "build")
         },
-        {
+{
             id: "wood-chamber",
             icon: "▤",
             type: { key: "card.type.structureElite" },
@@ -310,7 +310,7 @@
             cost: buildCost("wood-chamber"),
             action: buildAction("wood-chamber"),
             status: () => projectStatus("wood-chamber", "build")
-        },
+        }
     ]);
 
     CardBuilder.register("structures-upgrades", [
