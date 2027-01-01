@@ -1103,3 +1103,39 @@ I18N.register("en", {
 I18N.register("en", {
     "status.queenChamber.queenProduced": "The Royal Chamber has produced a queen!"
 });
+
+/* Collector achievement milestones: rewards apply to Mushroom Farm production. */
+I18N.register("en", {
+    "achievement.collector5.title": "Mushroom Collector Novice",
+    "achievement.collector5.locked": "Keep 5 Collectors",
+    "achievement.collector5.unlocked": "Keep 5 Collectors",
+    "achievement.collector5.reward": "Permanently adds +2.5% to Mushroom Farm production; stacks with other Collector achievements.",
+    "achievement.collector10.title": "Mushroom Collector Pioneer",
+    "achievement.collector10.locked": "Keep 10 Collectors",
+    "achievement.collector10.unlocked": "Keep 10 Collectors",
+    "achievement.collector10.reward": "Permanently adds +2.5% to Mushroom Farm production; stacks with other Collector achievements.",
+    "achievement.collector15.title": "Mushroom Collector Expansion",
+    "achievement.collector15.locked": "Keep 15 Collectors",
+    "achievement.collector15.unlocked": "Keep 15 Collectors",
+    "achievement.collector15.reward": "Permanently adds +5% to Mushroom Farm production; stacks with other Collector achievements.",
+    "achievement.collector25.title": "Mushroom Collector Specialist",
+    "achievement.collector25.locked": "Keep 25 Collectors",
+    "achievement.collector25.unlocked": "Keep 25 Collectors",
+    "achievement.collector25.reward": "Permanently adds +5% to Mushroom Farm production; stacks with other Collector achievements.",
+    "achievement.collector50.title": "Mushroom Collector Master",
+    "achievement.collector50.locked": "Keep 50 Collectors",
+    "achievement.collector50.unlocked": "Keep 50 Collectors",
+    "achievement.collector50.reward": "Permanently adds +7.5% to Mushroom Farm production; stacks with other Collector achievements.",
+    "achievement.collector75.title": "Mushroom Collector Grandmaster",
+    "achievement.collector75.locked": "Keep 75 Collectors",
+    "achievement.collector75.unlocked": "Keep 75 Collectors",
+    "achievement.collector75.reward": "Permanently adds +7.5% to Mushroom Farm production; stacks with other Collector achievements.",
+    "achievement.collector100.title": "Mushroom Collector Expert",
+    "achievement.collector100.locked": "Keep 100 Collectors",
+    "achievement.collector100.unlocked": "Keep 100 Collectors",
+    "achievement.collector100.reward": "Permanently adds +10% to Mushroom Farm production; stacks with other Collector achievements.",
+    "achievement.collector250.title": "Mushroom Collector Legend",
+    "achievement.collector250.locked": "Keep 250 Collectors",
+    "achievement.collector250.unlocked": "Keep 250 Collectors",
+    "achievement.collector250.reward": "Permanently adds +10% to Mushroom Farm production; stacks with other Collector achievements."
+});
