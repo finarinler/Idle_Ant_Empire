@@ -125,6 +125,7 @@
     }
     /* Probierforschung ist der zentrale Anker; der Bildungszweig läuft ausschließlich nach rechts. */
     .node-trial { left: 2200px; top: 5000px; }
+    .node-better-education { left: 2875px; top: 4650px; }
     .node-students { left: 2875px; top: 5000px; }
     .node-university { left: 3187px; top: 5000px; }
     .node-university-students { left: 3500px; top: 5000px; }
