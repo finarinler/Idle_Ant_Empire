@@ -6,7 +6,7 @@
 Build 10 Mushroom Farms.
 
 ## Reward and effect
-Total Mushroom Farm production bonus becomes +5%.
+Adds **+5 percentage points** to Mushroom Farm production. This bonus stacks with every other Mushroom Farm achievement.
 
 ## Interpretation
-The achievement is awarded once when its registered requirement is met. EP are lifetime rewards; gameplay effects are documented separately from the point value.
+The achievement checks the current number of built Mushroom Farms and is awarded once when the requirement is met. Its production bonus remains permanently unlocked, even if the farm count later falls.
