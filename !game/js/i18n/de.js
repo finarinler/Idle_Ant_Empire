@@ -1139,3 +1139,37 @@ I18N.register("de", {
     "achievement.collector250.unlocked": "250 Pilzsammler besitzen",
     "achievement.collector250.reward": "Erhöht die Pilzfarm-Produktion dauerhaft um +10 %; addiert sich mit weiteren Sammler-Erfolgen."
 });
+
+
+/* Queen Chamber achievement milestones */
+I18N.register("de", {
+    "achievements.series.queenChamber": "Königinnenkammer",
+    "achievement.queenChamberFive.title": "Erste Erweiterung",
+    "achievement.queenChamberFive.locked": "Königinnenkammer auf Stufe {goal} ausbauen",
+    "achievement.queenChamberFive.unlocked": "Königinnenkammer auf Stufe {goal} ausgebaut",
+    "achievement.queenChamberFive.reward": "Belohnung: +5 % Larvenproduktion (additiv).",
+    "achievement.queenChamberTen.title": "Königlicher Ausbau",
+    "achievement.queenChamberTen.locked": "Königinnenkammer auf Stufe {goal} ausbauen",
+    "achievement.queenChamberTen.unlocked": "Königinnenkammer auf Stufe {goal} ausgebaut",
+    "achievement.queenChamberTen.reward": "Belohnung: +5 % Larvenproduktion (additiv).",
+    "achievement.queenChamberTwenty.title": "Wachsende Königinnenkammer",
+    "achievement.queenChamberTwenty.locked": "Königinnenkammer auf Stufe {goal} ausbauen",
+    "achievement.queenChamberTwenty.unlocked": "Königinnenkammer auf Stufe {goal} ausgebaut",
+    "achievement.queenChamberTwenty.reward": "Belohnung: +10 % Larvenproduktion (additiv).",
+    "achievement.queenChamberThirty.title": "Königliche Gemächer",
+    "achievement.queenChamberThirty.locked": "Königinnenkammer auf Stufe {goal} ausbauen",
+    "achievement.queenChamberThirty.unlocked": "Königinnenkammer auf Stufe {goal} ausgebaut",
+    "achievement.queenChamberThirty.reward": "Belohnung: +10 % Larvenproduktion (additiv).",
+    "achievement.queenChamberFifty.title": "Königliche Residenz",
+    "achievement.queenChamberFifty.locked": "Königinnenkammer auf Stufe {goal} ausbauen",
+    "achievement.queenChamberFifty.unlocked": "Königinnenkammer auf Stufe {goal} ausgebaut",
+    "achievement.queenChamberFifty.reward": "Belohnung: +15 % Larvenproduktion (additiv).",
+    "achievement.queenChamberSeventyFive.title": "Königlicher Palast",
+    "achievement.queenChamberSeventyFive.locked": "Königinnenkammer auf Stufe {goal} ausbauen",
+    "achievement.queenChamberSeventyFive.unlocked": "Königinnenkammer auf Stufe {goal} ausgebaut",
+    "achievement.queenChamberSeventyFive.reward": "Belohnung: +15 % Larvenproduktion (additiv).",
+    "achievement.queenChamberHundred.title": "Königinnen-Sanktum",
+    "achievement.queenChamberHundred.locked": "Königinnenkammer auf Stufe {goal} ausbauen",
+    "achievement.queenChamberHundred.unlocked": "Königinnenkammer auf Stufe {goal} ausgebaut",
+    "achievement.queenChamberHundred.reward": "Belohnung: +15 % Larvenproduktion (additiv).",
+});
