@@ -205,7 +205,6 @@
     ]);
 
     CardBuilder.register("units-elite", [
-
 {
             id: "scout",
             trainingProgressId: "training-scout-progress",
@@ -250,8 +249,7 @@
                 return { state: state.state, hint: state.hint || state.reason, reason: state.reason };
             }
         },
-
-        {
+{
             id: "brood-expert",
             trainingProgressId: "training-brood-expert-progress",
             icon: "✿",
@@ -294,9 +292,8 @@
                 run: toggleBroodExpert
             },
             status: statusOf("brood-expert")
-        }
-
-        {
+        },
+{
             id: "wood-ranger",
             trainingProgressId: "training-wood-ranger-progress",
             type: { key: "card.type.unitElite" },
@@ -312,8 +309,7 @@
             action: trainAction(buyWoodRanger, "wood-ranger"),
             status: statusOf("wood-ranger")
         },
-
-        {
+{
             id: "guardian",
             trainingProgressId: "training-storage-keeper-progress",
             icon: "⛨",
@@ -330,8 +326,7 @@
             action: trainAction(buyStorageGuardian, "storage-keeper"),
             status: statusOf("storage-keeper")
         },
-
-        {
+{
             id: "nurse-matriarch",
             trainingProgressId: "training-grand-nurse-progress",
             icon: "❦",
@@ -348,8 +343,7 @@
             action: trainAction(buyGrandNurse, "grand-nurse"),
             status: statusOf("grand-nurse")
         },
-
-        {
+{
             id: "wood-warden",
             trainingProgressId: "training-wood-warden-progress",
             icon: "♜",
@@ -365,7 +359,7 @@
             cost: () => ({ values: Economy.getRecruitCost("wood-warden") }),
             action: trainAction(buyWoodWarden, "wood-warden"),
             status: statusOf("wood-warden")
-        },
+        }
 
     ]);
 })();
