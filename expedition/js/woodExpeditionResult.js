@@ -60,6 +60,16 @@ function completeWoodExpedition()
                 bonus: totalBonus
             }));
         }
+
+        if (Math.random() * 100 < 2.5)
+        {
+            expedition.woodcuttersHutFinds++;
+            const totalBonus = formatDecimal(expedition.woodcuttersHutFinds * 0.1, 1);
+            finds.push(I18N.tPlain("status.woodExpedition.woodcuttersHutUpgrade", {
+                count: expedition.woodcuttersHutFinds,
+                bonus: totalBonus
+            }));
+        }
     }
 
     updateStatus(statusKey, tone, false, {
