@@ -139,6 +139,25 @@
         return tree;
     }
 
+    function getRepeatMaxLevel(id) {
+        if (id === "betterEducation") return Math.max(0, BALANCE.researchBuildings.school.maxCount - 1);
+        if (id === "continuingEducation") return Math.max(0, BALANCE.researchBuildings.university.maxCount - 1);
+        if (id === "educationExpert") return Math.max(0, BALANCE.researchBuildings.laboratory.maxCount - 1);
+        return 0;
+    }
+
+    function getRepeatLevel(id, tree = getTree()) {
+        const savedLevel = Math.max(0, Number(tree.nodeLevels[id]) || 0);
+        const unlockedLevel = id === "betterEducation"
+            ? Math.max(1, Number(GameState.research.researchSchoolLevel) || 1) - 1
+            : id === "continuingEducation"
+                ? Math.max(1, Number(GameState.research.researchUniversityLevel) || 0) - 1
+                : id === "educationExpert"
+                    ? Math.max(1, Number(GameState.research.researchLaboratoryLevel) || 0) - 1
+                    : 0;
+        return Math.min(getRepeatMaxLevel(id), Math.max(savedLevel, unlockedLevel));
+    }
+
     function hasEnoughRP(cost) {
         return !GameState.resources.researchPoints.lt(Big(cost));
     }
@@ -169,16 +188,12 @@
 
         const tree = getTree();
         const active = tree.activeNode && tree.activeNode.id === id ? tree.activeNode : null;
-        const maxLevel = config.repeatable
-            ? Math.max(0, (id === "betterEducation"
-                ? BALANCE.researchBuildings.school.maxCount - 1
-                : id === "continuingEducation"
-                    ? BALANCE.researchBuildings.university.maxCount - 1
-                    : BALANCE.researchBuildings.laboratory.maxCount - 1))
-            : (config.maxLevel || 10);
-        const level = (config.kind === "upgrade" || config.repeatable)
-            ? Math.max(0, Math.min(maxLevel, Number(tree.nodeLevels[id]) || 0))
-            : 0;
+        const maxLevel = config.repeatable ? getRepeatMaxLevel(id) : (config.maxLevel || 10);
+        const level = config.repeatable
+            ? getRepeatLevel(id, tree)
+            : config.kind === "upgrade"
+                ? Math.max(0, Math.min(maxLevel, Number(tree.nodeLevels[id]) || 0))
+                : 0;
         const done = (config.kind === "upgrade" || config.repeatable) ? level >= maxLevel : completed(id);
         const repeatCost = config.repeatable ? Big(config.cost).mul(Big(1 + config.costGrowth).pow(level)).ceil() : Big(config.cost || 0);
         const repeatDuration = config.repeatable ? config.duration + level * 30_000 : config.duration;
@@ -437,14 +452,8 @@
         const tree = getTree();
         if (!config || config.placeholder || config.cost === null || tree.activeNode || (completed(id) && !config.repeatable)) return;
         if (!config.requires.every(completed)) return;
-        const repeatLevel = config.repeatable ? Math.max(0, Number(tree.nodeLevels[id]) || 0) : 0;
-        const maxRepeatLevel = config.repeatable
-            ? (id === "betterEducation"
-                ? BALANCE.researchBuildings.school.maxCount - 1
-                : id === "continuingEducation"
-                    ? BALANCE.researchBuildings.university.maxCount - 1
-                    : BALANCE.researchBuildings.laboratory.maxCount - 1)
-            : (config.maxLevel || 10);
+        const repeatLevel = config.repeatable ? getRepeatLevel(id, tree) : 0;
+        const maxRepeatLevel = config.repeatable ? getRepeatMaxLevel(id) : (config.maxLevel || 10);
         if ((config.kind === "upgrade" && repeatLevel >= (config.maxLevel || 10)) || (config.repeatable && repeatLevel >= maxRepeatLevel)) return;
         if (config.requiresUnitCount && Economy.getUnitNumber(config.unitId) < config.requiresUnitCount) return;
         const growthFactor = config.repeatable ? Big(1 + config.costGrowth).pow(repeatLevel) : Big(1);
@@ -471,14 +480,8 @@
         if (active && NODES[active.id] && Date.now() >= active.endsAt) {
             const activeConfig = NODES[active.id];
             if (activeConfig?.kind === "upgrade" || activeConfig?.repeatable) {
-                const maxLevel = activeConfig.repeatable
-                    ? (active.id === "betterEducation"
-                        ? BALANCE.researchBuildings.school.maxCount - 1
-                        : active.id === "continuingEducation"
-                            ? BALANCE.researchBuildings.university.maxCount - 1
-                            : BALANCE.researchBuildings.laboratory.maxCount - 1)
-                    : (activeConfig.maxLevel || 10);
-                tree.nodeLevels[active.id] = Math.min(maxLevel, (Number(tree.nodeLevels[active.id]) || 0) + 1);
+                const maxLevel = activeConfig.repeatable ? getRepeatMaxLevel(active.id) : (activeConfig.maxLevel || 10);
+                tree.nodeLevels[active.id] = Math.min(maxLevel, getRepeatLevel(active.id, tree) + 1);
                 if (!tree.completedNodes.includes(active.id)) tree.completedNodes.push(active.id);
             } else if (!tree.completedNodes.includes(active.id)) tree.completedNodes.push(active.id);
             if (activeConfig.researchSchoolUnlock) {
