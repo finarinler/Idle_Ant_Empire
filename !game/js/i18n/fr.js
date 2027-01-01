@@ -1058,6 +1058,8 @@ I18N.register("fr", {
     "research.tree.laboratoryDesc": "Un lieu dédié à la recherche pratique.",
     "research.tree.professorsTitle": "Professeurs",
     "research.tree.professorsDesc": "Des chercheurs expérimentés dirigent les travaux.",
+    "research.tree.educationExpertTitle": "Expert en éducation",
+    "research.tree.educationExpertDesc": "Débloque tous les laboratoires supplémentaires.",
     "research.tree.libraryTitle": "Bibliothèque",
     "research.tree.libraryDesc": "Le savoir y est rassemblé et conservé.",
     "research.tree.librarianTitle": "Bibliothécaire",
