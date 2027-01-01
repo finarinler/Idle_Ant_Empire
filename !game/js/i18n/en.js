@@ -1139,3 +1139,37 @@ I18N.register("en", {
     "achievement.collector250.unlocked": "Keep 250 Collectors",
     "achievement.collector250.reward": "Permanently adds +10% to Mushroom Farm production; stacks with other Collector achievements."
 });
+
+
+/* Queen Chamber achievement milestones */
+I18N.register("en", {
+    "achievements.series.queenChamber": "Queen Chamber",
+    "achievement.queenChamberFive.title": "First Expansion",
+    "achievement.queenChamberFive.locked": "Upgrade the Queen Chamber to level {goal}",
+    "achievement.queenChamberFive.unlocked": "Queen Chamber upgraded to level {goal}",
+    "achievement.queenChamberFive.reward": "Reward: +5% larvae production (additive).",
+    "achievement.queenChamberTen.title": "Royal Upgrade",
+    "achievement.queenChamberTen.locked": "Upgrade the Queen Chamber to level {goal}",
+    "achievement.queenChamberTen.unlocked": "Queen Chamber upgraded to level {goal}",
+    "achievement.queenChamberTen.reward": "Reward: +5% larvae production (additive).",
+    "achievement.queenChamberTwenty.title": "Growing Queen Chamber",
+    "achievement.queenChamberTwenty.locked": "Upgrade the Queen Chamber to level {goal}",
+    "achievement.queenChamberTwenty.unlocked": "Queen Chamber upgraded to level {goal}",
+    "achievement.queenChamberTwenty.reward": "Reward: +10% larvae production (additive).",
+    "achievement.queenChamberThirty.title": "Royal Quarters",
+    "achievement.queenChamberThirty.locked": "Upgrade the Queen Chamber to level {goal}",
+    "achievement.queenChamberThirty.unlocked": "Queen Chamber upgraded to level {goal}",
+    "achievement.queenChamberThirty.reward": "Reward: +10% larvae production (additive).",
+    "achievement.queenChamberFifty.title": "Royal Residence",
+    "achievement.queenChamberFifty.locked": "Upgrade the Queen Chamber to level {goal}",
+    "achievement.queenChamberFifty.unlocked": "Queen Chamber upgraded to level {goal}",
+    "achievement.queenChamberFifty.reward": "Reward: +15% larvae production (additive).",
+    "achievement.queenChamberSeventyFive.title": "Royal Palace",
+    "achievement.queenChamberSeventyFive.locked": "Upgrade the Queen Chamber to level {goal}",
+    "achievement.queenChamberSeventyFive.unlocked": "Queen Chamber upgraded to level {goal}",
+    "achievement.queenChamberSeventyFive.reward": "Reward: +15% larvae production (additive).",
+    "achievement.queenChamberHundred.title": "Queen's Sanctum",
+    "achievement.queenChamberHundred.locked": "Upgrade the Queen Chamber to level {goal}",
+    "achievement.queenChamberHundred.unlocked": "Queen Chamber upgraded to level {goal}",
+    "achievement.queenChamberHundred.reward": "Reward: +15% larvae production (additive).",
+});
