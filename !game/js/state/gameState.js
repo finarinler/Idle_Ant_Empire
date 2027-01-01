@@ -5,7 +5,7 @@
 
 // Namen der Ressourcen im GameState, die als BigNum gespeichert werden
 // (Ameisen-, Königinnen- und Sammlerbestände sind ebenfalls BigNum)
-const BIG_RESOURCE_KEYS = ["food", "larvae", "wood", "researchPoints", "ants", "antsFound", "bredAnts", "queens", "collectors"];
+const BIG_RESOURCE_KEYS = ["food", "larvae", "wood", "researchPoints", "ants", "antsFound", "bredAnts", "queens", "collectors", "students"];
 
 const GameState = {
     time: {
@@ -23,7 +23,8 @@ const GameState = {
         antsFound: Big(0),
         bredAnts: Big(0),
         queens: Big(0),
-        collectors: Big(0)
+        collectors: Big(0),
+        students: Big(0)
     },
 
     structures: {
