@@ -1060,6 +1060,8 @@ I18N.register("de", {
     "research.tree.laboratoryDesc": "Einrichtung für praktische Forschung.",
     "research.tree.professorsTitle": "Professoren",
     "research.tree.professorsDesc": "Erfahrene Forscher leiten die Wissenschaft.",
+    "research.tree.educationExpertTitle": "Bildungsexperte",
+    "research.tree.educationExpertDesc": "Schaltet alle weiteren Labore frei.",
     "research.tree.libraryTitle": "Bibliothek",
     "research.tree.libraryDesc": "Wissen wird gesammelt und bewahrt.",
     "research.tree.librarianTitle": "Bibliothekar",
