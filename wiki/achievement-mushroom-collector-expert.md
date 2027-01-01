@@ -5,5 +5,5 @@
 **Achievement Points:** 10 EP
 
 ## Reward
-Adds **+7.5 percentage points** to total Mushroom Farm production.
-- Cumulative Collector bonus after this milestone: +20%.
+Adds **+10 percentage points** to total Mushroom Farm production.
+- Cumulative Collector achievement bonus after this milestone: +40%.
