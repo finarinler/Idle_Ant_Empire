@@ -43,7 +43,21 @@ These requirements use the current number of queens in the colony.
 | Royal Court | Hold 250 queens at once. | 20 | No additional gameplay reward currently defined. |
 | A Realm of Queens | Hold 500 queens at once. | 25 | No additional gameplay reward currently defined. |
 
-The queen-production achievement bonuses are additive percentage bonuses. They are separate from the Queen Chamber bonus and the starter bonuses attached to the first queen purchases.
+The queen-colony achievement bonuses are additive percentage bonuses. They are separate from the Queen Chamber’s built-in level bonus, the Queen Chamber achievement chain below, and the starter bonuses attached to the first queen purchases.
+
+## Queen Chamber achievements
+
+These milestones check the current Queen Chamber level. Their permanent bonuses add together for +75% queen larva production at level 100. They are separate from the chamber’s built-in level-based larvae bonus.
+
+| Achievement | Requirement | EP | Reward / effect |
+|---|---|---:|---|
+| First Expansion | Queen Chamber level 5 | 0 | +5 percentage points to queen larva production. |
+| Royal Upgrade | Queen Chamber level 10 | 0 | +5 percentage points to queen larva production. |
+| Growing Queen Chamber | Queen Chamber level 20 | 0 | +10 percentage points to queen larva production. |
+| Royal Quarters | Queen Chamber level 30 | 0 | +10 percentage points to queen larva production. |
+| Royal Residence | Queen Chamber level 50 | 0 | +15 percentage points to queen larva production. |
+| Royal Palace | Queen Chamber level 75 | 0 | +15 percentage points to queen larva production. |
+| Queen’s Sanctum | Queen Chamber level 100 | 0 | +15 percentage points to queen larva production. |
 
 ## Building achievements
 
@@ -144,6 +158,14 @@ These achievements track lifetime EP earned. They do not award EP themselves.
 
 
 ## Individual achievement pages
+
+- [First Expansion](achievement-queen-chamber-first-expansion.md)
+- [Royal Upgrade](achievement-queen-chamber-royal-upgrade.md)
+- [Growing Queen Chamber](achievement-queen-chamber-growing-queen-chamber.md)
+- [Royal Quarters](achievement-queen-chamber-royal-quarters.md)
+- [Royal Residence](achievement-queen-chamber-royal-residence.md)
+- [Royal Palace](achievement-queen-chamber-royal-palace.md)
+- [Queen’s Sanctum](achievement-queen-chamber-queens-sanctum.md)
 
 - [First Steps](achievement-first-steps.md)
 - [Small Collector](achievement-small-collector.md)
