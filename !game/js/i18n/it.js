@@ -273,30 +273,45 @@ I18N.register("it", {
     "achievement.buildColony.unlocked": "Dispensa, camera della covata e camera del legno costruite",
     "achievement.buildColony.reward": "Ricompensa: unità speciali sbloccate",
 
+    "achievement.mushroomFarmFive.title": "Principiante delle fungaie",
+    "achievement.mushroomFarmFive.locked": "Costruisci 5 fungaie",
+    "achievement.mushroomFarmFive.unlocked": "Costruisci 5 fungaie",
+    "achievement.mushroomFarmFive.reward": "Aggiunge permanentemente +2,5% alla produzione delle fungaie; si somma agli altri successi delle fungaie.",
+
     "achievement.mushroomFarmTen.title": "Pioniere delle fungaie",
     "achievement.mushroomFarmTen.locked": "Costruisci 10 fungaie",
     "achievement.mushroomFarmTen.unlocked": "Costruisci 10 fungaie",
-    "achievement.mushroomFarmTen.reward": "Ricompensa: +5% alla produzione delle fungaie",
+    "achievement.mushroomFarmTen.reward": "Aggiunge permanentemente +5% alla produzione delle fungaie; si somma agli altri successi delle fungaie.",
+
+    "achievement.mushroomFarmFifteen.title": "Espansione delle fungaie",
+    "achievement.mushroomFarmFifteen.locked": "Costruisci 15 fungaie",
+    "achievement.mushroomFarmFifteen.unlocked": "Costruisci 15 fungaie",
+    "achievement.mushroomFarmFifteen.reward": "Aggiunge permanentemente +7,5% alla produzione delle fungaie; si somma agli altri successi delle fungaie.",
 
     "achievement.mushroomFarmTwentyFive.title": "Impero delle fungaie",
     "achievement.mushroomFarmTwentyFive.locked": "Costruisci 25 fungaie",
     "achievement.mushroomFarmTwentyFive.unlocked": "Costruisci 25 fungaie",
-    "achievement.mushroomFarmTwentyFive.reward": "Ricompensa: +10% alla produzione totale delle fungaie",
+    "achievement.mushroomFarmTwentyFive.reward": "Aggiunge permanentemente +10% alla produzione delle fungaie; si somma agli altri successi delle fungaie.",
 
     "achievement.mushroomFarmFifty.title": "Maestro delle fungaie",
     "achievement.mushroomFarmFifty.locked": "Costruisci 50 fungaie",
     "achievement.mushroomFarmFifty.unlocked": "Costruisci 50 fungaie",
-    "achievement.mushroomFarmFifty.reward": "Bonus totale: +15% alla produzione",
+    "achievement.mushroomFarmFifty.reward": "Aggiunge permanentemente +12,5% alla produzione delle fungaie; si somma agli altri successi delle fungaie.",
+
+    "achievement.mushroomFarmSeventyFive.title": "Grande azienda di fungaie",
+    "achievement.mushroomFarmSeventyFive.locked": "Costruisci 75 fungaie",
+    "achievement.mushroomFarmSeventyFive.unlocked": "Costruisci 75 fungaie",
+    "achievement.mushroomFarmSeventyFive.reward": "Aggiunge permanentemente +15% alla produzione delle fungaie; si somma agli altri successi delle fungaie.",
 
     "achievement.mushroomFarmHundred.title": "Magnate delle fungaie",
     "achievement.mushroomFarmHundred.locked": "Costruisci 100 fungaie",
     "achievement.mushroomFarmHundred.unlocked": "Costruisci 100 fungaie",
-    "achievement.mushroomFarmHundred.reward": "Bonus totale: +20% alla produzione",
+    "achievement.mushroomFarmHundred.reward": "Aggiunge permanentemente +20% alla produzione delle fungaie; si somma agli altri successi delle fungaie.",
 
     "achievement.mushroomFarmTwoFifty.title": "Leggenda delle fungaie",
     "achievement.mushroomFarmTwoFifty.locked": "Costruisci 250 fungaie",
     "achievement.mushroomFarmTwoFifty.unlocked": "Costruisci 250 fungaie",
-    "achievement.mushroomFarmTwoFifty.reward": "Bonus totale: +25% alla produzione",
+    "achievement.mushroomFarmTwoFifty.reward": "Aggiunge permanentemente +25% alla produzione delle fungaie; si somma agli altri successi delle fungaie.",
 
     "achievement.knowledgeIsPower.title": "Sapere è potere",
     "achievement.knowledgeIsPower.locked": "Addestrare una guardiana delle scorte, una grande balia e un guardiano del legno",
