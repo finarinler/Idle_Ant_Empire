@@ -7,14 +7,26 @@
 {
     "use strict";
 
-    const BASE_EP_COST = 100;
-    const EP_COST_INCREASE = 10;
+    const BASE_EP_COST = 300;
+    const EP_COST_GROWTH_RATE = 1.75;
+
+    function getPointCost(pointIndex)
+    {
+        const index = Math.max(0, Math.floor(Number(pointIndex) || 0));
+        return Math.ceil(BASE_EP_COST * Math.pow(EP_COST_GROWTH_RATE, index));
+    }
 
     function getCumulativeCost(pointCount)
     {
         const count = Math.max(0, Math.floor(Number(pointCount) || 0));
-        return BASE_EP_COST * count
-            + EP_COST_INCREASE * count * (count - 1) / 2;
+        let totalCost = 0;
+
+        for (let index = 0; index < count; index += 1)
+        {
+            totalCost += getPointCost(index);
+        }
+
+        return totalCost;
     }
 
     function calculatePointConversion(availableEP = GameState.stats.currentAchievementPoints)
@@ -22,13 +34,13 @@
         const available = Math.max(0, Math.floor(Number(availableEP) || 0));
         let points = 0;
         let spentEP = 0;
-        let nextCost = BASE_EP_COST;
+        let nextCost = getPointCost(points);
 
         while (available - spentEP >= nextCost)
         {
             spentEP += nextCost;
             points += 1;
-            nextCost = BASE_EP_COST + EP_COST_INCREASE * points;
+            nextCost = getPointCost(points);
         }
 
         return Object.freeze({
@@ -54,7 +66,8 @@
 
     window.PrestigeSystem = Object.freeze({
         BASE_EP_COST,
-        EP_COST_INCREASE,
+        EP_COST_GROWTH_RATE,
+        getPointCost,
         getCumulativeCost,
         calculatePointConversion,
         getState
