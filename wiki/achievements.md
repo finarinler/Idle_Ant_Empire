@@ -80,7 +80,7 @@ These count **total paid normal-ant training actions**, not the current living a
 
 ## Collector achievements
 
-The first five milestones below check the **current number of Collectors**.
+All eight main milestones below check the **current number of Collectors**.
 
 | Achievement | Requirement | EP | Reward / effect |
 |---|---|---:|---|
