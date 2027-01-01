@@ -996,7 +996,7 @@ I18N.register("es", {
     "status.woodExpedition.needRanger": "Necesitas un explorador forestal para iniciar una expedición de madera.",
     "status.woodExpedition.success": "Expedición de madera exitosa: Recibes {amount} de madera.{finds}",
     "status.woodExpedition.verySuccess": "Expedición de madera extraordinariamente exitosa: Recibes {amount} de madera.{finds}",
-    "status.woodExpedition.misfortune": "Mala suerte en la expedición de madera: Solo pudiste salvar {amount} de madera. No hubo hallazgos adicionales.",
+    "status.woodExpedition.misfortune": "Mala suerte en la expedición de madera: Solo pudiste salvar {amount} de madera.{finds}",
     "status.woodExpedition.hiddenWood": "¡Encontraste una reserva oculta: {amount} de madera adicional!",
     "status.woodExpedition.rareMushroom": "¡Encontraste un hongo raro! {count} hongos en total: +{bonus}% a la producción de comida de las granjas de hongos.",
     "status.woodExpedition.woodcuttersHutUpgrade": "¡Has encontrado un objeto de carpintería! {count} en total: +{bonus} % a la producción de las cabañas de leñadores."
