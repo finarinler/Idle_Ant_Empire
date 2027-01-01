@@ -3,7 +3,9 @@
 **Category:** Special building · **Maximum:** 1 · **Maximum stage:** 100
 
 ## Main effect
-Increases larva production of every living Queen. The bonus is additive with Queen achievement bonuses and active queen starter bonuses.
+Increases larva production of every living Queen. The built-in level bonus is additive with both Queen achievement chains and active queen starter bonuses.
+
+The two achievement chains add a further **+150%** at their final milestones: the Queen-colony achievements contribute +75% (5, 10, 25, 50 and 100 Queens), and the Queen Chamber achievements contribute +75% (chamber levels 5, 10, 20, 30, 50, 75 and 100). These achievement rewards are permanent and additive. They are separate from the chamber's built-in level bonus shown below.
 - Stages 1–50: +1 percentage point per stage.
 - Stages 51–100: +2 percentage points per stage.
 - Stage 50: +50%.
