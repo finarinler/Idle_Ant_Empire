@@ -7,14 +7,14 @@
 
     const NODES = {
         trialResearch: { cost: 25, duration: 60_000, requires: [], title: "trialTitle", desc: "trialDesc" },
-        betterEducation: { cost: 100, resourceCosts: { food: 50, wood: 1500 }, duration: 3 * 60_000, requires: ["students"], title: "betterEducationTitle", desc: "betterEducationDesc", researchSchoolUnlock: true },
+        betterEducation: { cost: 100, resourceCosts: { food: 50, wood: 1500 }, duration: 3 * 60_000, requires: ["students"], title: "betterEducationTitle", desc: "betterEducationDesc", repeatable: true, costGrowth: 0.10, researchSchoolUnlock: true },
         students: { cost: 25, resourceCosts: { food: 5000 }, duration: 60_000, requires: ["trialResearch"], title: "studentsTitle", desc: "studentsDesc" },
         university: { cost: 50, resourceCosts: { wood: 10000 }, duration: 5 * 60_000, requires: ["students"], title: "universityTitle", desc: "universityDesc", researchUniversityUnlock: true },
         universityStudents: { cost: 100, resourceCosts: { food: 10000 }, duration: 5 * 60_000, requires: ["university"], title: "universityStudentsTitle", desc: "universityStudentsDesc" },
-        continuingEducation: { cost: 200, resourceCosts: { food: 100, wood: 3000 }, duration: 5 * 60_000, requires: ["universityStudents"], title: "continuingEducationTitle", desc: "continuingEducationDesc", researchUniversityUnlock: "all" },
+        continuingEducation: { cost: 200, resourceCosts: { food: 100, wood: 3000 }, duration: 5 * 60_000, requires: ["universityStudents"], title: "continuingEducationTitle", desc: "continuingEducationDesc", repeatable: true, costGrowth: 0.20, researchUniversityUnlock: true },
         laboratory: { cost: 250, resourceCosts: { wood: 20000 }, duration: 10 * 60_000, requires: ["universityStudents"], title: "laboratoryTitle", desc: "laboratoryDesc", researchLaboratoryUnlock: true },
         professors: { cost: 500, resourceCosts: { food: 20000 }, duration: 10 * 60_000, requires: ["laboratory"], title: "professorsTitle", desc: "professorsDesc" },
-        educationExpert: { cost: 500, resourceCosts: { food: 500, wood: 8000 }, duration: 10 * 60_000, requires: ["professors"], title: "educationExpertTitle", desc: "educationExpertDesc", researchLaboratoryUnlock: "all" },
+        educationExpert: { cost: 500, resourceCosts: { food: 500, wood: 8000 }, duration: 10 * 60_000, requires: ["professors"], title: "educationExpertTitle", desc: "educationExpertDesc", repeatable: true, costGrowth: 0.30, researchLaboratoryUnlock: true },
         library: { cost: 1500, resourceCosts: { wood: 15000 }, duration: 30 * 60_000, requires: ["professors"], title: "libraryTitle", desc: "libraryDesc" },
         librarian: { cost: 2000, resourceCosts: { food: 50000 }, duration: 60 * 60_000, requires: ["professors", "library"], title: "librarianTitle", desc: "librarianDesc" },
         unknown: { cost: null, duration: null, requires: ["students", "professors"], title: "unknownTitle", desc: "unknownDesc", placeholder: true }
@@ -169,13 +169,26 @@
 
         const tree = getTree();
         const active = tree.activeNode && tree.activeNode.id === id ? tree.activeNode : null;
-        const maxLevel = config.maxLevel || 10;
-        const level = config.kind === "upgrade" ? Math.max(0, Math.min(maxLevel, Number(tree.nodeLevels[id]) || 0)) : 0;
-        const done = config.kind === "upgrade" ? level >= maxLevel : completed(id);
+        const maxLevel = config.repeatable
+            ? Math.max(0, (id === "betterEducation"
+                ? BALANCE.researchBuildings.school.maxCount - 1
+                : id === "continuingEducation"
+                    ? BALANCE.researchBuildings.university.maxCount - 1
+                    : BALANCE.researchBuildings.laboratory.maxCount - 1))
+            : (config.maxLevel || 10);
+        const level = (config.kind === "upgrade" || config.repeatable)
+            ? Math.max(0, Math.min(maxLevel, Number(tree.nodeLevels[id]) || 0))
+            : 0;
+        const done = (config.kind === "upgrade" || config.repeatable) ? level >= maxLevel : completed(id);
+        const repeatCost = config.repeatable ? Big(config.cost).mul(Big(1 + config.costGrowth).pow(level)).ceil() : Big(config.cost || 0);
+        const repeatDuration = config.repeatable ? config.duration + level * 30_000 : config.duration;
         const researchRequirementsMet = config.requires.every(completed);
         const unitRequirementMet = !config.requiresUnitCount || Economy.getUnitNumber(config.unitId) >= config.requiresUnitCount;
         const requirementsMet = researchRequirementsMet && unitRequirementMet;
-        const affordable = config.cost === null || (hasEnoughRP(config.cost) && hasEnoughResources(config));
+        const effectiveConfig = config.repeatable
+            ? { ...config, resourceCosts: Object.fromEntries(Object.entries(config.resourceCosts || {}).map(([resource, amount]) => [resource, Big(amount).mul(Big(1 + config.costGrowth).pow(level)).ceil()])) }
+            : config;
+        const affordable = config.cost === null || (GameState.resources.researchPoints.gte(repeatCost) && hasEnoughResources(effectiveConfig));
         const placeholder = config.placeholder === true;
         const meta = overlay.querySelector('[data-research-meta="' + id + '"]');
         const titleElement = button.querySelector("[data-research-title]");
@@ -202,7 +215,7 @@
         button.classList.toggle("is-running", Boolean(active));
         button.classList.toggle("is-available", !placeholder && !done && !active && requirementsMet && affordable && !tree.activeNode);
 
-        if (meta) meta.textContent = config.cost === null ? t("costPending") : config.cost + " RP · " + Math.round(config.duration / 60_000) + " min";
+        if (meta) meta.textContent = config.cost === null ? t("costPending") : repeatCost.toString() + " RP · " + formatTime(repeatDuration) + (config.repeatable ? " · " + level + "/" + maxLevel : "");
         if (action) {
             if (placeholder) action.textContent = t("placeholderPending");
             else if (done) action.textContent = t("completed");
@@ -422,19 +435,30 @@
     function startResearch(id) {
         const config = NODES[id];
         const tree = getTree();
-        if (!config || config.placeholder || config.cost === null || tree.activeNode || completed(id)) return;
+        if (!config || config.placeholder || config.cost === null || tree.activeNode || (completed(id) && !config.repeatable)) return;
         if (!config.requires.every(completed)) return;
-        if (config.kind === "upgrade" && (Number(tree.nodeLevels[id]) || 0) >= (config.maxLevel || 10)) return;
+        const repeatLevel = config.repeatable ? Math.max(0, Number(tree.nodeLevels[id]) || 0) : 0;
+        const maxRepeatLevel = config.repeatable
+            ? (id === "betterEducation"
+                ? BALANCE.researchBuildings.school.maxCount - 1
+                : id === "continuingEducation"
+                    ? BALANCE.researchBuildings.university.maxCount - 1
+                    : BALANCE.researchBuildings.laboratory.maxCount - 1)
+            : (config.maxLevel || 10);
+        if ((config.kind === "upgrade" && repeatLevel >= (config.maxLevel || 10)) || (config.repeatable && repeatLevel >= maxRepeatLevel)) return;
         if (config.requiresUnitCount && Economy.getUnitNumber(config.unitId) < config.requiresUnitCount) return;
-        const cost = Big(config.cost);
-        if (GameState.resources.researchPoints.lt(cost) || !hasEnoughResources(config)) return;
+        const growthFactor = config.repeatable ? Big(1 + config.costGrowth).pow(repeatLevel) : Big(1);
+        const cost = Big(config.cost).mul(growthFactor).ceil();
+        const resourceCosts = Object.fromEntries(Object.entries(config.resourceCosts || {}).map(([resource, amount]) => [resource, Big(amount).mul(growthFactor).ceil()]));
+        if (GameState.resources.researchPoints.lt(cost) || !Object.entries(resourceCosts).every(([resource, amount]) => GameState.resources[resource] && GameState.resources[resource].gte(amount))) return;
 
         GameState.resources.researchPoints = GameState.resources.researchPoints.sub(cost);
-        Object.entries(config.resourceCosts || {}).forEach(([resource, amount]) => {
-            GameState.resources[resource] = GameState.resources[resource].sub(Big(amount));
+        Object.entries(resourceCosts).forEach(([resource, amount]) => {
+            GameState.resources[resource] = GameState.resources[resource].sub(amount);
         });
+        const duration = config.repeatable ? config.duration + repeatLevel * 30_000 : config.duration;
         const startedAt = Date.now();
-        tree.activeNode = { id, startedAt, endsAt: startedAt + config.duration };
+        tree.activeNode = { id, startedAt, endsAt: startedAt + duration };
         if (typeof updateResources === "function") updateResources();
         if (typeof saveGame === "function") saveGame();
         render();
@@ -446,28 +470,33 @@
         let researchCompleted = false;
         if (active && NODES[active.id] && Date.now() >= active.endsAt) {
             const activeConfig = NODES[active.id];
-            if (activeConfig?.kind === "upgrade") {
-                const maxLevel = activeConfig.maxLevel || 10;
+            if (activeConfig?.kind === "upgrade" || activeConfig?.repeatable) {
+                const maxLevel = activeConfig.repeatable
+                    ? (active.id === "betterEducation"
+                        ? BALANCE.researchBuildings.school.maxCount - 1
+                        : active.id === "continuingEducation"
+                            ? BALANCE.researchBuildings.university.maxCount - 1
+                            : BALANCE.researchBuildings.laboratory.maxCount - 1)
+                    : (activeConfig.maxLevel || 10);
                 tree.nodeLevels[active.id] = Math.min(maxLevel, (Number(tree.nodeLevels[active.id]) || 0) + 1);
-                if (tree.nodeLevels[active.id] >= maxLevel && !tree.completedNodes.includes(active.id)) tree.completedNodes.push(active.id);
+                if (!tree.completedNodes.includes(active.id)) tree.completedNodes.push(active.id);
             } else if (!tree.completedNodes.includes(active.id)) tree.completedNodes.push(active.id);
             if (activeConfig.researchSchoolUnlock) {
-                GameState.research.researchSchoolLevel = BALANCE.researchBuildings.school.maxCount;
+                GameState.research.researchSchoolLevel = Math.min(
+                    BALANCE.researchBuildings.school.maxCount,
+                    Math.max(1, Number(GameState.research.researchSchoolLevel) || 1) + 1
+                );
             }
             if (activeConfig.researchUniversityUnlock) {
-                GameState.research.researchUniversityLevel = Math.max(
-                    Number(GameState.research.researchUniversityLevel) || 0,
-                    activeConfig.researchUniversityUnlock === "all"
-                        ? BALANCE.researchBuildings.university.maxCount
-                        : 1
+                GameState.research.researchUniversityLevel = Math.min(
+                    BALANCE.researchBuildings.university.maxCount,
+                    Math.max(0, Number(GameState.research.researchUniversityLevel) || 0) + 1
                 );
             }
             if (activeConfig.researchLaboratoryUnlock) {
-                GameState.research.researchLaboratoryLevel = Math.max(
-                    Number(GameState.research.researchLaboratoryLevel) || 0,
-                    activeConfig.researchLaboratoryUnlock === "all"
-                        ? BALANCE.researchBuildings.laboratory.maxCount
-                        : 1
+                GameState.research.researchLaboratoryLevel = Math.min(
+                    BALANCE.researchBuildings.laboratory.maxCount,
+                    Math.max(0, Number(GameState.research.researchLaboratoryLevel) || 0) + 1
                 );
             }
             if (activeConfig.constructionChamberUnlock) {
