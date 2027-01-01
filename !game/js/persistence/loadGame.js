@@ -299,8 +299,13 @@ function sanitizeLoadedState()
     state.eliteUnits.scoutCount = Math.min(state.eliteUnits.scoutCount, BALANCE.carriedOver.scout.maxCount);
     state.eliteUnits.woodRangerCount = Math.min(state.eliteUnits.woodRangerCount, BALANCE.woodRanger.maxCount);
 
+    // Preserve the previous 10-hut Wood Ranger unlock for existing saves.
+    state.achievements.woodcuttersHutTwentyFive = state.achievements.woodcuttersHutTwentyFive === true
+        || state.achievements.woodcuttersHutTen === true;
+
     const woodExpedition = state.woodExpedition;
     woodExpedition.rareMushroomsFound = Math.max(0, integerOr(woodExpedition.rareMushroomsFound, 0));
+    woodExpedition.woodcuttersHutFinds = Math.max(0, integerOr(woodExpedition.woodcuttersHutFinds, 0));
     woodExpedition.progress = Math.max(0, Math.min(Number(woodExpedition.progress) || 0, 100));
     woodExpedition.isActive = woodExpedition.isActive === true;
     if (!woodExpedition.isActive)
