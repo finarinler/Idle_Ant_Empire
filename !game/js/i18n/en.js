@@ -999,7 +999,7 @@ I18N.register("en", {
     "status.woodExpedition.needRanger": "You need a Wood Ranger to start a Wood Expedition.",
     "status.woodExpedition.success": "Wood expedition successful: You receive {amount} wood.{finds}",
     "status.woodExpedition.verySuccess": "Wood expedition extremely successful: You receive {amount} wood.{finds}",
-    "status.woodExpedition.misfortune": "Misfortune on the wood expedition: You managed to save only {amount} wood. No random finds were possible.",
+    "status.woodExpedition.misfortune": "Misfortune on the wood expedition: You managed to save only {amount} wood.{finds}",
     "status.woodExpedition.hiddenWood": "Hidden wood stash discovered: {amount} additional wood!",
     "status.woodExpedition.rareMushroom": "Rare mushroom found! {count} mushrooms in total: +{bonus}% to mushroom farm food production.",
     "status.woodExpedition.woodcuttersHutUpgrade": "A woodcraft keepsake discovered! {count} found in total: +{bonus}% to woodcutter hut production."
