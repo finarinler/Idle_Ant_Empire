@@ -33,5 +33,20 @@ From hut #4 onward, food cost is 200 × 1.075^(hut number − 3). From hut #51 o
 ## Builders
 Huts #1–25 require no Builder. Hut #26–75 requires 1; #76–150 requires 2; #151 onward requires 3.
 
+## Production bonuses
+The Woodcutter's Hut achievement chain adds up to **+100%** production:
+| Huts | Achievement bonus |
+|---:|---:|
+| 1 | +5% |
+| 5 | +5% |
+| 10 | +10% |
+| 15 | +10% |
+| 25 | No production bonus; unlocks the Wood Ranger |
+| 50 | +20% |
+| 75 | +25% |
+| 100 | +25% |
+
+Wood Expedition keepsakes add a separate permanent +0.1% each.
+
 ## Unlock
-The first Woodcutter's Hut contributes to **First Lumberjack**. Building 10 huts unlocks **Woodcutter Settlement**, which unlocks the Wood Ranger and the Wood Expedition system.
+Building 25 huts unlocks the Wood Ranger. The Wood Expedition system can then be used once a Wood Ranger has been trained.
