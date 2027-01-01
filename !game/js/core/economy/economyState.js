@@ -86,7 +86,7 @@ const Economy = {
             if (targetId === "woodcutters-hut" && resource === "wood") {
                 const woodcuttersHutAchievementBonus = (achievements.woodcuttersHutOne ? 0.05 : 0)
                     + (achievements.woodcuttersHutFive ? 0.05 : 0)
-                    + (achievements.woodcuttersHutTen ? 0.10 : 0)
+                    + (achievements.woodcuttersHutTenBonus ? 0.10 : 0)
                     + (achievements.woodcuttersHutFifteen ? 0.10 : 0)
                     + (achievements.woodcuttersHutFifty ? 0.20 : 0)
                     + (achievements.woodcuttersHutSeventyFive ? 0.25 : 0)
