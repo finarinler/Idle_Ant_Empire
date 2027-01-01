@@ -49,11 +49,14 @@ The queen-production achievement bonuses are additive percentage bonuses. They a
 
 | Achievement | Requirement | EP | Reward / effect |
 |---|---|---:|---|
-| Mushroom Farm Pioneer | Build 10 Mushroom Farms. | 5 | Total Mushroom Farm production bonus becomes +5%. |
-| Mushroom Farm Empire | Build 25 Mushroom Farms. | 5 | Total Mushroom Farm production bonus becomes +10%. |
-| Mushroom Farm Master | Build 50 Mushroom Farms. | 10 | Total Mushroom Farm production bonus becomes +15%. |
-| Mushroom Farm Tycoon | Build 100 Mushroom Farms. | 15 | Total Mushroom Farm production bonus becomes +20%. |
-| Mushroom Farm Legend | Build 250 Mushroom Farms. | 20 | Total Mushroom Farm production bonus becomes +25%. |
+| [Mushroom Farm Novice](achievement-mushroom-farm-novice.md) | Build 5 Mushroom Farms. | 0 | Adds +2.5 percentage points to Mushroom Farm production. |
+| [Mushroom Farm Pioneer](achievement-mushroom-farm-pioneer.md) | Build 10 Mushroom Farms. | 5 | Adds +5 percentage points to Mushroom Farm production. |
+| [Mushroom Farm Expansion](achievement-mushroom-farm-expansion.md) | Build 15 Mushroom Farms. | 0 | Adds +7.5 percentage points to Mushroom Farm production. |
+| [Mushroom Farm Empire](achievement-mushroom-farm-empire.md) | Build 25 Mushroom Farms. | 5 | Adds +10 percentage points to Mushroom Farm production. |
+| [Mushroom Farm Master](achievement-mushroom-farm-master.md) | Build 50 Mushroom Farms. | 10 | Adds +12.5 percentage points to Mushroom Farm production. |
+| [Mushroom Farm Enterprise](achievement-mushroom-farm-enterprise.md) | Build 75 Mushroom Farms. | 0 | Adds +15 percentage points to Mushroom Farm production. |
+| [Mushroom Farm Tycoon](achievement-mushroom-farm-tycoon.md) | Build 100 Mushroom Farms. | 15 | Adds +20 percentage points to Mushroom Farm production. |
+| [Mushroom Farm Legend](achievement-mushroom-farm-legend.md) | Build 250 Mushroom Farms. | 20 | Adds +25 percentage points to Mushroom Farm production. |
 | First Lumberjack | Build 1 Woodcutter's Hut. | 5 | First milestone toward wood production; no separate numerical bonus is defined. |
 | Woodcutter Settlement | Build 10 Woodcutter's Huts. | 5 | Unlocks the Wood Ranger and the Wood Expedition system. |
 | Mushroom Farm Settlement | Build a total of 500 Mushroom Farms. | 20 | No additional gameplay reward currently defined. |
@@ -151,9 +154,12 @@ These achievements track lifetime EP earned. They do not award EP themselves.
 - [Queen Dynasty](achievement-queen-dynasty.md)
 - [Royal Court](achievement-royal-court.md)
 - [A Realm of Queens](achievement-a-realm-of-queens.md)
+- [Mushroom Farm Novice](achievement-mushroom-farm-novice.md)
 - [Mushroom Farm Pioneer](achievement-mushroom-farm-pioneer.md)
+- [Mushroom Farm Expansion](achievement-mushroom-farm-expansion.md)
 - [Mushroom Farm Empire](achievement-mushroom-farm-empire.md)
 - [Mushroom Farm Master](achievement-mushroom-farm-master.md)
+- [Mushroom Farm Enterprise](achievement-mushroom-farm-enterprise.md)
 - [Mushroom Farm Tycoon](achievement-mushroom-farm-tycoon.md)
 - [Mushroom Farm Legend](achievement-mushroom-farm-legend.md)
 - [First Lumberjack](achievement-first-lumberjack.md)
