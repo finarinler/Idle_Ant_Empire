@@ -1036,6 +1036,8 @@ I18N.register("en", {
     "research.tree.points": "Available research points",
     "research.tree.trialTitle": "Trial Research",
     "research.tree.trialDesc": "The first step into the world of research.",
+    "research.tree.betterEducationTitle": "Better Education",
+    "research.tree.betterEducationDesc": "Unlocks all additional schools for construction.",
     "research.tree.studentsTitle": "Pupils",
     "research.tree.studentsDesc": "The beginning of a scientific community.",
     "research.tree.footer": "More technologies will be added to the research tree over time.",
